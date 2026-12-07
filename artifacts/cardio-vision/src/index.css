@@ -1,0 +1,144 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --font-display: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Inter", system-ui, sans-serif;
+  --font-sans: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Inter", system-ui, sans-serif;
+  --font-mono: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Inter", system-ui, sans-serif;
+  --font-arabic: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Inter", system-ui, sans-serif;
+
+  /* ── Medical Sky Blue — Glass Depth Palette ── */
+  --color-background: hsl(200 78% 34%);
+  --color-foreground: hsl(0 0% 99%);
+
+  /* Cards are noticeably darker → clear visual elevation */
+  --color-card: hsl(200 85% 20%);
+  --color-card-border: hsl(0 0% 100% / 0.2);
+
+  --color-muted: hsl(200 78% 27%);
+  --color-muted-foreground: hsl(200 30% 82%);
+
+  /* Bright light-cyan for accents on the blue bg */
+  --color-primary: hsl(196 100% 76%);
+  --color-primary-foreground: hsl(200 85% 10%);
+
+  --color-secondary: hsl(172 65% 65%);
+  --color-secondary-foreground: hsl(172 80% 10%);
+
+  --color-accent: hsl(220 70% 70%);
+  --color-accent-foreground: hsl(0 0% 99%);
+
+  --color-destructive: hsl(0 80% 60%);
+  --color-destructive-foreground: hsl(0 0% 99%);
+
+  /* White-ish borders stand out clearly on the dark-card surface */
+  --color-border: hsl(0 0% 100% / 0.22);
+  --color-ring: hsl(196 100% 76%);
+}
+
+@layer base {
+  body {
+    @apply bg-background text-foreground antialiased selection:bg-primary/40 font-sans tracking-normal cursor-default select-none;
+    font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Inter", system-ui, sans-serif;
+    position: relative;
+  }
+
+  /* Use a dedicated GPU-composited fixed layer instead of background-attachment: fixed
+     so macOS WKWebView renders backdrop-blur glass cards without scroll repaint stutter. */
+  body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    background-image:
+      radial-gradient(ellipse at 30% 0%, hsl(196 100% 65% / 0.18) 0%, transparent 55%),
+      radial-gradient(ellipse at 80% 100%, hsl(172 65% 50% / 0.12) 0%, transparent 50%),
+      radial-gradient(circle at 0% 50%, hsl(200 85% 20% / 0.3) 0%, transparent 40%);
+    transform: translateZ(0);
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    @apply tracking-normal font-semibold;
+  }
+
+  .font-arabic {
+    font-family: var(--font-sans);
+  }
+}
+
+@layer utilities {
+  .dir-rtl { direction: rtl; }
+  .dir-ltr { direction: ltr; }
+  .font-clinical {
+    font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Inter", system-ui, sans-serif;
+  }
+}
+
+@keyframes shimmer {
+  0% { transform: translateX(-100%); }
+  100% { transform: translateX(100%); }
+}
+
+/* ── Premium Micro-Animations & Glow Effects ── */
+@keyframes bob {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-10px); }
+}
+.animate-bob {
+  animation: bob 3.5s ease-in-out infinite;
+}
+
+@keyframes pulse-ring {
+  0% {
+    box-shadow: 0 0 0 0 rgba(255, 255, 255, 0.6), 0 0 15px rgba(255, 255, 255, 0.3);
+  }
+  70% {
+    box-shadow: 0 0 0 12px rgba(255, 255, 255, 0), 0 0 15px rgba(255, 255, 255, 0);
+  }
+  100% {
+    box-shadow: 0 0 0 0 rgba(255, 255, 255, 0), 0 0 15px rgba(255, 255, 255, 0);
+  }
+}
+.animate-pulse-ring {
+  animation: pulse-ring 2s cubic-bezier(0.24, 0, 0.38, 1) infinite;
+}
+
+/* Custom sleek dark scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: rgba(0, 0, 0, 0.15);
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.25);
+  border-radius: 9999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(255, 255, 255, 0.45);
+}
+
+/* WKWebView / Safari clinical print & PDF export fidelity */
+@media print {
+  html,
+  body {
+    background: #ffffff !important;
+    color: #0f172a !important;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  body::before,
+  .no-print {
+    display: none !important;
+  }
+
+  main {
+    background: #ffffff !important;
+    padding: 0 !important;
+  }
+}

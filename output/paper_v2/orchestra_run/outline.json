@@ -1,0 +1,103 @@
+{
+  "title": "CardioVision AI: A Local-First Edge Clinical Decision Support System for Retinal Fundus Screening and Multimodal Cardiovascular Research",
+  "venue": "JISETF / Regeneron ISEF 2027 — Health & Medicine",
+  "authors": [
+    "Mohammad Alshourati",
+    "Qais Alhadeed",
+    "Yara Barjawi"
+  ],
+  "execution_mode": "paper_orchestra_local_workflow_option_a",
+  "api_disclosure": "Local GEMINI_API_KEY in tools/paper-orchestra/.env returned 402 RESOURCE_EXHAUSTED (depleted prepayment credits); PaperOrchestra multi-stage workflow (outline -> grounded drafting -> self-reflection audit -> Tectonic compilation) was executed directly against verified ground truth in output/paper_v2/evidence_bundle.json.",
+  "framing": "Investigational Clinical Decision Support System (CDSS) and local retinal fundus research workstation (non-SaMD; human-in-the-loop screening/triage; prospective clinical risk explicitly null).",
+  "sections": [
+    {
+      "id": "abstract",
+      "title": "Abstract",
+      "key_points": [
+        "CDSS local-first retinal screening & multimodal cardiovascular research workstation (Apple Silicon arm64, macOS 15+, Release 2.0.0-research).",
+        "Physical hardware: oDocs Eye Care VisoScope 2.0 + Samsung Galaxy M53 (108 MP 9-in-1 Nona-Binning -> 12 MP, f/1.8) + RetinaScope V2 LAN intake.",
+        "Six-component native Rust / Core ML inference runtime: 359.8 ms median (377.2 ms p95) vs. 550.9 ms Python/MPS (1.53x median speedup), 3,532/3,532 parity checks across 11 golden cases, 234-request concurrency soak (0 panics), 105/105 integration checks.",
+        "Headline RET-Amrita Stroke multimodal finding: +0.1525 AUROC gain (0.5235 demographic-only -> 0.6760 neural fusion; 0.6429 RETFound image-only) on N=184 5-fold OOF.",
+        "Transparent negative disclosures: CVD (-0.1119) and CAD (-0.1296) degradation vs. demographics, ~0.67-0.70 AUROC empirical ceiling without blood/BP biomarkers, prospective clinical risk = null, and unverified/quarantined held-out splits."
+      ]
+    },
+    {
+      "id": "sec:intro",
+      "title": "1. Introduction",
+      "key_points": [
+        "Clinical motivation for accessible, privacy-preserving CDSS retinal triage in primary care and low-resource clinics.",
+        "Why cloud-only, single-task, and opaque pipelines fail clinical trust and privacy requirements.",
+        "Explicit CDSS scope: human-in-the-loop decision support, not autonomous diagnosis, non-SaMD.",
+        "Summary of four verified contributions: low-cost optical-to-edge acquisition, deterministic Rust/Core ML 6-component engine, ocular screening & lesion localization benchmarks, and transparent multimodal cardiovascular investigation."
+      ]
+    },
+    {
+      "id": "sec:related_work",
+      "title": "2. Related Work",
+      "citations": [
+        "gulshan2016jama",
+        "fu2019eyeq",
+        "zhou2021fgadr",
+        "liu2022convnext",
+        "selvaraju2017gradcam",
+        "xie2021segformer",
+        "ultralytics2024yolo11",
+        "zhou2023retfound",
+        "hu2022lora",
+        "poplin2018naturebme",
+        "odocs2024visoscope"
+      ],
+      "key_points": [
+        "Deep learning for retinal quality assessment (EyeQ) and diabetic retinopathy grading/segmentation (Gulshan et al., FGADR, ConvNeXt, SegFormer, Grad-CAM, YOLO11).",
+        "Retinal foundation models and parameter-efficient adaptation (RETFound, LoRA).",
+        "Oculomics and cardiovascular risk estimation from retinal fundus photographs anchored in Poplin et al. (2018) and the ~0.70 AUROC empirical ceiling without invasive clinical labs/BP.",
+        "Open-source smartphone indirect ophthalmoscopy (oDocs VisoScope 2.0) and local-first edge inference."
+      ]
+    },
+    {
+      "id": "sec:method",
+      "title": "3. System Architecture and Methodology",
+      "subsections": [
+        "3.1 Physical Optical Acquisition and RetinaScope V2 Edge Intake",
+        "3.2 Six-Component Native Rust / Core ML Inference Pipeline",
+        "3.3 Multimodal Cardiovascular Research Branch and Heuristic Blending",
+        "3.4 Verification Harness and Numerical Parity Protocol"
+      ]
+    },
+    {
+      "id": "sec:experiments",
+      "title": "4. Experimental Results",
+      "tables": [
+        "Table 1: Numerical Parity, Precision, and Tolerance Caps Across 11 Golden Cases (3,532 Field Checks)",
+        "Table 2: Model Diagnostic and Benchmark Performance Across All Six Components (with explicit [MISSING_IN_REPO] footnotes)"
+      ],
+      "figures": [
+        "Figure 1: figures/fig1_latency.pdf (Paired Rust/Core ML vs. Python/MPS loopback latency)",
+        "Figure 2: figures/fig2_diagnostic_benchmarks.pdf (Ocular benchmarks and RET-Amrita multimodal AUROC comparison)"
+      ],
+      "subsections": [
+        "4.1 Numerical Parity, Latency, Concurrency Soak, and Integration Stability",
+        "4.2 Ocular Quality Gating, DR Staging, and Lesion Localization",
+        "4.3 RET-Amrita Multimodal Cardiovascular Ablation (N=184 5-Fold OOF)"
+      ]
+    },
+    {
+      "id": "sec:discussion",
+      "title": "5. Discussion, Limitations, and Clinical Boundaries",
+      "key_points": [
+        "Why retinal imaging adds +0.1525 AUROC for Stroke beyond age/sex while degrading CVD (-0.1119) and CAD (-0.1296).",
+        "Empirical ~0.67-0.70 AUROC ceiling without smoking, blood pressure, lipids, or HbA1c, anchored in Poplin et al. (2018).",
+        "Explicit disclosure of all four [MISSING_IN_REPO] / quarantined held-out splits and unverified production heuristic blend weights.",
+        "Strict CDSS boundaries: prospective risk = null, non-SaMD investigational status, distinction between implemented physical optical hardware and automated loopback regression harness."
+      ]
+    },
+    {
+      "id": "sec:conclusion",
+      "title": "6. Conclusion",
+      "key_points": [
+        "Concise synthesis of verified systems engineering, ocular screening performance, and honest oculomics findings.",
+        "Next steps for prospective multi-center validation and held-out clinical evaluation."
+      ]
+    }
+  ]
+}

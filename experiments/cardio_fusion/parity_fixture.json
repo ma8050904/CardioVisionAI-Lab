@@ -1,0 +1,193 @@
+{
+  "artifact_path": "artifacts/ml-service-rs/models/fusion_calibrator.json",
+  "artifact_sha256": "e4e61b5de97ded3c4b72655efff87bfdf5b2592da18fcba3c88438c34519d28b",
+  "tolerance_max_abs_diff": 1e-05,
+  "cases": [
+    {
+      "case_id": "full_male_high_risk",
+      "mode": "full",
+      "inputs": {
+        "age": 68.0,
+        "sex": "male",
+        "sex_male": 1.0,
+        "retfound_logit_CVD": 1.15,
+        "retfound_logit_CAD": 0.85,
+        "retfound_logit_Stroke": 0.4
+      },
+      "expected": {
+        "CVD": {
+          "raw_logit": 0.3324294775808262,
+          "cal_logit": 0.3468456143055963,
+          "probability": 0.5858524401827544,
+          "contributions": {
+            "age": 0.7361157100395062,
+            "sex_male": 0.3239559951788078,
+            "retfound_logit_CVD": -0.02072362556095839,
+            "retfound_logit_CAD": 0.2911510076156504,
+            "retfound_logit_Stroke": 0.0033743903078202525
+          }
+        },
+        "CAD": {
+          "raw_logit": -0.2703362914529793,
+          "cal_logit": -0.28693385840302643,
+          "probability": 0.4287546744498195,
+          "contributions": {
+            "age": 0.9391060324250449,
+            "sex_male": 0.3953907452514282,
+            "retfound_logit_CVD": 0.027482679907460554,
+            "retfound_logit_CAD": 0.024372105571412287,
+            "retfound_logit_Stroke": 0.060275145391674806
+          }
+        },
+        "Stroke": {
+          "raw_logit": -1.0622476062481414,
+          "cal_logit": -1.0636763292785452,
+          "probability": 0.2566075304504695,
+          "contributions": {
+            "age": 0.11638811463262061,
+            "sex_male": 0.19505103794016074,
+            "retfound_logit_CVD": 0.15947641266261683,
+            "retfound_logit_CAD": 0.3195589242171675,
+            "retfound_logit_Stroke": 0.06684490429929281
+          }
+        }
+      }
+    },
+    {
+      "case_id": "full_female_low_risk",
+      "mode": "full",
+      "inputs": {
+        "age": 42.0,
+        "sex": "female",
+        "sex_male": 0.0,
+        "retfound_logit_CVD": -1.3,
+        "retfound_logit_CAD": -1.6,
+        "retfound_logit_Stroke": -1.1
+      },
+      "expected": {
+        "CVD": {
+          "raw_logit": -2.55230652138109,
+          "cal_logit": -2.6629898459873025,
+          "probability": 0.06519288687040031,
+          "contributions": {
+            "age": -0.9461934149849661,
+            "sex_male": -0.4211421231441436,
+            "retfound_logit_CVD": 0.007891761747396782,
+            "retfound_logit_CAD": -0.18974772040024346,
+            "retfound_logit_Stroke": -0.0016710245991333405
+          }
+        },
+        "CAD": {
+          "raw_logit": -3.4942827349642753,
+          "cal_logit": -3.708817717760142,
+          "probability": 0.023920277920749605,
+          "contributions": {
+            "age": -1.2071144953631638,
+            "sex_male": -0.5140071503687506,
+            "retfound_logit_CVD": -0.010465676547362647,
+            "retfound_logit_CAD": -0.01588368699597442,
+            "retfound_logit_Stroke": -0.02984872568902377
+          }
+        },
+        "Stroke": {
+          "raw_logit": -2.624830619266888,
+          "cal_logit": -2.628361016449802,
+          "probability": 0.0673353078645336,
+          "contributions": {
+            "age": -0.14960374591379216,
+            "sex_male": -0.2535659455669238,
+            "retfound_logit_CVD": -0.06073019652670756,
+            "retfound_logit_CAD": -0.2082616093288846,
+            "retfound_logit_Stroke": -0.033102121930579674
+          }
+        }
+      }
+    },
+    {
+      "case_id": "no_demographics_elevated_stroke",
+      "mode": "no_demographics",
+      "inputs": {
+        "age": null,
+        "sex": null,
+        "retfound_logit_CVD": 0.25,
+        "retfound_logit_CAD": -0.1,
+        "retfound_logit_Stroke": 0.95
+      },
+      "expected": {
+        "CVD": {
+          "raw_logit": -0.7856435506912024,
+          "cal_logit": -0.77632031867515,
+          "probability": 0.3151134829592083,
+          "contributions": {
+            "retfound_logit_CVD": 0.09842377279553291,
+            "retfound_logit_CAD": 0.28092327245583304,
+            "retfound_logit_Stroke": -0.30171859594256834
+          }
+        },
+        "CAD": {
+          "raw_logit": -1.0107671064261483,
+          "cal_logit": -1.014706065839891,
+          "probability": 0.2660598766482962,
+          "contributions": {
+            "retfound_logit_CVD": 0.12294012157617547,
+            "retfound_logit_CAD": 0.0961618637062714,
+            "retfound_logit_Stroke": 0.14650390829140514
+          }
+        },
+        "Stroke": {
+          "raw_logit": -2.034229750952923,
+          "cal_logit": -1.9872776940711783,
+          "probability": 0.12054516709510785,
+          "contributions": {
+            "retfound_logit_CVD": -0.14657455519363777,
+            "retfound_logit_CAD": 0.517931672361841,
+            "retfound_logit_Stroke": -0.46133486812112584
+          }
+        }
+      }
+    },
+    {
+      "case_id": "no_demographics_low_signal",
+      "mode": "no_demographics",
+      "inputs": {
+        "age": null,
+        "sex": null,
+        "retfound_logit_CVD": -0.9,
+        "retfound_logit_CAD": -1.1,
+        "retfound_logit_Stroke": -0.75
+      },
+      "expected": {
+        "CVD": {
+          "raw_logit": -1.1116247700173876,
+          "cal_logit": -1.0984331188715912,
+          "probability": 0.2500335958415974,
+          "contributions": {
+            "retfound_logit_CVD": -0.031033644691709016,
+            "retfound_logit_CAD": -0.24583485975312963,
+            "retfound_logit_Stroke": 0.02851573442745119
+          }
+        },
+        "CAD": {
+          "raw_logit": -1.5131339128037842,
+          "cal_logit": -1.5190305956619805,
+          "probability": 0.17960431348247777,
+          "contributions": {
+            "retfound_logit_CVD": -0.03876380617187335,
+            "retfound_logit_CAD": -0.08415087177068067,
+            "retfound_logit_Stroke": -0.01384623486123005
+          }
+        },
+        "Stroke": {
+          "raw_logit": -2.3076748594315926,
+          "cal_logit": -2.254411416001052,
+          "probability": 0.09496962388606825,
+          "contributions": {
+            "retfound_logit_CVD": 0.04621589416384471,
+            "retfound_logit_CAD": -0.45323998586409503,
+            "retfound_logit_Stroke": 0.04360123226865783
+          }
+        }
+      }
+    }
+  ]
+}

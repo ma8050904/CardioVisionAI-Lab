@@ -1,0 +1,76 @@
+{
+  "task_id": "TASK-023-4c446c",
+  "gate": "PRETRAINING_EXECUTION_SAFETY_GATE",
+  "timestamp_utc": "2026-10-30T20:53:45.255459+00:00",
+  "final_verdict": "READY_WITH_DOCUMENTED_LIMITATIONS",
+  "autonomous_training_launched": false,
+  "warmup_or_ablation_launched": false,
+  "active_training_processes_detected": 0,
+  "inspected_files_sha256": {
+    "scripts/train_cvd_retfound_v3.py": "618c3493cab98397410ce311af426a85d12571f37481d26f0007884cd5570d4c",
+    "scripts/train_cvd_retfound_v3_resume.py": "155b55bc73a42f7f10f72cbdd9d4af68a64dd3aa96549fafdc513536754ab270",
+    "scripts/train_cvd_ret_amrita.py": "d9ee7d3924c21c4ff48e195e504822e01edf8cdddaad94a27f06b2771f76be3f",
+    "audit/near_duplicate_qa/phase3_4/VERIFIED_TRAINING_CONFIG.json": "94968d5c40db28c427a42831c734aee07e79e38eb9aad2ecc4307c7352882979",
+    "audit/near_duplicate_qa/phase3_4/MANUAL_TERMINAL_TRAINING_COMMAND.md": "e1aeacca0b7f8c071263507b39ba976e1e3e91d530902ee3ba00c0243e8db848",
+    "final/ret_amrita_manifest.csv": "4aff10f8bde5bf4298935b68876ba20133052b4e0870d33353b13b8ee3713f50",
+    "runs/cvd/ret_amrita_20261009_162254/frozen_patient_splits.csv": "b5203243f8e5442c0d9f34b8790d6a0dd8f658d5403288cbe56ecf9cbfec463f",
+    "pretrained/RETFound/RETFound_mae_natureCFP.pth": "e1e4f66a1b792eeb6e2efaf158f33be35c8255f36b3d17ed67cd5129da246485"
+  },
+  "required_verifications": {
+    "V1_exact_split_strategy": {
+      "status": "VERIFIED",
+      "finding": "Nested 5-fold CV on 184 development record_ids (from frozen_patient_splits.csv) with inner 80/20 StratifiedShuffleSplit (random_state=42+fold on 2*CAD+Stroke) for early stopping (117/118 train, 30 val), followed by refit on all 147/148 outer training candidates for best_epoch epochs and single evaluation on the 37/36 outer fold records."
+    },
+    "V2_five_fold_stratified_cv_implemented": {
+      "status": "VERIFIED",
+      "finding": "Actually implemented in code (lines 136-143, 353-434) and enabled by default (--folds 5); pools all 184 OOF predictions into oof_predictions.csv and report.json."
+    },
+    "V3_target_labels_and_mapping": {
+      "status": "VERIFIED",
+      "finding": "LABELS = ('CVD', 'CAD', 'Stroke'). cad = int(cad == 'yes'), stroke = int(stroke == 'yes'), CVD = int(cad or stroke). Stored as float32 vector [CVD, CAD, Stroke]."
+    },
+    "V4_na_missing_unknown_conflicting_labels": {
+      "status": "VERIFIED_WITH_LIMITATIONS",
+      "finding": "Code strictly enforces set(df[col]) == {'yes', 'no'} and within-record_id uniqueness (lines 118-123), raising ValueError on any N/A or missing string. However, DATA_DESCRIPTION_REFERENCE.pdf (p. 4) notes uncollected comorbidity entries (N/A) were collapsed into 'No' in upstream METADATA.xlsx prior to release, and cross-record duplicate captures have conflicting labels (within-Dev pair 135 CAD=No vs 136 CAD=Yes; cross-split PAIR_114_162 Dev 95 Stroke=No vs Test 70 Stroke=Yes)."
+    },
+    "V5_no_test_records_enter_training_or_selection": {
+      "status": "VERIFIED",
+      "finding": "The 46 test record_ids are filtered out and discarded inside read_data() (lines 137-144) and never returned to main(). Zero test record_ids enter training, inner validation, refit, or OOF evaluation."
+    },
+    "V6_record_level_vs_patient_level_folds": {
+      "status": "VERIFIED_RECORD_LEVEL_ONLY",
+      "finding": "Folds are strictly record_id-level (clinical encounter level), NOT verified biological patient-level, because no unique patient_id exists in RET-Amrita (DATA_DESCRIPTION_REFERENCE.pdf p. 5: 'one patient may contribute multiple records'). Known within-Dev duplicate pair (135 & 136) is co-located in cv_fold=1 (outer in Fold 1, inner train in Folds 0, 2, 3, 4), so it does not leak across inner or outer fold boundaries."
+    },
+    "V7_hyperparameters_optimizer_scheduler_checkpoint_seed": {
+      "status": "VERIFIED_WITH_CONFIG_CORRECTION",
+      "finding": "batch_size=1 (with per-view weight 1/len(paths[rid])), accum=8 (default), AdamW(lr=1e-4, weight_decay=1e-4), clip_grad_norm=1.0, CosineAnnealingLR(T_max=args.epochs), epochs=35 default (40 via --epochs 40), trainable-only adapter checkpoints (best_adapter.pt and final_adapter.pt, 136,195 params), SEED=42. Caught discrepancy: code uses task weights [1.0, 0.3, 0.3], whereas Phase 3.4 VERIFIED_TRAINING_CONFIG.json stated [1.0, 0.35, 0.35]."
+    },
+    "V8_mps_device_support": {
+      "status": "VERIFIED",
+      "finding": "All ViT-L/16 + LoRAQKV, BCEWithLogitsLoss, clip_grad_norm_, and AdamW operations are supported natively on MPS in PyTorch 2.8.0 (float32). Device is auto-selected via torch.backends.mps.is_available()."
+    },
+    "V9_mps_cpu_fallback_check": {
+      "status": "VERIFIED_ZERO_FALLBACKS",
+      "finding": "Empirical audit of the 889-line retfound_v3_training.log confirms zero MPS-to-CPU fallback warnings occurred under PYTORCH_ENABLE_MPS_FALLBACK=1."
+    },
+    "V10_safe_output_and_log_creation": {
+      "status": "VERIFIED",
+      "finding": "Script creates project / 'runs/cvd_retfound_v3' / '<YYYYMMDD_HHMMSS_ffffff>' with exist_ok=False (line 326). FINAL_SAFE_TERMINAL_COMMAND.md uses mkdir -p and a timestamped log filename."
+    },
+    "V11_cli_arguments_accepted": {
+      "status": "VERIFIED_AFTER_CORRECTION",
+      "finding": "Caught critical defect in Phase 3.4 MANUAL_TERMINAL_TRAINING_COMMAND.md: 6 flags (--project-root, --data-root, --weights, --output-dir, --device, --seed) are not accepted by train_cvd_retfound_v3.py and would cause an immediate argparse error. Corrected command passes only valid flags (--epochs, --folds, --mps-memory-gb, --accum)."
+    },
+    "V12_no_overwrite_of_checkpoints_or_protected_artifacts": {
+      "status": "VERIFIED",
+      "finding": "Microsecond-timestamped run directory with exist_ok=False guarantees zero overwrites of existing runs (e.g., 20261009_204641_948678) or protected dataset artifacts. All 8 protected dataset baseline SHA-256 hashes verified 100% intact."
+    }
+  },
+  "documented_limitations_requiring_verdict_qualification": [
+    "1. CLI & Config Mismatch in Prior Phase 3.4 Docs (Corrected here): Phase 3.4 MANUAL_TERMINAL_TRAINING_COMMAND.md included 6 unrecognized CLI flags (--project-root, --data-root, --weights, --output-dir, --device, --seed) and VERIFIED_TRAINING_CONFIG.json listed task_loss_weights=[1.0, 0.35, 0.35] instead of the actual [1.0, 0.3, 0.3]. Executing the corrected command in FINAL_SAFE_TERMINAL_COMMAND.md resolves the CLI issue without modifying protected files.",
+    "2. Record-Level (Not Verified Patient-Level) Folds: Splits group by record_id (clinical visit), not biological patient_id, because no patient_id mapping exists in RET-Amrita.",
+    "3. Upstream N/A -> No Collapse & Duplicate Label Contradictions: Uncollected clinical comorbidities (documented as N/A in DATA_DESCRIPTION_REFERENCE.pdf p. 4) appear as 'No' in METADATA.xlsx, and within-Dev duplicate records 135 (CAD=No) and 136 (CAD=Yes) carry conflicting CAD labels inside cv_fold=1.",
+    "4. Refit CosineAnnealingLR Horizon: During stage-B candidate refit (line 382-383), fit() runs for best_epoch epochs while CosineAnnealingLR uses T_max=args.epochs, so the learning rate decays only to the fraction best_epoch/args.epochs.",
+    "5. Prior Completed Run Already Exists: A completed 5-fold CV run (--epochs 35) already exists at runs/cvd_retfound_v3/20261009_204641_948678/ (pooled OOF AUROC: CVD=0.6360, CAD=0.6336, Stroke=0.6200). A new manual run will safely create a new timestamped directory alongside it."
+  ]
+}

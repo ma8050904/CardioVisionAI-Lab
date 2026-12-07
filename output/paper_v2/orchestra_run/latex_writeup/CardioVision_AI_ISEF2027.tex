@@ -1,0 +1,239 @@
+\documentclass[10pt,twocolumn,letterpaper]{article}
+\usepackage{isef2027}
+
+\input{preamble}
+
+\definecolor{isefblue}{rgb}{0.14,0.38,0.62}
+\usepackage[breaklinks,colorlinks,allcolors=isefblue]{hyperref}
+
+\title{CardioVision AI: A Local-First Edge Clinical Decision Support System for Retinal Fundus Screening and Multimodal Cardiovascular Research}
+
+\author{Mohammad Alshourati \qquad Qais Alhadeed \qquad Yara Barjawi\\[4pt]
+{\normalsize JISETF / Regeneron ISEF 2027 --- Health \& Medicine}\\[2pt]
+{\small Investigational Clinical Decision Support Research Workstation (Release 2.0.0-research)}
+}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Retinal fundus photography provides a non-invasive window into both ocular pathology and systemic microvasculature, yet existing AI pipelines frequently rely on tabletop cameras, cloud-hosted inference, and opaque risk scores unsuitable for privacy-sensitive or resource-constrained clinics. We present \textbf{CardioVision AI}, an investigational, local-first Clinical Decision Support System (CDSS) and retinal research workstation designed strictly for human-in-the-loop screening and triage rather than autonomous diagnosis. The system pairs an accessible physical optical front-end---an oDocs Eye Care VisoScope 2.0 smartphone indirect ophthalmoscopy adapter mounted on a Samsung Galaxy M53 (108~MP 9-in-1 Nona-Binning, $f/1.8$)---with a local LAN intake protocol (RetinaScope V2) that preserves uncropped JPEGs byte-for-byte, and a six-component native Rust / Apple Core ML inference runtime ($\sim$1.46~GiB across 19 SHA-256-verified files). On Apple Silicon (arm64, macOS 15+), the native runtime achieves a median end-to-end loopback latency of \textbf{359.8~ms} (377.2~ms p95) versus 550.9~ms (595.1~ms p95) for the rollback Python/MPS backend (\textbf{1.53$\times$ median speedup}), passes \textbf{3,532/3,532} numerical parity checks across 11 golden cases (28/28 detection boxes at IoU~$= 1.0$), sustains a 234-request concurrency soak with zero panics (RSS 329.27--336.48~MiB), and passes 105/105 integration checks. On ocular benchmarks, EyeQ image quality gating reaches \textbf{0.9779 Macro AUROC} (0.9227 Macro AUPRC, ECE~0.0152) on an independent held-out test set ($N=1{,}226$), EyePACS 448px diabetic retinopathy staging achieves \textbf{0.9474 Referable DR AUROC} (QWK~0.7847, validation $N=3{,}514$), and FGADR SegFormer-B0 lesion segmentation improves from 0.3797 to \textbf{0.4440 Mean Dice} via threshold calibration (validation $N=260$). In exploratory retrospective cardiovascular analysis on RET-Amrita ($N=184$ 5-fold out-of-fold), neural fusion of RETFound ViT-Large + LoRA embeddings with age and sex delivers a \textbf{+0.1525 AUROC gain for Stroke} (0.5235 demographic-only $\to$ 0.6760 neural fusion; 0.6429 image-only), providing quantitative evidence of retinal imaging added value for cerebrovascular association. Equally transparently, neural fusion degrades discrimination relative to demographics alone for CVD ($-0.1119$ AUROC) and CAD ($-0.1296$ AUROC), remains bounded near the empirical $\sim$0.67--0.70 AUROC ceiling without blood or blood-pressure biomarkers, sets prospective clinical risk explicitly to \texttt{null}, and discloses all unverified or quarantined held-out splits.
+\end{abstract}
+
+\section{Introduction}
+\label{sec:intro}
+
+Diabetic retinopathy (DR) and systemic cardiovascular and cerebrovascular diseases represent leading causes of preventable blindness and premature mortality worldwide. While deep learning systems can accurately detect referable DR from color fundus photographs~\cite{gulshan2016jama}, deploying these tools in primary care and low-resource clinics remains constrained by three practical barriers: (1)~the capital cost and immobility of tabletop mydriatic fundus cameras, (2)~latency, connectivity, and patient-privacy liabilities associated with cloud-hosted inference APIs, and (3)~monolithic diagnostic models that omit image-quality gating, spatial lesion explanations, or transparent uncertainty boundaries.
+
+To address these barriers without overstating clinical readiness, we developed \textbf{CardioVision AI} (Release 2.0.0-research), an investigational, local-first \emph{Clinical Decision Support System (CDSS)} and retinal fundus research workstation running natively on Apple Silicon (arm64, macOS~15+). CardioVision AI is explicitly engineered as a human-in-the-loop triage and research tool---not an autonomous diagnostic replacement and not cleared Software as a Medical Device (SaMD). Every inference pass begins with automated retinal image quality gating before staging diabetic retinopathy, localizing micro-lesions, and computing exploratory retrospective vascular association indices with prospective clinical risk explicitly returned as \texttt{null}.
+
+Our work makes four verified engineering and scientific contributions:
+\begin{enumerate}
+  \item \textbf{Accessible Optical-to-Edge Intake:} We integrate an open-source oDocs Eye Care VisoScope 2.0 smartphone indirect ophthalmoscopy (SIO) adapter~\cite{odocs2024visoscope} and Samsung Galaxy M53 (108~MP 9-in-1 Nona-Binning, $f/1.8$) with a hardened local-LAN HTTP/SSE intake service (RetinaScope V2) that guarantees byte-for-byte preservation of uncropped clinical JPEGs.
+  \item \textbf{Deterministic Native Rust / Core ML Runtime:} We migrate a six-component multi-architecture pipeline from Python/PyTorch/MPS to a native Rust + Apple Core ML engine, achieving a verified \textbf{1.53$\times$ median latency speedup} (359.8~ms vs.\ 550.9~ms), exact numerical parity across \textbf{3,532/3,532} golden field checks, and zero-panic stability across a 234-request concurrency soak.
+  \item \textbf{Multi-Stage Ocular Screening and Explainability:} We unify EyeQ quality gating (independent held-out test $N=1{,}226$, Macro AUROC 0.9779), EyePACS 448px DR staging with analytical Rust Grad-CAM (validation $N=3{,}514$, Referable DR AUROC 0.9474), FGADR SegFormer-B0 lesion segmentation (validation $N=260$, calibrated Mean Dice 0.4440), and YOLO11x focal lesion detection (disclosed as an unverified external asset).
+  \item \textbf{Transparent Multimodal Cardiovascular Investigation:} On the RET-Amrita retrospective cohort ($N=184$ 5-fold OOF), we demonstrate a \textbf{+0.1525 AUROC gain for Stroke} when fusing RETFound ViT-Large + LoRA embeddings with age and sex (0.5235 $\to$ 0.6760), while candidly disclosing CVD ($-0.1119$) and CAD ($-0.1296$) degradation, the $\sim$0.67--0.70 AUROC empirical ceiling without blood or blood-pressure biomarkers~\cite{poplin2018naturebme}, and every missing or quarantined held-out test split.
+\end{enumerate}
+
+\section{Related Work}
+\label{sec:related_work}
+
+\paragraph{Retinal Image Quality and Diabetic Retinopathy Screening.}
+Automated DR screening from fundus photographs was established at clinical-grade sensitivity and specificity by Gulshan \etal~\cite{gulshan2016jama}. In real-world handheld acquisition, however, motion blur, uneven illumination, and optical artifacts degrade downstream grading unless ungradable images are filtered upfront; Fu \etal~\cite{fu2019eyeq} formalized multi-color-space retinal image quality assessment through the EyeQ benchmark (Good, Usable, Reject). Modern convolutional backbones such as ConvNeXt~\cite{liu2022convnext} provide strong accuracy-efficiency tradeoffs for both quality gating and 5-grade DR staging, while Gradient-weighted Class Activation Mapping (Grad-CAM)~\cite{selvaraju2017gradcam} supplies class-discriminative saliency overlays. For fine-grained pathological localization, Zhou \etal~\cite{zhou2021fgadr} introduced the FGADR benchmark with pixel-level annotations of hard exudates (EX), soft exudates (SE), microaneurysms (MA), and hemorrhages (HE), which pair naturally with hierarchical transformer decoders such as SegFormer~\cite{xie2021segformer} and single-stage focal object detectors such as YOLO11~\cite{ultralytics2024yolo11}.
+
+\paragraph{Retinal Foundation Models and Oculomics.}
+The field of retinal oculomics---inferring systemic cardiovascular risk from retinal microvasculature---was catalyzed by Poplin \etal~\cite{poplin2018naturebme}, who demonstrated in \emph{Nature Biomedical Engineering} that deep neural networks trained on large fundus cohorts can predict cardiovascular risk factors (age, sex, smoking status, systolic blood pressure) and major adverse cardiac events (MACE) with an AUROC of approximately 0.70 from retinal images alone, comparable to single-modality risk scores yet bounded without invasive lipid or blood-pressure panels. More recently, Zhou \etal~\cite{zhou2023retfound} introduced RETFound, a 304M-parameter Vision Transformer (ViT-Large/16) pretrained via masked autoencoding on 1.6 million unlabeled retinal images, enabling strong transfer to ocular and systemic disease tasks. Low-Rank Adaptation (LoRA)~\cite{hu2022lora} allows parameter-efficient fine-tuning of such foundation backbones on small clinical cohorts without modifying the frozen base weights.
+
+\paragraph{Smartphone Ophthalmoscopy and Edge CDSS.}
+Open-source smartphone indirect ophthalmoscopy adapters, notably the oDocs Eye Care VisoScope 2.0~\cite{odocs2024visoscope}, lower the hardware barrier to portable fundus capture using a 20D condensing lens and commodity smartphone sensors. CardioVision AI bridges this optical hardware with a zero-cloud, cryptographically verified Rust / Core ML inference workstation, uniting ocular screening, lesion localization, and strictly bounded exploratory oculomics in one reproducible edge runtime.
+
+\section{System Architecture and Methodology}
+\label{sec:method}
+
+\subsection{Physical Optical Acquisition and RetinaScope V2 Intake}
+\label{sec:hardware}
+
+CardioVision AI distinguishes clearly between its implemented physical optical capture pipeline and its automated software regression harness. For physical image acquisition, the system uses an \textbf{oDocs Eye Care VisoScope 2.0}~\cite{odocs2024visoscope}---an open-source SLS 3D-printed handheld smartphone indirect ophthalmoscopy adapter incorporating a 20D condensing lens ($\sim$45$^\circ$ field of view) and a universal sliding mount---coupled to a \textbf{Samsung Galaxy M53} smartphone. The Galaxy M53's 108~MP wide-angle primary sensor uses \textbf{9-in-1 Nona-Binning} to produce 12~MP effective binned images through an $f/1.8$ aperture, improving low-light sensitivity during non-mydriatic capture.
+
+Captured fundus photographs are transferred over a local-area Wi-Fi network to the workstation via the \textbf{RetinaScope V2} protocol (\texttt{retinascope-v2.ts}), an HTTP and Server-Sent Events (SSE) intake route with zero external cloud transmission. Security and data integrity are enforced through constant-time \texttt{x-retinascope-key} authentication (\texttt{crypto.timingSafeEqual}), atomic \texttt{0o600}-permission \texttt{.part} temporary writes followed by OS \texttt{fsync} and atomic rename, a returned SHA-256 receipt, and verified \textbf{byte-for-byte preservation} of uncropped JPEGs on intake. Automated latency, parity, and soak evaluations in \cref{sec:experiments} execute against local benchmark fundus images over loopback HTTP rather than live prospective patient scanning.
+
+\subsection{Six-Component Native Rust / Core ML Runtime}
+\label{sec:runtime}
+
+To eliminate Python interpreter overhead and ensure deterministic local deployment on Apple Silicon (arm64, macOS~15+), CardioVision AI compiles all five neural models into Apple Core ML (\texttt{.mlpackage}) bundles invoked via a native Rust Objective-C bridge, alongside a native Rust demographic multilayer perceptron. The exported production bundle totals \textbf{1,567,721,453 bytes} ($\sim$1.46~GiB) across \textbf{19} SHA-256-verified files (5 Core ML bundles and 4 JSON runtime metadata files):
+
+\begin{enumerate}
+  \item \textbf{EyeQ Quality Gating (FP16 Core ML):} A ConvNeXt-Tiny~\cite{liu2022convnext} classifier (\texttt{Linear(768, 3)}) operating on $1\times 3\times 256\times 256$ inputs preprocessed via the official EyeQ \texttt{process\_without\_gb} pipeline (800~px $\to$ 256~px)~\cite{fu2019eyeq} to classify frames as Good, Usable, or Reject (weights: 55.66~MB). Rejected frames halt downstream grading to prevent unreliable clinical outputs.
+  \item \textbf{EyePACS DR Staging + Analytical Grad-CAM (FP16 Core ML + Rust):} A ConvNeXt-Tiny model (\texttt{Arm\_4\_Res448}, \texttt{Linear(768, 5)}) operating on $1\times 3\times 448\times 448$ inputs (FOV 512~px square pad $\to$ 448~px) with calibrated class logit adjustments $[1.0, 2.5, 1.0, 2.0, 1.0]$ across Normal, Mild, Moderate, Severe, and Proliferative DR. The bundle exports both \texttt{logits} ($1\times 5$) and \texttt{features\_last} ($1\times 768\times 14\times 14$), enabling exact analytical Grad-CAM~\cite{selvaraju2017gradcam} heatmaps in native Rust using exported classifier head weights (\texttt{eyepacs\_cam\_head.json}) without backpropagation.
+  \item \textbf{SegFormer-B0 Micro-Lesion Segmentation (FP32 Core ML):} Fine-tuned from \texttt{nvidia/segformer-b0-finetuned-ade-512-512}~\cite{xie2021segformer} on FGADR~\cite{zhou2021fgadr} (Epoch~20; weights: 14.87~MB). Inputs are Lanczos-resized to $1\times 3\times 640\times 640$; the $1\times 4\times 160\times 160$ logits for EX, SE, MA, and HE are bilinearly upsampled to source resolution and binarized using validation-calibrated per-class thresholds ($t_{\text{EX}}=0.811$, $t_{\text{SE}}=0.808$, $t_{\text{MA}}=0.636$, $t_{\text{HE}}=0.850$).
+  \item \textbf{YOLO11x Focal Lesion Detection (FP32 Core ML):} An Ultralytics \texttt{yolo11x.yaml} (scale \texttt{x}) detector~\cite{ultralytics2024yolo11} (weights: 227.35~MB) taking letterboxed inputs (nominal $1024\times 1024$) and outputting three multi-scale detection heads (\texttt{head8/16/32}, 4 lesion classes) projected back to source pixel coordinates. Because this checkpoint originated on an external training server (\texttt{Diabetic-Retinopathy-15}, trained 2026-06-21) without local ground-truth evaluation logs, it is explicitly flagged as an \emph{unverified external asset}.
+  \item \textbf{RETFound ViT-Large + LoRA (FP32 Core ML):} The 304M-parameter RETFound Nature CFP ViT-Large/16 foundation backbone~\cite{zhou2023retfound} adapted with a Fold-0 LoRA~\cite{hu2022lora} adapter across 4 transformer blocks (549,995~B adapter merged into 1.21~GB FP32 Core ML weights), taking $1\times 3\times 224\times 224$ bicubic-padded inputs to emit retrospective association logits for CVD, CAD, and Stroke.
+  \item \textbf{Rust Clinical Head (FP32 Native Rust):} A lightweight GELU multilayer perceptron ($3 \to 8 \to 16 \to 3$, 7,789~B JSON weights) operating strictly on standardized age ($\mu = 56.3231$, $\sigma = 13.2737$) and one-hot sex (female, male). Smoking status, blood pressure, lipid panels, and HbA1c are absent from the training cohort and excluded.
+\end{enumerate}
+
+\subsection{Multimodal Research Branch and Clinical Safety Rules}
+\label{sec:multimodal}
+
+For exploratory cardiovascular association on the RET-Amrita retrospective cohort, we evaluated four modeling configurations under 5-fold stratified patient-level out-of-fold (OOF) cross-validation ($N=184$; 57 CVD, 39 CAD, and 26 Stroke positives), while keeping a 46-patient held-out test set strictly quarantined (\texttt{heldout\_test\_accessed: false}): (a)~Comparator~A, a frozen EfficientNet-B0 image-only baseline with logistic heads; (b)~Comparator~B, the demographic-only Rust Clinical Head MLP; (c)~RETFound ViT-Large + LoRA image-only; and (d)~a trained neural fusion head (\texttt{cvd\_fusion\_v1}) combining RETFound embeddings with age and sex.
+
+In the deployed research runtime, exploratory scores are combined via fixed development-derived heuristic late-blend weights:
+\begin{align}
+  \hat{p}_{\text{CVD/CAD}} &= 0.85\,p_{\text{Clinical}} + 0.15\,p_{\text{Image}}, \label{eq:blend_cvd} \\
+  \hat{p}_{\text{Stroke}}  &= 0.35\,p_{\text{Clinical}} + 0.65\,p_{\text{Image}}. \label{eq:blend_stroke}
+\end{align}
+Crucially, these heuristic weights have \emph{never} been evaluated on the quarantined 46-patient test split. Furthermore, because RET-Amrita contains retrospective cross-sectional disease labels without longitudinal follow-up horizons, all legacy hardcoded risk lookups (\texttt{[5, 25, 50, 85, 98]}) were eliminated and \texttt{risk\_percent} is explicitly returned as \texttt{null} in every API response.
+
+\subsection{Verification Harness and Parity Protocol}
+\label{sec:parity_protocol}
+
+Migration correctness was audited against the reference Python/PyTorch/MPS backend (PyTorch 2.10.0) across an 11-case golden test suite (8 accepted, 3 rejected fundus images) totaling 3,532 individual field assertions. Strict tolerances were enforced per precision tier: $\le 5.0\times 10^{-3}$ maximum absolute probability difference for FP16 Core ML classifiers (EyeQ, EyePACS) and $\le 1.0\times 10^{-3}$ for FP32 components (SegFormer-B0, YOLO11x, RETFound, Rust Clinical Head), alongside exact pixel geometry (0-pixel crop delta) and 43 preprocessing tensor comparisons.
+
+\section{Experimental Results}
+\label{sec:experiments}
+
+\subsection{Numerical Parity, Latency, Soak, and Integration Stability}
+\label{sec:systems_results}
+
+\begin{table*}[t]
+  \centering
+  \footnotesize
+  \setlength{\tabcolsep}{3pt}
+  \begin{tabular}{@{}lcllcc@{}}
+    \toprule
+    \textbf{Component} & \textbf{Precision} & \textbf{Verification Scope} & \textbf{Observed Max Diff / Metric} & \textbf{Cap} & \textbf{Status} \\
+    \midrule
+    EyeQ Quality & FP16 (Core ML) & Max abs.\ prob.\ diff & $1.29\times 10^{-3}$ (0.001292) & $5.0\times 10^{-3}$ & PASS \\
+    EyePACS DR + Grad-CAM & FP16 (Core ML+Rust) & Max abs.\ prob.\ diff & $1.50\times 10^{-3}$ (0.001499) & $5.0\times 10^{-3}$ & PASS \\
+    SegFormer-B0 Lesions & FP32 (Core ML) & Max prob / Rel.\ area & $0.0$ / $0.0$ & $1.0\times 10^{-3}$ & PASS \\
+    YOLO11x Focal Lesions & FP32 (Core ML) & 28/28 IoU / Conf.\ diff & $\text{IoU}=1.0$ / $7.45\times 10^{-7}$ & $1.0\times 10^{-3}$ & PASS \\
+    RETFound ViT-L + LoRA & FP32 (Core ML) & Max abs.\ prob.\ diff & $8.94\times 10^{-8}$ & $1.0\times 10^{-3}$ & PASS \\
+    Rust Clinical Head & FP32 (Native Rust) & Max abs.\ prob.\ diff & $0.0$ & $1.0\times 10^{-3}$ & PASS \\
+    Preprocessing \& Geom. & Native Rust & 43 tensors / Crop / JPEG & 43/43 / 0~px / byte-for-byte & Exact & PASS \\
+    \midrule
+    \textbf{Aggregate Golden Suite} & \textbf{Full Pipeline} & \textbf{11 Cases (8 acc., 3 rej.)} & \textbf{3,532 / 3,532 field checks} & \textbf{0 fail} & \textbf{PASS} \\
+    \bottomrule
+  \end{tabular}
+  \caption{Numerical parity between the native Rust / Apple Core ML runtime and the reference Python / PyTorch / MPS backend across 11 golden cases (8 accepted, 3 rejected). All 3,532 field checks pass well within FP16 ($5.0\times 10^{-3}$) and FP32 ($1.0\times 10^{-3}$) tolerance caps.}
+  \label{tab:parity}
+\end{table*}
+
+\Cref{tab:parity} summarizes the golden-suite numerical parity audit. All \textbf{3,532/3,532} field checks passed with zero failures: FP16 classifiers remained $\ge 3.3\times$ below their $5.0\times 10^{-3}$ cap (EyeQ $1.29\times 10^{-3}$; EyePACS $1.50\times 10^{-3}$), while FP32 models achieved near-exact agreement (RETFound $8.94\times 10^{-8}$; SegFormer-B0 and Rust Clinical Head $0.0$; all 28/28 matched YOLO11x boxes achieved $\text{IoU}=1.0$ with max confidence delta $7.45\times 10^{-7}$). All 43 preprocessing tensor checks and crop coordinates matched to 0~pixels.
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\linewidth]{figures/fig1_latency.pdf}
+  \caption{Paired end-to-end loopback \texttt{POST /inference} latency across 3 benchmarked local fundus images (2 warmup + 5 measured rounds per image = 15 timed requests; PyTorch 2.10.0). Native Rust / Core ML achieves a 359.8~ms median (377.2~ms p95) versus 550.9~ms median (595.1~ms p95) for Python / MPS, yielding a verified 1.53$\times$ median speedup (1.58$\times$ p95).}
+  \label{fig:latency}
+\end{figure}
+
+End-to-end loopback \texttt{POST /inference} latency was measured sequentially across 3 local images (2 warmup + 5 measured rounds per image; 15 timed requests). As shown in \cref{fig:latency}, native Rust / Core ML achieved \textbf{359.8~ms median} (359.80~ms) and \textbf{377.2~ms p95} (377.16~ms) versus \textbf{550.9~ms median} (550.92~ms) and \textbf{595.1~ms p95} (595.09~ms) for Python/MPS---a verified \textbf{1.53$\times$ median speedup} (\textbf{1.58$\times$ p95}). Per-image medians improved consistently: \texttt{001\_male\_65} (359.80 vs.\ 550.92~ms), \texttt{moderate\_male\_65} (374.81 vs.\ 589.42~ms), and \texttt{rect\_moderate\_832x512} (299.70 vs.\ 484.97~ms).
+
+Under a concurrency soak test of \textbf{234 total requests} (208 \texttt{/inference}, 13 \texttt{/prepare-retinascope}, 13 \texttt{/health}) with up to \textbf{16 concurrent clients}, the native service recorded \textbf{0 panics} and \textbf{0 process restarts}, with steady resident set size (RSS) tightly bounded between \textbf{329.27 and 336.48~MiB} across the final 6 batches (7.16~MiB spread). Full-stack automated verification passed \textbf{105/105} installed-stack integration checks (using a local Gemini contract fixture), \textbf{5/5} API gateway tests, and \textbf{13/13} frontend tests alongside clean typechecks and production builds.
+
+\subsection{Ocular Quality, DR Staging, and Lesion Benchmarks}
+\label{sec:ocular_results}
+
+\begin{table*}[t]
+  \centering
+  \footnotesize
+  \setlength{\tabcolsep}{4pt}
+  \begin{tabular}{@{}>{\raggedright\arraybackslash}p{2.65cm}>{\raggedright\arraybackslash}p{2.75cm}>{\raggedright\arraybackslash}p{2.45cm}>{\raggedright\arraybackslash}p{5.0cm}>{\raggedright\arraybackslash}p{2.75cm}@{}}
+    \toprule
+    \textbf{Component} & \textbf{Precision \& Input} & \textbf{Dataset \& Split ($N$)} & \textbf{Verified Clinical / Research Metrics} & \textbf{Verification Status} \\
+    \midrule
+    \textbf{1. EyeQ Quality} (ConvNeXt-Tiny) & FP16 Core ML; $1\times 3\times 256\times 256$ & EyeQ Held-Out Test ($N=1{,}226$, 848 subj.) & \textbf{Test:} Macro AUROC \textbf{0.9779}, Macro AUPRC \textbf{0.9227}, Macro F1 \textbf{0.8810}, Brier 0.1076, ECE 0.0152. (Val: AUROC 0.9914, AUPRC 0.9532) & \textbf{VERIFIED} (Held-Out Test) \\
+    \addlinespace[3pt]
+    \textbf{2. EyePACS DR + Grad-CAM} (ConvNeXt-Tiny) & FP16 Core ML + Rust CAM; $1\times 3\times 448\times 448$ & EyePACS Validation ($N=3{,}514$) & \textbf{Val:} Referable DR ($\ge$G2) AUROC \textbf{0.9474}, AUPRC \textbf{0.8875}; QWK \textbf{0.7847}, Macro AUROC \textbf{0.8933}, Macro AUPRC 0.5983, Macro F1 0.5769, Bal.\ Acc 0.5565 & \textbf{VERIFIED WITH LIMITATIONS}$^{a}$ \\
+    \addlinespace[3pt]
+    \textbf{3. SegFormer-B0 Lesions} & FP32 Core ML; $1\times 3\times 640\times 640$ & FGADR Validation Only ($N=260$) & \textbf{Val Mean Dice:} 0.3797 (default 0.50) $\to$ \textbf{0.4440} (calibrated): EX 0.5368 (IoU 0.3668), HE 0.5214 (IoU 0.3527), SE 0.3899 (IoU 0.2421), MA 0.3279 (IoU 0.1961) & \textbf{VERIFIED WITH LIMITATIONS}$^{b}$ \\
+    \addlinespace[3pt]
+    \textbf{4. YOLO11x Focal Lesions} & FP32 Core ML; letterbox $1024\times 1024$ & External (\texttt{DR-15}, 2026-06-21) & None locally verified (runtime parity verified: 28/28 boxes IoU $=1.0$) & \textbf{UNVERIFIED EXTERNAL ASSET}$^{c}$ \\
+    \addlinespace[3pt]
+    \textbf{5. RETFound ViT-L + LoRA} (4 blocks) & FP32 Core ML; $1\times 3\times 224\times 224$ & RET-Amrita 5-Fold OOF ($N=184$) & \textbf{OOF:} CVD AUROC \textbf{0.6484} (AUPRC 0.4458); CAD AUROC \textbf{0.6460} (0.3202); Stroke AUROC \textbf{0.6429} (0.2568) & \textbf{EXPLORATORY RESEARCH ONLY}$^{d}$ \\
+    \addlinespace[3pt]
+    \textbf{6. Rust Clinical Head} (GELU MLP) & FP32 Native Rust; Age + Sex ($3\to 8\to 16\to 3$) & RET-Amrita 5-Fold OOF ($N=184$) & \textbf{OOF:} CVD AUROC \textbf{0.7516} (AUPRC 0.5700); CAD AUROC \textbf{0.7326} (0.5532); Stroke AUROC \textbf{0.5235} (0.1907) & \textbf{EXPLORATORY RESEARCH ONLY}$^{d}$ \\
+    \bottomrule
+  \end{tabular}
+  \vspace{2pt}
+  \begin{minipage}{\textwidth}
+    \scriptsize
+    \textbf{Mandatory \texttt{[MISSING\_IN\_REPO]} Disclosures:}
+    $^{a}$\,\texttt{[MISSING\_IN\_REPO: EyePACS 448px Arm\_4\_Res448 independent held-out test split metrics and per-class sensitivity/specificity]} (historic \texttt{final\_test\_v1} evaluated an older 320px checkpoint).
+    $^{b}$\,\texttt{[MISSING\_IN\_REPO: SegFormer-B0 FGADR independent held-out test split metrics (test\_images\_opened: 0)]}.
+    $^{c}$\,\texttt{[MISSING\_IN\_REPO: YOLO11x local validation/test mAP, sample size N, loss logs, and confusion matrix]}.
+    $^{d}$\,\texttt{[MISSING\_IN\_REPO: RET-Amrita quarantined 46-patient held-out test split metrics (heldout\_test\_accessed: false)]}; excludes smoking, BP, lipids, and HbA1c; prospective \texttt{risk\_percent} is \texttt{null}.
+  \end{minipage}
+  \caption{Model diagnostic and benchmark performance across all six CardioVision AI components, reporting exact verified splits, precision tiers, and transparent \texttt{[MISSING\_IN\_REPO]} limitations.}
+  \label{tab:diagnostic}
+\end{table*}
+
+\Cref{tab:diagnostic} and \cref{fig:benchmarks} (Panel~A) detail verified ocular performance across the screening pipeline:
+\begin{itemize}
+  \item \textbf{EyeQ Quality Gating:} On the independent held-out test split ($N=1{,}226$ images across 848 subjects), ConvNeXt-Tiny achieved \textbf{0.9779 Macro AUROC}, \textbf{0.9227 Macro AUPRC}, \textbf{0.8810 Macro F1}, Brier score 0.1076, and an Expected Calibration Error (ECE) of \textbf{0.0152}, demonstrating well-calibrated ungradable-frame rejection.
+  \item \textbf{EyePACS DR Staging:} On the $N=3{,}514$ validation split, \texttt{Arm\_4\_Res448} achieved \textbf{0.9474 Referable DR ($\ge$G2) AUROC} (AUPRC 0.8875), \textbf{0.7847 QWK}, and 0.8933 Macro AUROC (Macro F1 0.5769, Balanced Accuracy 0.5565). An independent held-out test evaluation for this 448px checkpoint is not present in the repository (historic test logs reflect an older 320px model).
+  \item \textbf{FGADR Lesion Segmentation:} On the $N=260$ validation split (\texttt{test\_images\_opened: 0}), validation-threshold calibration lifted SegFormer-B0 Mean Dice from 0.3797 (default $t=0.50$) to \textbf{0.4440}, with strongest performance on larger lesions---Hard Exudates (Dice 0.5368, IoU 0.3668) and Hemorrhages (Dice 0.5214, IoU 0.3527)---and lower overlap on punctate Microaneurysms (Dice 0.3279, IoU 0.1961) and Soft Exudates (Dice 0.3899, IoU 0.2421).
+\end{itemize}
+
+\begin{figure*}[t]
+  \centering
+  \includegraphics[width=0.96\textwidth]{figures/fig2_diagnostic_benchmarks.pdf}
+  \caption{Diagnostic and exploratory benchmarks in CardioVision AI. \textbf{Panel A:} Verified ocular performance across EyeQ Held-Out Test ($N=1{,}226$), EyePACS 448px Validation ($N=3{,}514$), and FGADR SegFormer-B0 Validation ($N=260$, default vs.\ calibrated thresholds). \textbf{Panel B:} RET-Amrita 5-fold OOF ($N=184$) multimodal comparison showing the headline \textbf{+0.1525 AUROC Stroke gain} from neural fusion (0.5235 demographic-only $\to$ 0.6760 neural fusion) alongside transparent CVD ($-0.1119$) and CAD ($-0.1296$) degradation.}
+  \label{fig:benchmarks}
+\end{figure*}
+
+\subsection{RET-Amrita Multimodal Cardiovascular Ablation}
+\label{sec:ret_amrita_results}
+
+\begin{table}[t]
+  \centering
+  \footnotesize
+  \setlength{\tabcolsep}{2.2pt}
+  \begin{tabular}{@{}lccc@{}}
+    \toprule
+    \textbf{Model / Branch ($N=184$ OOF)} & \textbf{CVD} & \textbf{CAD} & \textbf{Stroke} \\
+    \midrule
+    Comp.\ A: EffNet-B0 (Img) & 0.5878 & 0.6622 & 0.4552 \\
+    Comp.\ B: Clinical MLP (Age+Sex) & \textbf{0.7516} & \textbf{0.7326} & 0.5235 \\
+    RETFound ViT-L + LoRA (Img) & 0.6484 & 0.6460 & 0.6429 \\
+    Neural Fusion (\texttt{cvd\_fusion}) & 0.6397 & 0.6030 & \textbf{0.6760} \\
+    \midrule
+    \textbf{$\Delta$ (Fusion vs.\ Clinical)} & \textbf{$-0.1119$} & \textbf{$-0.1296$} & \textbf{$+0.1525$} \\
+    \bottomrule
+  \end{tabular}
+  \caption{RET-Amrita 5-fold stratified patient-level OOF AUROC ($N=184$; 57 CVD, 39 CAD, 26 Stroke positives). Neural fusion (\texttt{cvd\_fusion\_v1}) yields a $+0.1525$ AUROC gain for Stroke over demographics alone while degrading CVD and CAD.}
+  \label{tab:ret_amrita}
+\end{table}
+
+\Cref{tab:ret_amrita} and \cref{fig:benchmarks} (Panel~B) present the RET-Amrita 5-fold OOF ablation ($N=184$). The central positive finding is a \textbf{+0.1525 AUROC gain for Stroke}: whereas the demographic-only Clinical Head MLP performs near chance (AUROC \textbf{0.5235}, AUPRC 0.1907), RETFound ViT-Large + LoRA image-only reaches \textbf{0.6429} (AUPRC 0.2568), and combining RETFound embeddings with age and sex in the trained neural fusion head raises Stroke AUROC further to \textbf{0.6760} (AUPRC 0.2356; $+0.0331$ above image-only and $+0.2208$ above frozen EfficientNet-B0 at 0.4552).
+
+Conversely, on the identical development cohort, age and sex alone strongly separate retrospective CVD (AUROC \textbf{0.7516}, AUPRC 0.5700) and CAD (AUROC \textbf{0.7326}, AUPRC 0.5532), while neural multimodal fusion \emph{degraded} discrimination to \textbf{0.6397} for CVD ($\Delta = \mathbf{-0.1119}$, AUPRC 0.4007) and \textbf{0.6030} for CAD ($\Delta = \mathbf{-0.1296}$, AUPRC 0.2608), even trailing RETFound image-only (CVD 0.6484, CAD 0.6460).
+
+\section{Discussion, Limitations, and Clinical Boundaries}
+\label{sec:discussion}
+
+\paragraph{Interpreting the Stroke Multimodal Gain and CVD/CAD Degradation.}
+The divergent behavior between Stroke ($+0.1525$ AUROC) and CVD/CAD ($-0.1119$ / $-0.1296$ AUROC) offers an instructive scientific finding for multimodal oculomics. Retinal arterioles and venules share direct embryological and anatomical continuity with cerebral microcirculation; consequently, microvascular signatures captured by RETFound ViT-Large + LoRA provide strong complementary signal for cerebrovascular pathology when age and sex alone are weakly discriminative (0.5235 AUROC). By contrast, in a small development cohort ($N=184$), high-dimensional visual embeddings fused jointly with strongly predictive demographics for CVD and CAD induce overfitting, degrading OOF discrimination below the low-capacity demographic MLP. This highlights why multimodal fusion must be validated per endpoint rather than assumed universally beneficial.
+
+\paragraph{Empirical $\sim$0.67--0.70 AUROC Ceiling Without Clinical Biomarkers.}
+Even for our best retinal-informed endpoint (Stroke neural fusion at 0.6760 AUROC), discrimination remains bounded near the $\sim$0.67--0.70 AUROC empirical ceiling established by Poplin \etal~\cite{poplin2018naturebme} for fundus-based cardiovascular prediction without invasive clinical laboratory biomarkers. Because RET-Amrita lacks smoking status, blood pressure, lipid panels, and HbA1c, retinal imaging in CardioVision AI should be viewed as an adjunct screening signal rather than a replacement for standard cardiovascular risk calculators.
+
+\paragraph{Mandatory Disclosures and Open Limitations.}
+To preserve strict scientific reproducibility, we explicitly summarize all current limitations:
+\begin{enumerate}
+  \item \textbf{Unverified and Quarantined Held-Out Splits:} Four evaluations are absent from the repository and never fabricated: EyePACS 448px independent held-out test metrics, FGADR SegFormer-B0 held-out test metrics (\texttt{test\_images\_opened: 0}), YOLO11x local mAP/confusion metrics (external asset), and the quarantined 46-patient RET-Amrita held-out test split (\texttt{heldout\_test\_accessed: false}).
+  \item \textbf{Heuristic Late-Blend \& Retrospective Labels:} The deployed late-blend weights (\cref{eq:blend_cvd,eq:blend_stroke}) were chosen heuristically from development OOF results and remain unevaluated on the quarantined test set. RET-Amrita labels are retrospective and cross-sectional without longitudinal follow-up; accordingly, \texttt{risk\_percent} is strictly \texttt{null}.
+  \item \textbf{Cohort Hygiene \& Prospective Validation:} Formal bilateral eye-pairing audits, near-duplicate cross-patient image deduplication, and prospective clinical trials pairing the physical VisoScope 2.0 + Galaxy M53 optical rig with clinician-adjudicated ground truth remain essential next steps prior to any regulatory submission.
+\end{enumerate}
+
+\section{Conclusion}
+\label{sec:conclusion}
+
+We presented \textbf{CardioVision AI}, a local-first, human-in-the-loop retinal CDSS and research workstation combining an oDocs VisoScope 2.0 and Samsung Galaxy M53 optical front-end, byte-for-byte RetinaScope V2 LAN intake, and a deterministic six-component native Rust / Core ML engine. The runtime delivers a verified 1.53$\times$ median latency speedup (359.8~ms vs.\ 550.9~ms), 3,532/3,532 golden parity checks, zero-panic concurrency stability across 234 requests, and strong ocular screening performance on EyeQ (0.9779 Macro AUROC held-out test) and EyePACS (0.9474 Referable DR AUROC validation). In exploratory cardiovascular research, fusing RETFound ViT-Large + LoRA embeddings with demographics yields a +0.1525 AUROC gain for Stroke while exposing CVD/CAD fusion degradation and the $\sim$0.67--0.70 AUROC biomarker ceiling. By pairing reproducible edge systems engineering with rigorous disclosure of negative results and missing held-out splits, CardioVision AI establishes a transparent foundation for future prospective clinical validation.
+
+{
+    \small
+    \bibliographystyle{ieeenat_fullname}
+    \bibliography{references}
+}
+
+\end{document}

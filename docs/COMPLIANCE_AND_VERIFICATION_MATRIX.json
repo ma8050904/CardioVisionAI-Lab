@@ -1,0 +1,113 @@
+{
+  "matrix_id": "M5_CYCLE_4_GOVERNANCE_MATRIX",
+  "timestamp": 1791642100,
+  "completion_gate": {
+    "ARCHITECTURE_AUDIT_STATUS": "FIX_REQUIRED",
+    "ZERO_TOUCH_ACCEPTANCE_STATUS": "UNVERIFIED",
+    "SECURITY_RISK_STATUS": "OPEN",
+    "SCIENTIFIC_VALIDATION_STATUS": "EXPLORATORY_ONLY",
+    "PRODUCT_REQUIREMENT_STATUS": "PENDING_PRODUCT_OWNER_AUTHORIZATION",
+    "RELEASE_AUTHORIZATION_STATUS": "NOT_AUTHORIZED_BY_THIS_REVIEW"
+  },
+  "classifications": {
+    "COMPLETED_VERIFIED": [
+      {
+        "id": "CV-01",
+        "name": "Model Checkpoints Cryptographic Verification & Weights Preservation",
+        "evidence": "All 7 runtime checkpoints (and inner selection adapter) verified on disk with exact SHA-256 checksums; exactly 0 weight retraining or tampering performed.",
+        "status": "COMPLETED_VERIFIED"
+      },
+      {
+        "id": "CV-02",
+        "name": "Runtime Model Deployment & Lineage Reconciliation",
+        "evidence": "Runtime loads final_adapter.pt (SHA256: d1d3e99abd1a6f5174ca96f33c64a3bf6fce099cfdb659ce847fe0b6a0d61dda), which serves as both runtime deployment adapter and outer-fold evaluation model (distinguished from inner-validation checkpoint best_adapter.pt bea79970...); YOLOv11x retained alongside SegFormer-B0; Multimodal Fusion explicitly marked UNAVAILABLE in live inference pipeline.",
+        "status": "COMPLETED_VERIFIED"
+      },
+      {
+        "id": "CV-03",
+        "name": "Automated Primary Test Suite Transcripts",
+        "evidence": "pytest (29 passed, 1 skipped) in 16.62s; API server (3/3 passed) in 1007ms; manager unit tests (11/11 passed) in 0.239s; typecheck clean pass across all 9 workspace projects.",
+        "status": "COMPLETED_VERIFIED"
+      },
+      {
+        "id": "CV-04",
+        "name": "Apple Silicon MPS Hardware Pipeline Execution",
+        "evidence": "scripts/verify_e2e_workflow.py executed end-to-end on device 'mps' with 1641.49ms total pipeline latency, RETFound ViT-Large LoRA forward latency 73.58ms, 0 mock fallbacks.",
+        "status": "COMPLETED_VERIFIED"
+      },
+      {
+        "id": "CV-05",
+        "name": "Critical Vulnerability Remediation in Production Path",
+        "evidence": "proxy-addr@2.0.8 override enforced in pnpm-workspace.yaml; GHSA-jqcg-44mw-7w3h remediated; 0 critical findings in pnpm audit --prod (7 moderate advisories across protobufjs: 1, qs: 2, ip-address: 4 remain OPEN).",
+        "status": "COMPLETED_VERIFIED"
+      },
+      {
+        "id": "CV-06",
+        "name": "Browser & Hardware Integration Hardening",
+        "evidence": "Safari HTTP 431 header overflow mitigated via credentials:omit and Vite dev proxy cookie stripping; RetinaScope automatic discovery & streaming endpoints 100% preserved.",
+        "status": "COMPLETED_VERIFIED"
+      },
+      {
+        "id": "CV-07",
+        "name": "Medical Advisory Council Experimental AI Designation",
+        "evidence": "5 specialist personas, 4 structured deliberation rounds; automated contradiction detection; prominent UI/API disclosures confirming experimental research decision support, not licensed physicians.",
+        "status": "COMPLETED_VERIFIED"
+      }
+    ],
+    "PENDING_PRODUCT_OWNER_AUTHORIZATION": [
+      {
+        "id": "POA-01",
+        "name": "ADR-002 Model Architecture Selection",
+        "description": "ConvNeXt-Tiny & SegFormer-B0 replacing EfficientNet-B0 while retaining YOLOv11x in runtime.",
+        "rationale": "Empirically validated by ML Engineering (+0.071 DR AUPRC, +0.163 lesion mIoU). Engineering approved, but formal Product Owner sign-off is pending. Internal QA acceptance statements cannot substitute for PO authorization.",
+        "status": "PENDING_PRODUCT_OWNER_AUTHORIZATION"
+      },
+      {
+        "id": "POA-02",
+        "name": "Patient Input Smoking Exclusion",
+        "description": "Smoking omitted from intake form, Zod schema, and model feature vectors.",
+        "rationale": "RET-Amrita dataset lacks smoking records; omitted to prevent synthetic clinical hallucination; Age and Sex strictly validated. Formal Product Owner authorization for specification modification is pending.",
+        "status": "PENDING_PRODUCT_OWNER_AUTHORIZATION"
+      }
+    ],
+    "SECURITY_RISK_OPEN": [
+      {
+        "id": "SEC-01",
+        "name": "Production Runtime Security Inventory",
+        "description": "pnpm audit --prod reports 7 moderate advisories (0 critical, 0 high, 0 low) across protobufjs@7.6.4 (1 finding), qs@6.15.3 (2 findings), and ip-address@10.5.0 (4 findings).",
+        "disposition": "Defensive code-path observations exist (10MB body cap, rate limiting), but runtime defenses remain unverified in arbitrary proxy topologies; all 7 findings are retained as OPEN.",
+        "status": "SECURITY_RISK_OPEN"
+      },
+      {
+        "id": "SEC-02",
+        "name": "Development & Build-Time Full Dependency Inventory",
+        "description": "Full pnpm audit reports 118 advisory records across 100 unique GHSA identifiers (including 12 critical, 56 high build-time advisories in electron-builder, vite, postcss, fast-uri).",
+        "disposition": "Static package manifests separate build tooling from the API server runtime, but supply-chain risks are not empirically verified; overall security status remains OPEN pending upstream tree remediation.",
+        "status": "SECURITY_RISK_OPEN"
+      }
+    ],
+    "SCIENTIFIC_VALIDATION_EXPLORATORY_ONLY": [
+      {
+        "id": "SCI-01",
+        "name": "Statistical Comparator 1: Frozen EfficientNet-B0 Image Baseline",
+        "description": "Comparator A (cvd/ret_amrita_20261009_162254) is a Frozen EfficientNet-B0 retinal image encoder with logistic heads: CVD AUROC = 0.5878, CAD AUROC = 0.6622, Stroke AUROC = 0.4552. It evaluates relative visual representation against RETFound, NOT incremental value over clinical covariates alone.",
+        "finding": "Relative to EfficientNet-B0 image baseline, RETFound ViT-Large shows delta AUROC of +0.0482 (CVD), -0.0286 (CAD), +0.1648 (Stroke). Uncorrected p-values and claims of proven statistical significance are retracted due to small sample size (n=184) and exploratory multiple comparisons.",
+        "status": "SCIENTIFIC_VALIDATION_EXPLORATORY_ONLY"
+      },
+      {
+        "id": "SCI-02",
+        "name": "Statistical Comparator 2: Fusion Experiment Clinical Head",
+        "description": "Clinical Head MLP evaluated within fusion experiment on Age + Sex alone: CVD AUROC = 0.7516, CAD AUROC = 0.7326, Stroke AUROC = 0.5235.",
+        "finding": "Relative to its own Clinical Head, Multimodal Fusion reduces CVD AUROC (-0.1119, 0.7516 -> 0.6397) and CAD AUROC (-0.1296, 0.7326 -> 0.6030). Adding retinal image features degrades out-of-fold discrimination for CVD/CAD.",
+        "status": "SCIENTIFIC_VALIDATION_EXPLORATORY_ONLY"
+      },
+      {
+        "id": "SCI-03",
+        "name": "Evaluation Integrity, Leakage & Holdout Disclosures",
+        "description": "Audit of training logs and cohort data: holdout viewing during development is acknowledged; patient identity verification and near-duplicate image auditing remain open research limitations.",
+        "disposition": "All claims of 'zero leakage' and 'unbiased clinical evaluation' are retracted. Model outputs are strictly classified as exploratory research decision support.",
+        "status": "SCIENTIFIC_VALIDATION_EXPLORATORY_ONLY"
+      }
+    ]
+  }
+}

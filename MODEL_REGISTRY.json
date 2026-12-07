@@ -1,0 +1,296 @@
+{
+  "version": "2.0.0",
+  "reconciled_at": "2026-11-28",
+  "device_target": "Apple Silicon arm64, macOS 15 or later",
+  "runtime": "Rust and macOS Core ML",
+  "artifact_manifest": "artifacts/ml-service-rs/models/exported_manifest.json",
+  "models": {
+    "eyeq": {
+      "name": "EyeQ ConvNeXt-Tiny",
+      "runtime": "Core ML",
+      "path": "artifacts/ml-service-rs/models/eyeq.mlpackage",
+      "precision": "fp16",
+      "compute_units": "all",
+      "inputs": [
+        {
+          "name": "image",
+          "shape": [
+            1,
+            3,
+            256,
+            256
+          ],
+          "dtype": "float32"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "logits",
+          "shape": [
+            1,
+            3
+          ],
+          "dtype": "float32"
+        }
+      ]
+    },
+    "eyepacs": {
+      "name": "EyePACS ConvNeXt-Tiny",
+      "runtime": "Core ML",
+      "path": "artifacts/ml-service-rs/models/eyepacs.mlpackage",
+      "precision": "fp16",
+      "compute_units": "all",
+      "inputs": [
+        {
+          "name": "image",
+          "shape": [
+            1,
+            3,
+            448,
+            448
+          ],
+          "dtype": "float32"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "logits",
+          "shape": [
+            1,
+            5
+          ],
+          "dtype": "float32"
+        },
+        {
+          "name": "features_last",
+          "shape": [
+            1,
+            768,
+            14,
+            14
+          ],
+          "dtype": "float32"
+        }
+      ]
+    },
+    "segformer": {
+      "name": "FGADR SegFormer-B0",
+      "runtime": "Core ML",
+      "path": "artifacts/ml-service-rs/models/segformer.mlpackage",
+      "precision": "fp32",
+      "compute_units": "all",
+      "inputs": [
+        {
+          "name": "image",
+          "shape": [
+            1,
+            3,
+            640,
+            640
+          ],
+          "dtype": "float32"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "logits",
+          "shape": [
+            1,
+            4,
+            160,
+            160
+          ],
+          "dtype": "float32"
+        }
+      ]
+    },
+    "yolo": {
+      "name": "YOLOv11x",
+      "runtime": "Core ML",
+      "path": "artifacts/ml-service-rs/models/yolo.mlpackage",
+      "precision": "fp32",
+      "compute_units": "all",
+      "inputs": [
+        {
+          "name": "image",
+          "shape": [
+            1,
+            3,
+            null,
+            null
+          ],
+          "default_shape": [
+            1,
+            3,
+            1024,
+            1024
+          ],
+          "dtype": "float32"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "head8",
+          "shape": [
+            1,
+            68,
+            null,
+            null
+          ],
+          "default_shape": [
+            1,
+            68,
+            128,
+            128
+          ],
+          "dtype": "float32"
+        },
+        {
+          "name": "head16",
+          "shape": [
+            1,
+            68,
+            null,
+            null
+          ],
+          "default_shape": [
+            1,
+            68,
+            64,
+            64
+          ],
+          "dtype": "float32"
+        },
+        {
+          "name": "head32",
+          "shape": [
+            1,
+            68,
+            null,
+            null
+          ],
+          "default_shape": [
+            1,
+            68,
+            32,
+            32
+          ],
+          "dtype": "float32"
+        }
+      ]
+    },
+    "retfound": {
+      "name": "RETFound ViT-Large",
+      "runtime": "Core ML",
+      "path": "artifacts/ml-service-rs/models/retfound.mlpackage",
+      "precision": "fp32",
+      "compute_units": "all",
+      "inputs": [
+        {
+          "name": "image",
+          "shape": [
+            1,
+            3,
+            224,
+            224
+          ],
+          "dtype": "float32"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "logits",
+          "shape": [
+            1,
+            3
+          ],
+          "dtype": "float32"
+        }
+      ]
+    },
+    "av_vessel": {
+      "name": "MobileNetV2 U-Net Retinal A/V Segmentation (768x768)",
+      "runtime": "Core ML",
+      "path": "artifacts/ml-service-rs/models/av_vessel.mlpackage",
+      "precision": "fp32",
+      "compute_units": "all",
+      "inputs": [
+        {
+          "name": "fundus_rgb",
+          "shape": [
+            1,
+            3,
+            768,
+            768
+          ],
+          "dtype": "float32"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "av_logits",
+          "shape": [
+            1,
+            2,
+            768,
+            768
+          ],
+          "dtype": "float32"
+        }
+      ]
+    },
+    "optic_disc": {
+      "name": "Eyened VascX disc_may26 Optic Disc Detector (Mixed FP16 Core ML)",
+      "runtime": "Core ML (derived from pinned disc_may26.onnx)",
+      "path": "artifacts/ml-service-rs/models/optic_disc.mlpackage",
+      "source_onnx": "isef-av-vessel-staging/data/raw/weights/disc_may26.onnx",
+      "source_sha256": "8e3927912004c06a29ae35a8e75158e58e1a3b053e7e8a5d2c37dcfdeb14f2be",
+      "license": "CC BY-NC 4.0",
+      "precision": "fp16",
+      "compute_units": "all",
+      "inputs": [
+        {
+          "name": "image",
+          "shape": [
+            1,
+            3,
+            512,
+            512
+          ],
+          "dtype": "float32"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "prediction",
+          "shape": [
+            1,
+            1,
+            2,
+            512,
+            512
+          ],
+          "dtype": "float32"
+        }
+      ]
+    },
+    "cvd_clinical": {
+      "name": "ClinicalHead GELU MLP",
+      "runtime": "Rust",
+      "layers": [
+        3,
+        8,
+        16,
+        3
+      ],
+      "weights": "artifacts/ml-service-rs/models/clinical_head.json",
+      "preprocessing": "artifacts/ml-service-rs/models/preprocessing.json",
+      "targets": [
+        "CVD",
+        "CAD",
+        "Stroke"
+      ],
+      "scope": "Retrospective research associations"
+    }
+  }
+}

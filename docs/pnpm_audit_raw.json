@@ -1,0 +1,3074 @@
+{
+  "advisories": {
+    "1103520": {
+      "findings": [
+        {
+          "version": "6.2.0",
+          "paths": [
+            "artifacts__cardio-vision>@tailwindcss/vite>vite",
+            "artifacts__cardio-vision>@vitejs/plugin-react>vite",
+            "artifacts__cardio-vision>vite"
+          ],
+          "dev": true,
+          "optional": false,
+          "bundled": false
+        }
+      ],
+      "id": 1103520,
+      "title": "Vite bypasses server.fs.deny when using ?raw??",
+      "module_name": "vite",
+      "vulnerable_versions": ">=6.2.0 <6.2.3",
+      "patched_versions": ">=6.2.3",
+      "severity": "moderate",
+      "cwe": "CWE-200, CWE-284",
+      "github_advisory_id": "GHSA-x574-m823-4x7w",
+      "url": "https://github.com/advisories/GHSA-x574-m823-4x7w"
+    },
+    "1103887": {
+      "findings": [
+        {
+          "version": "6.2.0",
+          "paths": [
+            "artifacts__cardio-vision>@tailwindcss/vite>vite",
+            "artifacts__cardio-vision>@vitejs/plugin-react>vite",
+            "artifacts__cardio-vision>vite"
+          ],
+          "dev": true,
+          "optional": false,
+          "bundled": false
+        }
+      ],
+      "id": 1103887,
+      "title": "Vite has an `server.fs.deny` bypass with an invalid `request-target`",
+      "module_name": "vite",
+      "vulnerable_versions": ">=6.2.0 <6.2.6",
+      "patched_versions": ">=6.2.6",
+      "severity": "moderate",
+      "cwe": "CWE-200",
+      "github_advisory_id": "GHSA-356w-63v5-8wf4",
+      "url": "https://github.com/advisories/GHSA-356w-63v5-8wf4"
+    },
+    "1104175": {
+      "findings": [
+        {
+          "version": "6.2.0",
+          "paths": [
+            "artifacts__cardio-vision>@tailwindcss/vite>vite",
+            "artifacts__cardio-vision>@vitejs/plugin-react>vite",
+            "artifacts__cardio-vision>vite"
+          ],
+          "dev": true,
+          "optional": false,
+          "bundled": false
+        }
+      ],
+      "id": 1104175,
+      "title": "Vite's server.fs.deny bypassed with /. for files under project root",
+      "module_name": "vite",
+      "vulnerable_versions": ">=6.2.0 <=6.2.6",
+      "patched_versions": ">=6.2.7",
+      "severity": "moderate",
+      "cwe": "CWE-22",
+      "github_advisory_id": "GHSA-859w-5945-r5v3",
+      "url": "https://github.com/advisories/GHSA-859w-5945-r5v3"
+    },
+    "1104205": {
+      "findings": [
+        {
+          "version": "6.2.0",
+          "paths": [
+            "artifacts__cardio-vision>@tailwindcss/vite>vite",
+            "artifacts__cardio-vision>@vitejs/plugin-react>vite",
+            "artifacts__cardio-vision>vite"
+          ],
+          "dev": true,
+          "optional": false,
+          "bundled": false
+        }
+      ],
+      "id": 1104205,
+      "title": "Vite allows server.fs.deny to be bypassed with .svg or relative paths",
+      "module_name": "vite",
+      "vulnerable_versions": ">=6.2.0 <6.2.5",
+      "patched_versions": ">=6.2.5",
+      "severity": "moderate",
+      "cwe": "CWE-200, CWE-284",
+      "github_advisory_id": "GHSA-xcj6-pq6g-qj4x",
+      "url": "https://github.com/advisories/GHSA-xcj6-pq6g-qj4x"
+    },
+    "1107324": {
+      "findings": [
+        {
+          "version": "6.2.0",
+          "paths": [
+            "artifacts__cardio-vision>@tailwindcss/vite>vite",
+            "artifacts__cardio-vision>@vitejs/plugin-react>vite",
+            "artifacts__cardio-vision>vite"
+          ],
+          "dev": true,
+          "optional": false,
+          "bundled": false
+        }
+      ],
+      "id": 1107324,
+      "title": "Vite middleware may serve files starting with the same name with the public directory",
+      "module_name": "vite",
+      "vulnerable_versions": ">=6.0.0 <=6.3.5",
+      "patched_versions": ">=6.3.6",
+      "severity": "low",
+      "cwe": "CWE-22, CWE-200, CWE-284",
+      "github_advisory_id": "GHSA-g4jq-h2w9-997c",
+      "url": "https://github.com/advisories/GHSA-g4jq-h2w9-997c"
+    },
+    "1107328": {
+      "findings": [
+        {
+          "version": "6.2.0",
+          "paths": [
+            "artifacts__cardio-vision>@tailwindcss/vite>vite",
+            "artifacts__cardio-vision>@vitejs/plugin-react>vite",
+            "artifacts__cardio-vision>vite"
+          ],
+          "dev": true,
+          "optional": false,
+          "bundled": false
+        }
+      ],
+      "id": 1107328,
+      "title": "Vite's `server.fs` settings were not applied to HTML files",
+      "module_name": "vite",
+      "vulnerable_versions": ">=6.0.0 <=6.3.5",
+      "patched_versions": ">=6.3.6",
+      "severity": "low",
+      "cwe": "CWE-23, CWE-200, CWE-284",
+      "github_advisory_id": "GHSA-jqfw-vq24-v9c3",
+      "url": "https://github.com/advisories/GHSA-jqfw-vq24-v9c3"
+    },
+    "1109135": {
+      "findings": [
+        {
+          "version": "6.2.0",
+          "paths": [
+            "artifacts__cardio-vision>@tailwindcss/vite>vite",
+            "artifacts__cardio-vision>@vitejs/plugin-react>vite",
+            "artifacts__cardio-vision>vite"
+          ],
+          "dev": true,
+          "optional": false,
+          "bundled": false
+        }
+      ],
+      "id": 1109135,
+      "title": "vite allows server.fs.deny bypass via backslash on Windows",
+      "module_name": "vite",
+      "vulnerable_versions": ">=6.0.0 <=6.4.0",
+      "patched_versions": ">=6.4.1",
+      "severity": "moderate",
+      "cwe": "CWE-22",
+      "github_advisory_id": "GHSA-93m4-6634-74q7",
+      "url": "https://github.com/advisories/GHSA-93m4-6634-74q7"
+    },
+    "1112514": {
+      "findings": [
+        {
+          "version": "6.2.0",
+          "paths": [
+            "artifacts__cardio-vision>@tailwindcss/vite>vite",
+            "artifacts__cardio-vision>@vitejs/plugin-react>vite",
+            "artifacts__cardio-vision>vite"
+          ],
+          "dev": true,
+          "optional": false,
+          "bundled": false
+        }
+      ],
+      "id": 1112514,
+      "title": "Vite has a `server.fs.deny` bypassed for `inline` and `raw` with `?import` query",
+      "module_name": "vite",
+      "vulnerable_versions": ">=6.2.0 <6.2.4",
+      "patched_versions": ">=6.2.4",
+      "severity": "moderate",
+      "cwe": "CWE-200, CWE-284",
+      "github_advisory_id": "GHSA-4r4m-qw57-chr8",
+      "url": "https://github.com/advisories/GHSA-4r4m-qw57-chr8"
+    },
+    "1113515": {
+      "findings": [
+        {
+          "version": "4.34.8",
+          "paths": [
+            "artifacts__cardio-vision>@tailwindcss/vite>vite>rollup",
+            "artifacts__cardio-vision>@vitejs/plugin-react>vite>rollup",
+            "artifacts__cardio-vision>rollup",
+            "artifacts__cardio-vision>vite>rollup"
+          ],
+          "dev": true,
+          "optional": false,
+          "bundled": false
+        }
+      ],
+      "id": 1113515,
+      "title": "Rollup 4 has Arbitrary File Write via Path Traversal",
+      "module_name": "rollup",
+      "vulnerable_versions": ">=4.0.0 <4.59.0",
+      "patched_versions": ">=4.59.0",
+      "severity": "high",
+      "cwe": "CWE-22",
+      "github_advisory_id": "GHSA-mw96-cpmx-2vgc",
+      "url": "https://github.com/advisories/GHSA-mw96-cpmx-2vgc"
+    },
+    "1116229": {
+      "findings": [
+        {
+          "version": "6.2.0",
+          "paths": [
+            "artifacts__cardio-vision>@tailwindcss/vite>vite",
+            "artifacts__cardio-vision>@vitejs/plugin-react>vite",
+            "artifacts__cardio-vision>vite"
+          ],
+          "dev": true,
+          "optional": false,
+          "bundled": false
+        }
+      ],
+      "id": 1116229,
+      "title": "Vite Vulnerable to Path Traversal in Optimized Deps `.map` Handling",
+      "module_name": "vite",
+      "vulnerable_versions": "<=6.4.1",
+      "patched_versions": ">=6.4.2",
+      "severity": "moderate",
+      "cwe": "CWE-22, CWE-200",
+      "github_advisory_id": "GHSA-4w7w-66w2-5vf9",
+      "url": "https://github.com/advisories/GHSA-4w7w-66w2-5vf9"
+    },
+    "1116234": {
+      "findings": [
+        {
+          "version": "6.2.0",
+          "paths": [
+            "artifacts__cardio-vision>@tailwindcss/vite>vite",
+            "artifacts__cardio-vision>@vitejs/plugin-react>vite",
+            "artifacts__cardio-vision>vite"
+          ],
+          "dev": true,
+          "optional": false,
+          "bundled": false
+        }
+      ],
+      "id": 1116234,
+      "title": "Vite Vulnerable to Arbitrary File Read via Vite Dev Server WebSocket",
+      "module_name": "vite",
+      "vulnerable_versions": ">=6.0.0 <=6.4.1",
+      "patched_versions": ">=6.4.2",
+      "severity": "high",
+      "cwe": "CWE-200, CWE-306",
+      "github_advisory_id": "GHSA-p9ff-h696-f583",
+      "url": "https://github.com/advisories/GHSA-p9ff-h696-f583"
+    },
+    "1120680": {
+      "findings": [
+        {
+          "version": "0.27.3",
+          "paths": [
+            "artifacts__api-server>esbuild",
+            "artifacts__api-server>esbuild-plugin-pino>esbuild",
+            "artifacts__cardio-vision>@tailwindcss/vite>vite>esbuild",
+            "artifacts__cardio-vision>@tailwindcss/vite>vite>tsx>esbuild",
+            "artifacts__cardio-vision>@vitejs/plugin-react>vite>esbuild",
+            "artifacts__cardio-vision>@vitejs/plugin-react>vite>tsx>esbuild",
+            "artifacts__cardio-vision>vite>esbuild",
+            "artifacts__cardio-vision>vite>tsx>esbuild",
+            "lib__api-spec>orval>@orval/angular>@orval/core>esbuild",
+            "lib__api-spec>orval>@orval/axios>@orval/core>esbuild",
+            "lib__api-spec>orval>@orval/core>esbuild",
+            "lib__api-spec>orval>@orval/effect>@orval/core>esbuild",
+            "lib__api-spec>orval>@orval/fetch>@orval/core>esbuild",
+            "lib__api-spec>orval>@orval/hono>@orval/core>esbuild",
+            "lib__api-spec>orval>@orval/hono>@orval/zod>@orval/core>esbuild",
+            "lib__api-spec>orval>@orval/mcp>@orval/core>esbuild",
+            "lib__api-spec>orval>@orval/mcp>@orval/fetch>@orval/core>esbuild",
+            "lib__api-spec>orval>@orval/mcp>@orval/zod>@orval/core>esbuild",
+            "lib__api-spec>orval>@orval/mock>@orval/core>esbuild",
+            "lib__api-spec>orval>@orval/query>@orval/core>esbuild",
+            "lib__api-spec>orval>@orval/query>@orval/fetch>@orval/core>esbuild",
+            "lib__api-spec>orval>@orval/solid-start>@orval/core>esbuild",
+            "lib__api-spec>orval>@orval/swr>@orval/core>esbuild",
+            "lib__api-spec>orval>@orval/swr>@orval/fetch>@orval/core>esbuild",
+            "lib__api-spec>orval>@orval/zod>@orval/core>esbuild",
+            "lib__db>drizzle-kit>tsx>esbuild",
+            "lib__db>drizzle-kit>esbuild",
+            "scripts>tsx>esbuild"
+          ],
+          "dev": true,
+          "optional": false,
+          "bundled": false
+        }
+      ],
+      "id": 1120680,
+      "title": "esbuild allows arbitrary file read when running the development server on Windows",
+      "module_name": "esbuild",
+      "vulnerable_versions": ">=0.27.3 <0.28.1",
+      "patched_versions": ">=0.28.1",
+      "severity": "low",
+      "cwe": "CWE-22",
+      "github_advisory_id": "GHSA-g7r4-m6w7-qqqr",
+      "url": "https://github.com/advisories/GHSA-g7r4-m6w7-qqqr"
+    },
+    "1120784": {
+      "findings": [
+        {
+          "version": "6.2.0",
+          "paths": [
+            "artifacts__cardio-vision>@tailwindcss/vite>vite",
+            "artifacts__cardio-vision>@vitejs/plugin-react>vite",
+            "artifacts__cardio-vision>vite"
+          ],
+          "dev": true,
+          "optional": false,
+          "bundled": false
+        }
+      ],
+      "id": 1120784,
+      "title": "launch-editor: NTLMv2 hash disclosure via UNC path handling on Windows",
+      "module_name": "vite",
+      "vulnerable_versions": "<=6.4.2",
+      "patched_versions": ">=6.4.3",
+      "severity": "moderate",
+      "cwe": "CWE-73, CWE-522",
+      "github_advisory_id": "GHSA-v6wh-96g9-6wx3",
+      "url": "https://github.com/advisories/GHSA-v6wh-96g9-6wx3"
+    },
+    "1123525": {
+      "findings": [
+        {
+          "version": "6.2.0",
+          "paths": [
+            "artifacts__cardio-vision>@tailwindcss/vite>vite",
+            "artifacts__cardio-vision>@vitejs/plugin-react>vite",
+            "artifacts__cardio-vision>vite"
+          ],
+          "dev": true,
+          "optional": false,
+          "bundled": false
+        }
+      ],
+      "id": 1123525,
+      "title": "vite: `server.fs.deny` bypass on Windows alternate paths",
+      "module_name": "vite",
+      "vulnerable_versions": "<=6.4.2",
+      "patched_versions": ">=6.4.3",
+      "severity": "high",
+      "cwe": "CWE-22, CWE-200",
+      "github_advisory_id": "GHSA-fx2h-pf6j-xcff",
+      "url": "https://github.com/advisories/GHSA-fx2h-pf6j-xcff"
+    },
+    "1123896": {
+      "findings": [
+        {
+          "version": "2.1.1",
+          "paths": [
+            "artifacts__cardio-vision>electron-builder>app-builder-lib>@electron/universal>minimatch>brace-expansion",
+            "artifacts__cardio-vision>electron-builder>app-builder-lib>ejs>jake>filelist>minimatch>brace-expansion",
+            "artifacts__cardio-vision>electron-builder>dmg-builder>app-builder-lib>@electron/universal>minimatch>brace-expansion",
+            "artifacts__cardio-vision>electron-builder>dmg-builder>app-builder-lib>ejs>jake>filelist>minimatch>brace-expansion"
+          ],
+          "dev": true,
+          "optional": false,
+          "bundled": false
+        }
+      ],
+      "id": 1123896,
+      "title": "brace-expansion: DoS via exponential-time expansion of consecutive non-expanding {} groups",
+      "module_name": "brace-expansion",
+      "vulnerable_versions": ">=2.0.0 <2.1.2",
+      "patched_versions": ">=2.1.2",
+      "severity": "high",
+      "cwe": "CWE-400, CWE-407",
+      "github_advisory_id": "GHSA-3jxr-9vmj-r5cp",
+      "url": "https://github.com/advisories/GHSA-3jxr-9vmj-r5cp"
+    },
+    "1123897": {
+      "findings": [
+        {
+          "version": "1.1.15",
+          "paths": [
+            "artifacts__cardio-vision>electron-builder>app-builder-lib>@electron/asar>glob>minimatch>brace-expansion",
+            "artifacts__cardio-vision>electron-builder>app-builder-lib>@electron/asar>minimatch>brace-expansion",
+            "artifacts__cardio-vision>electron-builder>app-builder-lib>@electron/universal>@electron/asar>glob>minimatch>brace-expansion",
+            "artifacts__cardio-vision>electron-builder>app-builder-lib>@electron/universal>@electron/asar>minimatch>brace-expansion",
+            "artifacts__cardio-vision>electron-builder>app-builder-lib>@electron/universal>dir-compare>minimatch>brace-expansion",
+            "artifacts__cardio-vision>electron-builder>dmg-builder>app-builder-lib>@electron/asar>glob>minimatch>brace-expansion",
+            "artifacts__cardio-vision>electron-builder>dmg-builder>app-builder-lib>@electron/asar>minimatch>brace-expansion",
+            "artifacts__cardio-vision>electron-builder>dmg-builder>app-builder-lib>@electron/universal>@electron/asar>glob>minimatch>brace-expansion",
+            "artifacts__cardio-vision>electron-builder>dmg-builder>app-builder-lib>@electron/universal>@electron/asar>minimatch>brace-expansion",
+            "artifacts__cardio-vision>electron-builder>dmg-builder>app-builder-lib>@electron/universal>dir-compare>minimatch>brace-expansion"
+          ],
+          "dev": true,
+          "optional": false,
+          "bundled": false
+        }
+      ],
+      "id": 1123897,
+      "title": "brace-expansion: DoS via exponential-time expansion of consecutive non-expanding {} groups",
+      "module_name": "brace-expansion",
+      "vulnerable_versions": "<1.1.16",
+      "patched_versions": ">=1.1.16",
+      "severity": "high",
+      "cwe": "CWE-400, CWE-407",
+      "github_advisory_id": "GHSA-3jxr-9vmj-r5cp",
+      "url": "https://github.com/advisories/GHSA-3jxr-9vmj-r5cp"
+    },
+    "1123898": {
+      "findings": [
+        {
+          "version": "5.0.6",
+          "paths": [
+            "artifacts__cardio-vision>electron-builder>app-builder-lib>minimatch>brace-expansion",
+            "artifacts__cardio-vision>electron-builder>dmg-builder>app-builder-lib>minimatch>brace-expansion",
+            "lib__api-spec>orval>@orval/angular>@orval/core>typedoc>minimatch>brace-expansion",
+            "lib__api-spec>orval>@orval/axios>@orval/core>typedoc>minimatch>brace-expansion",
+            "lib__api-spec>orval>@orval/core>typedoc>minimatch>brace-expansion",
+            "lib__api-spec>orval>@orval/effect>@orval/core>typedoc>minimatch>brace-expansion",
+            "lib__api-spec>orval>@orval/fetch>@orval/core>typedoc>minimatch>brace-expansion",
+            "lib__api-spec>orval>@orval/hono>@orval/core>typedoc>minimatch>brace-expansion",
+            "lib__api-spec>orval>@orval/hono>@orval/zod>@orval/core>typedoc>minimatch>brace-expansion",
+            "lib__api-spec>orval>@orval/mcp>@orval/core>typedoc>minimatch>brace-expansion",
+            "lib__api-spec>orval>@orval/mcp>@orval/fetch>@orval/core>typedoc>minimatch>brace-expansion",
+            "lib__api-spec>orval>@orval/mcp>@orval/zod>@orval/core>typedoc>minimatch>brace-expansion",
+            "lib__api-spec>orval>@orval/mock>@orval/core>typedoc>minimatch>brace-expansion",
+            "lib__api-spec>orval>@orval/query>@orval/core>typedoc>minimatch>brace-expansion",
+            "lib__api-spec>orval>@orval/query>@orval/fetch>@orval/core>typedoc>minimatch>brace-expansion",
+            "lib__api-spec>orval>@orval/solid-start>@orval/core>typedoc>minimatch>brace-expansion",
+            "lib__api-spec>orval>@orval/swr>@orval/core>typedoc>minimatch>brace-expansion",
+            "lib__api-spec>orval>@orval/swr>@orval/fetch>@orval/core>typedoc>minimatch>brace-expansion",
+            "lib__api-spec>orval>@orval/zod>@orval/core>typedoc>minimatch>brace-expansion",
+            "lib__api-spec>orval>typedoc>minimatch>brace-expansion",
+            "lib__api-spec>orval>typedoc-plugin-coverage>typedoc>minimatch>brace-expansion",
+            "lib__api-spec>orval>typedoc-plugin-markdown>typedoc>minimatch>brace-expansion"
+          ],
+          "dev": true,
+          "optional": false,
+          "bundled": false
+        }
+      ],
+      "id": 1123898,
+      "title": "brace-expansion: DoS via exponential-time expansion of consecutive non-expanding {} groups",
+      "module_name": "brace-expansion",
+      "vulnerable_versions": ">=3.0.0 <5.0.7",
+      "patched_versions": ">=5.0.7",
+      "severity": "high",
+      "cwe": "CWE-400, CWE-407",
+      "github_advisory_id": "GHSA-3jxr-9vmj-r5cp",
+      "url": "https://github.com/advisories/GHSA-3jxr-9vmj-r5cp"
+    },
+    "1123911": {
+      "findings": [
+        {
+          "version": "4.2.0",
+          "paths": [
+            "artifacts__cardio-vision>electron-builder>app-builder-lib>builder-util>js-yaml",
+            "artifacts__cardio-vision>electron-builder>app-builder-lib>dmg-builder>builder-util>js-yaml",
+            "artifacts__cardio-vision>electron-builder>app-builder-lib>dmg-builder>js-yaml",
+            "artifacts__cardio-vision>electron-builder>app-builder-lib>electron-publish>builder-util>js-yaml",
+            "artifacts__cardio-vision>electron-builder>app-builder-lib>js-yaml",
+            "artifacts__cardio-vision>electron-builder>builder-util>js-yaml",
+            "artifacts__cardio-vision>electron-builder>dmg-builder>app-builder-lib>builder-util>js-yaml",
+            "artifacts__cardio-vision>electron-builder>dmg-builder>app-builder-lib>electron-publish>builder-util>js-yaml",
+            "artifacts__cardio-vision>electron-builder>dmg-builder>app-builder-lib>js-yaml",
+            "artifacts__cardio-vision>electron-builder>dmg-builder>builder-util>js-yaml",
+            "artifacts__cardio-vision>electron-builder>dmg-builder>js-yaml",
+            "lib__api-spec>orval>js-yaml"
+          ],
+          "dev": true,
+          "optional": false,
+          "bundled": false
+        }
+      ],
+      "id": 1123911,
+      "title": "js-yaml: YAML merge-key chains can force quadratic CPU consumption",
+      "module_name": "js-yaml",
+      "vulnerable_versions": ">=4.0.0 <4.3.0",
+      "patched_versions": ">=4.3.0",
+      "severity": "high",
+      "cwe": "CWE-400, CWE-407",
+      "github_advisory_id": "GHSA-52cp-r559-cp3m",
+      "url": "https://github.com/advisories/GHSA-52cp-r559-cp3m"
+    },
+    "1123939": {
+      "findings": [
+        {
+          "version": "7.5.17",
+          "paths": [
+            "artifacts__cardio-vision>electron-builder>app-builder-lib>@electron/rebuild>node-gyp>tar",
+            "artifacts__cardio-vision>electron-builder>app-builder-lib>tar",
+            "artifacts__cardio-vision>electron-builder>dmg-builder>app-builder-lib>@electron/rebuild>node-gyp>tar",
+            "artifacts__cardio-vision>electron-builder>dmg-builder>app-builder-lib>tar"
+          ],
+          "dev": true,
+          "optional": false,
+          "bundled": false
+        }
+      ],
+      "id": 1123939,
+      "title": "node-tar: Process crash via PAX numeric path type confusion",
+      "module_name": "tar",
+      "vulnerable_versions": "<=7.5.17",
+      "patched_versions": ">=7.5.18",
+      "severity": "moderate",
+      "cwe": "CWE-704",
+      "github_advisory_id": "GHSA-w8wr-v893-vjvp",
+      "url": "https://github.com/advisories/GHSA-w8wr-v893-vjvp"
+    },
+    "1123940": {
+      "findings": [
+        {
+          "version": "7.5.17",
+          "paths": [
+            "artifacts__cardio-vision>electron-builder>app-builder-lib>@electron/rebuild>node-gyp>tar",
+            "artifacts__cardio-vision>electron-builder>app-builder-lib>tar",
+            "artifacts__cardio-vision>electron-builder>dmg-builder>app-builder-lib>@electron/rebuild>node-gyp>tar",
+            "artifacts__cardio-vision>electron-builder>dmg-builder>app-builder-lib>tar"
+          ],
+          "dev": true,
+          "optional": false,
+          "bundled": false
+        }
+      ],
+      "id": 1123940,
+      "title": "node-tar: Decompression/parse DoS via unlimited input",
+      "module_name": "tar",
+      "vulnerable_versions": "<=7.5.18",
+      "patched_versions": ">=7.5.19",
+      "severity": "critical",
+      "cwe": "CWE-770",
+      "github_advisory_id": "GHSA-23hp-3jrh-7fpw",
+      "url": "https://github.com/advisories/GHSA-23hp-3jrh-7fpw"
+    },
+    "1123941": {
+      "findings": [
+        {
+          "version": "7.5.17",
+          "paths": [
+            "artifacts__cardio-vision>electron-builder>app-builder-lib>@electron/rebuild>node-gyp>tar",
+            "artifacts__cardio-vision>electron-builder>app-builder-lib>tar",
+            "artifacts__cardio-vision>electron-builder>dmg-builder>app-builder-lib>@electron/rebuild>node-gyp>tar",
+            "artifacts__cardio-vision>electron-builder>dmg-builder>app-builder-lib>tar"
+          ],
+          "dev": true,
+          "optional": false,
+          "bundled": false
+        }
+      ],
+      "id": 1123941,
+      "title": "node-tar: Negative tar entry size causes infinite loop in archive replace",
+      "module_name": "tar",
+      "vulnerable_versions": "<=7.5.17",
+      "patched_versions": ">=7.5.18",
+      "severity": "high",
+      "cwe": "CWE-835",
+      "github_advisory_id": "GHSA-8x88-c5mf-7j5w",
+      "url": "https://github.com/advisories/GHSA-8x88-c5mf-7j5w"
+    },
+    "1123964": {
+      "findings": [
+        {
+          "version": "7.6.4",
+          "paths": [
+            "lib__integrations-gemini-ai>@google/genai>protobufjs"
+          ],
+          "dev": false,
+          "optional": false,
+          "bundled": false
+        }
+      ],
+      "id": 1123964,
+      "title": "protobufjs: Denial of Service via infinite loop in .proto option parsing",
+      "module_name": "protobufjs",
+      "vulnerable_versions": ">=7.5.0 <=7.6.4",
+      "patched_versions": ">=7.6.5",
+      "severity": "moderate",
+      "cwe": "CWE-835",
+      "github_advisory_id": "GHSA-j3f2-48v5-ccww",
+      "url": "https://github.com/advisories/GHSA-j3f2-48v5-ccww"
+    },
+    "1124012": {
+      "findings": [
+        {
+          "version": "5.0.1",
+          "paths": [
+            "lib__api-spec>orval>@orval/angular>@orval/core>typedoc>markdown-it>linkify-it",
+            "lib__api-spec>orval>@orval/axios>@orval/core>typedoc>markdown-it>linkify-it",
+            "lib__api-spec>orval>@orval/core>typedoc>markdown-it>linkify-it",
+            "lib__api-spec>orval>@orval/effect>@orval/core>typedoc>markdown-it>linkify-it",
+            "lib__api-spec>orval>@orval/fetch>@orval/core>typedoc>markdown-it>linkify-it",
+            "lib__api-spec>orval>@orval/hono>@orval/core>typedoc>markdown-it>linkify-it",
+            "lib__api-spec>orval>@orval/hono>@orval/zod>@orval/core>typedoc>markdown-it>linkify-it",
+            "lib__api-spec>orval>@orval/mcp>@orval/core>typedoc>markdown-it>linkify-it",
+            "lib__api-spec>orval>@orval/mcp>@orval/fetch>@orval/core>typedoc>markdown-it>linkify-it",
+            "lib__api-spec>orval>@orval/mcp>@orval/zod>@orval/core>typedoc>markdown-it>linkify-it",
+            "lib__api-spec>orval>@orval/mock>@orval/core>typedoc>markdown-it>linkify-it",
+            "lib__api-spec>orval>@orval/query>@orval/core>typedoc>markdown-it>linkify-it",
+            "lib__api-spec>orval>@orval/query>@orval/fetch>@orval/core>typedoc>markdown-it>linkify-it",
+            "lib__api-spec>orval>@orval/solid-start>@orval/core>typedoc>markdown-it>linkify-it",
+            "lib__api-spec>orval>@orval/swr>@orval/core>typedoc>markdown-it>linkify-it",
+            "lib__api-spec>orval>@orval/swr>@orval/fetch>@orval/core>typedoc>markdown-it>linkify-it",
+            "lib__api-spec>orval>@orval/zod>@orval/core>typedoc>markdown-it>linkify-it",
+            "lib__api-spec>orval>typedoc>markdown-it>linkify-it",
+            "lib__api-spec>orval>typedoc-plugin-coverage>typedoc>markdown-it>linkify-it",
+            "lib__api-spec>orval>typedoc-plugin-markdown>typedoc>markdown-it>linkify-it"
+          ],
+          "dev": true,
+          "optional": false,
+          "bundled": false
+        }
+      ],
+      "id": 1124012,
+      "title": "linkify-it: Quadratic-complexity DoS via the `mailto:` validator scan-loop on attacker text",
+      "module_name": "linkify-it",
+      "vulnerable_versions": "<=5.0.1",
+      "patched_versions": ">=5.0.2",
+      "severity": "high",
+      "cwe": "CWE-407",
+      "github_advisory_id": "GHSA-v245-v573-v5vm",
+      "url": "https://github.com/advisories/GHSA-v245-v573-v5vm"
+    },
+    "1124064": {
+      "findings": [
+        {
+          "version": "3.1.2",
+          "paths": [
+            "artifacts__cardio-vision>electron-builder>app-builder-lib>ajv>fast-uri",
+            "artifacts__cardio-vision>electron-builder>dmg-builder>app-builder-lib>ajv>fast-uri",
+            "lib__api-spec>orval>@scalar/openapi-parser>ajv>fast-uri",
+            "lib__api-spec>orval>@scalar/openapi-parser>ajv-draft-04>ajv>fast-uri",
+            "lib__api-spec>orval>@scalar/openapi-parser>ajv-formats>ajv>fast-uri"
+          ],
+          "dev": true,
+          "optional": false,
+          "bundled": false
+        }
+      ],
+      "id": 1124064,
+      "title": "fast-uri vulnerable to host confusion via literal backslash authority delimiter",
+      "module_name": "fast-uri",
+      "vulnerable_versions": ">=3.0.0 <=3.1.3",
+      "patched_versions": ">=3.1.4",
+      "severity": "high",
+      "cwe": "CWE-436",
+      "github_advisory_id": "GHSA-v2hh-gcrm-f6hx",
+      "url": "https://github.com/advisories/GHSA-v2hh-gcrm-f6hx"
+    },
+    "1130588": {
+      "findings": [
+        {
+          "version": "1.1.15",
+          "paths": [
+            "artifacts__cardio-vision>electron-builder>app-builder-lib>@electron/asar>glob>minimatch>brace-expansion",
+            "artifacts__cardio-vision>electron-builder>app-builder-lib>@electron/asar>minimatch>brace-expansion",
+            "artifacts__cardio-vision>electron-builder>app-builder-lib>@electron/universal>@electron/asar>glob>minimatch>brace-expansion",
+            "artifacts__cardio-vision>electron-builder>app-builder-lib>@electron/universal>@electron/asar>minimatch>brace-expansion",
+            "artifacts__cardio-vision>electron-builder>app-builder-lib>@electron/universal>dir-compare>minimatch>brace-expansion",
+            "artifacts__cardio-vision>electron-builder>dmg-builder>app-builder-lib>@electron/asar>glob>minimatch>brace-expansion",
+            "artifacts__cardio-vision>electron-builder>dmg-builder>app-builder-lib>@electron/asar>minimatch>brace-expansion",
+            "artifacts__cardio-vision>electron-builder>dmg-builder>app-builder-lib>@electron/universal>@electron/asar>glob>minimatch>brace-expansion",
+            "artifacts__cardio-vision>electron-builder>dmg-builder>app-builder-lib>@electron/universal>@electron/asar>minimatch>brace-expansion",
+            "artifacts__cardio-vision>electron-builder>dmg-builder>app-builder-lib>@electron/universal>dir-compare>minimatch>brace-expansion"
+          ],
+          "dev": true,
+          "optional": false,
+          "bundled": false
+        }
+      ],
+      "id": 1130588,
+      "title": "brace-expansion: DoS via unbounded expansion length causing an out-of-memory process crash",
+      "module_name": "brace-expansion",
+      "vulnerable_versions": "<1.1.17",
+      "patched_versions": ">=1.1.17",
+      "severity": "high",
+      "cwe": "CWE-400, CWE-770",
+      "github_advisory_id": "GHSA-mh99-v99m-4gvg",
+      "url": "https://github.com/advisories/GHSA-mh99-v99m-4gvg"
+    },
+    "1130589": {
+      "findings": [
+        {
+          "version": "2.1.1",
+          "paths": [
+            "artifacts__cardio-vision>electron-builder>app-builder-lib>@electron/universal>minimatch>brace-expansion",
+            "artifacts__cardio-vision>electron-builder>app-builder-lib>ejs>jake>filelist>minimatch>brace-expansion",
+            "artifacts__cardio-vision>electron-builder>dmg-builder>app-builder-lib>@electron/universal>minimatch>brace-expansion",
+            "artifacts__cardio-vision>electron-builder>dmg-builder>app-builder-lib>ejs>jake>filelist>minimatch>brace-expansion"
+          ],
+          "dev": true,
+          "optional": false,
+          "bundled": false
+        }
+      ],
+      "id": 1130589,
+      "title": "brace-expansion: DoS via unbounded expansion length causing an out-of-memory process crash",
+      "module_name": "brace-expansion",
+      "vulnerable_versions": ">=2.0.0 <2.1.3",
+      "patched_versions": ">=2.1.3",
+      "severity": "high",
+      "cwe": "CWE-400, CWE-770",
+      "github_advisory_id": "GHSA-mh99-v99m-4gvg",
+      "url": "https://github.com/advisories/GHSA-mh99-v99m-4gvg"
+    },
+    "1130591": {
+      "findings": [
+        {
+          "version": "5.0.6",
+          "paths": [
+            "artifacts__cardio-vision>electron-builder>app-builder-lib>minimatch>brace-expansion",
+            "artifacts__cardio-vision>electron-builder>dmg-builder>app-builder-lib>minimatch>brace-expansion",
+            "lib__api-spec>orval>@orval/angular>@orval/core>typedoc>minimatch>brace-expansion",
+            "lib__api-spec>orval>@orval/axios>@orval/core>typedoc>minimatch>brace-expansion",
+            "lib__api-spec>orval>@orval/core>typedoc>minimatch>brace-expansion",
+            "lib__api-spec>orval>@orval/effect>@orval/core>typedoc>minimatch>brace-expansion",
+            "lib__api-spec>orval>@orval/fetch>@orval/core>typedoc>minimatch>brace-expansion",
+            "lib__api-spec>orval>@orval/hono>@orval/core>typedoc>minimatch>brace-expansion",
+            "lib__api-spec>orval>@orval/hono>@orval/zod>@orval/core>typedoc>minimatch>brace-expansion",
+            "lib__api-spec>orval>@orval/mcp>@orval/core>typedoc>minimatch>brace-expansion",
+            "lib__api-spec>orval>@orval/mcp>@orval/fetch>@orval/core>typedoc>minimatch>brace-expansion",
+            "lib__api-spec>orval>@orval/mcp>@orval/zod>@orval/core>typedoc>minimatch>brace-expansion",
+            "lib__api-spec>orval>@orval/mock>@orval/core>typedoc>minimatch>brace-expansion",
+            "lib__api-spec>orval>@orval/query>@orval/core>typedoc>minimatch>brace-expansion",
+            "lib__api-spec>orval>@orval/query>@orval/fetch>@orval/core>typedoc>minimatch>brace-expansion",
+            "lib__api-spec>orval>@orval/solid-start>@orval/core>typedoc>minimatch>brace-expansion",
+            "lib__api-spec>orval>@orval/swr>@orval/core>typedoc>minimatch>brace-expansion",
+            "lib__api-spec>orval>@orval/swr>@orval/fetch>@orval/core>typedoc>minimatch>brace-expansion",
+            "lib__api-spec>orval>@orval/zod>@orval/core>typedoc>minimatch>brace-expansion",
+            "lib__api-spec>orval>typedoc>minimatch>brace-expansion",
+            "lib__api-spec>orval>typedoc-plugin-coverage>typedoc>minimatch>brace-expansion",
+            "lib__api-spec>orval>typedoc-plugin-markdown>typedoc>minimatch>brace-expansion"
+          ],
+          "dev": true,
+          "optional": false,
+          "bundled": false
+        }
+      ],
+      "id": 1130591,
+      "title": "brace-expansion: DoS via unbounded expansion length causing an out-of-memory process crash",
+      "module_name": "brace-expansion",
+      "vulnerable_versions": ">=4.0.0 <5.0.8",
+      "patched_versions": ">=5.0.8",
+      "severity": "high",
+      "cwe": "CWE-400, CWE-770",
+      "github_advisory_id": "GHSA-mh99-v99m-4gvg",
+      "url": "https://github.com/advisories/GHSA-mh99-v99m-4gvg"
+    },
+    "1130709": {
+      "findings": [
+        {
+          "version": "8.5.15",
+          "paths": [
+            "artifacts__cardio-vision>@tailwindcss/vite>vite>postcss",
+            "artifacts__cardio-vision>@vitejs/plugin-react>vite>postcss",
+            "artifacts__cardio-vision>vite>postcss"
+          ],
+          "dev": true,
+          "optional": false,
+          "bundled": false
+        }
+      ],
+      "id": 1130709,
+      "title": "PostCSS: incomplete fix of GHSA-6g55-p6wh-862q — attacker-controlled sourceMappingURL reads arbitrary .map files when `from` is unset",
+      "module_name": "postcss",
+      "vulnerable_versions": "<=8.5.22",
+      "patched_versions": ">=8.5.23",
+      "severity": "moderate",
+      "cwe": "CWE-22, CWE-200",
+      "github_advisory_id": "GHSA-fxqj-rqcc-2cmp",
+      "url": "https://github.com/advisories/GHSA-fxqj-rqcc-2cmp"
+    },
+    "1130715": {
+      "findings": [
+        {
+          "version": "7.28.0",
+          "paths": [
+            "artifacts__cardio-vision>electron>@electron/get>undici"
+          ],
+          "dev": true,
+          "optional": true,
+          "bundled": false
+        }
+      ],
+      "id": 1130715,
+      "title": "undici vulnerable to downstream response desynchronization via retry interceptor",
+      "module_name": "undici",
+      "vulnerable_versions": ">=7.0.0 <7.29.0",
+      "patched_versions": ">=7.29.0",
+      "severity": "moderate",
+      "cwe": "CWE-444",
+      "github_advisory_id": "GHSA-8xcm-r25x-g524",
+      "url": "https://github.com/advisories/GHSA-8xcm-r25x-g524"
+    },
+    "1130716": {
+      "findings": [
+        {
+          "version": "6.27.0",
+          "paths": [
+            "artifacts__cardio-vision>electron-builder>app-builder-lib>@electron/rebuild>node-gyp>undici",
+            "artifacts__cardio-vision>electron-builder>dmg-builder>app-builder-lib>@electron/rebuild>node-gyp>undici"
+          ],
+          "dev": true,
+          "optional": false,
+          "bundled": false
+        }
+      ],
+      "id": 1130716,
+      "title": "undici vulnerable to downstream response desynchronization via retry interceptor",
+      "module_name": "undici",
+      "vulnerable_versions": "<6.28.0",
+      "patched_versions": ">=6.28.0",
+      "severity": "moderate",
+      "cwe": "CWE-444",
+      "github_advisory_id": "GHSA-8xcm-r25x-g524",
+      "url": "https://github.com/advisories/GHSA-8xcm-r25x-g524"
+    },
+    "1130718": {
+      "findings": [
+        {
+          "version": "7.28.0",
+          "paths": [
+            "artifacts__cardio-vision>electron>@electron/get>undici"
+          ],
+          "dev": true,
+          "optional": true,
+          "bundled": false
+        }
+      ],
+      "id": 1130718,
+      "title": "undici vulnerable to cross-user information disclosure and parse-time crash via degenerate private cache directives",
+      "module_name": "undici",
+      "vulnerable_versions": ">=7.0.0 <7.29.0",
+      "patched_versions": ">=7.29.0",
+      "severity": "high",
+      "cwe": "CWE-200, CWE-248, CWE-525",
+      "github_advisory_id": "GHSA-4cwx-7wf7-3272",
+      "url": "https://github.com/advisories/GHSA-4cwx-7wf7-3272"
+    },
+    "1130720": {
+      "findings": [
+        {
+          "version": "3.1.2",
+          "paths": [
+            "artifacts__cardio-vision>electron-builder>app-builder-lib>ajv>fast-uri",
+            "artifacts__cardio-vision>electron-builder>dmg-builder>app-builder-lib>ajv>fast-uri",
+            "lib__api-spec>orval>@scalar/openapi-parser>ajv>fast-uri",
+            "lib__api-spec>orval>@scalar/openapi-parser>ajv-draft-04>ajv>fast-uri",
+            "lib__api-spec>orval>@scalar/openapi-parser>ajv-formats>ajv>fast-uri"
+          ],
+          "dev": true,
+          "optional": false,
+          "bundled": false
+        }
+      ],
+      "id": 1130720,
+      "title": "fast-uri vulnerable to host confusion via backslash authority introducer",
+      "module_name": "fast-uri",
+      "vulnerable_versions": ">=3.0.0 <3.1.5",
+      "patched_versions": ">=3.1.5",
+      "severity": "high",
+      "cwe": "CWE-436",
+      "github_advisory_id": "GHSA-7p8r-x3mc-p8w7",
+      "url": "https://github.com/advisories/GHSA-7p8r-x3mc-p8w7"
+    },
+    "1130726": {
+      "findings": [
+        {
+          "version": "7.28.0",
+          "paths": [
+            "artifacts__cardio-vision>electron>@electron/get>undici"
+          ],
+          "dev": true,
+          "optional": true,
+          "bundled": false
+        }
+      ],
+      "id": 1130726,
+      "title": "undici vulnerable to CRLF Injection via blob-like body 'type' property",
+      "module_name": "undici",
+      "vulnerable_versions": ">=7.0.0 <7.29.0",
+      "patched_versions": ">=7.29.0",
+      "severity": "moderate",
+      "cwe": "CWE-93",
+      "github_advisory_id": "GHSA-m8rv-5g2x-5cg5",
+      "url": "https://github.com/advisories/GHSA-m8rv-5g2x-5cg5"
+    },
+    "1130727": {
+      "findings": [
+        {
+          "version": "6.27.0",
+          "paths": [
+            "artifacts__cardio-vision>electron-builder>app-builder-lib>@electron/rebuild>node-gyp>undici",
+            "artifacts__cardio-vision>electron-builder>dmg-builder>app-builder-lib>@electron/rebuild>node-gyp>undici"
+          ],
+          "dev": true,
+          "optional": false,
+          "bundled": false
+        }
+      ],
+      "id": 1130727,
+      "title": "undici vulnerable to CRLF Injection via blob-like body 'type' property",
+      "module_name": "undici",
+      "vulnerable_versions": "<6.28.0",
+      "patched_versions": ">=6.28.0",
+      "severity": "moderate",
+      "cwe": "CWE-93",
+      "github_advisory_id": "GHSA-m8rv-5g2x-5cg5",
+      "url": "https://github.com/advisories/GHSA-m8rv-5g2x-5cg5"
+    },
+    "1130729": {
+      "findings": [
+        {
+          "version": "7.28.0",
+          "paths": [
+            "artifacts__cardio-vision>electron>@electron/get>undici"
+          ],
+          "dev": true,
+          "optional": true,
+          "bundled": false
+        }
+      ],
+      "id": 1130729,
+      "title": "undici vulnerable to cross-user information disclosure via whitespace around equals in Cache-Control directives",
+      "module_name": "undici",
+      "vulnerable_versions": ">=7.0.0 <7.29.0",
+      "patched_versions": ">=7.29.0",
+      "severity": "moderate",
+      "cwe": "CWE-436, CWE-524",
+      "github_advisory_id": "GHSA-jr45-8vmc-qm54",
+      "url": "https://github.com/advisories/GHSA-jr45-8vmc-qm54"
+    },
+    "1130731": {
+      "findings": [
+        {
+          "version": "7.28.0",
+          "paths": [
+            "artifacts__cardio-vision>electron>@electron/get>undici"
+          ],
+          "dev": true,
+          "optional": true,
+          "bundled": false
+        }
+      ],
+      "id": 1130731,
+      "title": "undici vulnerable to cookie attribute injection via unsanitized domain and unparsed setCookie fields",
+      "module_name": "undici",
+      "vulnerable_versions": ">=7.0.0 <7.29.0",
+      "patched_versions": ">=7.29.0",
+      "severity": "moderate",
+      "cwe": "CWE-74",
+      "github_advisory_id": "GHSA-v3r7-h72x-cjcm",
+      "url": "https://github.com/advisories/GHSA-v3r7-h72x-cjcm"
+    },
+    "1130732": {
+      "findings": [
+        {
+          "version": "6.27.0",
+          "paths": [
+            "artifacts__cardio-vision>electron-builder>app-builder-lib>@electron/rebuild>node-gyp>undici",
+            "artifacts__cardio-vision>electron-builder>dmg-builder>app-builder-lib>@electron/rebuild>node-gyp>undici"
+          ],
+          "dev": true,
+          "optional": false,
+          "bundled": false
+        }
+      ],
+      "id": 1130732,
+      "title": "undici vulnerable to cookie attribute injection via unsanitized domain and unparsed setCookie fields",
+      "module_name": "undici",
+      "vulnerable_versions": "<6.28.0",
+      "patched_versions": ">=6.28.0",
+      "severity": "moderate",
+      "cwe": "CWE-74",
+      "github_advisory_id": "GHSA-v3r7-h72x-cjcm",
+      "url": "https://github.com/advisories/GHSA-v3r7-h72x-cjcm"
+    },
+    "1130734": {
+      "findings": [
+        {
+          "version": "5.0.6",
+          "paths": [
+            "artifacts__cardio-vision>electron-builder>app-builder-lib>minimatch>brace-expansion",
+            "artifacts__cardio-vision>electron-builder>dmg-builder>app-builder-lib>minimatch>brace-expansion",
+            "lib__api-spec>orval>@orval/angular>@orval/core>typedoc>minimatch>brace-expansion",
+            "lib__api-spec>orval>@orval/axios>@orval/core>typedoc>minimatch>brace-expansion",
+            "lib__api-spec>orval>@orval/core>typedoc>minimatch>brace-expansion",
+            "lib__api-spec>orval>@orval/effect>@orval/core>typedoc>minimatch>brace-expansion",
+            "lib__api-spec>orval>@orval/fetch>@orval/core>typedoc>minimatch>brace-expansion",
+            "lib__api-spec>orval>@orval/hono>@orval/core>typedoc>minimatch>brace-expansion",
+            "lib__api-spec>orval>@orval/hono>@orval/zod>@orval/core>typedoc>minimatch>brace-expansion",
+            "lib__api-spec>orval>@orval/mcp>@orval/core>typedoc>minimatch>brace-expansion",
+            "lib__api-spec>orval>@orval/mcp>@orval/fetch>@orval/core>typedoc>minimatch>brace-expansion",
+            "lib__api-spec>orval>@orval/mcp>@orval/zod>@orval/core>typedoc>minimatch>brace-expansion",
+            "lib__api-spec>orval>@orval/mock>@orval/core>typedoc>minimatch>brace-expansion",
+            "lib__api-spec>orval>@orval/query>@orval/core>typedoc>minimatch>brace-expansion",
+            "lib__api-spec>orval>@orval/query>@orval/fetch>@orval/core>typedoc>minimatch>brace-expansion",
+            "lib__api-spec>orval>@orval/solid-start>@orval/core>typedoc>minimatch>brace-expansion",
+            "lib__api-spec>orval>@orval/swr>@orval/core>typedoc>minimatch>brace-expansion",
+            "lib__api-spec>orval>@orval/swr>@orval/fetch>@orval/core>typedoc>minimatch>brace-expansion",
+            "lib__api-spec>orval>@orval/zod>@orval/core>typedoc>minimatch>brace-expansion",
+            "lib__api-spec>orval>typedoc>minimatch>brace-expansion",
+            "lib__api-spec>orval>typedoc-plugin-coverage>typedoc>minimatch>brace-expansion",
+            "lib__api-spec>orval>typedoc-plugin-markdown>typedoc>minimatch>brace-expansion"
+          ],
+          "dev": true,
+          "optional": false,
+          "bundled": false
+        }
+      ],
+      "id": 1130734,
+      "title": "brace-expansion: DoS via unbounded intermediate arrays, bypassing the CVE-2026-14257 mitigation",
+      "module_name": "brace-expansion",
+      "vulnerable_versions": ">=4.0.0 <5.0.9",
+      "patched_versions": ">=5.0.9",
+      "severity": "high",
+      "cwe": "CWE-400, CWE-770",
+      "github_advisory_id": "GHSA-rgw5-rvv9-x895",
+      "url": "https://github.com/advisories/GHSA-rgw5-rvv9-x895"
+    },
+    "1130736": {
+      "findings": [
+        {
+          "version": "2.1.1",
+          "paths": [
+            "artifacts__cardio-vision>electron-builder>app-builder-lib>@electron/universal>minimatch>brace-expansion",
+            "artifacts__cardio-vision>electron-builder>app-builder-lib>ejs>jake>filelist>minimatch>brace-expansion",
+            "artifacts__cardio-vision>electron-builder>dmg-builder>app-builder-lib>@electron/universal>minimatch>brace-expansion",
+            "artifacts__cardio-vision>electron-builder>dmg-builder>app-builder-lib>ejs>jake>filelist>minimatch>brace-expansion"
+          ],
+          "dev": true,
+          "optional": false,
+          "bundled": false
+        }
+      ],
+      "id": 1130736,
+      "title": "brace-expansion: DoS via unbounded intermediate arrays, bypassing the CVE-2026-14257 mitigation",
+      "module_name": "brace-expansion",
+      "vulnerable_versions": ">=2.0.0 <2.1.4",
+      "patched_versions": ">=2.1.4",
+      "severity": "high",
+      "cwe": "CWE-400, CWE-770",
+      "github_advisory_id": "GHSA-rgw5-rvv9-x895",
+      "url": "https://github.com/advisories/GHSA-rgw5-rvv9-x895"
+    },
+    "1130737": {
+      "findings": [
+        {
+          "version": "1.1.15",
+          "paths": [
+            "artifacts__cardio-vision>electron-builder>app-builder-lib>@electron/asar>glob>minimatch>brace-expansion",
+            "artifacts__cardio-vision>electron-builder>app-builder-lib>@electron/asar>minimatch>brace-expansion",
+            "artifacts__cardio-vision>electron-builder>app-builder-lib>@electron/universal>@electron/asar>glob>minimatch>brace-expansion",
+            "artifacts__cardio-vision>electron-builder>app-builder-lib>@electron/universal>@electron/asar>minimatch>brace-expansion",
+            "artifacts__cardio-vision>electron-builder>app-builder-lib>@electron/universal>dir-compare>minimatch>brace-expansion",
+            "artifacts__cardio-vision>electron-builder>dmg-builder>app-builder-lib>@electron/asar>glob>minimatch>brace-expansion",
+            "artifacts__cardio-vision>electron-builder>dmg-builder>app-builder-lib>@electron/asar>minimatch>brace-expansion",
+            "artifacts__cardio-vision>electron-builder>dmg-builder>app-builder-lib>@electron/universal>@electron/asar>glob>minimatch>brace-expansion",
+            "artifacts__cardio-vision>electron-builder>dmg-builder>app-builder-lib>@electron/universal>@electron/asar>minimatch>brace-expansion",
+            "artifacts__cardio-vision>electron-builder>dmg-builder>app-builder-lib>@electron/universal>dir-compare>minimatch>brace-expansion"
+          ],
+          "dev": true,
+          "optional": false,
+          "bundled": false
+        }
+      ],
+      "id": 1130737,
+      "title": "brace-expansion: DoS via unbounded intermediate arrays, bypassing the CVE-2026-14257 mitigation",
+      "module_name": "brace-expansion",
+      "vulnerable_versions": "<1.1.18",
+      "patched_versions": ">=1.1.18",
+      "severity": "high",
+      "cwe": "CWE-400, CWE-770",
+      "github_advisory_id": "GHSA-rgw5-rvv9-x895",
+      "url": "https://github.com/advisories/GHSA-rgw5-rvv9-x895"
+    },
+    "1136585": {
+      "findings": [
+        {
+          "version": "42.5.0",
+          "paths": [
+            "artifacts__cardio-vision>electron"
+          ],
+          "dev": true,
+          "optional": false,
+          "bundled": false
+        }
+      ],
+      "id": 1136585,
+      "title": "Electron: ProtocolResponse.url reuses the default session cache instead of the registering session",
+      "module_name": "electron",
+      "vulnerable_versions": ">=42.0.0-alpha.1 <42.5.1",
+      "patched_versions": ">=42.5.1",
+      "severity": "moderate",
+      "cwe": "CWE-668",
+      "github_advisory_id": "GHSA-r4w5-6pfg-jxp5",
+      "url": "https://github.com/advisories/GHSA-r4w5-6pfg-jxp5"
+    },
+    "1138115": {
+      "findings": [
+        {
+          "version": "4.2.0",
+          "paths": [
+            "artifacts__cardio-vision>electron-builder>app-builder-lib>builder-util>js-yaml",
+            "artifacts__cardio-vision>electron-builder>app-builder-lib>dmg-builder>builder-util>js-yaml",
+            "artifacts__cardio-vision>electron-builder>app-builder-lib>dmg-builder>js-yaml",
+            "artifacts__cardio-vision>electron-builder>app-builder-lib>electron-publish>builder-util>js-yaml",
+            "artifacts__cardio-vision>electron-builder>app-builder-lib>js-yaml",
+            "artifacts__cardio-vision>electron-builder>builder-util>js-yaml",
+            "artifacts__cardio-vision>electron-builder>dmg-builder>app-builder-lib>builder-util>js-yaml",
+            "artifacts__cardio-vision>electron-builder>dmg-builder>app-builder-lib>electron-publish>builder-util>js-yaml",
+            "artifacts__cardio-vision>electron-builder>dmg-builder>app-builder-lib>js-yaml",
+            "artifacts__cardio-vision>electron-builder>dmg-builder>builder-util>js-yaml",
+            "artifacts__cardio-vision>electron-builder>dmg-builder>js-yaml",
+            "lib__api-spec>orval>js-yaml"
+          ],
+          "dev": true,
+          "optional": false,
+          "bundled": false
+        }
+      ],
+      "id": 1138115,
+      "title": "JS-YAML: Quadratic CPU consumption in !!omap resolution (3.x and 4.x) — CVE-2026-59870 fix not backported",
+      "module_name": "js-yaml",
+      "vulnerable_versions": ">=4.0.0 <4.3.1",
+      "patched_versions": ">=4.3.1",
+      "severity": "high",
+      "cwe": "CWE-407",
+      "github_advisory_id": "GHSA-5p4m-2wfm-xmqj",
+      "url": "https://github.com/advisories/GHSA-5p4m-2wfm-xmqj"
+    },
+    "1138811": {
+      "findings": [
+        {
+          "version": "3.3.15",
+          "paths": [
+            "artifacts__cardio-vision>@tailwindcss/vite>vite>postcss>nanoid",
+            "artifacts__cardio-vision>@vitejs/plugin-react>vite>postcss>nanoid",
+            "artifacts__cardio-vision>vite>postcss>nanoid"
+          ],
+          "dev": true,
+          "optional": false,
+          "bundled": false
+        }
+      ],
+      "id": 1138811,
+      "title": "nanoid: non-secure generators can loop indefinitely with negative size",
+      "module_name": "nanoid",
+      "vulnerable_versions": "<3.3.16",
+      "patched_versions": ">=3.3.16",
+      "severity": "high",
+      "cwe": "CWE-835",
+      "github_advisory_id": "GHSA-28wg-ghj8-5hjv",
+      "url": "https://github.com/advisories/GHSA-28wg-ghj8-5hjv"
+    },
+    "1139427": {
+      "findings": [
+        {
+          "version": "3.3.15",
+          "paths": [
+            "artifacts__cardio-vision>@tailwindcss/vite>vite>postcss>nanoid",
+            "artifacts__cardio-vision>@vitejs/plugin-react>vite>postcss>nanoid",
+            "artifacts__cardio-vision>vite>postcss>nanoid"
+          ],
+          "dev": true,
+          "optional": false,
+          "bundled": false
+        }
+      ],
+      "id": 1139427,
+      "title": "nanoid: custom generators can loop indefinitely when size is zero",
+      "module_name": "nanoid",
+      "vulnerable_versions": "<3.3.18",
+      "patched_versions": ">=3.3.18",
+      "severity": "high",
+      "cwe": "CWE-835",
+      "github_advisory_id": "GHSA-2v37-7h3g-55p8",
+      "url": "https://github.com/advisories/GHSA-2v37-7h3g-55p8"
+    },
+    "1139510": {
+      "findings": [
+        {
+          "version": "8.5.15",
+          "paths": [
+            "artifacts__cardio-vision>@tailwindcss/vite>vite>postcss",
+            "artifacts__cardio-vision>@vitejs/plugin-react>vite>postcss",
+            "artifacts__cardio-vision>vite>postcss"
+          ],
+          "dev": true,
+          "optional": false,
+          "bundled": false
+        }
+      ],
+      "id": 1139510,
+      "title": "PostCSS: Path Traversal in Previous Source Map Auto-Loading (sourceMappingURL) leads to Arbitrary .map File Disclosure",
+      "module_name": "postcss",
+      "vulnerable_versions": "<=8.5.17",
+      "patched_versions": ">=8.5.18",
+      "severity": "high",
+      "cwe": "CWE-22",
+      "github_advisory_id": "GHSA-r28c-9q8g-f849",
+      "url": "https://github.com/advisories/GHSA-r28c-9q8g-f849"
+    },
+    "1145647": {
+      "findings": [
+        {
+          "version": "7.5.17",
+          "paths": [
+            "artifacts__cardio-vision>electron-builder>app-builder-lib>@electron/rebuild>node-gyp>tar",
+            "artifacts__cardio-vision>electron-builder>app-builder-lib>tar",
+            "artifacts__cardio-vision>electron-builder>dmg-builder>app-builder-lib>@electron/rebuild>node-gyp>tar",
+            "artifacts__cardio-vision>electron-builder>dmg-builder>app-builder-lib>tar"
+          ],
+          "dev": true,
+          "optional": false,
+          "bundled": false
+        }
+      ],
+      "id": 1145647,
+      "title": "node-tar: Uncontrolled recursion in mapHas/filesFilter allows uncatchable stack-overflow DoS via crafted long-path tar with member selection",
+      "module_name": "tar",
+      "vulnerable_versions": "<=7.5.20",
+      "patched_versions": ">=7.5.21",
+      "severity": "high",
+      "cwe": "CWE-400, CWE-674",
+      "github_advisory_id": "GHSA-r292-9mhp-454m",
+      "url": "https://github.com/advisories/GHSA-r292-9mhp-454m"
+    },
+    "1153171": {
+      "findings": [
+        {
+          "version": "4.28.4",
+          "paths": [
+            "artifacts__cardio-vision>@vitejs/plugin-react>@babel/core>@babel/helper-compilation-targets>browserslist",
+            "artifacts__cardio-vision>@vitejs/plugin-react>@babel/plugin-transform-react-jsx-self>@babel/core>@babel/helper-compilation-targets>browserslist",
+            "artifacts__cardio-vision>@vitejs/plugin-react>@babel/plugin-transform-react-jsx-source>@babel/core>@babel/helper-compilation-targets>browserslist"
+          ],
+          "dev": true,
+          "optional": false,
+          "bundled": false
+        }
+      ],
+      "id": 1153171,
+      "title": "Browserslist: Unbounded memory growth (no cache eviction) via distinct query results, leading to eventual OOM",
+      "module_name": "browserslist",
+      "vulnerable_versions": "<=4.28.6",
+      "patched_versions": ">=4.28.7",
+      "severity": "high",
+      "cwe": "CWE-770",
+      "github_advisory_id": "GHSA-c83g-rgw3-j3cx",
+      "url": "https://github.com/advisories/GHSA-c83g-rgw3-j3cx"
+    },
+    "1153172": {
+      "findings": [
+        {
+          "version": "4.28.4",
+          "paths": [
+            "artifacts__cardio-vision>@vitejs/plugin-react>@babel/core>@babel/helper-compilation-targets>browserslist",
+            "artifacts__cardio-vision>@vitejs/plugin-react>@babel/plugin-transform-react-jsx-self>@babel/core>@babel/helper-compilation-targets>browserslist",
+            "artifacts__cardio-vision>@vitejs/plugin-react>@babel/plugin-transform-react-jsx-source>@babel/core>@babel/helper-compilation-targets>browserslist"
+          ],
+          "dev": true,
+          "optional": false,
+          "bundled": false
+        }
+      ],
+      "id": 1153172,
+      "title": "Browserslist: Uncaught crash / prototype write via untrusted browserslist-stats.json custom stats (normalizeStats)",
+      "module_name": "browserslist",
+      "vulnerable_versions": "<=4.28.6",
+      "patched_versions": ">=4.28.7",
+      "severity": "high",
+      "cwe": "CWE-248, CWE-1321",
+      "github_advisory_id": "GHSA-73wf-gq98-2v4g",
+      "url": "https://github.com/advisories/GHSA-73wf-gq98-2v4g"
+    },
+    "1158502": {
+      "findings": [
+        {
+          "version": "8.19.0",
+          "paths": [
+            "lib__api-spec>orval"
+          ],
+          "dev": true,
+          "optional": false,
+          "bundled": false
+        }
+      ],
+      "id": 1158502,
+      "title": "Orval: Generation-time SSRF + remote/local file inclusion via unrestricted $ref",
+      "module_name": "orval",
+      "vulnerable_versions": "<8.22.0",
+      "patched_versions": ">=8.22.0",
+      "severity": "high",
+      "cwe": "CWE-22, CWE-829, CWE-918",
+      "github_advisory_id": "GHSA-cxq5-97v7-87j8",
+      "url": "https://github.com/advisories/GHSA-cxq5-97v7-87j8"
+    },
+    "1158503": {
+      "findings": [
+        {
+          "version": "8.19.0",
+          "paths": [
+            "lib__api-spec>orval"
+          ],
+          "dev": true,
+          "optional": false,
+          "bundled": false
+        }
+      ],
+      "id": 1158503,
+      "title": "Orval: Import-time RCE via query-parameter default -> zod module-level template literal",
+      "module_name": "orval",
+      "vulnerable_versions": "<8.21.0",
+      "patched_versions": ">=8.21.0",
+      "severity": "critical",
+      "cwe": "CWE-1336",
+      "github_advisory_id": "GHSA-p4cg-3328-rvfg",
+      "url": "https://github.com/advisories/GHSA-p4cg-3328-rvfg"
+    },
+    "1158504": {
+      "findings": [
+        {
+          "version": "8.19.0",
+          "paths": [
+            "lib__api-spec>orval"
+          ],
+          "dev": true,
+          "optional": false,
+          "bundled": false
+        }
+      ],
+      "id": 1158504,
+      "title": "Orval: Import-time RCE via schema property name -> computed-property-key injection in the zod client",
+      "module_name": "orval",
+      "vulnerable_versions": "<8.21.0",
+      "patched_versions": ">=8.21.0",
+      "severity": "critical",
+      "cwe": "CWE-89, CWE-95",
+      "github_advisory_id": "GHSA-6mr6-jvcr-2f25",
+      "url": "https://github.com/advisories/GHSA-6mr6-jvcr-2f25"
+    },
+    "1158506": {
+      "findings": [
+        {
+          "version": "6.15.3",
+          "paths": [
+            "artifacts__api-server>express>body-parser>qs",
+            "artifacts__api-server>express>qs",
+            "artifacts__api-server>express-rate-limit>express>body-parser>qs",
+            "artifacts__api-server>express-rate-limit>express>qs",
+            "artifacts__api-server>@types/express-rate-limit>express-rate-limit>express>body-parser>qs",
+            "artifacts__api-server>@types/express-rate-limit>express-rate-limit>express>qs"
+          ],
+          "dev": false,
+          "optional": false,
+          "bundled": false
+        }
+      ],
+      "id": 1158506,
+      "title": "qs array-limit bypass via bracket-key comma parsing",
+      "module_name": "qs",
+      "vulnerable_versions": ">=6.14.2 <=6.15.3",
+      "patched_versions": ">=6.15.4",
+      "severity": "moderate",
+      "cwe": "CWE-770",
+      "github_advisory_id": "GHSA-x5fp-wj9c-mxmx",
+      "url": "https://github.com/advisories/GHSA-x5fp-wj9c-mxmx"
+    },
+    "1158507": {
+      "findings": [
+        {
+          "version": "6.15.3",
+          "paths": [
+            "artifacts__api-server>express>body-parser>qs",
+            "artifacts__api-server>express>qs",
+            "artifacts__api-server>express-rate-limit>express>body-parser>qs",
+            "artifacts__api-server>express-rate-limit>express>qs",
+            "artifacts__api-server>@types/express-rate-limit>express-rate-limit>express>body-parser>qs",
+            "artifacts__api-server>@types/express-rate-limit>express-rate-limit>express>qs"
+          ],
+          "dev": false,
+          "optional": false,
+          "bundled": false
+        }
+      ],
+      "id": 1158507,
+      "title": "qs: Denial of Service via Attacker Controlled isBuffer",
+      "module_name": "qs",
+      "vulnerable_versions": ">=2.2.5 <6.16.0",
+      "patched_versions": ">=6.16.0",
+      "severity": "moderate",
+      "cwe": "CWE-248, CWE-703",
+      "github_advisory_id": "GHSA-4mjr-xmp4-gh2g",
+      "url": "https://github.com/advisories/GHSA-4mjr-xmp4-gh2g"
+    },
+    "1158518": {
+      "findings": [
+        {
+          "version": "0.8.13",
+          "paths": [
+            "artifacts__cardio-vision>electron-builder>app-builder-lib>@electron/osx-sign>plist>@xmldom/xmldom",
+            "artifacts__cardio-vision>electron-builder>app-builder-lib>@electron/universal>plist>@xmldom/xmldom",
+            "artifacts__cardio-vision>electron-builder>app-builder-lib>plist>@xmldom/xmldom",
+            "artifacts__cardio-vision>electron-builder>dmg-builder>app-builder-lib>@electron/osx-sign>plist>@xmldom/xmldom",
+            "artifacts__cardio-vision>electron-builder>dmg-builder>app-builder-lib>@electron/universal>plist>@xmldom/xmldom",
+            "artifacts__cardio-vision>electron-builder>dmg-builder>app-builder-lib>plist>@xmldom/xmldom"
+          ],
+          "dev": true,
+          "optional": false,
+          "bundled": false
+        }
+      ],
+      "id": 1158518,
+      "title": "xmldom: XML fragment injection via invalid EntityReference.nodeName during requireWellFormed serialization",
+      "module_name": "@xmldom/xmldom",
+      "vulnerable_versions": ">=0.7.0 <=0.8.14",
+      "patched_versions": ">=0.8.15",
+      "severity": "moderate",
+      "cwe": "CWE-116",
+      "github_advisory_id": "GHSA-6gmq-8vp8-gcm6",
+      "url": "https://github.com/advisories/GHSA-6gmq-8vp8-gcm6"
+    },
+    "1158524": {
+      "findings": [
+        {
+          "version": "3.1.2",
+          "paths": [
+            "artifacts__cardio-vision>electron-builder>app-builder-lib>ajv>fast-uri",
+            "artifacts__cardio-vision>electron-builder>dmg-builder>app-builder-lib>ajv>fast-uri",
+            "lib__api-spec>orval>@scalar/openapi-parser>ajv>fast-uri",
+            "lib__api-spec>orval>@scalar/openapi-parser>ajv-draft-04>ajv>fast-uri",
+            "lib__api-spec>orval>@scalar/openapi-parser>ajv-formats>ajv>fast-uri"
+          ],
+          "dev": true,
+          "optional": false,
+          "bundled": false
+        }
+      ],
+      "id": 1158524,
+      "title": "fast-uri vulnerable to server-side request forgery via malformed IPv6 normalization",
+      "module_name": "fast-uri",
+      "vulnerable_versions": ">=3.0.0 <3.1.6",
+      "patched_versions": ">=3.1.6",
+      "severity": "high",
+      "cwe": "CWE-20, CWE-918",
+      "github_advisory_id": "GHSA-f65p-4m7j-42xc",
+      "url": "https://github.com/advisories/GHSA-f65p-4m7j-42xc"
+    },
+    "1158527": {
+      "findings": [
+        {
+          "version": "3.1.2",
+          "paths": [
+            "artifacts__cardio-vision>electron-builder>app-builder-lib>ajv>fast-uri",
+            "artifacts__cardio-vision>electron-builder>dmg-builder>app-builder-lib>ajv>fast-uri",
+            "lib__api-spec>orval>@scalar/openapi-parser>ajv>fast-uri",
+            "lib__api-spec>orval>@scalar/openapi-parser>ajv-draft-04>ajv>fast-uri",
+            "lib__api-spec>orval>@scalar/openapi-parser>ajv-formats>ajv>fast-uri"
+          ],
+          "dev": true,
+          "optional": false,
+          "bundled": false
+        }
+      ],
+      "id": 1158527,
+      "title": "fast-uri vulnerable to server-side request forgery via repeated hostname percent-decoding",
+      "module_name": "fast-uri",
+      "vulnerable_versions": ">=3.1.2 <3.1.6",
+      "patched_versions": ">=3.1.6",
+      "severity": "high",
+      "cwe": "CWE-174, CWE-918",
+      "github_advisory_id": "GHSA-fph4-wmhf-6fwf",
+      "url": "https://github.com/advisories/GHSA-fph4-wmhf-6fwf"
+    },
+    "1158530": {
+      "findings": [
+        {
+          "version": "3.1.2",
+          "paths": [
+            "artifacts__cardio-vision>electron-builder>app-builder-lib>ajv>fast-uri",
+            "artifacts__cardio-vision>electron-builder>dmg-builder>app-builder-lib>ajv>fast-uri",
+            "lib__api-spec>orval>@scalar/openapi-parser>ajv>fast-uri",
+            "lib__api-spec>orval>@scalar/openapi-parser>ajv-draft-04>ajv>fast-uri",
+            "lib__api-spec>orval>@scalar/openapi-parser>ajv-formats>ajv>fast-uri"
+          ],
+          "dev": true,
+          "optional": false,
+          "bundled": false
+        }
+      ],
+      "id": 1158530,
+      "title": "fast-uri vulnerable to host confusion via percent-encoded scheme normalization",
+      "module_name": "fast-uri",
+      "vulnerable_versions": ">=3.0.0 <3.1.6",
+      "patched_versions": ">=3.1.6",
+      "severity": "high",
+      "cwe": "CWE-177",
+      "github_advisory_id": "GHSA-jqff-g426-hqxp",
+      "url": "https://github.com/advisories/GHSA-jqff-g426-hqxp"
+    },
+    "1164784": {
+      "findings": [
+        {
+          "version": "0.6.10",
+          "paths": [
+            "artifacts__cardio-vision>@react-three/drei>three-stdlib>fflate"
+          ],
+          "dev": true,
+          "optional": false,
+          "bundled": false
+        }
+      ],
+      "id": 1164784,
+      "title": "fflate unzipSync can enter an infinite loop when parsing malformed ZIP64 archives",
+      "module_name": "fflate",
+      "vulnerable_versions": ">=0.6.0 <0.6.11",
+      "patched_versions": ">=0.6.11",
+      "severity": "moderate",
+      "cwe": "CWE-400",
+      "github_advisory_id": "GHSA-px8p-9vwx-vf98",
+      "url": "https://github.com/advisories/GHSA-px8p-9vwx-vf98"
+    },
+    "1164800": {
+      "findings": [
+        {
+          "version": "8.19.0",
+          "paths": [
+            "lib__api-spec>orval"
+          ],
+          "dev": true,
+          "optional": false,
+          "bundled": false
+        }
+      ],
+      "id": 1164800,
+      "title": "Orval: Import-time RCE via header parameter name -> computed-property-key injection in the zod client",
+      "module_name": "orval",
+      "vulnerable_versions": "<8.21.0",
+      "patched_versions": ">=8.21.0",
+      "severity": "critical",
+      "cwe": "CWE-94, CWE-95, CWE-116",
+      "github_advisory_id": "GHSA-6437-gxhq-pqv8",
+      "url": "https://github.com/advisories/GHSA-6437-gxhq-pqv8"
+    },
+    "1164801": {
+      "findings": [
+        {
+          "version": "8.19.0",
+          "paths": [
+            "lib__api-spec>orval"
+          ],
+          "dev": true,
+          "optional": false,
+          "bundled": false
+        }
+      ],
+      "id": 1164801,
+      "title": "Orval: RCE via schema property name -> computed-property-key injection in the MSW mock generator",
+      "module_name": "orval",
+      "vulnerable_versions": "<8.21.0",
+      "patched_versions": ">=8.21.0",
+      "severity": "critical",
+      "cwe": "CWE-89, CWE-95",
+      "github_advisory_id": "GHSA-2w86-xfrc-g85r",
+      "url": "https://github.com/advisories/GHSA-2w86-xfrc-g85r"
+    },
+    "1164802": {
+      "findings": [
+        {
+          "version": "8.19.0",
+          "paths": [
+            "lib__api-spec>orval"
+          ],
+          "dev": true,
+          "optional": false,
+          "bundled": false
+        }
+      ],
+      "id": 1164802,
+      "title": "Orval: Import-time RCE via enum-typed default -> zod module-level template literal",
+      "module_name": "orval",
+      "vulnerable_versions": "<8.21.0",
+      "patched_versions": ">=8.21.0",
+      "severity": "critical",
+      "cwe": "CWE-94, CWE-1336",
+      "github_advisory_id": "GHSA-3575-w9fc-c2j6",
+      "url": "https://github.com/advisories/GHSA-3575-w9fc-c2j6"
+    },
+    "1164803": {
+      "findings": [
+        {
+          "version": "8.19.0",
+          "paths": [
+            "lib__api-spec>orval"
+          ],
+          "dev": true,
+          "optional": false,
+          "bundled": false
+        }
+      ],
+      "id": 1164803,
+      "title": "Orval: Import-time RCE via query parameter name -> computed-property-key injection in the zod cli",
+      "module_name": "orval",
+      "vulnerable_versions": "<8.21.0",
+      "patched_versions": ">=8.21.0",
+      "severity": "critical",
+      "cwe": "CWE-94, CWE-95, CWE-116",
+      "github_advisory_id": "GHSA-653q-5476-x79g",
+      "url": "https://github.com/advisories/GHSA-653q-5476-x79g"
+    },
+    "1164804": {
+      "findings": [
+        {
+          "version": "8.19.0",
+          "paths": [
+            "lib__api-spec>orval"
+          ],
+          "dev": true,
+          "optional": false,
+          "bundled": false
+        }
+      ],
+      "id": 1164804,
+      "title": "Orval: Import-time RCE via array-items default -> zod module-level template literal",
+      "module_name": "orval",
+      "vulnerable_versions": "<8.21.0",
+      "patched_versions": ">=8.21.0",
+      "severity": "critical",
+      "cwe": "CWE-94, CWE-116, CWE-1336",
+      "github_advisory_id": "GHSA-2h9g-j24r-h63g",
+      "url": "https://github.com/advisories/GHSA-2h9g-j24r-h63g"
+    },
+    "1164805": {
+      "findings": [
+        {
+          "version": "8.19.0",
+          "paths": [
+            "lib__api-spec>orval"
+          ],
+          "dev": true,
+          "optional": false,
+          "bundled": false
+        }
+      ],
+      "id": 1164805,
+      "title": "Orval: Import-time RCE via header-parameter default -> zod module-level template literal",
+      "module_name": "orval",
+      "vulnerable_versions": "<8.21.0",
+      "patched_versions": ">=8.21.0",
+      "severity": "critical",
+      "cwe": "CWE-94, CWE-116, CWE-1336",
+      "github_advisory_id": "GHSA-8j6p-r8jg-mxqh",
+      "url": "https://github.com/advisories/GHSA-8j6p-r8jg-mxqh"
+    },
+    "1164816": {
+      "findings": [
+        {
+          "version": "8.19.0",
+          "paths": [
+            "lib__api-spec>orval"
+          ],
+          "dev": true,
+          "optional": false,
+          "bundled": false
+        }
+      ],
+      "id": 1164816,
+      "title": "Orval: RCE via servers[].url -> unescaped request-URL template literal (with getBaseUrlFromSpecification)",
+      "module_name": "orval",
+      "vulnerable_versions": "<8.21.0",
+      "patched_versions": ">=8.21.0",
+      "severity": "critical",
+      "cwe": "CWE-94, CWE-116, CWE-1336",
+      "github_advisory_id": "GHSA-88f2-fpv8-89q2",
+      "url": "https://github.com/advisories/GHSA-88f2-fpv8-89q2"
+    },
+    "1164817": {
+      "findings": [
+        {
+          "version": "8.19.0",
+          "paths": [
+            "lib__api-spec>orval"
+          ],
+          "dev": true,
+          "optional": false,
+          "bundled": false
+        }
+      ],
+      "id": 1164817,
+      "title": "Orval: Import-time RCE via schema default -> zod module-level template literal",
+      "module_name": "orval",
+      "vulnerable_versions": "<8.21.0",
+      "patched_versions": ">=8.21.0",
+      "severity": "critical",
+      "cwe": "CWE-94, CWE-116, CWE-1336",
+      "github_advisory_id": "GHSA-w727-8j6c-2rj4",
+      "url": "https://github.com/advisories/GHSA-w727-8j6c-2rj4"
+    },
+    "1164818": {
+      "findings": [
+        {
+          "version": "8.19.0",
+          "paths": [
+            "lib__api-spec>orval"
+          ],
+          "dev": true,
+          "optional": false,
+          "bundled": false
+        }
+      ],
+      "id": 1164818,
+      "title": "Orval: RCE via OpenAPI path -> unescaped request-URL template literal (backtick breakout)",
+      "module_name": "orval",
+      "vulnerable_versions": "<8.21.0",
+      "patched_versions": ">=8.21.0",
+      "severity": "critical",
+      "cwe": "CWE-94, CWE-116, CWE-1336",
+      "github_advisory_id": "GHSA-fg9p-mrxr-hvq7",
+      "url": "https://github.com/advisories/GHSA-fg9p-mrxr-hvq7"
+    },
+    "1193686": {
+      "findings": [
+        {
+          "version": "2.10.40",
+          "paths": [
+            "artifacts__cardio-vision>@vitejs/plugin-react>@babel/core>@babel/helper-compilation-targets>browserslist>baseline-browser-mapping",
+            "artifacts__cardio-vision>@vitejs/plugin-react>@babel/plugin-transform-react-jsx-self>@babel/core>@babel/helper-compilation-targets>browserslist>baseline-browser-mapping",
+            "artifacts__cardio-vision>@vitejs/plugin-react>@babel/plugin-transform-react-jsx-source>@babel/core>@babel/helper-compilation-targets>browserslist>baseline-browser-mapping"
+          ],
+          "dev": true,
+          "optional": false,
+          "bundled": false
+        }
+      ],
+      "id": 1193686,
+      "title": "baseline-browser-mapping process termination on invalid input causes denial of service",
+      "module_name": "baseline-browser-mapping",
+      "vulnerable_versions": ">=2.0.0 <2.11.0",
+      "patched_versions": ">=2.11.0",
+      "severity": "moderate",
+      "cwe": "CWE-705",
+      "github_advisory_id": "GHSA-w5vr-8v7q-w6rv",
+      "url": "https://github.com/advisories/GHSA-w5vr-8v7q-w6rv"
+    },
+    "1193689": {
+      "findings": [
+        {
+          "version": "0.8.13",
+          "paths": [
+            "artifacts__cardio-vision>electron-builder>app-builder-lib>@electron/osx-sign>plist>@xmldom/xmldom",
+            "artifacts__cardio-vision>electron-builder>app-builder-lib>@electron/universal>plist>@xmldom/xmldom",
+            "artifacts__cardio-vision>electron-builder>app-builder-lib>plist>@xmldom/xmldom",
+            "artifacts__cardio-vision>electron-builder>dmg-builder>app-builder-lib>@electron/osx-sign>plist>@xmldom/xmldom",
+            "artifacts__cardio-vision>electron-builder>dmg-builder>app-builder-lib>@electron/universal>plist>@xmldom/xmldom",
+            "artifacts__cardio-vision>electron-builder>dmg-builder>app-builder-lib>plist>@xmldom/xmldom"
+          ],
+          "dev": true,
+          "optional": false,
+          "bundled": false
+        }
+      ],
+      "id": 1193689,
+      "title": "xmldom: Element name injection via createElement() bypasses requireWellFormed",
+      "module_name": "@xmldom/xmldom",
+      "vulnerable_versions": ">=0.7.0 <=0.8.13",
+      "patched_versions": ">=0.8.14",
+      "severity": "high",
+      "cwe": "CWE-91",
+      "github_advisory_id": "GHSA-w2rr-34g9-rvrj",
+      "url": "https://github.com/advisories/GHSA-w2rr-34g9-rvrj"
+    },
+    "1193692": {
+      "findings": [
+        {
+          "version": "0.8.13",
+          "paths": [
+            "artifacts__cardio-vision>electron-builder>app-builder-lib>@electron/osx-sign>plist>@xmldom/xmldom",
+            "artifacts__cardio-vision>electron-builder>app-builder-lib>@electron/universal>plist>@xmldom/xmldom",
+            "artifacts__cardio-vision>electron-builder>app-builder-lib>plist>@xmldom/xmldom",
+            "artifacts__cardio-vision>electron-builder>dmg-builder>app-builder-lib>@electron/osx-sign>plist>@xmldom/xmldom",
+            "artifacts__cardio-vision>electron-builder>dmg-builder>app-builder-lib>@electron/universal>plist>@xmldom/xmldom",
+            "artifacts__cardio-vision>electron-builder>dmg-builder>app-builder-lib>plist>@xmldom/xmldom"
+          ],
+          "dev": true,
+          "optional": false,
+          "bundled": false
+        }
+      ],
+      "id": 1193692,
+      "title": "xmldom: Attribute name injection via setAttribute() bypasses requireWellFormed",
+      "module_name": "@xmldom/xmldom",
+      "vulnerable_versions": ">=0.7.0 <=0.8.13",
+      "patched_versions": ">=0.8.14",
+      "severity": "high",
+      "cwe": "CWE-91",
+      "github_advisory_id": "GHSA-4w3w-2rp5-g8jm",
+      "url": "https://github.com/advisories/GHSA-4w3w-2rp5-g8jm"
+    },
+    "1193696": {
+      "findings": [
+        {
+          "version": "0.8.13",
+          "paths": [
+            "artifacts__cardio-vision>electron-builder>app-builder-lib>@electron/osx-sign>plist>@xmldom/xmldom",
+            "artifacts__cardio-vision>electron-builder>app-builder-lib>@electron/universal>plist>@xmldom/xmldom",
+            "artifacts__cardio-vision>electron-builder>app-builder-lib>plist>@xmldom/xmldom",
+            "artifacts__cardio-vision>electron-builder>dmg-builder>app-builder-lib>@electron/osx-sign>plist>@xmldom/xmldom",
+            "artifacts__cardio-vision>electron-builder>dmg-builder>app-builder-lib>@electron/universal>plist>@xmldom/xmldom",
+            "artifacts__cardio-vision>electron-builder>dmg-builder>app-builder-lib>plist>@xmldom/xmldom"
+          ],
+          "dev": true,
+          "optional": false,
+          "bundled": false
+        }
+      ],
+      "id": 1193696,
+      "title": "xmldom: Processing Instruction Target Injection Bypasses requireWellFormed",
+      "module_name": "@xmldom/xmldom",
+      "vulnerable_versions": ">=0.7.0 <=0.8.14",
+      "patched_versions": ">=0.8.15",
+      "severity": "high",
+      "cwe": "CWE-91",
+      "github_advisory_id": "GHSA-c7q8-3ch8-vqpv",
+      "url": "https://github.com/advisories/GHSA-c7q8-3ch8-vqpv"
+    },
+    "1193700": {
+      "findings": [
+        {
+          "version": "0.8.13",
+          "paths": [
+            "artifacts__cardio-vision>electron-builder>app-builder-lib>@electron/osx-sign>plist>@xmldom/xmldom",
+            "artifacts__cardio-vision>electron-builder>app-builder-lib>@electron/universal>plist>@xmldom/xmldom",
+            "artifacts__cardio-vision>electron-builder>app-builder-lib>plist>@xmldom/xmldom",
+            "artifacts__cardio-vision>electron-builder>dmg-builder>app-builder-lib>@electron/osx-sign>plist>@xmldom/xmldom",
+            "artifacts__cardio-vision>electron-builder>dmg-builder>app-builder-lib>@electron/universal>plist>@xmldom/xmldom",
+            "artifacts__cardio-vision>electron-builder>dmg-builder>app-builder-lib>plist>@xmldom/xmldom"
+          ],
+          "dev": true,
+          "optional": false,
+          "bundled": false
+        }
+      ],
+      "id": 1193700,
+      "title": "xmldom: DocType `name` Injection Bypasses requireWellFormed",
+      "module_name": "@xmldom/xmldom",
+      "vulnerable_versions": ">=0.7.0 <=0.8.14",
+      "patched_versions": ">=0.8.15",
+      "severity": "high",
+      "cwe": "CWE-91",
+      "github_advisory_id": "GHSA-27p8-2357-5qqv",
+      "url": "https://github.com/advisories/GHSA-27p8-2357-5qqv"
+    },
+    "1193705": {
+      "findings": [
+        {
+          "version": "0.8.13",
+          "paths": [
+            "artifacts__cardio-vision>electron-builder>app-builder-lib>@electron/osx-sign>plist>@xmldom/xmldom",
+            "artifacts__cardio-vision>electron-builder>app-builder-lib>@electron/universal>plist>@xmldom/xmldom",
+            "artifacts__cardio-vision>electron-builder>app-builder-lib>plist>@xmldom/xmldom",
+            "artifacts__cardio-vision>electron-builder>dmg-builder>app-builder-lib>@electron/osx-sign>plist>@xmldom/xmldom",
+            "artifacts__cardio-vision>electron-builder>dmg-builder>app-builder-lib>@electron/universal>plist>@xmldom/xmldom",
+            "artifacts__cardio-vision>electron-builder>dmg-builder>app-builder-lib>plist>@xmldom/xmldom"
+          ],
+          "dev": true,
+          "optional": false,
+          "bundled": false
+        }
+      ],
+      "id": 1193705,
+      "title": "xmldom: Parser silently accepts a not-well-formed end tag whose name is followed by a line break and trailing content",
+      "module_name": "@xmldom/xmldom",
+      "vulnerable_versions": ">=0.7.0 <=0.8.14",
+      "patched_versions": ">=0.8.15",
+      "severity": "moderate",
+      "cwe": "CWE-1286",
+      "github_advisory_id": "GHSA-6h8r-xr42-gp59",
+      "url": "https://github.com/advisories/GHSA-6h8r-xr42-gp59"
+    },
+    "1193708": {
+      "findings": [
+        {
+          "version": "0.8.13",
+          "paths": [
+            "artifacts__cardio-vision>electron-builder>app-builder-lib>@electron/osx-sign>plist>@xmldom/xmldom",
+            "artifacts__cardio-vision>electron-builder>app-builder-lib>@electron/universal>plist>@xmldom/xmldom",
+            "artifacts__cardio-vision>electron-builder>app-builder-lib>plist>@xmldom/xmldom",
+            "artifacts__cardio-vision>electron-builder>dmg-builder>app-builder-lib>@electron/osx-sign>plist>@xmldom/xmldom",
+            "artifacts__cardio-vision>electron-builder>dmg-builder>app-builder-lib>@electron/universal>plist>@xmldom/xmldom",
+            "artifacts__cardio-vision>electron-builder>dmg-builder>app-builder-lib>plist>@xmldom/xmldom"
+          ],
+          "dev": true,
+          "optional": false,
+          "bundled": false
+        }
+      ],
+      "id": 1193708,
+      "title": "xmldom: Quadratic-time attribute deduplication",
+      "module_name": "@xmldom/xmldom",
+      "vulnerable_versions": ">=0.7.0 <=0.8.14",
+      "patched_versions": ">=0.8.15",
+      "severity": "high",
+      "cwe": "CWE-407",
+      "github_advisory_id": "GHSA-8344-3jmq-59r6",
+      "url": "https://github.com/advisories/GHSA-8344-3jmq-59r6"
+    },
+    "1193709": {
+      "findings": [
+        {
+          "version": "0.8.13",
+          "paths": [
+            "artifacts__cardio-vision>electron-builder>app-builder-lib>@electron/osx-sign>plist>@xmldom/xmldom",
+            "artifacts__cardio-vision>electron-builder>app-builder-lib>@electron/universal>plist>@xmldom/xmldom",
+            "artifacts__cardio-vision>electron-builder>app-builder-lib>plist>@xmldom/xmldom",
+            "artifacts__cardio-vision>electron-builder>dmg-builder>app-builder-lib>@electron/osx-sign>plist>@xmldom/xmldom",
+            "artifacts__cardio-vision>electron-builder>dmg-builder>app-builder-lib>@electron/universal>plist>@xmldom/xmldom",
+            "artifacts__cardio-vision>electron-builder>dmg-builder>app-builder-lib>plist>@xmldom/xmldom"
+          ],
+          "dev": true,
+          "optional": false,
+          "bundled": false
+        }
+      ],
+      "id": 1193709,
+      "title": "xmldom: End-tag Whitespace-Trim Regex ReDoS — quadratic backtracking in the 0.8.x end-tag parser",
+      "module_name": "@xmldom/xmldom",
+      "vulnerable_versions": ">=0.7.0 <=0.8.14",
+      "patched_versions": ">=0.8.15",
+      "severity": "high",
+      "cwe": "CWE-400, CWE-1333",
+      "github_advisory_id": "GHSA-x4fp-j954-r2f4",
+      "url": "https://github.com/advisories/GHSA-x4fp-j954-r2f4"
+    },
+    "1193712": {
+      "findings": [
+        {
+          "version": "0.8.13",
+          "paths": [
+            "artifacts__cardio-vision>electron-builder>app-builder-lib>@electron/osx-sign>plist>@xmldom/xmldom",
+            "artifacts__cardio-vision>electron-builder>app-builder-lib>@electron/universal>plist>@xmldom/xmldom",
+            "artifacts__cardio-vision>electron-builder>app-builder-lib>plist>@xmldom/xmldom",
+            "artifacts__cardio-vision>electron-builder>dmg-builder>app-builder-lib>@electron/osx-sign>plist>@xmldom/xmldom",
+            "artifacts__cardio-vision>electron-builder>dmg-builder>app-builder-lib>@electron/universal>plist>@xmldom/xmldom",
+            "artifacts__cardio-vision>electron-builder>dmg-builder>app-builder-lib>plist>@xmldom/xmldom"
+          ],
+          "dev": true,
+          "optional": false,
+          "bundled": false
+        }
+      ],
+      "id": 1193712,
+      "title": "xmldom: Quadratic-memory consumption",
+      "module_name": "@xmldom/xmldom",
+      "vulnerable_versions": ">=0.7.0 <=0.8.14",
+      "patched_versions": ">=0.8.15",
+      "severity": "high",
+      "cwe": "CWE-770",
+      "github_advisory_id": "GHSA-965w-775f-mr7g",
+      "url": "https://github.com/advisories/GHSA-965w-775f-mr7g"
+    },
+    "1193715": {
+      "findings": [
+        {
+          "version": "0.8.13",
+          "paths": [
+            "artifacts__cardio-vision>electron-builder>app-builder-lib>@electron/osx-sign>plist>@xmldom/xmldom",
+            "artifacts__cardio-vision>electron-builder>app-builder-lib>@electron/universal>plist>@xmldom/xmldom",
+            "artifacts__cardio-vision>electron-builder>app-builder-lib>plist>@xmldom/xmldom",
+            "artifacts__cardio-vision>electron-builder>dmg-builder>app-builder-lib>@electron/osx-sign>plist>@xmldom/xmldom",
+            "artifacts__cardio-vision>electron-builder>dmg-builder>app-builder-lib>@electron/universal>plist>@xmldom/xmldom",
+            "artifacts__cardio-vision>electron-builder>dmg-builder>app-builder-lib>plist>@xmldom/xmldom"
+          ],
+          "dev": true,
+          "optional": false,
+          "bundled": false
+        }
+      ],
+      "id": 1193715,
+      "title": "xmldom: Quadratic-time parsing via the malformed-input recovery path — `parseElementStartPart` re-scan and `normalize()` adjacent-text merge",
+      "module_name": "@xmldom/xmldom",
+      "vulnerable_versions": ">=0.7.0 <=0.8.14",
+      "patched_versions": ">=0.8.15",
+      "severity": "high",
+      "cwe": "CWE-400, CWE-407",
+      "github_advisory_id": "GHSA-93r5-fhx6-vmg9",
+      "url": "https://github.com/advisories/GHSA-93r5-fhx6-vmg9"
+    },
+    "1193727": {
+      "findings": [
+        {
+          "version": "4.2.0",
+          "paths": [
+            "artifacts__cardio-vision>electron-builder>app-builder-lib>builder-util>js-yaml",
+            "artifacts__cardio-vision>electron-builder>app-builder-lib>dmg-builder>builder-util>js-yaml",
+            "artifacts__cardio-vision>electron-builder>app-builder-lib>dmg-builder>js-yaml",
+            "artifacts__cardio-vision>electron-builder>app-builder-lib>electron-publish>builder-util>js-yaml",
+            "artifacts__cardio-vision>electron-builder>app-builder-lib>js-yaml",
+            "artifacts__cardio-vision>electron-builder>builder-util>js-yaml",
+            "artifacts__cardio-vision>electron-builder>dmg-builder>app-builder-lib>builder-util>js-yaml",
+            "artifacts__cardio-vision>electron-builder>dmg-builder>app-builder-lib>electron-publish>builder-util>js-yaml",
+            "artifacts__cardio-vision>electron-builder>dmg-builder>app-builder-lib>js-yaml",
+            "artifacts__cardio-vision>electron-builder>dmg-builder>builder-util>js-yaml",
+            "artifacts__cardio-vision>electron-builder>dmg-builder>js-yaml",
+            "lib__api-spec>orval>js-yaml"
+          ],
+          "dev": true,
+          "optional": false,
+          "bundled": false
+        }
+      ],
+      "id": 1193727,
+      "title": "js-yaml: maxTotalMergeKeys does not limit CPU use for empty merge sources",
+      "module_name": "js-yaml",
+      "vulnerable_versions": ">=4.0.0 <4.3.2",
+      "patched_versions": ">=4.3.2",
+      "severity": "high",
+      "cwe": "CWE-400, CWE-407",
+      "github_advisory_id": "GHSA-2883-xcg3-v3hh",
+      "url": "https://github.com/advisories/GHSA-2883-xcg3-v3hh"
+    },
+    "1204921": {
+      "findings": [
+        {
+          "version": "3.1.2",
+          "paths": [
+            "artifacts__cardio-vision>electron-builder>app-builder-lib>ajv>fast-uri",
+            "artifacts__cardio-vision>electron-builder>dmg-builder>app-builder-lib>ajv>fast-uri",
+            "lib__api-spec>orval>@scalar/openapi-parser>ajv>fast-uri",
+            "lib__api-spec>orval>@scalar/openapi-parser>ajv-draft-04>ajv>fast-uri",
+            "lib__api-spec>orval>@scalar/openapi-parser>ajv-formats>ajv>fast-uri"
+          ],
+          "dev": true,
+          "optional": false,
+          "bundled": false
+        }
+      ],
+      "id": 1204921,
+      "title": "fast-uri vulnerable to host confusion via failed IDN canonicalization",
+      "module_name": "fast-uri",
+      "vulnerable_versions": ">=3.0.0 <3.1.3",
+      "patched_versions": ">=3.1.3",
+      "severity": "high",
+      "cwe": "CWE-436, CWE-551",
+      "github_advisory_id": "GHSA-4c8g-83qw-93j6",
+      "url": "https://github.com/advisories/GHSA-4c8g-83qw-93j6"
+    },
+    "1239933": {
+      "findings": [
+        {
+          "version": "7.28.0",
+          "paths": [
+            "artifacts__cardio-vision>electron>@electron/get>undici"
+          ],
+          "dev": true,
+          "optional": true,
+          "bundled": false
+        }
+      ],
+      "id": 1239933,
+      "title": "undici vulnerable to Denial of Service via unhandled error in WebSocket permessage-deflate decompression",
+      "module_name": "undici",
+      "vulnerable_versions": ">=7.28.0 <7.29.1",
+      "patched_versions": ">=7.29.1",
+      "severity": "moderate",
+      "cwe": "CWE-248",
+      "github_advisory_id": "GHSA-3wwx-pv8p-q78v",
+      "url": "https://github.com/advisories/GHSA-3wwx-pv8p-q78v"
+    },
+    "1239934": {
+      "findings": [
+        {
+          "version": "6.27.0",
+          "paths": [
+            "artifacts__cardio-vision>electron-builder>app-builder-lib>@electron/rebuild>node-gyp>undici",
+            "artifacts__cardio-vision>electron-builder>dmg-builder>app-builder-lib>@electron/rebuild>node-gyp>undici"
+          ],
+          "dev": true,
+          "optional": false,
+          "bundled": false
+        }
+      ],
+      "id": 1239934,
+      "title": "undici vulnerable to Denial of Service via unhandled error in WebSocket permessage-deflate decompression",
+      "module_name": "undici",
+      "vulnerable_versions": ">=6.25.0 <6.28.1",
+      "patched_versions": ">=6.28.1",
+      "severity": "moderate",
+      "cwe": "CWE-248",
+      "github_advisory_id": "GHSA-3wwx-pv8p-q78v",
+      "url": "https://github.com/advisories/GHSA-3wwx-pv8p-q78v"
+    },
+    "1239943": {
+      "findings": [
+        {
+          "version": "3.1.2",
+          "paths": [
+            "artifacts__cardio-vision>electron-builder>app-builder-lib>ajv>fast-uri",
+            "artifacts__cardio-vision>electron-builder>dmg-builder>app-builder-lib>ajv>fast-uri",
+            "lib__api-spec>orval>@scalar/openapi-parser>ajv>fast-uri",
+            "lib__api-spec>orval>@scalar/openapi-parser>ajv-draft-04>ajv>fast-uri",
+            "lib__api-spec>orval>@scalar/openapi-parser>ajv-formats>ajv>fast-uri"
+          ],
+          "dev": true,
+          "optional": false,
+          "bundled": false
+        }
+      ],
+      "id": 1239943,
+      "title": "fast-uri vulnerable to authority injection via an unvalidated port in serialize",
+      "module_name": "fast-uri",
+      "vulnerable_versions": ">=3.0.0 <3.1.7",
+      "patched_versions": ">=3.1.7",
+      "severity": "high",
+      "cwe": "CWE-116",
+      "github_advisory_id": "GHSA-qw65-cvwx-89v3",
+      "url": "https://github.com/advisories/GHSA-qw65-cvwx-89v3"
+    },
+    "1239948": {
+      "findings": [
+        {
+          "version": "10.5.0",
+          "paths": [
+            "artifacts__api-server>express-rate-limit>ip-address",
+            "artifacts__api-server>ip-address",
+            "artifacts__api-server>@types/express-rate-limit>express-rate-limit>ip-address"
+          ],
+          "dev": false,
+          "optional": false,
+          "bundled": false
+        }
+      ],
+      "id": 1239948,
+      "title": "ip-address: Address6.isLinkLocal() recognizes fe80::/64 rather than fe80::/10, allowing SSRF and trust-boundary bypass to on-link hosts",
+      "module_name": "ip-address",
+      "vulnerable_versions": "<=10.5.0",
+      "patched_versions": ">=10.5.1",
+      "severity": "moderate",
+      "cwe": "CWE-697, CWE-918",
+      "github_advisory_id": "GHSA-rpw4-54j3-4h4q",
+      "url": "https://github.com/advisories/GHSA-rpw4-54j3-4h4q"
+    },
+    "1239949": {
+      "findings": [
+        {
+          "version": "10.5.0",
+          "paths": [
+            "artifacts__api-server>express-rate-limit>ip-address",
+            "artifacts__api-server>ip-address",
+            "artifacts__api-server>@types/express-rate-limit>express-rate-limit>ip-address"
+          ],
+          "dev": false,
+          "optional": false,
+          "bundled": false
+        }
+      ],
+      "id": 1239949,
+      "title": "ip-address: no classifier recognizes the NAT64 local-use range 64:ff9b:1::/48, allowing SSRF and trust-boundary bypass",
+      "module_name": "ip-address",
+      "vulnerable_versions": ">=10.2.0 <=10.5.0",
+      "patched_versions": ">=10.5.1",
+      "severity": "moderate",
+      "cwe": "CWE-918",
+      "github_advisory_id": "GHSA-2vr4-cq9g-pvrc",
+      "url": "https://github.com/advisories/GHSA-2vr4-cq9g-pvrc"
+    },
+    "1239972": {
+      "findings": [
+        {
+          "version": "42.5.0",
+          "paths": [
+            "artifacts__cardio-vision>electron"
+          ],
+          "dev": true,
+          "optional": false,
+          "bundled": false
+        }
+      ],
+      "id": 1239972,
+      "title": "Electron drops inherited HTML sandbox restrictions for popups opened through OpenURLFromTab",
+      "module_name": "electron",
+      "vulnerable_versions": ">=42.0.0-alpha.1 <42.5.2",
+      "patched_versions": ">=42.5.2",
+      "severity": "high",
+      "cwe": "CWE-346, CWE-693",
+      "github_advisory_id": "GHSA-hq2x-r82h-9wj4",
+      "url": "https://github.com/advisories/GHSA-hq2x-r82h-9wj4"
+    },
+    "1239976": {
+      "findings": [
+        {
+          "version": "42.5.0",
+          "paths": [
+            "artifacts__cardio-vision>electron"
+          ],
+          "dev": true,
+          "optional": false,
+          "bundled": false
+        }
+      ],
+      "id": 1239976,
+      "title": "Electron: Windows opened from a sandboxed top-level document do not inherit its sandbox restrictions",
+      "module_name": "electron",
+      "vulnerable_versions": ">=42.0.0-alpha.1 <42.9.2",
+      "patched_versions": ">=42.9.2",
+      "severity": "high",
+      "cwe": "CWE-266, CWE-693",
+      "github_advisory_id": "GHSA-gr2m-v5gq-v685",
+      "url": "https://github.com/advisories/GHSA-gr2m-v5gq-v685"
+    },
+    "1239980": {
+      "findings": [
+        {
+          "version": "42.5.0",
+          "paths": [
+            "artifacts__cardio-vision>electron"
+          ],
+          "dev": true,
+          "optional": false,
+          "bundled": false
+        }
+      ],
+      "id": 1239980,
+      "title": "Electron: File and HTTP protocol handlers allow cross-origin reads without corsEnabled",
+      "module_name": "electron",
+      "vulnerable_versions": ">=42.0.0-alpha.1 <42.9.2",
+      "patched_versions": ">=42.9.2",
+      "severity": "high",
+      "cwe": "CWE-346",
+      "github_advisory_id": "GHSA-j84w-jfhq-vhvj",
+      "url": "https://github.com/advisories/GHSA-j84w-jfhq-vhvj"
+    },
+    "1239988": {
+      "findings": [
+        {
+          "version": "42.5.0",
+          "paths": [
+            "artifacts__cardio-vision>electron"
+          ],
+          "dev": true,
+          "optional": false,
+          "bundled": false
+        }
+      ],
+      "id": 1239988,
+      "title": "Electron: Sandboxed preload code cache can be poisoned by a compromised renderer",
+      "module_name": "electron",
+      "vulnerable_versions": ">=42.3.3 <42.10.0",
+      "patched_versions": ">=42.10.0",
+      "severity": "high",
+      "cwe": "CWE-20, CWE-345",
+      "github_advisory_id": "GHSA-qmv3-fv6v-rmhq",
+      "url": "https://github.com/advisories/GHSA-qmv3-fv6v-rmhq"
+    },
+    "1239989": {
+      "findings": [
+        {
+          "version": "14.2.0",
+          "paths": [
+            "lib__api-spec>orval>@orval/angular>@orval/core>typedoc>markdown-it",
+            "lib__api-spec>orval>@orval/axios>@orval/core>typedoc>markdown-it",
+            "lib__api-spec>orval>@orval/core>typedoc>markdown-it",
+            "lib__api-spec>orval>@orval/effect>@orval/core>typedoc>markdown-it",
+            "lib__api-spec>orval>@orval/fetch>@orval/core>typedoc>markdown-it",
+            "lib__api-spec>orval>@orval/hono>@orval/core>typedoc>markdown-it",
+            "lib__api-spec>orval>@orval/hono>@orval/zod>@orval/core>typedoc>markdown-it",
+            "lib__api-spec>orval>@orval/mcp>@orval/core>typedoc>markdown-it",
+            "lib__api-spec>orval>@orval/mcp>@orval/fetch>@orval/core>typedoc>markdown-it",
+            "lib__api-spec>orval>@orval/mcp>@orval/zod>@orval/core>typedoc>markdown-it",
+            "lib__api-spec>orval>@orval/mock>@orval/core>typedoc>markdown-it",
+            "lib__api-spec>orval>@orval/query>@orval/core>typedoc>markdown-it",
+            "lib__api-spec>orval>@orval/query>@orval/fetch>@orval/core>typedoc>markdown-it",
+            "lib__api-spec>orval>@orval/solid-start>@orval/core>typedoc>markdown-it",
+            "lib__api-spec>orval>@orval/swr>@orval/core>typedoc>markdown-it",
+            "lib__api-spec>orval>@orval/swr>@orval/fetch>@orval/core>typedoc>markdown-it",
+            "lib__api-spec>orval>@orval/zod>@orval/core>typedoc>markdown-it",
+            "lib__api-spec>orval>typedoc>markdown-it",
+            "lib__api-spec>orval>typedoc-plugin-coverage>typedoc>markdown-it",
+            "lib__api-spec>orval>typedoc-plugin-markdown>typedoc>markdown-it"
+          ],
+          "dev": true,
+          "optional": false,
+          "bundled": false
+        }
+      ],
+      "id": 1239989,
+      "title": "markdown-it linkify: true has two quadratic paths, so a few hundred KB of markdown blocks the event loop for tens of seconds",
+      "module_name": "markdown-it",
+      "vulnerable_versions": "<14.3.1",
+      "patched_versions": ">=14.3.1",
+      "severity": "moderate",
+      "cwe": "CWE-400, CWE-407",
+      "github_advisory_id": "GHSA-253c-mchw-3w2r",
+      "url": "https://github.com/advisories/GHSA-253c-mchw-3w2r"
+    },
+    "1240036": {
+      "findings": [
+        {
+          "version": "7.28.0",
+          "paths": [
+            "artifacts__cardio-vision>electron>@electron/get>undici"
+          ],
+          "dev": true,
+          "optional": true,
+          "bundled": false
+        }
+      ],
+      "id": 1240036,
+      "title": "undici vulnerable to Denial of Service via orphaned RetryHandler response body",
+      "module_name": "undici",
+      "vulnerable_versions": ">=7.11.0 <7.29.1",
+      "patched_versions": ">=7.29.1",
+      "severity": "moderate",
+      "cwe": "CWE-772",
+      "github_advisory_id": "GHSA-pmjh-fq2x-6v4x",
+      "url": "https://github.com/advisories/GHSA-pmjh-fq2x-6v4x"
+    },
+    "1240038": {
+      "findings": [
+        {
+          "version": "7.28.0",
+          "paths": [
+            "artifacts__cardio-vision>electron>@electron/get>undici"
+          ],
+          "dev": true,
+          "optional": true,
+          "bundled": false
+        }
+      ],
+      "id": 1240038,
+      "title": "undici vulnerable to downstream response splitting via retry interceptor",
+      "module_name": "undici",
+      "vulnerable_versions": ">=7.0.0 <7.29.1",
+      "patched_versions": ">=7.29.1",
+      "severity": "low",
+      "cwe": "CWE-444",
+      "github_advisory_id": "GHSA-r53p-7pc4-xj5r",
+      "url": "https://github.com/advisories/GHSA-r53p-7pc4-xj5r"
+    },
+    "1240039": {
+      "findings": [
+        {
+          "version": "6.27.0",
+          "paths": [
+            "artifacts__cardio-vision>electron-builder>app-builder-lib>@electron/rebuild>node-gyp>undici",
+            "artifacts__cardio-vision>electron-builder>dmg-builder>app-builder-lib>@electron/rebuild>node-gyp>undici"
+          ],
+          "dev": true,
+          "optional": false,
+          "bundled": false
+        }
+      ],
+      "id": 1240039,
+      "title": "undici vulnerable to downstream response splitting via retry interceptor",
+      "module_name": "undici",
+      "vulnerable_versions": "<6.28.1",
+      "patched_versions": ">=6.28.1",
+      "severity": "low",
+      "cwe": "CWE-444",
+      "github_advisory_id": "GHSA-r53p-7pc4-xj5r",
+      "url": "https://github.com/advisories/GHSA-r53p-7pc4-xj5r"
+    },
+    "1240041": {
+      "findings": [
+        {
+          "version": "7.28.0",
+          "paths": [
+            "artifacts__cardio-vision>electron>@electron/get>undici"
+          ],
+          "dev": true,
+          "optional": true,
+          "bundled": false
+        }
+      ],
+      "id": 1240041,
+      "title": "undici vulnerable to Denial of Service via unrequested WebSocket subprotocol",
+      "module_name": "undici",
+      "vulnerable_versions": ">=7.0.0 <7.29.1",
+      "patched_versions": ">=7.29.1",
+      "severity": "high",
+      "cwe": "CWE-248, CWE-252",
+      "github_advisory_id": "GHSA-rfgv-xxqx-mfg5",
+      "url": "https://github.com/advisories/GHSA-rfgv-xxqx-mfg5"
+    },
+    "1240042": {
+      "findings": [
+        {
+          "version": "6.27.0",
+          "paths": [
+            "artifacts__cardio-vision>electron-builder>app-builder-lib>@electron/rebuild>node-gyp>undici",
+            "artifacts__cardio-vision>electron-builder>dmg-builder>app-builder-lib>@electron/rebuild>node-gyp>undici"
+          ],
+          "dev": true,
+          "optional": false,
+          "bundled": false
+        }
+      ],
+      "id": 1240042,
+      "title": "undici vulnerable to Denial of Service via unrequested WebSocket subprotocol",
+      "module_name": "undici",
+      "vulnerable_versions": ">=6.7.0 <6.28.1",
+      "patched_versions": ">=6.28.1",
+      "severity": "high",
+      "cwe": "CWE-248, CWE-252",
+      "github_advisory_id": "GHSA-rfgv-xxqx-mfg5",
+      "url": "https://github.com/advisories/GHSA-rfgv-xxqx-mfg5"
+    },
+    "1240044": {
+      "findings": [
+        {
+          "version": "7.28.0",
+          "paths": [
+            "artifacts__cardio-vision>electron>@electron/get>undici"
+          ],
+          "dev": true,
+          "optional": true,
+          "bundled": false
+        }
+      ],
+      "id": 1240044,
+      "title": "undici vulnerable to Denial of Service via unbounded decompression of compressed responses",
+      "module_name": "undici",
+      "vulnerable_versions": ">=7.15.0 <7.29.1",
+      "patched_versions": ">=7.29.1",
+      "severity": "moderate",
+      "cwe": "CWE-770",
+      "github_advisory_id": "GHSA-3xpg-4rpp-hhhm",
+      "url": "https://github.com/advisories/GHSA-3xpg-4rpp-hhhm"
+    },
+    "1240046": {
+      "findings": [
+        {
+          "version": "7.28.0",
+          "paths": [
+            "artifacts__cardio-vision>electron>@electron/get>undici"
+          ],
+          "dev": true,
+          "optional": true,
+          "bundled": false
+        }
+      ],
+      "id": 1240046,
+      "title": "undici vulnerable to cross-user cookie disclosure via Set-Cookie caching in shared caches",
+      "module_name": "undici",
+      "vulnerable_versions": ">=7.0.0 <7.29.1",
+      "patched_versions": ">=7.29.1",
+      "severity": "moderate",
+      "cwe": "CWE-200, CWE-524",
+      "github_advisory_id": "GHSA-2jfj-6hjv-fm6j",
+      "url": "https://github.com/advisories/GHSA-2jfj-6hjv-fm6j"
+    },
+    "1240048": {
+      "findings": [
+        {
+          "version": "7.28.0",
+          "paths": [
+            "artifacts__cardio-vision>electron>@electron/get>undici"
+          ],
+          "dev": true,
+          "optional": true,
+          "bundled": false
+        }
+      ],
+      "id": 1240048,
+      "title": "undici vulnerable to response truncation via oversized chunked responses in the dump interceptor",
+      "module_name": "undici",
+      "vulnerable_versions": ">=7.1.0 <7.29.1",
+      "patched_versions": ">=7.29.1",
+      "severity": "low",
+      "cwe": "CWE-20, CWE-248",
+      "github_advisory_id": "GHSA-2gqq-gqf2-x968",
+      "url": "https://github.com/advisories/GHSA-2gqq-gqf2-x968"
+    },
+    "1240050": {
+      "findings": [
+        {
+          "version": "7.28.0",
+          "paths": [
+            "artifacts__cardio-vision>electron>@electron/get>undici"
+          ],
+          "dev": true,
+          "optional": true,
+          "bundled": false
+        }
+      ],
+      "id": 1240050,
+      "title": "undici vulnerable to TLS certificate validation bypass via dropped connect options in BalancedPool",
+      "module_name": "undici",
+      "vulnerable_versions": ">=7.24.1 <7.29.1",
+      "patched_versions": ">=7.29.1",
+      "severity": "high",
+      "cwe": "CWE-295",
+      "github_advisory_id": "GHSA-w293-vg96-wgc3",
+      "url": "https://github.com/advisories/GHSA-w293-vg96-wgc3"
+    },
+    "1240052": {
+      "findings": [
+        {
+          "version": "7.28.0",
+          "paths": [
+            "artifacts__cardio-vision>electron>@electron/get>undici"
+          ],
+          "dev": true,
+          "optional": true,
+          "bundled": false
+        }
+      ],
+      "id": 1240052,
+      "title": "undici vulnerable to caching and replay of unsafe HTTP method responses",
+      "module_name": "undici",
+      "vulnerable_versions": ">=7.0.0 <7.29.1",
+      "patched_versions": ">=7.29.1",
+      "severity": "low",
+      "cwe": "CWE-345",
+      "github_advisory_id": "GHSA-8436-99hf-9mmv",
+      "url": "https://github.com/advisories/GHSA-8436-99hf-9mmv"
+    },
+    "1240055": {
+      "findings": [
+        {
+          "version": "7.28.0",
+          "paths": [
+            "artifacts__cardio-vision>electron>@electron/get>undici"
+          ],
+          "dev": true,
+          "optional": true,
+          "bundled": false
+        }
+      ],
+      "id": 1240055,
+      "title": "undici vulnerable to Denial of Service via WebSocketStream unclean close",
+      "module_name": "undici",
+      "vulnerable_versions": ">=7.0.0 <7.29.1",
+      "patched_versions": ">=7.29.1",
+      "severity": "moderate",
+      "cwe": "CWE-248, CWE-754",
+      "github_advisory_id": "GHSA-rx4f-c7p8-82vq",
+      "url": "https://github.com/advisories/GHSA-rx4f-c7p8-82vq"
+    },
+    "1240091": {
+      "findings": [
+        {
+          "version": "3.1.2",
+          "paths": [
+            "artifacts__cardio-vision>electron-builder>app-builder-lib>ajv>fast-uri",
+            "artifacts__cardio-vision>electron-builder>dmg-builder>app-builder-lib>ajv>fast-uri",
+            "lib__api-spec>orval>@scalar/openapi-parser>ajv>fast-uri",
+            "lib__api-spec>orval>@scalar/openapi-parser>ajv-draft-04>ajv>fast-uri",
+            "lib__api-spec>orval>@scalar/openapi-parser>ajv-formats>ajv>fast-uri"
+          ],
+          "dev": true,
+          "optional": false,
+          "bundled": false
+        }
+      ],
+      "id": 1240091,
+      "title": "fast-uri vulnerable to inconsistent host case normalization via percent-encoded octets",
+      "module_name": "fast-uri",
+      "vulnerable_versions": ">=3.0.0 <3.1.8",
+      "patched_versions": ">=3.1.8",
+      "severity": "moderate",
+      "cwe": "CWE-178",
+      "github_advisory_id": "GHSA-hrr3-gc8f-f4qj",
+      "url": "https://github.com/advisories/GHSA-hrr3-gc8f-f4qj"
+    },
+    "1240097": {
+      "findings": [
+        {
+          "version": "10.5.0",
+          "paths": [
+            "artifacts__api-server>express-rate-limit>ip-address",
+            "artifacts__api-server>ip-address",
+            "artifacts__api-server>@types/express-rate-limit>express-rate-limit>ip-address"
+          ],
+          "dev": false,
+          "optional": false,
+          "bundled": false
+        }
+      ],
+      "id": 1240097,
+      "title": "ip-address: isInSubnet() and isHostInSubnet() compare addresses of different families as if they shared an address space, allowing an allowlist check to admit an address outside its range",
+      "module_name": "ip-address",
+      "vulnerable_versions": "<=10.7.0",
+      "patched_versions": ">=10.7.1",
+      "severity": "moderate",
+      "cwe": "CWE-697, CWE-843",
+      "github_advisory_id": "GHSA-j6r3-76f7-8jcv",
+      "url": "https://github.com/advisories/GHSA-j6r3-76f7-8jcv"
+    },
+    "1240098": {
+      "findings": [
+        {
+          "version": "10.5.0",
+          "paths": [
+            "artifacts__api-server>express-rate-limit>ip-address",
+            "artifacts__api-server>ip-address",
+            "artifacts__api-server>@types/express-rate-limit>express-rate-limit>ip-address"
+          ],
+          "dev": false,
+          "optional": false,
+          "bundled": false
+        }
+      ],
+      "id": 1240098,
+      "title": "ip-address: Address6 builds a parse diagnostic proportional to the input with no length bound, allowing a single long string to stall or crash the process",
+      "module_name": "ip-address",
+      "vulnerable_versions": "<=10.7.0",
+      "patched_versions": ">=10.7.1",
+      "severity": "moderate",
+      "cwe": "CWE-400, CWE-770",
+      "github_advisory_id": "GHSA-h3mg-xc3c-68pw",
+      "url": "https://github.com/advisories/GHSA-h3mg-xc3c-68pw"
+    },
+    "1240100": {
+      "findings": [
+        {
+          "version": "1.1.15",
+          "paths": [
+            "artifacts__cardio-vision>electron-builder>app-builder-lib>@electron/asar>glob>minimatch>brace-expansion",
+            "artifacts__cardio-vision>electron-builder>app-builder-lib>@electron/asar>minimatch>brace-expansion",
+            "artifacts__cardio-vision>electron-builder>app-builder-lib>@electron/universal>@electron/asar>glob>minimatch>brace-expansion",
+            "artifacts__cardio-vision>electron-builder>app-builder-lib>@electron/universal>@electron/asar>minimatch>brace-expansion",
+            "artifacts__cardio-vision>electron-builder>app-builder-lib>@electron/universal>dir-compare>minimatch>brace-expansion",
+            "artifacts__cardio-vision>electron-builder>dmg-builder>app-builder-lib>@electron/asar>glob>minimatch>brace-expansion",
+            "artifacts__cardio-vision>electron-builder>dmg-builder>app-builder-lib>@electron/asar>minimatch>brace-expansion",
+            "artifacts__cardio-vision>electron-builder>dmg-builder>app-builder-lib>@electron/universal>@electron/asar>glob>minimatch>brace-expansion",
+            "artifacts__cardio-vision>electron-builder>dmg-builder>app-builder-lib>@electron/universal>@electron/asar>minimatch>brace-expansion",
+            "artifacts__cardio-vision>electron-builder>dmg-builder>app-builder-lib>@electron/universal>dir-compare>minimatch>brace-expansion"
+          ],
+          "dev": true,
+          "optional": false,
+          "bundled": false
+        }
+      ],
+      "id": 1240100,
+      "title": "brace-expansion: Quadratic-time expansion of the `{a},b}` rewrite causes CPU denial of service",
+      "module_name": "brace-expansion",
+      "vulnerable_versions": "<1.1.21",
+      "patched_versions": ">=1.1.21",
+      "severity": "moderate",
+      "cwe": "CWE-400, CWE-407",
+      "github_advisory_id": "GHSA-q2hr-2g5m-vwhr",
+      "url": "https://github.com/advisories/GHSA-q2hr-2g5m-vwhr"
+    },
+    "1240101": {
+      "findings": [
+        {
+          "version": "2.1.1",
+          "paths": [
+            "artifacts__cardio-vision>electron-builder>app-builder-lib>@electron/universal>minimatch>brace-expansion",
+            "artifacts__cardio-vision>electron-builder>app-builder-lib>ejs>jake>filelist>minimatch>brace-expansion",
+            "artifacts__cardio-vision>electron-builder>dmg-builder>app-builder-lib>@electron/universal>minimatch>brace-expansion",
+            "artifacts__cardio-vision>electron-builder>dmg-builder>app-builder-lib>ejs>jake>filelist>minimatch>brace-expansion"
+          ],
+          "dev": true,
+          "optional": false,
+          "bundled": false
+        }
+      ],
+      "id": 1240101,
+      "title": "brace-expansion: Quadratic-time expansion of the `{a},b}` rewrite causes CPU denial of service",
+      "module_name": "brace-expansion",
+      "vulnerable_versions": ">=2.0.0 <2.1.7",
+      "patched_versions": ">=2.1.7",
+      "severity": "moderate",
+      "cwe": "CWE-400, CWE-407",
+      "github_advisory_id": "GHSA-q2hr-2g5m-vwhr",
+      "url": "https://github.com/advisories/GHSA-q2hr-2g5m-vwhr"
+    },
+    "1240103": {
+      "findings": [
+        {
+          "version": "5.0.6",
+          "paths": [
+            "artifacts__cardio-vision>electron-builder>app-builder-lib>minimatch>brace-expansion",
+            "artifacts__cardio-vision>electron-builder>dmg-builder>app-builder-lib>minimatch>brace-expansion",
+            "lib__api-spec>orval>@orval/angular>@orval/core>typedoc>minimatch>brace-expansion",
+            "lib__api-spec>orval>@orval/axios>@orval/core>typedoc>minimatch>brace-expansion",
+            "lib__api-spec>orval>@orval/core>typedoc>minimatch>brace-expansion",
+            "lib__api-spec>orval>@orval/effect>@orval/core>typedoc>minimatch>brace-expansion",
+            "lib__api-spec>orval>@orval/fetch>@orval/core>typedoc>minimatch>brace-expansion",
+            "lib__api-spec>orval>@orval/hono>@orval/core>typedoc>minimatch>brace-expansion",
+            "lib__api-spec>orval>@orval/hono>@orval/zod>@orval/core>typedoc>minimatch>brace-expansion",
+            "lib__api-spec>orval>@orval/mcp>@orval/core>typedoc>minimatch>brace-expansion",
+            "lib__api-spec>orval>@orval/mcp>@orval/fetch>@orval/core>typedoc>minimatch>brace-expansion",
+            "lib__api-spec>orval>@orval/mcp>@orval/zod>@orval/core>typedoc>minimatch>brace-expansion",
+            "lib__api-spec>orval>@orval/mock>@orval/core>typedoc>minimatch>brace-expansion",
+            "lib__api-spec>orval>@orval/query>@orval/core>typedoc>minimatch>brace-expansion",
+            "lib__api-spec>orval>@orval/query>@orval/fetch>@orval/core>typedoc>minimatch>brace-expansion",
+            "lib__api-spec>orval>@orval/solid-start>@orval/core>typedoc>minimatch>brace-expansion",
+            "lib__api-spec>orval>@orval/swr>@orval/core>typedoc>minimatch>brace-expansion",
+            "lib__api-spec>orval>@orval/swr>@orval/fetch>@orval/core>typedoc>minimatch>brace-expansion",
+            "lib__api-spec>orval>@orval/zod>@orval/core>typedoc>minimatch>brace-expansion",
+            "lib__api-spec>orval>typedoc>minimatch>brace-expansion",
+            "lib__api-spec>orval>typedoc-plugin-coverage>typedoc>minimatch>brace-expansion",
+            "lib__api-spec>orval>typedoc-plugin-markdown>typedoc>minimatch>brace-expansion"
+          ],
+          "dev": true,
+          "optional": false,
+          "bundled": false
+        }
+      ],
+      "id": 1240103,
+      "title": "brace-expansion: Quadratic-time expansion of the `{a},b}` rewrite causes CPU denial of service",
+      "module_name": "brace-expansion",
+      "vulnerable_versions": ">=4.0.0 <5.0.12",
+      "patched_versions": ">=5.0.12",
+      "severity": "moderate",
+      "cwe": "CWE-400, CWE-407",
+      "github_advisory_id": "GHSA-q2hr-2g5m-vwhr",
+      "url": "https://github.com/advisories/GHSA-q2hr-2g5m-vwhr"
+    },
+    "1240104": {
+      "findings": [
+        {
+          "version": "1.1.15",
+          "paths": [
+            "artifacts__cardio-vision>electron-builder>app-builder-lib>@electron/asar>glob>minimatch>brace-expansion",
+            "artifacts__cardio-vision>electron-builder>app-builder-lib>@electron/asar>minimatch>brace-expansion",
+            "artifacts__cardio-vision>electron-builder>app-builder-lib>@electron/universal>@electron/asar>glob>minimatch>brace-expansion",
+            "artifacts__cardio-vision>electron-builder>app-builder-lib>@electron/universal>@electron/asar>minimatch>brace-expansion",
+            "artifacts__cardio-vision>electron-builder>app-builder-lib>@electron/universal>dir-compare>minimatch>brace-expansion",
+            "artifacts__cardio-vision>electron-builder>dmg-builder>app-builder-lib>@electron/asar>glob>minimatch>brace-expansion",
+            "artifacts__cardio-vision>electron-builder>dmg-builder>app-builder-lib>@electron/asar>minimatch>brace-expansion",
+            "artifacts__cardio-vision>electron-builder>dmg-builder>app-builder-lib>@electron/universal>@electron/asar>glob>minimatch>brace-expansion",
+            "artifacts__cardio-vision>electron-builder>dmg-builder>app-builder-lib>@electron/universal>@electron/asar>minimatch>brace-expansion",
+            "artifacts__cardio-vision>electron-builder>dmg-builder>app-builder-lib>@electron/universal>dir-compare>minimatch>brace-expansion"
+          ],
+          "dev": true,
+          "optional": false,
+          "bundled": false
+        }
+      ],
+      "id": 1240104,
+      "title": "brace-expansion: DoS via uncontrolled recursion on nested brace groups causing stack exhaustion",
+      "module_name": "brace-expansion",
+      "vulnerable_versions": "<1.1.20",
+      "patched_versions": ">=1.1.20",
+      "severity": "high",
+      "cwe": "CWE-400, CWE-674",
+      "github_advisory_id": "GHSA-qhr7-859c-m2p7",
+      "url": "https://github.com/advisories/GHSA-qhr7-859c-m2p7"
+    },
+    "1240105": {
+      "findings": [
+        {
+          "version": "2.1.1",
+          "paths": [
+            "artifacts__cardio-vision>electron-builder>app-builder-lib>@electron/universal>minimatch>brace-expansion",
+            "artifacts__cardio-vision>electron-builder>app-builder-lib>ejs>jake>filelist>minimatch>brace-expansion",
+            "artifacts__cardio-vision>electron-builder>dmg-builder>app-builder-lib>@electron/universal>minimatch>brace-expansion",
+            "artifacts__cardio-vision>electron-builder>dmg-builder>app-builder-lib>ejs>jake>filelist>minimatch>brace-expansion"
+          ],
+          "dev": true,
+          "optional": false,
+          "bundled": false
+        }
+      ],
+      "id": 1240105,
+      "title": "brace-expansion: DoS via uncontrolled recursion on nested brace groups causing stack exhaustion",
+      "module_name": "brace-expansion",
+      "vulnerable_versions": ">=2.0.0 <2.1.6",
+      "patched_versions": ">=2.1.6",
+      "severity": "high",
+      "cwe": "CWE-400, CWE-674",
+      "github_advisory_id": "GHSA-qhr7-859c-m2p7",
+      "url": "https://github.com/advisories/GHSA-qhr7-859c-m2p7"
+    },
+    "1240107": {
+      "findings": [
+        {
+          "version": "5.0.6",
+          "paths": [
+            "artifacts__cardio-vision>electron-builder>app-builder-lib>minimatch>brace-expansion",
+            "artifacts__cardio-vision>electron-builder>dmg-builder>app-builder-lib>minimatch>brace-expansion",
+            "lib__api-spec>orval>@orval/angular>@orval/core>typedoc>minimatch>brace-expansion",
+            "lib__api-spec>orval>@orval/axios>@orval/core>typedoc>minimatch>brace-expansion",
+            "lib__api-spec>orval>@orval/core>typedoc>minimatch>brace-expansion",
+            "lib__api-spec>orval>@orval/effect>@orval/core>typedoc>minimatch>brace-expansion",
+            "lib__api-spec>orval>@orval/fetch>@orval/core>typedoc>minimatch>brace-expansion",
+            "lib__api-spec>orval>@orval/hono>@orval/core>typedoc>minimatch>brace-expansion",
+            "lib__api-spec>orval>@orval/hono>@orval/zod>@orval/core>typedoc>minimatch>brace-expansion",
+            "lib__api-spec>orval>@orval/mcp>@orval/core>typedoc>minimatch>brace-expansion",
+            "lib__api-spec>orval>@orval/mcp>@orval/fetch>@orval/core>typedoc>minimatch>brace-expansion",
+            "lib__api-spec>orval>@orval/mcp>@orval/zod>@orval/core>typedoc>minimatch>brace-expansion",
+            "lib__api-spec>orval>@orval/mock>@orval/core>typedoc>minimatch>brace-expansion",
+            "lib__api-spec>orval>@orval/query>@orval/core>typedoc>minimatch>brace-expansion",
+            "lib__api-spec>orval>@orval/query>@orval/fetch>@orval/core>typedoc>minimatch>brace-expansion",
+            "lib__api-spec>orval>@orval/solid-start>@orval/core>typedoc>minimatch>brace-expansion",
+            "lib__api-spec>orval>@orval/swr>@orval/core>typedoc>minimatch>brace-expansion",
+            "lib__api-spec>orval>@orval/swr>@orval/fetch>@orval/core>typedoc>minimatch>brace-expansion",
+            "lib__api-spec>orval>@orval/zod>@orval/core>typedoc>minimatch>brace-expansion",
+            "lib__api-spec>orval>typedoc>minimatch>brace-expansion",
+            "lib__api-spec>orval>typedoc-plugin-coverage>typedoc>minimatch>brace-expansion",
+            "lib__api-spec>orval>typedoc-plugin-markdown>typedoc>minimatch>brace-expansion"
+          ],
+          "dev": true,
+          "optional": false,
+          "bundled": false
+        }
+      ],
+      "id": 1240107,
+      "title": "brace-expansion: DoS via uncontrolled recursion on nested brace groups causing stack exhaustion",
+      "module_name": "brace-expansion",
+      "vulnerable_versions": ">=4.0.0 <5.0.11",
+      "patched_versions": ">=5.0.11",
+      "severity": "high",
+      "cwe": "CWE-400, CWE-674",
+      "github_advisory_id": "GHSA-qhr7-859c-m2p7",
+      "url": "https://github.com/advisories/GHSA-qhr7-859c-m2p7"
+    },
+    "1240108": {
+      "findings": [
+        {
+          "version": "1.1.15",
+          "paths": [
+            "artifacts__cardio-vision>electron-builder>app-builder-lib>@electron/asar>glob>minimatch>brace-expansion",
+            "artifacts__cardio-vision>electron-builder>app-builder-lib>@electron/asar>minimatch>brace-expansion",
+            "artifacts__cardio-vision>electron-builder>app-builder-lib>@electron/universal>@electron/asar>glob>minimatch>brace-expansion",
+            "artifacts__cardio-vision>electron-builder>app-builder-lib>@electron/universal>@electron/asar>minimatch>brace-expansion",
+            "artifacts__cardio-vision>electron-builder>app-builder-lib>@electron/universal>dir-compare>minimatch>brace-expansion",
+            "artifacts__cardio-vision>electron-builder>dmg-builder>app-builder-lib>@electron/asar>glob>minimatch>brace-expansion",
+            "artifacts__cardio-vision>electron-builder>dmg-builder>app-builder-lib>@electron/asar>minimatch>brace-expansion",
+            "artifacts__cardio-vision>electron-builder>dmg-builder>app-builder-lib>@electron/universal>@electron/asar>glob>minimatch>brace-expansion",
+            "artifacts__cardio-vision>electron-builder>dmg-builder>app-builder-lib>@electron/universal>@electron/asar>minimatch>brace-expansion",
+            "artifacts__cardio-vision>electron-builder>dmg-builder>app-builder-lib>@electron/universal>dir-compare>minimatch>brace-expansion"
+          ],
+          "dev": true,
+          "optional": false,
+          "bundled": false
+        }
+      ],
+      "id": 1240108,
+      "title": "brace-expansion: DoS via uncontrolled recursion in parseCommaParts causing stack exhaustion",
+      "module_name": "brace-expansion",
+      "vulnerable_versions": "<1.1.19",
+      "patched_versions": ">=1.1.19",
+      "severity": "high",
+      "cwe": "CWE-400, CWE-674",
+      "github_advisory_id": "GHSA-6j4f-fj2g-mc7p",
+      "url": "https://github.com/advisories/GHSA-6j4f-fj2g-mc7p"
+    },
+    "1240109": {
+      "findings": [
+        {
+          "version": "2.1.1",
+          "paths": [
+            "artifacts__cardio-vision>electron-builder>app-builder-lib>@electron/universal>minimatch>brace-expansion",
+            "artifacts__cardio-vision>electron-builder>app-builder-lib>ejs>jake>filelist>minimatch>brace-expansion",
+            "artifacts__cardio-vision>electron-builder>dmg-builder>app-builder-lib>@electron/universal>minimatch>brace-expansion",
+            "artifacts__cardio-vision>electron-builder>dmg-builder>app-builder-lib>ejs>jake>filelist>minimatch>brace-expansion"
+          ],
+          "dev": true,
+          "optional": false,
+          "bundled": false
+        }
+      ],
+      "id": 1240109,
+      "title": "brace-expansion: DoS via uncontrolled recursion in parseCommaParts causing stack exhaustion",
+      "module_name": "brace-expansion",
+      "vulnerable_versions": ">=2.0.0 <2.1.5",
+      "patched_versions": ">=2.1.5",
+      "severity": "high",
+      "cwe": "CWE-400, CWE-674",
+      "github_advisory_id": "GHSA-6j4f-fj2g-mc7p",
+      "url": "https://github.com/advisories/GHSA-6j4f-fj2g-mc7p"
+    },
+    "1240111": {
+      "findings": [
+        {
+          "version": "5.0.6",
+          "paths": [
+            "artifacts__cardio-vision>electron-builder>app-builder-lib>minimatch>brace-expansion",
+            "artifacts__cardio-vision>electron-builder>dmg-builder>app-builder-lib>minimatch>brace-expansion",
+            "lib__api-spec>orval>@orval/angular>@orval/core>typedoc>minimatch>brace-expansion",
+            "lib__api-spec>orval>@orval/axios>@orval/core>typedoc>minimatch>brace-expansion",
+            "lib__api-spec>orval>@orval/core>typedoc>minimatch>brace-expansion",
+            "lib__api-spec>orval>@orval/effect>@orval/core>typedoc>minimatch>brace-expansion",
+            "lib__api-spec>orval>@orval/fetch>@orval/core>typedoc>minimatch>brace-expansion",
+            "lib__api-spec>orval>@orval/hono>@orval/core>typedoc>minimatch>brace-expansion",
+            "lib__api-spec>orval>@orval/hono>@orval/zod>@orval/core>typedoc>minimatch>brace-expansion",
+            "lib__api-spec>orval>@orval/mcp>@orval/core>typedoc>minimatch>brace-expansion",
+            "lib__api-spec>orval>@orval/mcp>@orval/fetch>@orval/core>typedoc>minimatch>brace-expansion",
+            "lib__api-spec>orval>@orval/mcp>@orval/zod>@orval/core>typedoc>minimatch>brace-expansion",
+            "lib__api-spec>orval>@orval/mock>@orval/core>typedoc>minimatch>brace-expansion",
+            "lib__api-spec>orval>@orval/query>@orval/core>typedoc>minimatch>brace-expansion",
+            "lib__api-spec>orval>@orval/query>@orval/fetch>@orval/core>typedoc>minimatch>brace-expansion",
+            "lib__api-spec>orval>@orval/solid-start>@orval/core>typedoc>minimatch>brace-expansion",
+            "lib__api-spec>orval>@orval/swr>@orval/core>typedoc>minimatch>brace-expansion",
+            "lib__api-spec>orval>@orval/swr>@orval/fetch>@orval/core>typedoc>minimatch>brace-expansion",
+            "lib__api-spec>orval>@orval/zod>@orval/core>typedoc>minimatch>brace-expansion",
+            "lib__api-spec>orval>typedoc>minimatch>brace-expansion",
+            "lib__api-spec>orval>typedoc-plugin-coverage>typedoc>minimatch>brace-expansion",
+            "lib__api-spec>orval>typedoc-plugin-markdown>typedoc>minimatch>brace-expansion"
+          ],
+          "dev": true,
+          "optional": false,
+          "bundled": false
+        }
+      ],
+      "id": 1240111,
+      "title": "brace-expansion: DoS via uncontrolled recursion in parseCommaParts causing stack exhaustion",
+      "module_name": "brace-expansion",
+      "vulnerable_versions": ">=4.0.0 <5.0.10",
+      "patched_versions": ">=5.0.10",
+      "severity": "high",
+      "cwe": "CWE-400, CWE-674",
+      "github_advisory_id": "GHSA-6j4f-fj2g-mc7p",
+      "url": "https://github.com/advisories/GHSA-6j4f-fj2g-mc7p"
+    },
+    "1240991": {
+      "findings": [
+        {
+          "version": "4.2.0",
+          "paths": [
+            "artifacts__cardio-vision>electron-builder>app-builder-lib>@electron/get>got>cacheable-request>http-cache-semantics",
+            "artifacts__cardio-vision>electron-builder>dmg-builder>app-builder-lib>@electron/get>got>cacheable-request>http-cache-semantics"
+          ],
+          "dev": true,
+          "optional": false,
+          "bundled": false
+        }
+      ],
+      "id": 1240991,
+      "title": "http-cache-semantics max-stale handling can disclose cross-user cached responses",
+      "module_name": "http-cache-semantics",
+      "vulnerable_versions": "<=4.2.0",
+      "patched_versions": ">=4.2.1",
+      "severity": "high",
+      "cwe": "CWE-524",
+      "github_advisory_id": "GHSA-ch52-4w7c-c8xp",
+      "url": "https://github.com/advisories/GHSA-ch52-4w7c-c8xp"
+    },
+    "1241202": {
+      "findings": [
+        {
+          "version": "1.1.3",
+          "paths": [
+            "artifacts__cardio-vision>electron-builder>app-builder-lib>@electron/get>global-agent>roarr>sprintf-js",
+            "artifacts__cardio-vision>electron-builder>dmg-builder>app-builder-lib>@electron/get>global-agent>roarr>sprintf-js"
+          ],
+          "dev": true,
+          "optional": true,
+          "bundled": false
+        }
+      ],
+      "id": 1241202,
+      "title": "sprintf-js vulnerable to denial of service through unbounded precision specifiers",
+      "module_name": "sprintf-js",
+      "vulnerable_versions": "<=1.1.3",
+      "patched_versions": ">=1.1.4",
+      "severity": "moderate",
+      "cwe": "CWE-1284",
+      "github_advisory_id": "GHSA-hp3w-g68c-fv3c",
+      "url": "https://github.com/advisories/GHSA-hp3w-g68c-fv3c"
+    },
+    "1241209": {
+      "findings": [
+        {
+          "version": "1.2.1",
+          "paths": [
+            "artifacts__cardio-vision>@tailwindcss/vite>@tailwindcss/node>source-map-js",
+            "artifacts__cardio-vision>@tailwindcss/vite>vite>postcss>source-map-js",
+            "artifacts__cardio-vision>@vitejs/plugin-react>vite>postcss>source-map-js",
+            "artifacts__cardio-vision>vite>postcss>source-map-js"
+          ],
+          "dev": true,
+          "optional": false,
+          "bundled": false
+        }
+      ],
+      "id": 1241209,
+      "title": "source-map-js allows event-loop denial of service through indexed source-map section offsets",
+      "module_name": "source-map-js",
+      "vulnerable_versions": ">=1.0.0 <1.2.2",
+      "patched_versions": ">=1.2.2",
+      "severity": "high",
+      "cwe": "CWE-1284",
+      "github_advisory_id": "GHSA-68fv-2mgg-jv7q",
+      "url": "https://github.com/advisories/GHSA-68fv-2mgg-jv7q"
+    },
+    "1241232": {
+      "findings": [
+        {
+          "version": "6.0.10",
+          "paths": [
+            "artifacts__cardio-vision>@tailwindcss/typography>postcss-selector-parser"
+          ],
+          "dev": true,
+          "optional": false,
+          "bundled": false
+        }
+      ],
+      "id": 1241232,
+      "title": "PostCSS: Quadratic complexity in flat selector parsing allows CPU exhaustion",
+      "module_name": "postcss-selector-parser",
+      "vulnerable_versions": "<7.1.6",
+      "patched_versions": ">=7.1.6",
+      "severity": "moderate",
+      "cwe": "CWE-400, CWE-407",
+      "github_advisory_id": "GHSA-rj75-hqrm-r3gf",
+      "url": "https://github.com/advisories/GHSA-rj75-hqrm-r3gf"
+    },
+    "1241257": {
+      "findings": [
+        {
+          "version": "4.0.3",
+          "paths": [
+            "artifacts__api-server>esbuild-plugin-pino>pino-pretty>fast-copy",
+            "artifacts__api-server>pino-pretty>fast-copy"
+          ],
+          "dev": true,
+          "optional": false,
+          "bundled": false
+        }
+      ],
+      "id": 1241257,
+      "title": "fast-copy: Stack exhaustion in fast-copy when copying deeply-nested values",
+      "module_name": "fast-copy",
+      "vulnerable_versions": ">=4.0.0 <4.1.0",
+      "patched_versions": ">=4.1.0",
+      "severity": "moderate",
+      "cwe": "CWE-674",
+      "github_advisory_id": "GHSA-jggr-w7fw-pc2j",
+      "url": "https://github.com/advisories/GHSA-jggr-w7fw-pc2j"
+    },
+    "1241656": {
+      "findings": [
+        {
+          "version": "42.5.0",
+          "paths": [
+            "artifacts__cardio-vision>electron"
+          ],
+          "dev": true,
+          "optional": false,
+          "bundled": false
+        }
+      ],
+      "id": 1241656,
+      "title": "Electron: <webview> can enable Node.js integration in Web Workers despite embedder restrictions",
+      "module_name": "electron",
+      "vulnerable_versions": ">=42.0.0-alpha.1 <42.9.2",
+      "patched_versions": ">=42.9.2",
+      "severity": "high",
+      "cwe": "CWE-269, CWE-1188",
+      "github_advisory_id": "GHSA-9qh4-3jw8-366w",
+      "url": "https://github.com/advisories/GHSA-9qh4-3jw8-366w"
+    }
+  },
+  "metadata": {
+    "vulnerabilities": {
+      "info": 0,
+      "low": 7,
+      "moderate": 43,
+      "high": 56,
+      "critical": 12
+    },
+    "dependencies": 202,
+    "devDependencies": 591,
+    "optionalDependencies": 27,
+    "totalDependencies": 794
+  }
+}

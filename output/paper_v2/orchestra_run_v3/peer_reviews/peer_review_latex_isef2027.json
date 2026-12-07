@@ -1,0 +1,36 @@
+{
+  "Summary": "This paper introduces CardioVision AI, a local-first edge Clinical Decision Support System (CDSS) and research workstation for retinal fundus screening, automatic Knudtson Zone B arteriolar-to-venular ratio (AVR) calculation, and retrospective oculomics analysis. The architecture combines an open-source handheld smartphone indirect ophthalmoscopy adapter (oDocs VisoScope 2.0) with a local LAN HTTP intake service (RetinaScope V2) and a native Rust / Apple Core ML runtime running seven models. Key features include quality gating, DR grading with analytical Grad-CAM, lesion segmentation, RETFound feature extraction with calibrated multimodal stacking, 768x768 MobileNetV2 U-Net A/V vessel segmentation with VascX optic disc detection, explicit clinical abstention logic, and an offline guardrail-verified MedGemma 2 E4B reporting sidecar.",
+  "Strengths": [
+    "Comprehensive local-first edge deployment architecture: Successfully eliminates cloud dependency by running a 7-model multi-task vision pipeline and 4-bit MedGemma sidecar completely offline on Apple Silicon edge hardware.",
+    "Methodological rigour in clinical abstention and safety: Implements strict, deterministic protocol checks for Zone B AVR (returning explicit abstention when FOV coverage is < 90% or vessel count is inadequate) and enforces null values for prospective clinical risk percentages.",
+    "Thorough engineering and latency optimization: Demonstrates impressive system optimizations including zero-copy mmap SHA-256 verification across 26 files, mixed-FP16 Core ML quantization for VascX, and Condvar-synchronized lazy model loading, yielding sub-second health readiness and 510\u20131259 ms end-to-end execution latency.",
+    "Detailed numerical parity verification and ablation studies: Provides exact parity tests (3,532 checks) between Python/MPS and Rust/Core ML, alongside clear ablation showing the benefits of 768x768 vs 512x512 resolution for thin-vessel centerline recovery (+6.11 pp) and A/V Dice (+0.0267)."
+  ],
+  "Weaknesses": [
+    "Small sample sizes for oculomics validation: The RET-Amrita cross-sectional dataset (N=184 dev, N=41 test) is relatively small, making cardiovascular and stroke performance metrics preliminary and prone to variance.",
+    "Incomplete held-out test evaluations for vision submodules: EyePACS DR grading and FGADR micro-lesion segmentation are evaluated exclusively on validation sets, leaving held-out test performance unverified in the repository.",
+    "Licensing constraints on pretrained assets: The optic-disc detection module relies on Eyened VascX weights under CC BY-NC 4.0, which imposes non-commercial restrictions on commercial adoption unless replaced.",
+    "Lack of real-world clinical usability testing with SIO captures: While physical SIO hardware integration is documented, empirical validation relies primarily on public bench datasets rather than live clinician-captured SIO fundus images."
+  ],
+  "Originality": 3,
+  "Quality": 4,
+  "Clarity": 4,
+  "Significance": 3,
+  "Questions": [
+    "How does the A/V segmentation and Knudtson Zone B AVR pipeline handle severe diabetic retinopathy cases with significant vessel tortuosity, neovascularization, or extensive hemorrhages that obscure the disc margin?",
+    "Do you plan to evaluate the system on live smartphone indirect ophthalmoscopy (SIO) captures from VisoScope 2.0 in a prospective clinical IRB study to assess motion blur and illumination variation in real clinical settings?",
+    "Could the CC BY-NC 4.0 VascX optic-disc detector be replaced with an open-weights permissively licensed model (e.g., Apache 2.0 or MIT) to allow unrestricted deployment?"
+  ],
+  "Limitations": [
+    "The oculomics RET-Amrita evaluation relies on retrospective cross-sectional labels without key systemic covariates (e.g., HbA1c, lipid panel, blood pressure, smoking status).",
+    "Public A/V datasets (HRF, RITE) lack patient-level linkage metadata beyond image IDs, preventing strict patient-level split verification across datasets.",
+    "AVR accuracy is evaluated against mask-derived algorithmic reference geometry rather than independent clinician caliper measurements (e.g., IVAN/SIVA)."
+  ],
+  "Ethical Concerns": false,
+  "Soundness": 3,
+  "Presentation": 4,
+  "Contribution": 3,
+  "Overall": 8,
+  "Confidence": 4,
+  "Decision": "Accept"
+}

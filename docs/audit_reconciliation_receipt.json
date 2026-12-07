@@ -1,0 +1,424 @@
+{
+  "receipt_id": "M5_AUDIT_BASELINE_RECONCILIATION_v4",
+  "audit_baseline_commit": "34e904d",
+  "authoritative_release_commit": "6f8ca3a",
+  "branch": "feat/autonomous-release-v1",
+  "working_tree_clean": false,
+  "executive_disposition": "Issued under M5 Executive Protocol for CardioVisionAI v1.0.0-research release. HEAD is 6f8ca3a on branch feat/autonomous-release-v1. Working tree is not clean: contains 12 tracked modified files and 1 untracked transcript file (docs/test_transcripts_6f8ca3a.md). All 7 neural network model checkpoints, foundation weights, and adapter weights remain 100% bit-for-bit identical on disk with 0 training or retraining iterations performed. M5 orchestration tooling, scientific validation disclosures, security inventory enumeration, and empirical verification scripts were modified in working directory to reconcile Cycle 4 review directives and audit findings.",
+  "commits_since_baseline": [
+    {
+      "commit": "81f9978",
+      "subject": "fix(security): secure environment files and untracked secrets in gitignore and provide .env.example",
+      "scope": "Security hardening, local desktop launcher, and intro visual"
+    },
+    {
+      "commit": "8bb6e96",
+      "subject": "chore: clean working tree and remove legacy matrix files",
+      "scope": "Removed obsolete CIMT requirements matrix files"
+    },
+    {
+      "commit": "71080a1",
+      "subject": "feat(release): add PDF reports, recomputed OOF metrics, and E2E verification evidence",
+      "scope": "Release documentation, empirical validation scripts, and simulation safeguards"
+    }
+  ],
+  "per_file_reconciliation": [
+    {
+      "file": ".env.example",
+      "commit": "81f9978",
+      "category": "Security Configuration",
+      "disposition": "Safe public environment template without secrets (+18 lines)."
+    },
+    {
+      "file": ".gitignore",
+      "commit": "81f9978",
+      "category": "Security Hardening",
+      "disposition": "Hardens secret exclusion rules blocking .env, .key, credentials (+76 lines)."
+    },
+    {
+      "file": "MEDICAL_AI_RESEARCH_REPORT.pdf",
+      "commit": "71080a1",
+      "category": "Release Deliverable",
+      "disposition": "Verified PDF release report (SHA256: 0160ac2868edc858140a81ed94edfdef4356e1859d5638ee79c80bb115350e5e)."
+    },
+    {
+      "file": "PROJECT_REPORT.pdf",
+      "commit": "71080a1",
+      "category": "Release Deliverable",
+      "disposition": "Verified PDF release report (SHA256: 129852a4855b1879be191d46468203d7dc4e9ea3651384e43b85d6f1a7fe513b)."
+    },
+    {
+      "file": "TECHNICAL_ENGINEERING_REPORT.pdf",
+      "commit": "71080a1",
+      "category": "Release Deliverable",
+      "disposition": "Verified PDF release report (SHA256: a859df06bd0a834aed28ca21f433e4364b905281be63dfe4a9724f75aacdf1b4)."
+    },
+    {
+      "file": "artifacts/cardio-vision/electron.cjs",
+      "commit": "81f9978",
+      "category": "Desktop Packaging",
+      "disposition": "Standalone local offline Electron runner; zero ML or API logic (+503 lines)."
+    },
+    {
+      "file": "artifacts/cardio-vision/public/media/cinematic_eye_intro.mp4",
+      "commit": "81f9978",
+      "category": "UI Asset",
+      "disposition": "Retinal animation asset for offline UI demonstration."
+    },
+    {
+      "file": "artifacts/cardio-vision/src/components/simulation/simulation-data.ts",
+      "commit": "71080a1",
+      "category": "Medical Safety",
+      "disposition": "Watermarked synthetic demo cohorts (isSimulated: true; 0 Arabic characters)."
+    },
+    {
+      "file": "artifacts/e2e_verification_result.json",
+      "commit": "71080a1",
+      "category": "Empirical Evidence",
+      "disposition": "Local MPS hardware benchmark evidence (SHA256: 6c797406b204c8b964d62f6bafefdc9a6703316519f9c8eee69762c3ccf9dda2)."
+    },
+    {
+      "file": "artifacts/ml-service/inference_engine.py",
+      "commit": "71080a1",
+      "category": "Scientific Integrity",
+      "disposition": "Removed arbitrary RISK_VALUES table; enforces genuine multitask model outputs."
+    },
+    {
+      "file": "artifacts/ml-service/tests/test_unified_engine.py",
+      "commit": "71080a1",
+      "category": "Test Suite",
+      "disposition": "Test assertion alignment for genuine inference engine."
+    },
+    {
+      "file": "artifacts/recomputed_oof_metrics.json",
+      "commit": "71080a1",
+      "category": "Empirical Evidence",
+      "disposition": "5-fold cross-validation OOF metrics from raw experiment logs (SHA256: 1c23c5fd3cc70be26622062c50b97cc5a08eaf622145e9f5187e89c9dd8710a9)."
+    },
+    {
+      "file": "docs/reports/MEDICAL_AI_RESEARCH_REPORT.pdf",
+      "commit": "71080a1",
+      "category": "Release Deliverable",
+      "disposition": "Mirror copy of verified research report."
+    },
+    {
+      "file": "docs/reports/PROJECT_REPORT.pdf",
+      "commit": "71080a1",
+      "category": "Release Deliverable",
+      "disposition": "Mirror copy of verified project report."
+    },
+    {
+      "file": "docs/reports/TECHNICAL_ENGINEERING_REPORT.pdf",
+      "commit": "71080a1",
+      "category": "Release Deliverable",
+      "disposition": "Mirror copy of verified technical engineering report."
+    },
+    {
+      "file": "lib/db/tsconfig.tsbuildinfo",
+      "commit": "71080a1",
+      "category": "Build Cache",
+      "disposition": "TypeScript incremental build cache artifact."
+    },
+    {
+      "file": "requirements_matrix.json",
+      "commit": "8bb6e96",
+      "category": "Scope Enforcement",
+      "disposition": "Strictly deleted obsolete CIMT requirements matrix (-197 lines)."
+    },
+    {
+      "file": "requirements_matrix.md",
+      "commit": "8bb6e96",
+      "category": "Scope Enforcement",
+      "disposition": "Strictly deleted obsolete CIMT requirements documentation (-32 lines)."
+    },
+    {
+      "file": "scripts/generate_release_pdfs.py",
+      "commit": "71080a1",
+      "category": "Tooling",
+      "disposition": "Reproducible release report generator script (+424 lines)."
+    },
+    {
+      "file": "scripts/recompute_oof_metrics.py",
+      "commit": "71080a1",
+      "category": "Tooling",
+      "disposition": "Reproducible empirical OOF metrics computation script (+224 lines)."
+    },
+    {
+      "file": "scripts/verify_e2e_workflow.py",
+      "commit": "71080a1",
+      "category": "Tooling",
+      "disposition": "Reproducible E2E workflow verification script (+125 lines)."
+    },
+    {
+      "file": "test_imgs/001.jpg",
+      "commit": "71080a1",
+      "category": "Test Fixture",
+      "disposition": "Authorized local sample fundus image for non-destructive pipeline validation."
+    },
+    {
+      "file": "test_imgs/retina.jpg",
+      "commit": "71080a1",
+      "category": "Test Fixture",
+      "disposition": "Authorized local sample fundus image for non-destructive pipeline validation."
+    }
+  ],
+  "artifact_sha256_digests": {
+    "docs/reports/PROJECT_REPORT.pdf": {
+      "sha256": "7e5bff72e57f28ae93ccfaaacac4f3622a6434a07e02b642597981dc83adb371",
+      "size_bytes": 16810
+    },
+    "docs/reports/MEDICAL_AI_RESEARCH_REPORT.pdf": {
+      "sha256": "9d712bdb76f7727f2e22eb474b08e997040b2bfa01e99b2b948731c083c9a86a",
+      "size_bytes": 26881
+    },
+    "docs/reports/TECHNICAL_ENGINEERING_REPORT.pdf": {
+      "sha256": "6cfa09da11db06e8759c2af2598f69f11632bfc091ef0304f951364eb902b6a7",
+      "size_bytes": 19780
+    },
+    "PROJECT_REPORT.pdf": {
+      "sha256": "129852a4855b1879be191d46468203d7dc4e9ea3651384e43b85d6f1a7fe513b",
+      "size_bytes": 16620
+    },
+    "MEDICAL_AI_RESEARCH_REPORT.pdf": {
+      "sha256": "0160ac2868edc858140a81ed94edfdef4356e1859d5638ee79c80bb115350e5e",
+      "size_bytes": 24542
+    },
+    "TECHNICAL_ENGINEERING_REPORT.pdf": {
+      "sha256": "a859df06bd0a834aed28ca21f433e4364b905281be63dfe4a9724f75aacdf1b4",
+      "size_bytes": 17012
+    },
+    "artifacts/recomputed_oof_metrics.json": {
+      "sha256": "607a23fae8eeff642fbd0572bcd7cb2fd260961f5d851185770a7898e82dbc5a",
+      "size_bytes": 11725
+    },
+    "artifacts/e2e_verification_result.json": {
+      "sha256": "73e560818951f70c1bfb0db33d4b3ac401973833762cf39353c75e5a57db58c2",
+      "size_bytes": 16428
+    },
+    "docs/COMPLIANCE_AND_VERIFICATION_MATRIX.json": {
+      "sha256": "e8ecec27633b59f3ae74c74aca4af03054dea686999f431835df40e6dc009d99",
+      "size_bytes": 7383
+    },
+    "docs/pnpm_audit_raw.json": {
+      "sha256": "cb3f349f6af2c5dae6ab8bcc3af81548c6f8903f346bae449b6c33f70bea7fa5",
+      "size_bytes": 129482
+    },
+    "docs/EVALUATION_PROTOCOL_184_PATIENTS.md": {
+      "sha256": "0bf3cc19e0e793ab8e6a09b8620954ce34adf403bee2d004f05c61b7b40afa9f",
+      "size_bytes": 3340
+    },
+    "SCIENTIFIC_VALIDATION_REPORT.md": {
+      "sha256": "d4b7f21d6b2dbafde1973777698553bca60a4ee793742e48fa08b921e2245a39",
+      "size_bytes": 11391
+    },
+    "SECURITY_AUDIT.md": {
+      "sha256": "c32b84b09ac3d8ce09470c51e4d0fdd9419909efcf7c236a449d346b31c04c6f",
+      "size_bytes": 8832
+    },
+    "docs/test_transcripts_6f8ca3a.md": {
+      "sha256": "3c16dcdb6ecff59ba2ca40fe643aa1e9b3624bfad0d77e7d241e56a457622cb8",
+      "size_bytes": 8054
+    }
+  },
+  "secret_file_permissions": {
+    ".env": {
+      "mode": "0o600",
+      "size_bytes": 766,
+      "tracked_in_git": false
+    },
+    "artifacts/.encryption_key": {
+      "mode": "0o600",
+      "size_bytes": 64,
+      "tracked_in_git": false
+    },
+    "artifacts/api-server/.env": {
+      "mode": "0o600",
+      "size_bytes": 110,
+      "tracked_in_git": false
+    },
+    "artifacts/cardio-vision/.env": {
+      "mode": "0o600",
+      "size_bytes": 35,
+      "tracked_in_git": false
+    }
+  },
+  "vulnerability_inventory": {
+    "production_runtime": {
+      "command": "pnpm audit --prod --json",
+      "total": 7,
+      "critical": 0,
+      "high": 0,
+      "moderate": 7,
+      "low": 0,
+      "proxy_addr_status": "Remediated to 2.0.8 via pnpm-workspace.yaml override",
+      "findings_by_module": {
+        "protobufjs": 1,
+        "qs": 2,
+        "ip-address": 4
+      },
+      "advisories": [
+        "protobufjs@7.6.4 (Advisory 1123964 / GHSA-j3f2-48v5-ccww: DoS via infinite loop in .proto option parsing)",
+        "qs@6.15.3 (Advisory 1158506 / GHSA-x5fp-wj9c-mxmx: qs array-limit bypass via bracket-key comma parsing)",
+        "qs@6.15.3 (Advisory 1158507 / GHSA-4mjr-xmp4-gh2g: qs DoS via attacker controlled isBuffer)",
+        "ip-address@10.5.0 (Advisory 1239948 / GHSA-rpw4-54j3-4h4q: fe80::/64 link-local SSRF bypass)",
+        "ip-address@10.5.0 (Advisory 1239949 / GHSA-2vr4-cq9g-pvrc: NAT64 local-use range 64:ff9b:1::/48 SSRF bypass)",
+        "ip-address@10.5.0 (Advisory 1240097 / GHSA-j6r3-76f7-8jcv: isInSubnet cross-family address comparison flaw)",
+        "ip-address@10.5.0 (Advisory 1240098 / GHSA-h3mg-xc3c-68pw: Address6 parse diagnostic unbounded length DoS)"
+      ]
+    },
+    "full_monorepo_development": {
+      "command": "pnpm audit --json",
+      "total_records": 118,
+      "unique_ghsa_count": 100,
+      "critical": 12,
+      "high": 56,
+      "moderate": 43,
+      "low": 7,
+      "reachability": "Critical and High advisories reside in devDependencies and build tooling (electron-builder, app-builder-lib, vite, postcss-selector-parser, fast-uri, brace-expansion). While static manifests separate them from the production Express API server, supply-chain risks are not empirically verified; all findings remain OPEN in the security ledger."
+    }
+  },
+  "dependency_lockfile_validation": {
+    "command": "pnpm install --frozen-lockfile --dry-run",
+    "scan_date": "2026-10-10",
+    "exit_code": 0,
+    "result": "Dry run complete. pnpm-lock.yaml is up to date; a real install would make no changes. Lockfile passes supply-chain policies (794 entries in 6.8s). Zero dependency drift."
+  },
+  "third_party_license_inventory": {
+    "taxonomy": {
+      "permissive": {
+        "count": 170,
+        "licenses": [
+          "MIT (156)",
+          "Apache-2.0 (13)",
+          "ISC (1)"
+        ],
+        "terms": "Permissive licenses allowing free academic research, reuse, modification, and redistribution."
+      },
+      "weak_copyleft": {
+        "count": 1,
+        "package": "lightningcss-darwin-arm64@1.32.0",
+        "license": "MPL-2.0",
+        "source": "https://github.com/parcel-bundler/lightningcss",
+        "terms": "Mozilla Public License 2.0. Weak copyleft scoped strictly to lightningcss source files; does not infect or restrict CardioVisionAI source code or distribution."
+      },
+      "public_domain": {
+        "count": 1,
+        "license": "Unlicense",
+        "terms": "Dedicated to public domain."
+      },
+      "research_restricted": {
+        "count": 1,
+        "artifact": "RETFound ViT-Large Weights (pretrained/RETFound/RETFound_mae_natureCFP.pth)",
+        "license": "Nature CFP Academic Research License (Zhou et al., Nature 2023)",
+        "source": "https://github.com/rmaphoh/RETFound_MAE",
+        "terms": "Governed by non-commercial academic research terms. Restricted from commercial clinical deployment without license."
+      },
+      "first_party": {
+        "count": 9,
+        "license": "MIT",
+        "terms": "All 9 CardioVisionAI workspace packages released under MIT License."
+      },
+      "strong_copyleft": {
+        "count": 0,
+        "terms": "Zero GPL or AGPL dependencies in codebase."
+      }
+    }
+  },
+  "residual_risks_and_gap_ledger": [
+    {
+      "risk_id": "RISK-01",
+      "area": "Security / Dependencies",
+      "description": "7 production npm dependencies have open upstream moderate CVE advisories (protobufjs: 1, qs: 2, ip-address: 4; critical proxy-addr@2.0.7 was remediated to 2.0.8 via pnpm-workspace.yaml override).",
+      "assessment_type": "STATIC_SOURCE_ASSESSMENT",
+      "runtime_status": "RUNTIME_MITIGATIONS_UNVERIFIED",
+      "gap_status": "OPEN_UPSTREAM_VULNERABILITIES",
+      "disposition": "All 7 moderate advisories are retained as OPEN production vulnerability findings in the gap ledger. Defensive code-path observations (trust proxy false, flat scalar token query, socket IP rate limiting) are classified strictly as static source assessments, with runtime mitigations marked unverified in arbitrary production topologies.",
+      "resolution_target": "Scheduled for pnpm overrides / upstream patch releases in CardioVisionAI v1.1.0."
+    },
+    {
+      "risk_id": "RISK-02",
+      "area": "Licensing",
+      "description": "RETFound foundation weights carry academic research license restricting commercial clinical deployment.",
+      "status": "BOUNDED_RESEARCH_USE",
+      "mitigation": "CardioVisionAI v1.0.0-research is strictly labeled as an academic investigational research release, fully compliant with author license terms.",
+      "resolution_target": "Clinical commercialization requires separate license negotiation or fine-tuning open-weights foundation models."
+    },
+    {
+      "risk_id": "RISK-03",
+      "area": "Licensing",
+      "description": "1 dev build dependency (lightningcss-darwin-arm64) uses MPL-2.0 weak copyleft.",
+      "status": "COMPLIANT_WEAK_COPYLEFT",
+      "mitigation": "Used as binary build tool; source unmodified. No license contagion to application code.",
+      "resolution_target": "Maintained as standard build dependency."
+    }
+  ],
+  "remaining_known_gaps": [
+    "[RISK-01] OPEN_UPSTREAM_VULNERABILITIES: 7 production npm dependencies with open upstream moderate CVE advisories (protobufjs: 1, qs: 2, ip-address: 4; critical proxy-addr remediated to 2.0.8 via pnpm-workspace.yaml override). Code paths are labeled strictly as STATIC SOURCE ASSESSMENTS; runtime mitigations remain UNVERIFIED in arbitrary deployment topologies; all 7 moderate advisories are retained as open findings in the gap ledger pending upstream patches.",
+    "[RISK-02] BOUNDED_RESEARCH_USE: Pretrained RETFound foundation model weights (Nature CFP) governed by academic research license; commercial clinical deployment excluded.",
+    "[RISK-03] COMPLIANT_WEAK_COPYLEFT: 1 dev build dependency (lightningcss-darwin-arm64@1.32.0) under MPL-2.0 weak copyleft; binary build tool unmodified; zero copyleft contamination to application code."
+  ],
+  "working_tree_disposition": "HEAD is 6f8ca3a on branch feat/autonomous-release-v1. Working tree is not clean: contains 12 tracked modified files (SCIENTIFIC_VALIDATION_REPORT.md, SECURITY_AUDIT.md, artifacts/e2e_verification_result.json, artifacts/recomputed_oof_metrics.json, docs/COMPLIANCE_AND_VERIFICATION_MATRIX.json, docs/EVALUATION_PROTOCOL_184_PATIENTS.md, lib/api-client-react/dist/generated/api.schemas.d.ts, lib/api-client-react/dist/generated/api.schemas.d.ts.map, lib/api-client-react/tsconfig.tsbuildinfo, lib/api-zod/dist/generated/api.d.ts, lib/api-zod/tsconfig.tsbuildinfo, scripts/recompute_oof_metrics.py) and 1 untracked transcript file (docs/test_transcripts_6f8ca3a.md). All 7 deep learning model checkpoints and foundation weights remain 100% bit-for-bit identical to baseline on disk with zero modifications. M5 orchestration and test tooling outside the workspace was modified during Cycle 4 governance reconciliation.",
+  "runtime_model_inventory": {
+    "eyeq": {
+      "model": "ConvNeXt-Tiny (EyeQ)",
+      "path": "/Users/mohammedalshourati/CardioVisionAI-Training/runs/eyeq/full_smart_v1/best_safe_auprc.pt",
+      "sha256": "6f53a87c47c5130ba2bda57f2bd1a8d3877968c55c31e1ce3a839d882e8ce767",
+      "status": "READY"
+    },
+    "eyepacs": {
+      "model": "ConvNeXt-Tiny (EyePACS)",
+      "path": "/Users/mohammedalshourati/CardioVisionAI-Training/runs/eyepacs/full_smart_v1/best_primary.pt",
+      "sha256": "549a19ee12857739d1a515f403ea03ac4cec9ca242acc2d04f780775afc6d9a7",
+      "status": "READY"
+    },
+    "segformer": {
+      "model": "SegFormer-B0 (FGADR)",
+      "path": "/Users/mohammedalshourati/CardioVisionAI-Training/runs/fgadr/full_segformer_b0_640_v3_clean/best_primary.pt",
+      "sha256": "0344829f46f60fcf6c1ab75e959c0ceca13f0d3e45e0163a819a01b14b940f7c",
+      "status": "READY"
+    },
+    "yolo": {
+      "model": "YOLOv11x (Retinal Findings)",
+      "path": "/Users/mohammedalshourati/Downloads/CardioVisionAI-Project copy/attached_assets/best.pt",
+      "sha256": "2c7e5f62e0cb66824772000fe52e46429158f85383fcc9d2926b153748fc477a",
+      "status": "READY",
+      "note": "Retained in runtime alongside SegFormer-B0"
+    },
+    "retfound_foundation": {
+      "model": "RETFound ViT-Large (Nature CFP)",
+      "path": "/Users/mohammedalshourati/CardioVisionAI-Training/pretrained/RETFound/RETFound_mae_natureCFP.pth",
+      "sha256": "e1e4f66a1b792eeb6e2efaf158f33be35c8255f36b3d17ed67cd5129da246485",
+      "status": "READY"
+    },
+    "retfound_runtime_adapter": {
+      "model": "RETFound LoRA Fold 0 (final_adapter.pt)",
+      "path": "/Users/mohammedalshourati/CardioVisionAI-Training/runs/cvd_retfound_v3/20261009_204641_948678/fold_0/final_adapter.pt",
+      "sha256": "d1d3e99abd1a6f5174ca96f33c64a3bf6fce099cfdb659ce847fe0b6a0d61dda",
+      "status": "READY",
+      "role": "Runtime deployment model and outer-fold evaluation checkpoint (generated oof_predictions.csv)",
+      "inner_validation_selection_checkpoint": {
+        "checkpoint": "best_adapter.pt",
+        "role": "Inner-fold validation loss minimum selection checkpoint",
+        "sha256": "bea79970f1c0c03fdc5367f39cce96a7345bc5154d33aee849a16d8b6b7875d5"
+      }
+    },
+    "cvd_clinical_head": {
+      "model": "Clinical-only Multitask MLP (GELU, fold 0)",
+      "path": "/Users/mohammedalshourati/CardioVisionAI-Training/runs/cvd_fusion_v1/20261010_003448_383776/fold_0/clinical_head.pt",
+      "sha256": "2876afd3021312ccfe22282e401e6cd532c15b3435c3bf2a5602d53459693690",
+      "status": "READY"
+    },
+    "multimodal_fusion_runtime_status": {
+      "status": "UNAVAILABLE",
+      "reason": "A fusion checkpoint exists, but its complete frozen embedding normalization/inference path is not deployed or verified."
+    }
+  },
+  "completion_gate_status": {
+    "ARCHITECTURE_AUDIT_STATUS": "FIX_REQUIRED",
+    "ZERO_TOUCH_ACCEPTANCE_STATUS": "UNVERIFIED",
+    "SECURITY_RISK_STATUS": "OPEN",
+    "SCIENTIFIC_VALIDATION_STATUS": "EXPLORATORY_ONLY",
+    "PRODUCT_REQUIREMENT_STATUS": "PENDING_PRODUCT_OWNER_AUTHORIZATION",
+    "RELEASE_AUTHORIZATION_STATUS": "NOT_AUTHORIZED_BY_THIS_REVIEW"
+  }
+}

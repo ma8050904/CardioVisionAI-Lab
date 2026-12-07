@@ -1,0 +1,87 @@
+{
+  "http_shadow": {
+    "samples": 11,
+    "checked_fields": 6739,
+    "matching_boxes": 56,
+    "failed_fields": 0,
+    "live_python_shadow": true,
+    "original_fundus_suite_pass": true
+  },
+  "soak": {
+    "requests": {
+      "/inference": 208,
+      "/prepare-retinascope": 13,
+      "/health": 13
+    },
+    "rss_mib": [
+      318.5625,
+      329.421875,
+      332.0625,
+      329.078125,
+      332.21875,
+      332.234375,
+      329.25,
+      329.265625,
+      332.359375,
+      329.328125,
+      332.40625,
+      332.421875,
+      329.34375,
+      336.484375
+    ],
+    "last_six_batch_rss_range_mib": 7.15625,
+    "inference_queue_and_runtime_median_ms": 3168.985062497086,
+    "inference_queue_and_runtime_p95_ms": 5898.159383150778,
+    "panics": 0,
+    "process_restarts": 0
+  },
+  "configured_provider_e2e": {
+    "total": 105,
+    "passed": 102,
+    "failed": 3,
+    "durationMs": 34842,
+    "failures": [
+      {
+        "id": "T1-F5-5",
+        "name": "POST /chat, /translate, /cross-validation, and /peer-review satisfy response contracts"
+      },
+      {
+        "id": "T3-4",
+        "name": "Pairwise F5+F5: /chat clinical consultation -> /translate EN to AR preserving cardinality"
+      },
+      {
+        "id": "T4-2",
+        "name": "Scenario 2: Arabic screening (moderate_retina_1753_3.png) -> translate -> chat -> Arabic Siri TTS"
+      }
+    ],
+    "provider_status_for_chat": 402
+  },
+  "fixture_provider_e2e": {
+    "total": 105,
+    "passed": 105,
+    "failed": 0,
+    "durationMs": 30396,
+    "provider_calls": 61,
+    "insight_sse_http": 200
+  },
+  "packaged_desktop_smoke": {
+    "arm64": true,
+    "ad_hoc_signature_verified": true,
+    "ml_health_status": 200,
+    "api_health_status": 200,
+    "renderer_status": 200,
+    "inference_status": 200,
+    "diagnosis": "Severe",
+    "risk_percent": null
+  },
+  "acceptance": {
+    "configured_live_gemini": "skipped_at_user_request",
+    "provider_for_acceptance": "local_gemini_contract_fixture",
+    "final_live_stack_rerun": {
+      "total": 105,
+      "passed": 105,
+      "failed": 0,
+      "durationMs": 33776
+    }
+  }
+}

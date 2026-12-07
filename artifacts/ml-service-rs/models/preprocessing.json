@@ -1,0 +1,9 @@
+{
+  "age_median": 57.5,
+  "age_mean": 56.32312925170068,
+  "age_std": 13.273671285347442,
+  "gender_categories_train_only": [
+    "female",
+    "male"
+  ]
+}

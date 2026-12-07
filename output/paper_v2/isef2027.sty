@@ -1,0 +1,128 @@
+% Clean Two-Column Academic Style for JISETF / Regeneron ISEF 2027 (Health & Medicine)
+% Modeled on standard IEEE/CVPR two-column proportions without review line numbers or conference headers.
+
+\NeedsTeXFormat{LaTeX2e}[1999/12/01]
+\ProvidesPackage{isef2027}[2026/12/03 Two-Column Research Paper Style for JISETF / ISEF 2027]
+
+\RequirePackage{times}
+\RequirePackage{xspace}
+\RequirePackage[dvipsnames]{xcolor}
+\RequirePackage{graphicx}
+\RequirePackage{amsmath}
+\RequirePackage{amssymb}
+\RequirePackage{booktabs}
+\RequirePackage[numbers,sort&compress]{natbib}
+\setlength{\bibsep}{2.5pt plus 1pt minus 1pt}
+
+\RequirePackage{silence}
+\hbadness=10000 \vbadness=10000 \vfuzz=0.5pt \hfuzz=0.5pt
+\WarningFilter{latexfont}{Font shape declaration}
+\WarningFilter{latex}{Font shape}
+\RequirePackage{etoolbox}
+
+\RequirePackage[format=plain,labelformat=simple,labelsep=period,font=small,compatibility=false]{caption}
+\RequirePackage[font=footnotesize,skip=3pt,subrefformat=parens]{subcaption}
+\RequirePackage[hyphens]{url}
+\Urlmuskip=0mu plus 1mu\relax
+
+\font\elvbf = ptmb scaled 1100
+\font\tenbf = ptmb scaled 1000
+
+% Page geometry (8.5 x 11 inch, two-column)
+\setlength{\textheight}{8.875in}
+\setlength{\textwidth}{6.875in}
+\setlength{\columnsep}{0.3125in}
+\setlength{\topmargin}{0in}
+\setlength{\headheight}{0in}
+\setlength{\headsep}{0in}
+\setlength{\parindent}{1pc}
+\setlength{\oddsidemargin}{-0.1875in}
+\setlength{\evensidemargin}{-0.1875in}
+
+% Clean page numbering at bottom center
+\pagestyle{plain}
+
+\def\@maketitle{%
+   \newpage
+   \null
+   \vskip .25in
+   \begin{center}
+      {\Large \bf \@title \par}
+      \vspace*{16pt}
+      {
+        \large
+        \lineskip .5em
+        \begin{tabular}[t]{c}
+          \@author
+        \end{tabular}
+        \par
+      }
+      \vskip .5em
+      \vspace*{10pt}
+   \end{center}
+}
+
+\def\abstract{%
+   \centerline{\large\bf Abstract}%
+   \vspace*{10pt}\noindent%
+   \it\ignorespaces%
+}
+
+\def\endabstract{%
+   \vspace*{10pt}
+}
+
+% Section heading formatting
+\def\isefsection{\@startsection {section}{1}{\z@}
+   {-10pt plus -2pt minus -2pt}{6pt} {\large\bf}}
+\def\isefssect#1{\isefsection*{#1}}
+\def\isefsect#1{\isefsection{\texorpdfstring{\hskip -1em.~}{}#1}}
+\def\section{\@ifstar\isefssect\isefsect}
+
+\def\isefsubsection{\@startsection {subsection}{2}{\z@}
+   {-8pt plus -2pt minus -2pt}{4pt} {\elvbf}}
+\def\isefssubsect#1{\isefsubsection*{#1}}
+\def\isefsubsect#1{\isefsubsection{\texorpdfstring{\hskip -1em.~}{}#1}}
+\def\subsection{\@ifstar\isefssubsect\isefsubsect}
+
+\def\isefsubsubsection{\@startsection {subsubsection}{3}{\z@}
+   {-6pt plus -2pt minus -2pt}{3pt} {\tenbf}}
+\def\isefssubsubsect#1{\isefsubsubsection*{#1}}
+\def\isefsubsubsect#1{\isefsubsubsection{\texorpdfstring{\hskip -1em.~}{}#1}}
+\def\subsubsection{\@ifstar\isefssubsubsect\isefsubsubsect}
+
+% Predictable float placement
+\renewcommand{\textfraction}{0.01}
+\renewcommand{\floatpagefraction}{0.99}
+\renewcommand{\topfraction}{0.99}
+\renewcommand{\bottomfraction}{0.99}
+\renewcommand{\dblfloatpagefraction}{0.99}
+\renewcommand{\dbltopfraction}{0.99}
+\setcounter{totalnumber}{99}
+\setcounter{topnumber}{99}
+\setcounter{bottomnumber}{99}
+
+% Standard abbreviations
+\makeatletter
+\DeclareRobustCommand\onedot{\futurelet\@let@token\@onedot}
+\def\@onedot{\ifx\@let@token.\else.\null\fi\xspace}
+\def\eg{\emph{e.g}\onedot} \def\Eg{\emph{E.g}\onedot}
+\def\ie{\emph{i.e}\onedot} \def\Ie{\emph{I.e}\onedot}
+\def\cf{\emph{cf}\onedot} \def\Cf{\emph{Cf}\onedot}
+\def\etc{\emph{etc}\onedot} \def\vs{\emph{vs}\onedot}
+\def\wrt{w.r.t\onedot} \def\dof{d.o.f\onedot}
+\def\iid{i.i.d\onedot} \def\wolog{w.l.o.g\onedot}
+\def\etal{\emph{et al}\onedot}
+\makeatother
+
+\AtEndPreamble{
+    \usepackage[capitalize]{cleveref}
+    \crefname{section}{Sec.}{Secs.}
+    \Crefname{section}{Section}{Sections}
+    \Crefname{table}{Table}{Tables}
+    \crefname{table}{Tab.}{Tabs.}
+}
+
+\RequirePackage[shortlabels,inline]{enumitem}
+\setlist[itemize]{noitemsep,leftmargin=*,topsep=0em}
+\setlist[enumerate]{noitemsep,leftmargin=*,topsep=0em}

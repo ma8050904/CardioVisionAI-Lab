@@ -1,0 +1,18 @@
+[
+  {
+    "name": "fig1_latency.pdf",
+    "caption": "Paired five-model core loopback POST /inference latency across three benchmarked local fundus images (15 timed requests; PyTorch 2.10.0). Native Rust / Core ML achieves 359.8 ms median (377.2 ms p95) versus 550.9 ms median (595.1 ms p95) for Python / MPS (1.53x speedup)."
+  },
+  {
+    "name": "fig3_av_avr_validation.pdf",
+    "caption": "Panel A: Matched 512x512 versus 768x768 MobileNetV2 U-Net ablation across 21 validation eyes on the common 768 grid, showing +0.0267 Mean A/V Dice gain, +6.11 pp thin-vessel correct-class recovery, and -7.91 pp missed thin vessels. Panel B: HRF validation Knudtson Zone B AVR across all 9 eyes (MAE 0.053 expert, 0.065 automatic, inter-pipeline MAE 0.021)."
+  },
+  {
+    "name": "fig4_qualitative_avr.pdf",
+    "caption": "Verified automatic VascX optic-disc detection and Knudtson Zone B AVR overlays showing (a) HRF-AV 06_dr (measured AVR 0.643, 7 A / 8 V, 100% Zone B), (b) HRF-AV 13_h (measured AVR 0.640, 10 A / 6 V, 100% Zone B), and (c) RITE 28_training (explicit abstention, AVR = null, 64.1% FOV < 90%)."
+  },
+  {
+    "name": "fig2_diagnostic_benchmarks.pdf",
+    "caption": "Panel A: Verified ocular performance across EyeQ Held-Out Test (N=1,226), EyePACS 448px Validation (N=3,514), and FGADR SegFormer-B0 Validation (N=260). Panel B: RET-Amrita retrospective cardiovascular association benchmarks showing that the frozen 5-feature L2 + Temperature-calibrated stacker resolves prior neural fusion collapse on nested 5-fold dev CV (N=184) and generalizes on duplicate-excluded locked test (N=41)."
+  }
+]

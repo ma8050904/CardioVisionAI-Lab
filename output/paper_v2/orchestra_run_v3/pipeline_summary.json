@@ -1,0 +1,101 @@
+{
+  "models": {
+    "outline": "gemini-3.6-flash",
+    "writer": "gemini-3.6-flash"
+  },
+  "reviews": {
+    "latex_isef2027": {
+      "fmt_model": "gemini-3.6-flash",
+      "peer_model": "gemini-3.6-flash",
+      "peer_overall": 8,
+      "peer_decision": "Accept",
+      "fmt_summary": {
+        "figure_and_tables": {
+          "Figure 1": {
+            "detected_issue": "None",
+            "suggested_fix": "None"
+          },
+          "Figure 2": {
+            "detected_issue": "None",
+            "suggested_fix": "None"
+          },
+          "Figure 3": {
+            "detected_issue": "None",
+            "suggested_fix": "None"
+          },
+          "Figure 4": {
+            "detected_issue": "None",
+            "suggested_fix": "None"
+          },
+          "Table 1": {
+            "detected_issue": "None",
+            "suggested_fix": "None"
+          },
+          "Table 2": {
+            "detected_issue": "None",
+            "suggested_fix": "None"
+          },
+          "Table 3": {
+            "detected_issue": "None",
+            "suggested_fix": "None"
+          },
+          "Table 4": {
+            "detected_issue": "None",
+            "suggested_fix": "None"
+          }
+        },
+        "other_issues": []
+      }
+    },
+    "typst_standalone": {
+      "fmt_model": "gemini-3.6-flash",
+      "peer_model": "gemini-3.6-flash",
+      "peer_overall": 6,
+      "peer_decision": "Accept",
+      "fmt_summary": {
+        "figure_and_tables": {
+          "Figure 1": {
+            "detected_issue": "None",
+            "suggested_fix": "None"
+          },
+          "Figure 2": {
+            "detected_issue": "None",
+            "suggested_fix": "None"
+          },
+          "Figure 3": {
+            "detected_issue": "None",
+            "suggested_fix": "None"
+          },
+          "Figure 4": {
+            "detected_issue": "None",
+            "suggested_fix": "None"
+          },
+          "Table 1": {
+            "detected_issue": "None",
+            "suggested_fix": "None"
+          },
+          "Table 2": {
+            "detected_issue": "None",
+            "suggested_fix": "None"
+          },
+          "Table 3": {
+            "detected_issue": "None",
+            "suggested_fix": "None"
+          },
+          "Table 4": {
+            "detected_issue": "None",
+            "suggested_fix": "None"
+          }
+        },
+        "other_issues": [
+          {
+            "page": 1,
+            "element": "Author Block (Line 2)",
+            "detected_issue": "The second line of the author block displays 'National Orthobox School (NOS), Amman, Jordan' instead of the required metadata line.",
+            "suggested_fix": "Update line 2 of the author block to 'JISETF / Regeneron ISEF 2027 \\cdot Health \\& Medicine' as required by the paper writing guidelines."
+          }
+        ]
+      }
+    }
+  }
+}

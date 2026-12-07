@@ -1,0 +1,4752 @@
+{
+  "parity_sha256": "b88672140a19d461581121b6c10e7b908e9a67358e6959c8276111996baa3efa",
+  "thresholds": {
+    "classification_probability_max_abs_diff": {
+      "fp32": 0.001,
+      "fp16": 0.005
+    },
+    "segformer_max_area_relative_diff": 0.01,
+    "yolo_min_box_iou": 0.95,
+    "yolo_max_confidence_diff": 0.01
+  },
+  "candidates": {
+    "eyeq-fp32": {
+      "pass": true,
+      "model": "eyeq",
+      "parity_sha256": "b88672140a19d461581121b6c10e7b908e9a67358e6959c8276111996baa3efa",
+      "reference_inputs": {
+        "parity_sha256": "b88672140a19d461581121b6c10e7b908e9a67358e6959c8276111996baa3efa",
+        "torch_version": "2.10.0",
+        "opencv_version": "5.0.0",
+        "files": {
+          "eyeq-06b1837c76aa3cbece165e13eabd12d13f417336a623ac80c4a3b6dee3f6bb48.npy": {
+            "sha256": "403381de0a5a9444a7fba70b95129eeee7247ced69d75849e06bf3fc32af78b7",
+            "size_bytes": 786560,
+            "shape": [
+              1,
+              3,
+              256,
+              256
+            ]
+          },
+          "eyepacs-06b1837c76aa3cbece165e13eabd12d13f417336a623ac80c4a3b6dee3f6bb48.npy": {
+            "sha256": "23177e584d615410ee23f5871722572c39222626b7f60061c304c7936fdc5796",
+            "size_bytes": 2408576,
+            "shape": [
+              1,
+              3,
+              448,
+              448
+            ]
+          },
+          "segformer-06b1837c76aa3cbece165e13eabd12d13f417336a623ac80c4a3b6dee3f6bb48.npy": {
+            "sha256": "ac9010f5b50001dc33999f87c82f488056bf220f0379b788c024aff4403d44db",
+            "size_bytes": 4915328,
+            "shape": [
+              1,
+              3,
+              640,
+              640
+            ]
+          },
+          "yolo-06b1837c76aa3cbece165e13eabd12d13f417336a623ac80c4a3b6dee3f6bb48.npy": {
+            "sha256": "a19ea04927089692190d6782f349855d6b7782561288fbfb7bdc15c004d86933",
+            "size_bytes": 12583040,
+            "shape": [
+              1,
+              3,
+              1024,
+              1024
+            ]
+          },
+          "retfound-06b1837c76aa3cbece165e13eabd12d13f417336a623ac80c4a3b6dee3f6bb48.npy": {
+            "sha256": "8a8178406bb8f2a37703ebe5005b008491e37fb105a4f733a269b7bacd8fe416",
+            "size_bytes": 602240,
+            "shape": [
+              1,
+              3,
+              224,
+              224
+            ]
+          },
+          "eyeq-abc769a4feaed1451a83d418296717d3cc399ab675850a746137852cc3266045.npy": {
+            "sha256": "011a0806d6a9d0f625e8bc332def56e48cc3ec749e3009b005d3786cf7ee1c81",
+            "size_bytes": 786560,
+            "shape": [
+              1,
+              3,
+              256,
+              256
+            ]
+          },
+          "eyepacs-abc769a4feaed1451a83d418296717d3cc399ab675850a746137852cc3266045.npy": {
+            "sha256": "88ef4fc34368e0b2a280ee12b0d4b8ac3151f3f5a82285167564887aa74fed02",
+            "size_bytes": 2408576,
+            "shape": [
+              1,
+              3,
+              448,
+              448
+            ]
+          },
+          "segformer-abc769a4feaed1451a83d418296717d3cc399ab675850a746137852cc3266045.npy": {
+            "sha256": "ca93d5dbb7b29e5872a17ef888c4a356291792cf5ca79a94078cbf239935120b",
+            "size_bytes": 4915328,
+            "shape": [
+              1,
+              3,
+              640,
+              640
+            ]
+          },
+          "yolo-abc769a4feaed1451a83d418296717d3cc399ab675850a746137852cc3266045.npy": {
+            "sha256": "b8062b1acc579df25cde5013bedf00b76189579bd27d4121dfd33014b9aabff0",
+            "size_bytes": 12583040,
+            "shape": [
+              1,
+              3,
+              1024,
+              1024
+            ]
+          },
+          "retfound-abc769a4feaed1451a83d418296717d3cc399ab675850a746137852cc3266045.npy": {
+            "sha256": "2be232abdc71fa0d9d5114f9c8a49809e019a9e111d93d927e44dd73512d293d",
+            "size_bytes": 602240,
+            "shape": [
+              1,
+              3,
+              224,
+              224
+            ]
+          },
+          "eyeq-0d77fcc0b4fe313f79246eb45fb7451a3d3617f8b60cf27a766e58c48de1884b.npy": {
+            "sha256": "011a0806d6a9d0f625e8bc332def56e48cc3ec749e3009b005d3786cf7ee1c81",
+            "size_bytes": 786560,
+            "shape": [
+              1,
+              3,
+              256,
+              256
+            ]
+          },
+          "eyepacs-0d77fcc0b4fe313f79246eb45fb7451a3d3617f8b60cf27a766e58c48de1884b.npy": {
+            "sha256": "88ef4fc34368e0b2a280ee12b0d4b8ac3151f3f5a82285167564887aa74fed02",
+            "size_bytes": 2408576,
+            "shape": [
+              1,
+              3,
+              448,
+              448
+            ]
+          },
+          "segformer-0d77fcc0b4fe313f79246eb45fb7451a3d3617f8b60cf27a766e58c48de1884b.npy": {
+            "sha256": "ca93d5dbb7b29e5872a17ef888c4a356291792cf5ca79a94078cbf239935120b",
+            "size_bytes": 4915328,
+            "shape": [
+              1,
+              3,
+              640,
+              640
+            ]
+          },
+          "yolo-0d77fcc0b4fe313f79246eb45fb7451a3d3617f8b60cf27a766e58c48de1884b.npy": {
+            "sha256": "b8062b1acc579df25cde5013bedf00b76189579bd27d4121dfd33014b9aabff0",
+            "size_bytes": 12583040,
+            "shape": [
+              1,
+              3,
+              1024,
+              1024
+            ]
+          },
+          "retfound-0d77fcc0b4fe313f79246eb45fb7451a3d3617f8b60cf27a766e58c48de1884b.npy": {
+            "sha256": "2be232abdc71fa0d9d5114f9c8a49809e019a9e111d93d927e44dd73512d293d",
+            "size_bytes": 602240,
+            "shape": [
+              1,
+              3,
+              224,
+              224
+            ]
+          },
+          "eyeq-39bbbb90205619b0780cfac9dfce55e5dfb2c983bbdc70eab9fb00c9857958f9.npy": {
+            "sha256": "bbb2d1642bb12fda12df6ee1db241839955ced2e71b4245936ec187bfdd6b763",
+            "size_bytes": 786560,
+            "shape": [
+              1,
+              3,
+              256,
+              256
+            ]
+          },
+          "eyepacs-39bbbb90205619b0780cfac9dfce55e5dfb2c983bbdc70eab9fb00c9857958f9.npy": {
+            "sha256": "dba02d16abc9154cdd474b1d4e2e96f8277c691ab8c0e99fddbb2426c1f57da2",
+            "size_bytes": 2408576,
+            "shape": [
+              1,
+              3,
+              448,
+              448
+            ]
+          },
+          "segformer-39bbbb90205619b0780cfac9dfce55e5dfb2c983bbdc70eab9fb00c9857958f9.npy": {
+            "sha256": "e19cebc160e49dcc7a069d4b0d26cda0fe37e6dbb13bf992f2bf1438d60bda81",
+            "size_bytes": 4915328,
+            "shape": [
+              1,
+              3,
+              640,
+              640
+            ]
+          },
+          "yolo-39bbbb90205619b0780cfac9dfce55e5dfb2c983bbdc70eab9fb00c9857958f9.npy": {
+            "sha256": "764bceea65c763572f2ad3b461a94c7820002587f7318951517b87aa29a1fb5f",
+            "size_bytes": 7864448,
+            "shape": [
+              1,
+              3,
+              640,
+              1024
+            ]
+          },
+          "retfound-39bbbb90205619b0780cfac9dfce55e5dfb2c983bbdc70eab9fb00c9857958f9.npy": {
+            "sha256": "840f4339f271552b182778123f8f8f6263720abdd88c9b241530c80d3f8df040",
+            "size_bytes": 602240,
+            "shape": [
+              1,
+              3,
+              224,
+              224
+            ]
+          },
+          "eyeq-69e85c61e9b9e7e9df958d40ebea12d7433ce9ba15356a473d8a40808357ebc3.npy": {
+            "sha256": "c6d420f89e876404bf4c9dd5c372b6d40892e7e0e03290ce50fd85401f5a35c4",
+            "size_bytes": 786560,
+            "shape": [
+              1,
+              3,
+              256,
+              256
+            ]
+          },
+          "eyepacs-69e85c61e9b9e7e9df958d40ebea12d7433ce9ba15356a473d8a40808357ebc3.npy": {
+            "sha256": "a4dd7f7ad1e650578f29abbbfc46a94a815d14899f0d081223612d8ec79cf91b",
+            "size_bytes": 2408576,
+            "shape": [
+              1,
+              3,
+              448,
+              448
+            ]
+          },
+          "segformer-69e85c61e9b9e7e9df958d40ebea12d7433ce9ba15356a473d8a40808357ebc3.npy": {
+            "sha256": "c387bd6bf349507f141b650616a839e0d522f14ef55cdbc8fbfc784b4371f380",
+            "size_bytes": 4915328,
+            "shape": [
+              1,
+              3,
+              640,
+              640
+            ]
+          },
+          "yolo-69e85c61e9b9e7e9df958d40ebea12d7433ce9ba15356a473d8a40808357ebc3.npy": {
+            "sha256": "3dd28edd67357897818794a4dff87228636a6725c319eeaa04e43a599f08d2cb",
+            "size_bytes": 12583040,
+            "shape": [
+              1,
+              3,
+              1024,
+              1024
+            ]
+          },
+          "retfound-69e85c61e9b9e7e9df958d40ebea12d7433ce9ba15356a473d8a40808357ebc3.npy": {
+            "sha256": "666b4f7fe387804d901ab7c4b8ad5d22d15e8808e3fff30fb7bd923c433be8b7",
+            "size_bytes": 602240,
+            "shape": [
+              1,
+              3,
+              224,
+              224
+            ]
+          },
+          "eyeq-2c333e43856b447b56080aa1c0efe4878fc8732477328c44c713ea180e33ddd7.npy": {
+            "sha256": "29dcf8551a3c02709a54f77109e6cbb624de12403e10e76b70d387dd7bbd6080",
+            "size_bytes": 786560,
+            "shape": [
+              1,
+              3,
+              256,
+              256
+            ]
+          },
+          "eyeq-a31a28b33261844b154ef08b77bdc2a58d6901b6a6f3bcc9bf9c694ad6db7399.npy": {
+            "sha256": "5df05b7071cce2e7cf23435e90ded42cf291894556d084785501bd98ba2be1a7",
+            "size_bytes": 786560,
+            "shape": [
+              1,
+              3,
+              256,
+              256
+            ]
+          },
+          "eyeq-a0da11cdbcdf232a94d34793dbf03e4ecba5da6a7cbd9c28bff6f31dcf1edb19.npy": {
+            "sha256": "45440ce02ef021775e6df1eb6aa03a1b8abdbd8343387976384649426a8abc31",
+            "size_bytes": 786560,
+            "shape": [
+              1,
+              3,
+              256,
+              256
+            ]
+          }
+        }
+      },
+      "sources": {
+        "eyeq": {
+          "path": "artifacts/ml-service/checkpoints/eyeq/best_safe_auprc.pt",
+          "size_bytes": 334088831,
+          "sha256": "6f53a87c47c5130ba2bda57f2bd1a8d3877968c55c31e1ce3a839d882e8ce767"
+        }
+      },
+      "manifest_entry": {
+        "path": "eyeq.mlpackage",
+        "precision": "fp32",
+        "compute_units": "all",
+        "inputs": [
+          {
+            "name": "image",
+            "shape": [
+              1,
+              3,
+              256,
+              256
+            ],
+            "dtype": "float32"
+          }
+        ],
+        "outputs": [
+          {
+            "name": "logits",
+            "shape": [
+              1,
+              3
+            ],
+            "dtype": "float32"
+          }
+        ]
+      },
+      "files": {
+        "Data/com.apple.CoreML/model.mlmodel": {
+          "sha256": "9af77ceac4a7294f6057b614f062341c033ea7371b8c9dd735ef2137b094f2be",
+          "size_bytes": 86453
+        },
+        "Data/com.apple.CoreML/weights/weight.bin": {
+          "sha256": "36ef1a7bc4e333ad12714cfbcd2073d68806beb828817c3ce0f360e7724ab5b1",
+          "size_bytes": 111301376
+        },
+        "Manifest.json": {
+          "sha256": "bd3674a9fa50f92b60a57d09b3adc61b97a0a2b7fcd8eef675455474536fd1be",
+          "size_bytes": 617
+        }
+      },
+      "torch_device": "mps",
+      "torch_version": "2.7.1",
+      "coremltools_version": "9.0",
+      "macos_version": "27.2.1",
+      "torch_latency": {
+        "count": 55,
+        "mean_ms": 16.300743962743912,
+        "median_ms": 15.856875004828908,
+        "p95_ms": 20.108290991629474
+      },
+      "coreml_latency": {
+        "count": 55,
+        "mean_ms": 8.857355237441054,
+        "median_ms": 8.174458009307273,
+        "p95_ms": 16.158750004251488
+      },
+      "torch_checkpoint_bytes": 334088831,
+      "coreml_package_bytes": 111388446,
+      "samples": {
+        "001_no_meta": {
+          "pass": true,
+          "max_abs_diff": 2.086162567138672e-07,
+          "grade_match": true
+        },
+        "001_male_65": {
+          "pass": true,
+          "max_abs_diff": 2.086162567138672e-07,
+          "grade_match": true
+        },
+        "retina_female_48": {
+          "pass": true,
+          "max_abs_diff": 2.086162567138672e-07,
+          "grade_match": true
+        },
+        "moderate_male_65": {
+          "pass": true,
+          "max_abs_diff": 1.1175870895385742e-08,
+          "grade_match": true
+        },
+        "moderate_rgba_female_48": {
+          "pass": true,
+          "max_abs_diff": 1.1175870895385742e-08,
+          "grade_match": true
+        },
+        "rect_moderate_832x512": {
+          "pass": true,
+          "max_abs_diff": 1.1920928955078125e-07,
+          "grade_match": true
+        },
+        "tight_crop_shadow_184x187": {
+          "pass": true,
+          "max_abs_diff": 5.960464477539063e-08,
+          "grade_match": true
+        },
+        "invalid_meta_domain": {
+          "pass": true,
+          "max_abs_diff": 2.086162567138672e-07,
+          "grade_match": true
+        },
+        "reject_non_retinal_blue": {
+          "pass": true,
+          "max_abs_diff": 2.3283064365386963e-09,
+          "grade_match": true
+        },
+        "reject_noise_seed42": {
+          "pass": true,
+          "max_abs_diff": 9.313225746154785e-10,
+          "grade_match": true
+        },
+        "reject_blurry_dark": {
+          "pass": true,
+          "max_abs_diff": 4.190951585769653e-09,
+          "grade_match": true
+        }
+      }
+    },
+    "eyeq-fp16": {
+      "pass": true,
+      "model": "eyeq",
+      "parity_sha256": "b88672140a19d461581121b6c10e7b908e9a67358e6959c8276111996baa3efa",
+      "reference_inputs": {
+        "parity_sha256": "b88672140a19d461581121b6c10e7b908e9a67358e6959c8276111996baa3efa",
+        "torch_version": "2.10.0",
+        "opencv_version": "5.0.0",
+        "files": {
+          "eyeq-06b1837c76aa3cbece165e13eabd12d13f417336a623ac80c4a3b6dee3f6bb48.npy": {
+            "sha256": "403381de0a5a9444a7fba70b95129eeee7247ced69d75849e06bf3fc32af78b7",
+            "size_bytes": 786560,
+            "shape": [
+              1,
+              3,
+              256,
+              256
+            ]
+          },
+          "eyepacs-06b1837c76aa3cbece165e13eabd12d13f417336a623ac80c4a3b6dee3f6bb48.npy": {
+            "sha256": "23177e584d615410ee23f5871722572c39222626b7f60061c304c7936fdc5796",
+            "size_bytes": 2408576,
+            "shape": [
+              1,
+              3,
+              448,
+              448
+            ]
+          },
+          "segformer-06b1837c76aa3cbece165e13eabd12d13f417336a623ac80c4a3b6dee3f6bb48.npy": {
+            "sha256": "ac9010f5b50001dc33999f87c82f488056bf220f0379b788c024aff4403d44db",
+            "size_bytes": 4915328,
+            "shape": [
+              1,
+              3,
+              640,
+              640
+            ]
+          },
+          "yolo-06b1837c76aa3cbece165e13eabd12d13f417336a623ac80c4a3b6dee3f6bb48.npy": {
+            "sha256": "a19ea04927089692190d6782f349855d6b7782561288fbfb7bdc15c004d86933",
+            "size_bytes": 12583040,
+            "shape": [
+              1,
+              3,
+              1024,
+              1024
+            ]
+          },
+          "retfound-06b1837c76aa3cbece165e13eabd12d13f417336a623ac80c4a3b6dee3f6bb48.npy": {
+            "sha256": "8a8178406bb8f2a37703ebe5005b008491e37fb105a4f733a269b7bacd8fe416",
+            "size_bytes": 602240,
+            "shape": [
+              1,
+              3,
+              224,
+              224
+            ]
+          },
+          "eyeq-abc769a4feaed1451a83d418296717d3cc399ab675850a746137852cc3266045.npy": {
+            "sha256": "011a0806d6a9d0f625e8bc332def56e48cc3ec749e3009b005d3786cf7ee1c81",
+            "size_bytes": 786560,
+            "shape": [
+              1,
+              3,
+              256,
+              256
+            ]
+          },
+          "eyepacs-abc769a4feaed1451a83d418296717d3cc399ab675850a746137852cc3266045.npy": {
+            "sha256": "88ef4fc34368e0b2a280ee12b0d4b8ac3151f3f5a82285167564887aa74fed02",
+            "size_bytes": 2408576,
+            "shape": [
+              1,
+              3,
+              448,
+              448
+            ]
+          },
+          "segformer-abc769a4feaed1451a83d418296717d3cc399ab675850a746137852cc3266045.npy": {
+            "sha256": "ca93d5dbb7b29e5872a17ef888c4a356291792cf5ca79a94078cbf239935120b",
+            "size_bytes": 4915328,
+            "shape": [
+              1,
+              3,
+              640,
+              640
+            ]
+          },
+          "yolo-abc769a4feaed1451a83d418296717d3cc399ab675850a746137852cc3266045.npy": {
+            "sha256": "b8062b1acc579df25cde5013bedf00b76189579bd27d4121dfd33014b9aabff0",
+            "size_bytes": 12583040,
+            "shape": [
+              1,
+              3,
+              1024,
+              1024
+            ]
+          },
+          "retfound-abc769a4feaed1451a83d418296717d3cc399ab675850a746137852cc3266045.npy": {
+            "sha256": "2be232abdc71fa0d9d5114f9c8a49809e019a9e111d93d927e44dd73512d293d",
+            "size_bytes": 602240,
+            "shape": [
+              1,
+              3,
+              224,
+              224
+            ]
+          },
+          "eyeq-0d77fcc0b4fe313f79246eb45fb7451a3d3617f8b60cf27a766e58c48de1884b.npy": {
+            "sha256": "011a0806d6a9d0f625e8bc332def56e48cc3ec749e3009b005d3786cf7ee1c81",
+            "size_bytes": 786560,
+            "shape": [
+              1,
+              3,
+              256,
+              256
+            ]
+          },
+          "eyepacs-0d77fcc0b4fe313f79246eb45fb7451a3d3617f8b60cf27a766e58c48de1884b.npy": {
+            "sha256": "88ef4fc34368e0b2a280ee12b0d4b8ac3151f3f5a82285167564887aa74fed02",
+            "size_bytes": 2408576,
+            "shape": [
+              1,
+              3,
+              448,
+              448
+            ]
+          },
+          "segformer-0d77fcc0b4fe313f79246eb45fb7451a3d3617f8b60cf27a766e58c48de1884b.npy": {
+            "sha256": "ca93d5dbb7b29e5872a17ef888c4a356291792cf5ca79a94078cbf239935120b",
+            "size_bytes": 4915328,
+            "shape": [
+              1,
+              3,
+              640,
+              640
+            ]
+          },
+          "yolo-0d77fcc0b4fe313f79246eb45fb7451a3d3617f8b60cf27a766e58c48de1884b.npy": {
+            "sha256": "b8062b1acc579df25cde5013bedf00b76189579bd27d4121dfd33014b9aabff0",
+            "size_bytes": 12583040,
+            "shape": [
+              1,
+              3,
+              1024,
+              1024
+            ]
+          },
+          "retfound-0d77fcc0b4fe313f79246eb45fb7451a3d3617f8b60cf27a766e58c48de1884b.npy": {
+            "sha256": "2be232abdc71fa0d9d5114f9c8a49809e019a9e111d93d927e44dd73512d293d",
+            "size_bytes": 602240,
+            "shape": [
+              1,
+              3,
+              224,
+              224
+            ]
+          },
+          "eyeq-39bbbb90205619b0780cfac9dfce55e5dfb2c983bbdc70eab9fb00c9857958f9.npy": {
+            "sha256": "bbb2d1642bb12fda12df6ee1db241839955ced2e71b4245936ec187bfdd6b763",
+            "size_bytes": 786560,
+            "shape": [
+              1,
+              3,
+              256,
+              256
+            ]
+          },
+          "eyepacs-39bbbb90205619b0780cfac9dfce55e5dfb2c983bbdc70eab9fb00c9857958f9.npy": {
+            "sha256": "dba02d16abc9154cdd474b1d4e2e96f8277c691ab8c0e99fddbb2426c1f57da2",
+            "size_bytes": 2408576,
+            "shape": [
+              1,
+              3,
+              448,
+              448
+            ]
+          },
+          "segformer-39bbbb90205619b0780cfac9dfce55e5dfb2c983bbdc70eab9fb00c9857958f9.npy": {
+            "sha256": "e19cebc160e49dcc7a069d4b0d26cda0fe37e6dbb13bf992f2bf1438d60bda81",
+            "size_bytes": 4915328,
+            "shape": [
+              1,
+              3,
+              640,
+              640
+            ]
+          },
+          "yolo-39bbbb90205619b0780cfac9dfce55e5dfb2c983bbdc70eab9fb00c9857958f9.npy": {
+            "sha256": "764bceea65c763572f2ad3b461a94c7820002587f7318951517b87aa29a1fb5f",
+            "size_bytes": 7864448,
+            "shape": [
+              1,
+              3,
+              640,
+              1024
+            ]
+          },
+          "retfound-39bbbb90205619b0780cfac9dfce55e5dfb2c983bbdc70eab9fb00c9857958f9.npy": {
+            "sha256": "840f4339f271552b182778123f8f8f6263720abdd88c9b241530c80d3f8df040",
+            "size_bytes": 602240,
+            "shape": [
+              1,
+              3,
+              224,
+              224
+            ]
+          },
+          "eyeq-69e85c61e9b9e7e9df958d40ebea12d7433ce9ba15356a473d8a40808357ebc3.npy": {
+            "sha256": "c6d420f89e876404bf4c9dd5c372b6d40892e7e0e03290ce50fd85401f5a35c4",
+            "size_bytes": 786560,
+            "shape": [
+              1,
+              3,
+              256,
+              256
+            ]
+          },
+          "eyepacs-69e85c61e9b9e7e9df958d40ebea12d7433ce9ba15356a473d8a40808357ebc3.npy": {
+            "sha256": "a4dd7f7ad1e650578f29abbbfc46a94a815d14899f0d081223612d8ec79cf91b",
+            "size_bytes": 2408576,
+            "shape": [
+              1,
+              3,
+              448,
+              448
+            ]
+          },
+          "segformer-69e85c61e9b9e7e9df958d40ebea12d7433ce9ba15356a473d8a40808357ebc3.npy": {
+            "sha256": "c387bd6bf349507f141b650616a839e0d522f14ef55cdbc8fbfc784b4371f380",
+            "size_bytes": 4915328,
+            "shape": [
+              1,
+              3,
+              640,
+              640
+            ]
+          },
+          "yolo-69e85c61e9b9e7e9df958d40ebea12d7433ce9ba15356a473d8a40808357ebc3.npy": {
+            "sha256": "3dd28edd67357897818794a4dff87228636a6725c319eeaa04e43a599f08d2cb",
+            "size_bytes": 12583040,
+            "shape": [
+              1,
+              3,
+              1024,
+              1024
+            ]
+          },
+          "retfound-69e85c61e9b9e7e9df958d40ebea12d7433ce9ba15356a473d8a40808357ebc3.npy": {
+            "sha256": "666b4f7fe387804d901ab7c4b8ad5d22d15e8808e3fff30fb7bd923c433be8b7",
+            "size_bytes": 602240,
+            "shape": [
+              1,
+              3,
+              224,
+              224
+            ]
+          },
+          "eyeq-2c333e43856b447b56080aa1c0efe4878fc8732477328c44c713ea180e33ddd7.npy": {
+            "sha256": "29dcf8551a3c02709a54f77109e6cbb624de12403e10e76b70d387dd7bbd6080",
+            "size_bytes": 786560,
+            "shape": [
+              1,
+              3,
+              256,
+              256
+            ]
+          },
+          "eyeq-a31a28b33261844b154ef08b77bdc2a58d6901b6a6f3bcc9bf9c694ad6db7399.npy": {
+            "sha256": "5df05b7071cce2e7cf23435e90ded42cf291894556d084785501bd98ba2be1a7",
+            "size_bytes": 786560,
+            "shape": [
+              1,
+              3,
+              256,
+              256
+            ]
+          },
+          "eyeq-a0da11cdbcdf232a94d34793dbf03e4ecba5da6a7cbd9c28bff6f31dcf1edb19.npy": {
+            "sha256": "45440ce02ef021775e6df1eb6aa03a1b8abdbd8343387976384649426a8abc31",
+            "size_bytes": 786560,
+            "shape": [
+              1,
+              3,
+              256,
+              256
+            ]
+          }
+        }
+      },
+      "sources": {
+        "eyeq": {
+          "path": "artifacts/ml-service/checkpoints/eyeq/best_safe_auprc.pt",
+          "size_bytes": 334088831,
+          "sha256": "6f53a87c47c5130ba2bda57f2bd1a8d3877968c55c31e1ce3a839d882e8ce767"
+        }
+      },
+      "manifest_entry": {
+        "path": "eyeq.mlpackage",
+        "precision": "fp16",
+        "compute_units": "all",
+        "inputs": [
+          {
+            "name": "image",
+            "shape": [
+              1,
+              3,
+              256,
+              256
+            ],
+            "dtype": "float32"
+          }
+        ],
+        "outputs": [
+          {
+            "name": "logits",
+            "shape": [
+              1,
+              3
+            ],
+            "dtype": "float32"
+          }
+        ]
+      },
+      "files": {
+        "Data/com.apple.CoreML/model.mlmodel": {
+          "sha256": "ae37a71da0eb02980d648645bfdf8bfc5bd57eeba145557226fe1d90bfadd7cf",
+          "size_bytes": 96978
+        },
+        "Data/com.apple.CoreML/weights/weight.bin": {
+          "sha256": "a9dc39d4e8fb102038959022122bb142a6511af0e922bd986d1cb2bdcc2bb12e",
+          "size_bytes": 55656512
+        },
+        "Manifest.json": {
+          "sha256": "fec96f2f603d863ff16bb7da2406e22a41053e98c8c15bd0f6d7e785b1aeea34",
+          "size_bytes": 617
+        }
+      },
+      "torch_device": "mps",
+      "torch_version": "2.7.1",
+      "coremltools_version": "9.0",
+      "macos_version": "27.2.1",
+      "torch_latency": {
+        "count": 55,
+        "mean_ms": 15.997268200523898,
+        "median_ms": 15.5382500088308,
+        "p95_ms": 21.619457998895086
+      },
+      "coreml_latency": {
+        "count": 55,
+        "mean_ms": 2.589525800431147,
+        "median_ms": 2.5505419907858595,
+        "p95_ms": 2.7732089947676286
+      },
+      "torch_checkpoint_bytes": 334088831,
+      "coreml_package_bytes": 55754107,
+      "samples": {
+        "001_no_meta": {
+          "pass": true,
+          "max_abs_diff": 0.0012916326522827148,
+          "grade_match": true
+        },
+        "001_male_65": {
+          "pass": true,
+          "max_abs_diff": 0.0012916326522827148,
+          "grade_match": true
+        },
+        "retina_female_48": {
+          "pass": true,
+          "max_abs_diff": 0.0012916326522827148,
+          "grade_match": true
+        },
+        "moderate_male_65": {
+          "pass": true,
+          "max_abs_diff": 9.11913812160492e-05,
+          "grade_match": true
+        },
+        "moderate_rgba_female_48": {
+          "pass": true,
+          "max_abs_diff": 9.11913812160492e-05,
+          "grade_match": true
+        },
+        "rect_moderate_832x512": {
+          "pass": true,
+          "max_abs_diff": 0.00014855340123176575,
+          "grade_match": true
+        },
+        "tight_crop_shadow_184x187": {
+          "pass": true,
+          "max_abs_diff": 0.0006268620491027832,
+          "grade_match": true
+        },
+        "invalid_meta_domain": {
+          "pass": true,
+          "max_abs_diff": 0.0012916326522827148,
+          "grade_match": true
+        },
+        "reject_non_retinal_blue": {
+          "pass": true,
+          "max_abs_diff": 2.2470951080322266e-05,
+          "grade_match": true
+        },
+        "reject_noise_seed42": {
+          "pass": true,
+          "max_abs_diff": 4.4465065002441406e-05,
+          "grade_match": true
+        },
+        "reject_blurry_dark": {
+          "pass": true,
+          "max_abs_diff": 0.0001468062400817871,
+          "grade_match": true
+        }
+      }
+    },
+    "eyepacs-fp32": {
+      "pass": true,
+      "model": "eyepacs",
+      "parity_sha256": "b88672140a19d461581121b6c10e7b908e9a67358e6959c8276111996baa3efa",
+      "reference_inputs": {
+        "parity_sha256": "b88672140a19d461581121b6c10e7b908e9a67358e6959c8276111996baa3efa",
+        "torch_version": "2.10.0",
+        "opencv_version": "5.0.0",
+        "files": {
+          "eyeq-06b1837c76aa3cbece165e13eabd12d13f417336a623ac80c4a3b6dee3f6bb48.npy": {
+            "sha256": "403381de0a5a9444a7fba70b95129eeee7247ced69d75849e06bf3fc32af78b7",
+            "size_bytes": 786560,
+            "shape": [
+              1,
+              3,
+              256,
+              256
+            ]
+          },
+          "eyepacs-06b1837c76aa3cbece165e13eabd12d13f417336a623ac80c4a3b6dee3f6bb48.npy": {
+            "sha256": "23177e584d615410ee23f5871722572c39222626b7f60061c304c7936fdc5796",
+            "size_bytes": 2408576,
+            "shape": [
+              1,
+              3,
+              448,
+              448
+            ]
+          },
+          "segformer-06b1837c76aa3cbece165e13eabd12d13f417336a623ac80c4a3b6dee3f6bb48.npy": {
+            "sha256": "ac9010f5b50001dc33999f87c82f488056bf220f0379b788c024aff4403d44db",
+            "size_bytes": 4915328,
+            "shape": [
+              1,
+              3,
+              640,
+              640
+            ]
+          },
+          "yolo-06b1837c76aa3cbece165e13eabd12d13f417336a623ac80c4a3b6dee3f6bb48.npy": {
+            "sha256": "a19ea04927089692190d6782f349855d6b7782561288fbfb7bdc15c004d86933",
+            "size_bytes": 12583040,
+            "shape": [
+              1,
+              3,
+              1024,
+              1024
+            ]
+          },
+          "retfound-06b1837c76aa3cbece165e13eabd12d13f417336a623ac80c4a3b6dee3f6bb48.npy": {
+            "sha256": "8a8178406bb8f2a37703ebe5005b008491e37fb105a4f733a269b7bacd8fe416",
+            "size_bytes": 602240,
+            "shape": [
+              1,
+              3,
+              224,
+              224
+            ]
+          },
+          "eyeq-abc769a4feaed1451a83d418296717d3cc399ab675850a746137852cc3266045.npy": {
+            "sha256": "011a0806d6a9d0f625e8bc332def56e48cc3ec749e3009b005d3786cf7ee1c81",
+            "size_bytes": 786560,
+            "shape": [
+              1,
+              3,
+              256,
+              256
+            ]
+          },
+          "eyepacs-abc769a4feaed1451a83d418296717d3cc399ab675850a746137852cc3266045.npy": {
+            "sha256": "88ef4fc34368e0b2a280ee12b0d4b8ac3151f3f5a82285167564887aa74fed02",
+            "size_bytes": 2408576,
+            "shape": [
+              1,
+              3,
+              448,
+              448
+            ]
+          },
+          "segformer-abc769a4feaed1451a83d418296717d3cc399ab675850a746137852cc3266045.npy": {
+            "sha256": "ca93d5dbb7b29e5872a17ef888c4a356291792cf5ca79a94078cbf239935120b",
+            "size_bytes": 4915328,
+            "shape": [
+              1,
+              3,
+              640,
+              640
+            ]
+          },
+          "yolo-abc769a4feaed1451a83d418296717d3cc399ab675850a746137852cc3266045.npy": {
+            "sha256": "b8062b1acc579df25cde5013bedf00b76189579bd27d4121dfd33014b9aabff0",
+            "size_bytes": 12583040,
+            "shape": [
+              1,
+              3,
+              1024,
+              1024
+            ]
+          },
+          "retfound-abc769a4feaed1451a83d418296717d3cc399ab675850a746137852cc3266045.npy": {
+            "sha256": "2be232abdc71fa0d9d5114f9c8a49809e019a9e111d93d927e44dd73512d293d",
+            "size_bytes": 602240,
+            "shape": [
+              1,
+              3,
+              224,
+              224
+            ]
+          },
+          "eyeq-0d77fcc0b4fe313f79246eb45fb7451a3d3617f8b60cf27a766e58c48de1884b.npy": {
+            "sha256": "011a0806d6a9d0f625e8bc332def56e48cc3ec749e3009b005d3786cf7ee1c81",
+            "size_bytes": 786560,
+            "shape": [
+              1,
+              3,
+              256,
+              256
+            ]
+          },
+          "eyepacs-0d77fcc0b4fe313f79246eb45fb7451a3d3617f8b60cf27a766e58c48de1884b.npy": {
+            "sha256": "88ef4fc34368e0b2a280ee12b0d4b8ac3151f3f5a82285167564887aa74fed02",
+            "size_bytes": 2408576,
+            "shape": [
+              1,
+              3,
+              448,
+              448
+            ]
+          },
+          "segformer-0d77fcc0b4fe313f79246eb45fb7451a3d3617f8b60cf27a766e58c48de1884b.npy": {
+            "sha256": "ca93d5dbb7b29e5872a17ef888c4a356291792cf5ca79a94078cbf239935120b",
+            "size_bytes": 4915328,
+            "shape": [
+              1,
+              3,
+              640,
+              640
+            ]
+          },
+          "yolo-0d77fcc0b4fe313f79246eb45fb7451a3d3617f8b60cf27a766e58c48de1884b.npy": {
+            "sha256": "b8062b1acc579df25cde5013bedf00b76189579bd27d4121dfd33014b9aabff0",
+            "size_bytes": 12583040,
+            "shape": [
+              1,
+              3,
+              1024,
+              1024
+            ]
+          },
+          "retfound-0d77fcc0b4fe313f79246eb45fb7451a3d3617f8b60cf27a766e58c48de1884b.npy": {
+            "sha256": "2be232abdc71fa0d9d5114f9c8a49809e019a9e111d93d927e44dd73512d293d",
+            "size_bytes": 602240,
+            "shape": [
+              1,
+              3,
+              224,
+              224
+            ]
+          },
+          "eyeq-39bbbb90205619b0780cfac9dfce55e5dfb2c983bbdc70eab9fb00c9857958f9.npy": {
+            "sha256": "bbb2d1642bb12fda12df6ee1db241839955ced2e71b4245936ec187bfdd6b763",
+            "size_bytes": 786560,
+            "shape": [
+              1,
+              3,
+              256,
+              256
+            ]
+          },
+          "eyepacs-39bbbb90205619b0780cfac9dfce55e5dfb2c983bbdc70eab9fb00c9857958f9.npy": {
+            "sha256": "dba02d16abc9154cdd474b1d4e2e96f8277c691ab8c0e99fddbb2426c1f57da2",
+            "size_bytes": 2408576,
+            "shape": [
+              1,
+              3,
+              448,
+              448
+            ]
+          },
+          "segformer-39bbbb90205619b0780cfac9dfce55e5dfb2c983bbdc70eab9fb00c9857958f9.npy": {
+            "sha256": "e19cebc160e49dcc7a069d4b0d26cda0fe37e6dbb13bf992f2bf1438d60bda81",
+            "size_bytes": 4915328,
+            "shape": [
+              1,
+              3,
+              640,
+              640
+            ]
+          },
+          "yolo-39bbbb90205619b0780cfac9dfce55e5dfb2c983bbdc70eab9fb00c9857958f9.npy": {
+            "sha256": "764bceea65c763572f2ad3b461a94c7820002587f7318951517b87aa29a1fb5f",
+            "size_bytes": 7864448,
+            "shape": [
+              1,
+              3,
+              640,
+              1024
+            ]
+          },
+          "retfound-39bbbb90205619b0780cfac9dfce55e5dfb2c983bbdc70eab9fb00c9857958f9.npy": {
+            "sha256": "840f4339f271552b182778123f8f8f6263720abdd88c9b241530c80d3f8df040",
+            "size_bytes": 602240,
+            "shape": [
+              1,
+              3,
+              224,
+              224
+            ]
+          },
+          "eyeq-69e85c61e9b9e7e9df958d40ebea12d7433ce9ba15356a473d8a40808357ebc3.npy": {
+            "sha256": "c6d420f89e876404bf4c9dd5c372b6d40892e7e0e03290ce50fd85401f5a35c4",
+            "size_bytes": 786560,
+            "shape": [
+              1,
+              3,
+              256,
+              256
+            ]
+          },
+          "eyepacs-69e85c61e9b9e7e9df958d40ebea12d7433ce9ba15356a473d8a40808357ebc3.npy": {
+            "sha256": "a4dd7f7ad1e650578f29abbbfc46a94a815d14899f0d081223612d8ec79cf91b",
+            "size_bytes": 2408576,
+            "shape": [
+              1,
+              3,
+              448,
+              448
+            ]
+          },
+          "segformer-69e85c61e9b9e7e9df958d40ebea12d7433ce9ba15356a473d8a40808357ebc3.npy": {
+            "sha256": "c387bd6bf349507f141b650616a839e0d522f14ef55cdbc8fbfc784b4371f380",
+            "size_bytes": 4915328,
+            "shape": [
+              1,
+              3,
+              640,
+              640
+            ]
+          },
+          "yolo-69e85c61e9b9e7e9df958d40ebea12d7433ce9ba15356a473d8a40808357ebc3.npy": {
+            "sha256": "3dd28edd67357897818794a4dff87228636a6725c319eeaa04e43a599f08d2cb",
+            "size_bytes": 12583040,
+            "shape": [
+              1,
+              3,
+              1024,
+              1024
+            ]
+          },
+          "retfound-69e85c61e9b9e7e9df958d40ebea12d7433ce9ba15356a473d8a40808357ebc3.npy": {
+            "sha256": "666b4f7fe387804d901ab7c4b8ad5d22d15e8808e3fff30fb7bd923c433be8b7",
+            "size_bytes": 602240,
+            "shape": [
+              1,
+              3,
+              224,
+              224
+            ]
+          },
+          "eyeq-2c333e43856b447b56080aa1c0efe4878fc8732477328c44c713ea180e33ddd7.npy": {
+            "sha256": "29dcf8551a3c02709a54f77109e6cbb624de12403e10e76b70d387dd7bbd6080",
+            "size_bytes": 786560,
+            "shape": [
+              1,
+              3,
+              256,
+              256
+            ]
+          },
+          "eyeq-a31a28b33261844b154ef08b77bdc2a58d6901b6a6f3bcc9bf9c694ad6db7399.npy": {
+            "sha256": "5df05b7071cce2e7cf23435e90ded42cf291894556d084785501bd98ba2be1a7",
+            "size_bytes": 786560,
+            "shape": [
+              1,
+              3,
+              256,
+              256
+            ]
+          },
+          "eyeq-a0da11cdbcdf232a94d34793dbf03e4ecba5da6a7cbd9c28bff6f31dcf1edb19.npy": {
+            "sha256": "45440ce02ef021775e6df1eb6aa03a1b8abdbd8343387976384649426a8abc31",
+            "size_bytes": 786560,
+            "shape": [
+              1,
+              3,
+              256,
+              256
+            ]
+          }
+        }
+      },
+      "sources": {
+        "eyepacs": {
+          "path": "artifacts/ml-service/checkpoints/eyepacs/best_primary.pt",
+          "size_bytes": 334106021,
+          "sha256": "c7c0a18e3e68a36ebe9b7f3d0bf9aaf499e92c8d471d969b58104bb1553895fe"
+        }
+      },
+      "manifest_entry": {
+        "path": "eyepacs.mlpackage",
+        "precision": "fp32",
+        "compute_units": "all",
+        "inputs": [
+          {
+            "name": "image",
+            "shape": [
+              1,
+              3,
+              448,
+              448
+            ],
+            "dtype": "float32"
+          }
+        ],
+        "outputs": [
+          {
+            "name": "logits",
+            "shape": [
+              1,
+              5
+            ],
+            "dtype": "float32"
+          },
+          {
+            "name": "features_last",
+            "shape": [
+              1,
+              768,
+              14,
+              14
+            ],
+            "dtype": "float32"
+          }
+        ]
+      },
+      "files": {
+        "Data/com.apple.CoreML/model.mlmodel": {
+          "sha256": "42ef2de045986f567a31ae5253ecbc93c0f7a784322c92b7d160bce5b4685773",
+          "size_bytes": 89721
+        },
+        "Data/com.apple.CoreML/weights/weight.bin": {
+          "sha256": "3d67bc042279d34ed81fbb22f9f6093263131da0f84100c7c8080cdeb749c7fe",
+          "size_bytes": 111307520
+        },
+        "Manifest.json": {
+          "sha256": "cd635b75dcfc84e1d65c6bcff095b999c12c4e62fb555212dfe5d7b16acddaad",
+          "size_bytes": 617
+        }
+      },
+      "torch_device": "mps",
+      "torch_version": "2.7.1",
+      "coremltools_version": "9.0",
+      "macos_version": "27.2.1",
+      "torch_latency": {
+        "count": 40,
+        "mean_ms": 59.09130522304622,
+        "median_ms": 52.4690004895092,
+        "p95_ms": 108.52458300360013
+      },
+      "coreml_latency": {
+        "count": 40,
+        "mean_ms": 28.25154265083256,
+        "median_ms": 29.122749496309552,
+        "p95_ms": 32.31008299917448
+      },
+      "torch_checkpoint_bytes": 334106021,
+      "coreml_package_bytes": 111397858,
+      "samples": {
+        "001_no_meta": {
+          "pass": true,
+          "max_abs_diff": 1.862645149230957e-08,
+          "grade_match": true
+        },
+        "001_male_65": {
+          "pass": true,
+          "max_abs_diff": 1.862645149230957e-08,
+          "grade_match": true
+        },
+        "retina_female_48": {
+          "pass": true,
+          "max_abs_diff": 1.862645149230957e-08,
+          "grade_match": true
+        },
+        "moderate_male_65": {
+          "pass": true,
+          "max_abs_diff": 1.7881393432617188e-07,
+          "grade_match": true
+        },
+        "moderate_rgba_female_48": {
+          "pass": true,
+          "max_abs_diff": 1.7881393432617188e-07,
+          "grade_match": true
+        },
+        "rect_moderate_832x512": {
+          "pass": true,
+          "max_abs_diff": 1.1920928955078125e-07,
+          "grade_match": true
+        },
+        "tight_crop_shadow_184x187": {
+          "pass": true,
+          "max_abs_diff": 2.980232238769531e-07,
+          "grade_match": true
+        },
+        "invalid_meta_domain": {
+          "pass": true,
+          "max_abs_diff": 1.862645149230957e-08,
+          "grade_match": true
+        }
+      }
+    },
+    "eyepacs-fp16": {
+      "pass": true,
+      "model": "eyepacs",
+      "parity_sha256": "b88672140a19d461581121b6c10e7b908e9a67358e6959c8276111996baa3efa",
+      "reference_inputs": {
+        "parity_sha256": "b88672140a19d461581121b6c10e7b908e9a67358e6959c8276111996baa3efa",
+        "torch_version": "2.10.0",
+        "opencv_version": "5.0.0",
+        "files": {
+          "eyeq-06b1837c76aa3cbece165e13eabd12d13f417336a623ac80c4a3b6dee3f6bb48.npy": {
+            "sha256": "403381de0a5a9444a7fba70b95129eeee7247ced69d75849e06bf3fc32af78b7",
+            "size_bytes": 786560,
+            "shape": [
+              1,
+              3,
+              256,
+              256
+            ]
+          },
+          "eyepacs-06b1837c76aa3cbece165e13eabd12d13f417336a623ac80c4a3b6dee3f6bb48.npy": {
+            "sha256": "23177e584d615410ee23f5871722572c39222626b7f60061c304c7936fdc5796",
+            "size_bytes": 2408576,
+            "shape": [
+              1,
+              3,
+              448,
+              448
+            ]
+          },
+          "segformer-06b1837c76aa3cbece165e13eabd12d13f417336a623ac80c4a3b6dee3f6bb48.npy": {
+            "sha256": "ac9010f5b50001dc33999f87c82f488056bf220f0379b788c024aff4403d44db",
+            "size_bytes": 4915328,
+            "shape": [
+              1,
+              3,
+              640,
+              640
+            ]
+          },
+          "yolo-06b1837c76aa3cbece165e13eabd12d13f417336a623ac80c4a3b6dee3f6bb48.npy": {
+            "sha256": "a19ea04927089692190d6782f349855d6b7782561288fbfb7bdc15c004d86933",
+            "size_bytes": 12583040,
+            "shape": [
+              1,
+              3,
+              1024,
+              1024
+            ]
+          },
+          "retfound-06b1837c76aa3cbece165e13eabd12d13f417336a623ac80c4a3b6dee3f6bb48.npy": {
+            "sha256": "8a8178406bb8f2a37703ebe5005b008491e37fb105a4f733a269b7bacd8fe416",
+            "size_bytes": 602240,
+            "shape": [
+              1,
+              3,
+              224,
+              224
+            ]
+          },
+          "eyeq-abc769a4feaed1451a83d418296717d3cc399ab675850a746137852cc3266045.npy": {
+            "sha256": "011a0806d6a9d0f625e8bc332def56e48cc3ec749e3009b005d3786cf7ee1c81",
+            "size_bytes": 786560,
+            "shape": [
+              1,
+              3,
+              256,
+              256
+            ]
+          },
+          "eyepacs-abc769a4feaed1451a83d418296717d3cc399ab675850a746137852cc3266045.npy": {
+            "sha256": "88ef4fc34368e0b2a280ee12b0d4b8ac3151f3f5a82285167564887aa74fed02",
+            "size_bytes": 2408576,
+            "shape": [
+              1,
+              3,
+              448,
+              448
+            ]
+          },
+          "segformer-abc769a4feaed1451a83d418296717d3cc399ab675850a746137852cc3266045.npy": {
+            "sha256": "ca93d5dbb7b29e5872a17ef888c4a356291792cf5ca79a94078cbf239935120b",
+            "size_bytes": 4915328,
+            "shape": [
+              1,
+              3,
+              640,
+              640
+            ]
+          },
+          "yolo-abc769a4feaed1451a83d418296717d3cc399ab675850a746137852cc3266045.npy": {
+            "sha256": "b8062b1acc579df25cde5013bedf00b76189579bd27d4121dfd33014b9aabff0",
+            "size_bytes": 12583040,
+            "shape": [
+              1,
+              3,
+              1024,
+              1024
+            ]
+          },
+          "retfound-abc769a4feaed1451a83d418296717d3cc399ab675850a746137852cc3266045.npy": {
+            "sha256": "2be232abdc71fa0d9d5114f9c8a49809e019a9e111d93d927e44dd73512d293d",
+            "size_bytes": 602240,
+            "shape": [
+              1,
+              3,
+              224,
+              224
+            ]
+          },
+          "eyeq-0d77fcc0b4fe313f79246eb45fb7451a3d3617f8b60cf27a766e58c48de1884b.npy": {
+            "sha256": "011a0806d6a9d0f625e8bc332def56e48cc3ec749e3009b005d3786cf7ee1c81",
+            "size_bytes": 786560,
+            "shape": [
+              1,
+              3,
+              256,
+              256
+            ]
+          },
+          "eyepacs-0d77fcc0b4fe313f79246eb45fb7451a3d3617f8b60cf27a766e58c48de1884b.npy": {
+            "sha256": "88ef4fc34368e0b2a280ee12b0d4b8ac3151f3f5a82285167564887aa74fed02",
+            "size_bytes": 2408576,
+            "shape": [
+              1,
+              3,
+              448,
+              448
+            ]
+          },
+          "segformer-0d77fcc0b4fe313f79246eb45fb7451a3d3617f8b60cf27a766e58c48de1884b.npy": {
+            "sha256": "ca93d5dbb7b29e5872a17ef888c4a356291792cf5ca79a94078cbf239935120b",
+            "size_bytes": 4915328,
+            "shape": [
+              1,
+              3,
+              640,
+              640
+            ]
+          },
+          "yolo-0d77fcc0b4fe313f79246eb45fb7451a3d3617f8b60cf27a766e58c48de1884b.npy": {
+            "sha256": "b8062b1acc579df25cde5013bedf00b76189579bd27d4121dfd33014b9aabff0",
+            "size_bytes": 12583040,
+            "shape": [
+              1,
+              3,
+              1024,
+              1024
+            ]
+          },
+          "retfound-0d77fcc0b4fe313f79246eb45fb7451a3d3617f8b60cf27a766e58c48de1884b.npy": {
+            "sha256": "2be232abdc71fa0d9d5114f9c8a49809e019a9e111d93d927e44dd73512d293d",
+            "size_bytes": 602240,
+            "shape": [
+              1,
+              3,
+              224,
+              224
+            ]
+          },
+          "eyeq-39bbbb90205619b0780cfac9dfce55e5dfb2c983bbdc70eab9fb00c9857958f9.npy": {
+            "sha256": "bbb2d1642bb12fda12df6ee1db241839955ced2e71b4245936ec187bfdd6b763",
+            "size_bytes": 786560,
+            "shape": [
+              1,
+              3,
+              256,
+              256
+            ]
+          },
+          "eyepacs-39bbbb90205619b0780cfac9dfce55e5dfb2c983bbdc70eab9fb00c9857958f9.npy": {
+            "sha256": "dba02d16abc9154cdd474b1d4e2e96f8277c691ab8c0e99fddbb2426c1f57da2",
+            "size_bytes": 2408576,
+            "shape": [
+              1,
+              3,
+              448,
+              448
+            ]
+          },
+          "segformer-39bbbb90205619b0780cfac9dfce55e5dfb2c983bbdc70eab9fb00c9857958f9.npy": {
+            "sha256": "e19cebc160e49dcc7a069d4b0d26cda0fe37e6dbb13bf992f2bf1438d60bda81",
+            "size_bytes": 4915328,
+            "shape": [
+              1,
+              3,
+              640,
+              640
+            ]
+          },
+          "yolo-39bbbb90205619b0780cfac9dfce55e5dfb2c983bbdc70eab9fb00c9857958f9.npy": {
+            "sha256": "764bceea65c763572f2ad3b461a94c7820002587f7318951517b87aa29a1fb5f",
+            "size_bytes": 7864448,
+            "shape": [
+              1,
+              3,
+              640,
+              1024
+            ]
+          },
+          "retfound-39bbbb90205619b0780cfac9dfce55e5dfb2c983bbdc70eab9fb00c9857958f9.npy": {
+            "sha256": "840f4339f271552b182778123f8f8f6263720abdd88c9b241530c80d3f8df040",
+            "size_bytes": 602240,
+            "shape": [
+              1,
+              3,
+              224,
+              224
+            ]
+          },
+          "eyeq-69e85c61e9b9e7e9df958d40ebea12d7433ce9ba15356a473d8a40808357ebc3.npy": {
+            "sha256": "c6d420f89e876404bf4c9dd5c372b6d40892e7e0e03290ce50fd85401f5a35c4",
+            "size_bytes": 786560,
+            "shape": [
+              1,
+              3,
+              256,
+              256
+            ]
+          },
+          "eyepacs-69e85c61e9b9e7e9df958d40ebea12d7433ce9ba15356a473d8a40808357ebc3.npy": {
+            "sha256": "a4dd7f7ad1e650578f29abbbfc46a94a815d14899f0d081223612d8ec79cf91b",
+            "size_bytes": 2408576,
+            "shape": [
+              1,
+              3,
+              448,
+              448
+            ]
+          },
+          "segformer-69e85c61e9b9e7e9df958d40ebea12d7433ce9ba15356a473d8a40808357ebc3.npy": {
+            "sha256": "c387bd6bf349507f141b650616a839e0d522f14ef55cdbc8fbfc784b4371f380",
+            "size_bytes": 4915328,
+            "shape": [
+              1,
+              3,
+              640,
+              640
+            ]
+          },
+          "yolo-69e85c61e9b9e7e9df958d40ebea12d7433ce9ba15356a473d8a40808357ebc3.npy": {
+            "sha256": "3dd28edd67357897818794a4dff87228636a6725c319eeaa04e43a599f08d2cb",
+            "size_bytes": 12583040,
+            "shape": [
+              1,
+              3,
+              1024,
+              1024
+            ]
+          },
+          "retfound-69e85c61e9b9e7e9df958d40ebea12d7433ce9ba15356a473d8a40808357ebc3.npy": {
+            "sha256": "666b4f7fe387804d901ab7c4b8ad5d22d15e8808e3fff30fb7bd923c433be8b7",
+            "size_bytes": 602240,
+            "shape": [
+              1,
+              3,
+              224,
+              224
+            ]
+          },
+          "eyeq-2c333e43856b447b56080aa1c0efe4878fc8732477328c44c713ea180e33ddd7.npy": {
+            "sha256": "29dcf8551a3c02709a54f77109e6cbb624de12403e10e76b70d387dd7bbd6080",
+            "size_bytes": 786560,
+            "shape": [
+              1,
+              3,
+              256,
+              256
+            ]
+          },
+          "eyeq-a31a28b33261844b154ef08b77bdc2a58d6901b6a6f3bcc9bf9c694ad6db7399.npy": {
+            "sha256": "5df05b7071cce2e7cf23435e90ded42cf291894556d084785501bd98ba2be1a7",
+            "size_bytes": 786560,
+            "shape": [
+              1,
+              3,
+              256,
+              256
+            ]
+          },
+          "eyeq-a0da11cdbcdf232a94d34793dbf03e4ecba5da6a7cbd9c28bff6f31dcf1edb19.npy": {
+            "sha256": "45440ce02ef021775e6df1eb6aa03a1b8abdbd8343387976384649426a8abc31",
+            "size_bytes": 786560,
+            "shape": [
+              1,
+              3,
+              256,
+              256
+            ]
+          }
+        }
+      },
+      "sources": {
+        "eyepacs": {
+          "path": "artifacts/ml-service/checkpoints/eyepacs/best_primary.pt",
+          "size_bytes": 334106021,
+          "sha256": "c7c0a18e3e68a36ebe9b7f3d0bf9aaf499e92c8d471d969b58104bb1553895fe"
+        }
+      },
+      "manifest_entry": {
+        "path": "eyepacs.mlpackage",
+        "precision": "fp16",
+        "compute_units": "all",
+        "inputs": [
+          {
+            "name": "image",
+            "shape": [
+              1,
+              3,
+              448,
+              448
+            ],
+            "dtype": "float32"
+          }
+        ],
+        "outputs": [
+          {
+            "name": "logits",
+            "shape": [
+              1,
+              5
+            ],
+            "dtype": "float32"
+          },
+          {
+            "name": "features_last",
+            "shape": [
+              1,
+              768,
+              14,
+              14
+            ],
+            "dtype": "float32"
+          }
+        ]
+      },
+      "files": {
+        "Data/com.apple.CoreML/model.mlmodel": {
+          "sha256": "b4cdc545db9ceec86b9bb74b1d2d729e40dbb4663406ec9141cd72302b6e4235",
+          "size_bytes": 100543
+        },
+        "Data/com.apple.CoreML/weights/weight.bin": {
+          "sha256": "47f963ebac80c25c081d3195e06eefb286e75d9f2c49c723171267404b8d8bd7",
+          "size_bytes": 55659584
+        },
+        "Manifest.json": {
+          "sha256": "570ce82b32763304f0cc6ed2e9b34c083d68e9e55df9f87df61fa8840cbb0fb1",
+          "size_bytes": 617
+        }
+      },
+      "torch_device": "mps",
+      "torch_version": "2.7.1",
+      "coremltools_version": "9.0",
+      "macos_version": "27.2.1",
+      "torch_latency": {
+        "count": 40,
+        "mean_ms": 48.18709064966242,
+        "median_ms": 49.01710349804489,
+        "p95_ms": 61.705541986157186
+      },
+      "coreml_latency": {
+        "count": 40,
+        "mean_ms": 6.726864651864162,
+        "median_ms": 6.713874499837402,
+        "p95_ms": 6.834125000750646
+      },
+      "torch_checkpoint_bytes": 334106021,
+      "coreml_package_bytes": 55760744,
+      "samples": {
+        "001_no_meta": {
+          "pass": true,
+          "max_abs_diff": 3.5881996154785156e-05,
+          "grade_match": true
+        },
+        "001_male_65": {
+          "pass": true,
+          "max_abs_diff": 3.5881996154785156e-05,
+          "grade_match": true
+        },
+        "retina_female_48": {
+          "pass": true,
+          "max_abs_diff": 3.5881996154785156e-05,
+          "grade_match": true
+        },
+        "moderate_male_65": {
+          "pass": true,
+          "max_abs_diff": 0.0014985203742980957,
+          "grade_match": true
+        },
+        "moderate_rgba_female_48": {
+          "pass": true,
+          "max_abs_diff": 0.0014985203742980957,
+          "grade_match": true
+        },
+        "rect_moderate_832x512": {
+          "pass": true,
+          "max_abs_diff": 0.0005348920822143555,
+          "grade_match": true
+        },
+        "tight_crop_shadow_184x187": {
+          "pass": true,
+          "max_abs_diff": 0.0005463957786560059,
+          "grade_match": true
+        },
+        "invalid_meta_domain": {
+          "pass": true,
+          "max_abs_diff": 3.5881996154785156e-05,
+          "grade_match": true
+        }
+      }
+    },
+    "segformer-fp32": {
+      "pass": true,
+      "model": "segformer",
+      "parity_sha256": "b88672140a19d461581121b6c10e7b908e9a67358e6959c8276111996baa3efa",
+      "reference_inputs": {
+        "parity_sha256": "b88672140a19d461581121b6c10e7b908e9a67358e6959c8276111996baa3efa",
+        "torch_version": "2.10.0",
+        "opencv_version": "5.0.0",
+        "files": {
+          "eyeq-06b1837c76aa3cbece165e13eabd12d13f417336a623ac80c4a3b6dee3f6bb48.npy": {
+            "sha256": "403381de0a5a9444a7fba70b95129eeee7247ced69d75849e06bf3fc32af78b7",
+            "size_bytes": 786560,
+            "shape": [
+              1,
+              3,
+              256,
+              256
+            ]
+          },
+          "eyepacs-06b1837c76aa3cbece165e13eabd12d13f417336a623ac80c4a3b6dee3f6bb48.npy": {
+            "sha256": "23177e584d615410ee23f5871722572c39222626b7f60061c304c7936fdc5796",
+            "size_bytes": 2408576,
+            "shape": [
+              1,
+              3,
+              448,
+              448
+            ]
+          },
+          "segformer-06b1837c76aa3cbece165e13eabd12d13f417336a623ac80c4a3b6dee3f6bb48.npy": {
+            "sha256": "ac9010f5b50001dc33999f87c82f488056bf220f0379b788c024aff4403d44db",
+            "size_bytes": 4915328,
+            "shape": [
+              1,
+              3,
+              640,
+              640
+            ]
+          },
+          "yolo-06b1837c76aa3cbece165e13eabd12d13f417336a623ac80c4a3b6dee3f6bb48.npy": {
+            "sha256": "a19ea04927089692190d6782f349855d6b7782561288fbfb7bdc15c004d86933",
+            "size_bytes": 12583040,
+            "shape": [
+              1,
+              3,
+              1024,
+              1024
+            ]
+          },
+          "retfound-06b1837c76aa3cbece165e13eabd12d13f417336a623ac80c4a3b6dee3f6bb48.npy": {
+            "sha256": "8a8178406bb8f2a37703ebe5005b008491e37fb105a4f733a269b7bacd8fe416",
+            "size_bytes": 602240,
+            "shape": [
+              1,
+              3,
+              224,
+              224
+            ]
+          },
+          "eyeq-abc769a4feaed1451a83d418296717d3cc399ab675850a746137852cc3266045.npy": {
+            "sha256": "011a0806d6a9d0f625e8bc332def56e48cc3ec749e3009b005d3786cf7ee1c81",
+            "size_bytes": 786560,
+            "shape": [
+              1,
+              3,
+              256,
+              256
+            ]
+          },
+          "eyepacs-abc769a4feaed1451a83d418296717d3cc399ab675850a746137852cc3266045.npy": {
+            "sha256": "88ef4fc34368e0b2a280ee12b0d4b8ac3151f3f5a82285167564887aa74fed02",
+            "size_bytes": 2408576,
+            "shape": [
+              1,
+              3,
+              448,
+              448
+            ]
+          },
+          "segformer-abc769a4feaed1451a83d418296717d3cc399ab675850a746137852cc3266045.npy": {
+            "sha256": "ca93d5dbb7b29e5872a17ef888c4a356291792cf5ca79a94078cbf239935120b",
+            "size_bytes": 4915328,
+            "shape": [
+              1,
+              3,
+              640,
+              640
+            ]
+          },
+          "yolo-abc769a4feaed1451a83d418296717d3cc399ab675850a746137852cc3266045.npy": {
+            "sha256": "b8062b1acc579df25cde5013bedf00b76189579bd27d4121dfd33014b9aabff0",
+            "size_bytes": 12583040,
+            "shape": [
+              1,
+              3,
+              1024,
+              1024
+            ]
+          },
+          "retfound-abc769a4feaed1451a83d418296717d3cc399ab675850a746137852cc3266045.npy": {
+            "sha256": "2be232abdc71fa0d9d5114f9c8a49809e019a9e111d93d927e44dd73512d293d",
+            "size_bytes": 602240,
+            "shape": [
+              1,
+              3,
+              224,
+              224
+            ]
+          },
+          "eyeq-0d77fcc0b4fe313f79246eb45fb7451a3d3617f8b60cf27a766e58c48de1884b.npy": {
+            "sha256": "011a0806d6a9d0f625e8bc332def56e48cc3ec749e3009b005d3786cf7ee1c81",
+            "size_bytes": 786560,
+            "shape": [
+              1,
+              3,
+              256,
+              256
+            ]
+          },
+          "eyepacs-0d77fcc0b4fe313f79246eb45fb7451a3d3617f8b60cf27a766e58c48de1884b.npy": {
+            "sha256": "88ef4fc34368e0b2a280ee12b0d4b8ac3151f3f5a82285167564887aa74fed02",
+            "size_bytes": 2408576,
+            "shape": [
+              1,
+              3,
+              448,
+              448
+            ]
+          },
+          "segformer-0d77fcc0b4fe313f79246eb45fb7451a3d3617f8b60cf27a766e58c48de1884b.npy": {
+            "sha256": "ca93d5dbb7b29e5872a17ef888c4a356291792cf5ca79a94078cbf239935120b",
+            "size_bytes": 4915328,
+            "shape": [
+              1,
+              3,
+              640,
+              640
+            ]
+          },
+          "yolo-0d77fcc0b4fe313f79246eb45fb7451a3d3617f8b60cf27a766e58c48de1884b.npy": {
+            "sha256": "b8062b1acc579df25cde5013bedf00b76189579bd27d4121dfd33014b9aabff0",
+            "size_bytes": 12583040,
+            "shape": [
+              1,
+              3,
+              1024,
+              1024
+            ]
+          },
+          "retfound-0d77fcc0b4fe313f79246eb45fb7451a3d3617f8b60cf27a766e58c48de1884b.npy": {
+            "sha256": "2be232abdc71fa0d9d5114f9c8a49809e019a9e111d93d927e44dd73512d293d",
+            "size_bytes": 602240,
+            "shape": [
+              1,
+              3,
+              224,
+              224
+            ]
+          },
+          "eyeq-39bbbb90205619b0780cfac9dfce55e5dfb2c983bbdc70eab9fb00c9857958f9.npy": {
+            "sha256": "bbb2d1642bb12fda12df6ee1db241839955ced2e71b4245936ec187bfdd6b763",
+            "size_bytes": 786560,
+            "shape": [
+              1,
+              3,
+              256,
+              256
+            ]
+          },
+          "eyepacs-39bbbb90205619b0780cfac9dfce55e5dfb2c983bbdc70eab9fb00c9857958f9.npy": {
+            "sha256": "dba02d16abc9154cdd474b1d4e2e96f8277c691ab8c0e99fddbb2426c1f57da2",
+            "size_bytes": 2408576,
+            "shape": [
+              1,
+              3,
+              448,
+              448
+            ]
+          },
+          "segformer-39bbbb90205619b0780cfac9dfce55e5dfb2c983bbdc70eab9fb00c9857958f9.npy": {
+            "sha256": "e19cebc160e49dcc7a069d4b0d26cda0fe37e6dbb13bf992f2bf1438d60bda81",
+            "size_bytes": 4915328,
+            "shape": [
+              1,
+              3,
+              640,
+              640
+            ]
+          },
+          "yolo-39bbbb90205619b0780cfac9dfce55e5dfb2c983bbdc70eab9fb00c9857958f9.npy": {
+            "sha256": "764bceea65c763572f2ad3b461a94c7820002587f7318951517b87aa29a1fb5f",
+            "size_bytes": 7864448,
+            "shape": [
+              1,
+              3,
+              640,
+              1024
+            ]
+          },
+          "retfound-39bbbb90205619b0780cfac9dfce55e5dfb2c983bbdc70eab9fb00c9857958f9.npy": {
+            "sha256": "840f4339f271552b182778123f8f8f6263720abdd88c9b241530c80d3f8df040",
+            "size_bytes": 602240,
+            "shape": [
+              1,
+              3,
+              224,
+              224
+            ]
+          },
+          "eyeq-69e85c61e9b9e7e9df958d40ebea12d7433ce9ba15356a473d8a40808357ebc3.npy": {
+            "sha256": "c6d420f89e876404bf4c9dd5c372b6d40892e7e0e03290ce50fd85401f5a35c4",
+            "size_bytes": 786560,
+            "shape": [
+              1,
+              3,
+              256,
+              256
+            ]
+          },
+          "eyepacs-69e85c61e9b9e7e9df958d40ebea12d7433ce9ba15356a473d8a40808357ebc3.npy": {
+            "sha256": "a4dd7f7ad1e650578f29abbbfc46a94a815d14899f0d081223612d8ec79cf91b",
+            "size_bytes": 2408576,
+            "shape": [
+              1,
+              3,
+              448,
+              448
+            ]
+          },
+          "segformer-69e85c61e9b9e7e9df958d40ebea12d7433ce9ba15356a473d8a40808357ebc3.npy": {
+            "sha256": "c387bd6bf349507f141b650616a839e0d522f14ef55cdbc8fbfc784b4371f380",
+            "size_bytes": 4915328,
+            "shape": [
+              1,
+              3,
+              640,
+              640
+            ]
+          },
+          "yolo-69e85c61e9b9e7e9df958d40ebea12d7433ce9ba15356a473d8a40808357ebc3.npy": {
+            "sha256": "3dd28edd67357897818794a4dff87228636a6725c319eeaa04e43a599f08d2cb",
+            "size_bytes": 12583040,
+            "shape": [
+              1,
+              3,
+              1024,
+              1024
+            ]
+          },
+          "retfound-69e85c61e9b9e7e9df958d40ebea12d7433ce9ba15356a473d8a40808357ebc3.npy": {
+            "sha256": "666b4f7fe387804d901ab7c4b8ad5d22d15e8808e3fff30fb7bd923c433be8b7",
+            "size_bytes": 602240,
+            "shape": [
+              1,
+              3,
+              224,
+              224
+            ]
+          },
+          "eyeq-2c333e43856b447b56080aa1c0efe4878fc8732477328c44c713ea180e33ddd7.npy": {
+            "sha256": "29dcf8551a3c02709a54f77109e6cbb624de12403e10e76b70d387dd7bbd6080",
+            "size_bytes": 786560,
+            "shape": [
+              1,
+              3,
+              256,
+              256
+            ]
+          },
+          "eyeq-a31a28b33261844b154ef08b77bdc2a58d6901b6a6f3bcc9bf9c694ad6db7399.npy": {
+            "sha256": "5df05b7071cce2e7cf23435e90ded42cf291894556d084785501bd98ba2be1a7",
+            "size_bytes": 786560,
+            "shape": [
+              1,
+              3,
+              256,
+              256
+            ]
+          },
+          "eyeq-a0da11cdbcdf232a94d34793dbf03e4ecba5da6a7cbd9c28bff6f31dcf1edb19.npy": {
+            "sha256": "45440ce02ef021775e6df1eb6aa03a1b8abdbd8343387976384649426a8abc31",
+            "size_bytes": 786560,
+            "shape": [
+              1,
+              3,
+              256,
+              256
+            ]
+          }
+        }
+      },
+      "sources": {
+        "segformer": {
+          "path": "artifacts/ml-service/checkpoints/fgadr/best_primary.pt",
+          "size_bytes": 44839737,
+          "sha256": "0344829f46f60fcf6c1ab75e959c0ceca13f0d3e45e0163a819a01b14b940f7c"
+        },
+        "segformer_calibration": {
+          "path": "artifacts/ml-service/checkpoints/fgadr/validation_threshold_audit.json",
+          "size_bytes": 2928,
+          "sha256": "758d62b497667f31266c90f5aa7110bc189c058e17e9aa315686a4b21656cbc3"
+        }
+      },
+      "manifest_entry": {
+        "path": "segformer.mlpackage",
+        "precision": "fp32",
+        "compute_units": "all",
+        "inputs": [
+          {
+            "name": "image",
+            "shape": [
+              1,
+              3,
+              640,
+              640
+            ],
+            "dtype": "float32"
+          }
+        ],
+        "outputs": [
+          {
+            "name": "logits",
+            "shape": [
+              1,
+              4,
+              160,
+              160
+            ],
+            "dtype": "float32"
+          }
+        ]
+      },
+      "files": {
+        "Data/com.apple.CoreML/model.mlmodel": {
+          "sha256": "9f0479465418c416cb4f45ac29dbf01374aa87e411f91cbd72a7d403cb16b82b",
+          "size_bytes": 150927
+        },
+        "Data/com.apple.CoreML/weights/weight.bin": {
+          "sha256": "b49e2030545ebf6d7bf63d0c574ce01576caf426c575096860eab8519299db55",
+          "size_bytes": 14872704
+        },
+        "Manifest.json": {
+          "sha256": "93cd92967b0154e955c0397535ba0267c62d3eae068edb64cdda60463fba04dd",
+          "size_bytes": 617
+        }
+      },
+      "torch_device": "mps",
+      "torch_version": "2.7.1",
+      "coremltools_version": "9.0",
+      "macos_version": "27.2.1",
+      "torch_latency": {
+        "count": 40,
+        "mean_ms": 75.20417490013642,
+        "median_ms": 66.4335210021818,
+        "p95_ms": 100.73574999114498
+      },
+      "coreml_latency": {
+        "count": 40,
+        "mean_ms": 27.185507224567118,
+        "median_ms": 26.692375002312474,
+        "p95_ms": 33.39308399881702
+      },
+      "torch_checkpoint_bytes": 44842665,
+      "coreml_package_bytes": 15024248,
+      "samples": {
+        "001_no_meta": {
+          "pass": true,
+          "max_area_relative_diff": 0.0,
+          "area_relative_diff": {
+            "EX": 0.0,
+            "SE": 0.0,
+            "MA": 0.0,
+            "HE": 0.0,
+            "union": 0.0
+          },
+          "golden_pixels": {
+            "EX": 0,
+            "SE": 91,
+            "MA": 0,
+            "HE": 0,
+            "union": 91
+          },
+          "coreml_pixels": {
+            "EX": 0,
+            "SE": 91,
+            "MA": 0,
+            "HE": 0,
+            "union": 91
+          }
+        },
+        "001_male_65": {
+          "pass": true,
+          "max_area_relative_diff": 0.0,
+          "area_relative_diff": {
+            "EX": 0.0,
+            "SE": 0.0,
+            "MA": 0.0,
+            "HE": 0.0,
+            "union": 0.0
+          },
+          "golden_pixels": {
+            "EX": 0,
+            "SE": 91,
+            "MA": 0,
+            "HE": 0,
+            "union": 91
+          },
+          "coreml_pixels": {
+            "EX": 0,
+            "SE": 91,
+            "MA": 0,
+            "HE": 0,
+            "union": 91
+          }
+        },
+        "retina_female_48": {
+          "pass": true,
+          "max_area_relative_diff": 0.0,
+          "area_relative_diff": {
+            "EX": 0.0,
+            "SE": 0.0,
+            "MA": 0.0,
+            "HE": 0.0,
+            "union": 0.0
+          },
+          "golden_pixels": {
+            "EX": 0,
+            "SE": 91,
+            "MA": 0,
+            "HE": 0,
+            "union": 91
+          },
+          "coreml_pixels": {
+            "EX": 0,
+            "SE": 91,
+            "MA": 0,
+            "HE": 0,
+            "union": 91
+          }
+        },
+        "moderate_male_65": {
+          "pass": true,
+          "max_area_relative_diff": 0.0,
+          "area_relative_diff": {
+            "EX": 0.0,
+            "SE": 0.0,
+            "MA": 0.0,
+            "HE": 0.0,
+            "union": 0.0
+          },
+          "golden_pixels": {
+            "EX": 0,
+            "SE": 0,
+            "MA": 0,
+            "HE": 215,
+            "union": 215
+          },
+          "coreml_pixels": {
+            "EX": 0,
+            "SE": 0,
+            "MA": 0,
+            "HE": 215,
+            "union": 215
+          }
+        },
+        "moderate_rgba_female_48": {
+          "pass": true,
+          "max_area_relative_diff": 0.0,
+          "area_relative_diff": {
+            "EX": 0.0,
+            "SE": 0.0,
+            "MA": 0.0,
+            "HE": 0.0,
+            "union": 0.0
+          },
+          "golden_pixels": {
+            "EX": 0,
+            "SE": 0,
+            "MA": 0,
+            "HE": 215,
+            "union": 215
+          },
+          "coreml_pixels": {
+            "EX": 0,
+            "SE": 0,
+            "MA": 0,
+            "HE": 215,
+            "union": 215
+          }
+        },
+        "rect_moderate_832x512": {
+          "pass": true,
+          "max_area_relative_diff": 0.0,
+          "area_relative_diff": {
+            "EX": 0.0,
+            "SE": 0.0,
+            "MA": 0.0,
+            "HE": 0.0,
+            "union": 0.0
+          },
+          "golden_pixels": {
+            "EX": 0,
+            "SE": 0,
+            "MA": 0,
+            "HE": 401,
+            "union": 401
+          },
+          "coreml_pixels": {
+            "EX": 0,
+            "SE": 0,
+            "MA": 0,
+            "HE": 401,
+            "union": 401
+          }
+        },
+        "tight_crop_shadow_184x187": {
+          "pass": true,
+          "max_area_relative_diff": 0.0,
+          "area_relative_diff": {
+            "EX": 0.0,
+            "SE": 0.0,
+            "MA": 0.0,
+            "HE": 0.0,
+            "union": 0.0
+          },
+          "golden_pixels": {
+            "EX": 0,
+            "SE": 0,
+            "MA": 0,
+            "HE": 0,
+            "union": 0
+          },
+          "coreml_pixels": {
+            "EX": 0,
+            "SE": 0,
+            "MA": 0,
+            "HE": 0,
+            "union": 0
+          }
+        },
+        "invalid_meta_domain": {
+          "pass": true,
+          "max_area_relative_diff": 0.0,
+          "area_relative_diff": {
+            "EX": 0.0,
+            "SE": 0.0,
+            "MA": 0.0,
+            "HE": 0.0,
+            "union": 0.0
+          },
+          "golden_pixels": {
+            "EX": 0,
+            "SE": 91,
+            "MA": 0,
+            "HE": 0,
+            "union": 91
+          },
+          "coreml_pixels": {
+            "EX": 0,
+            "SE": 91,
+            "MA": 0,
+            "HE": 0,
+            "union": 91
+          }
+        }
+      }
+    },
+    "segformer-fp16": {
+      "pass": false,
+      "model": "segformer",
+      "parity_sha256": "b88672140a19d461581121b6c10e7b908e9a67358e6959c8276111996baa3efa",
+      "reference_inputs": {
+        "parity_sha256": "b88672140a19d461581121b6c10e7b908e9a67358e6959c8276111996baa3efa",
+        "torch_version": "2.10.0",
+        "opencv_version": "5.0.0",
+        "files": {
+          "eyeq-06b1837c76aa3cbece165e13eabd12d13f417336a623ac80c4a3b6dee3f6bb48.npy": {
+            "sha256": "403381de0a5a9444a7fba70b95129eeee7247ced69d75849e06bf3fc32af78b7",
+            "size_bytes": 786560,
+            "shape": [
+              1,
+              3,
+              256,
+              256
+            ]
+          },
+          "eyepacs-06b1837c76aa3cbece165e13eabd12d13f417336a623ac80c4a3b6dee3f6bb48.npy": {
+            "sha256": "23177e584d615410ee23f5871722572c39222626b7f60061c304c7936fdc5796",
+            "size_bytes": 2408576,
+            "shape": [
+              1,
+              3,
+              448,
+              448
+            ]
+          },
+          "segformer-06b1837c76aa3cbece165e13eabd12d13f417336a623ac80c4a3b6dee3f6bb48.npy": {
+            "sha256": "ac9010f5b50001dc33999f87c82f488056bf220f0379b788c024aff4403d44db",
+            "size_bytes": 4915328,
+            "shape": [
+              1,
+              3,
+              640,
+              640
+            ]
+          },
+          "yolo-06b1837c76aa3cbece165e13eabd12d13f417336a623ac80c4a3b6dee3f6bb48.npy": {
+            "sha256": "a19ea04927089692190d6782f349855d6b7782561288fbfb7bdc15c004d86933",
+            "size_bytes": 12583040,
+            "shape": [
+              1,
+              3,
+              1024,
+              1024
+            ]
+          },
+          "retfound-06b1837c76aa3cbece165e13eabd12d13f417336a623ac80c4a3b6dee3f6bb48.npy": {
+            "sha256": "8a8178406bb8f2a37703ebe5005b008491e37fb105a4f733a269b7bacd8fe416",
+            "size_bytes": 602240,
+            "shape": [
+              1,
+              3,
+              224,
+              224
+            ]
+          },
+          "eyeq-abc769a4feaed1451a83d418296717d3cc399ab675850a746137852cc3266045.npy": {
+            "sha256": "011a0806d6a9d0f625e8bc332def56e48cc3ec749e3009b005d3786cf7ee1c81",
+            "size_bytes": 786560,
+            "shape": [
+              1,
+              3,
+              256,
+              256
+            ]
+          },
+          "eyepacs-abc769a4feaed1451a83d418296717d3cc399ab675850a746137852cc3266045.npy": {
+            "sha256": "88ef4fc34368e0b2a280ee12b0d4b8ac3151f3f5a82285167564887aa74fed02",
+            "size_bytes": 2408576,
+            "shape": [
+              1,
+              3,
+              448,
+              448
+            ]
+          },
+          "segformer-abc769a4feaed1451a83d418296717d3cc399ab675850a746137852cc3266045.npy": {
+            "sha256": "ca93d5dbb7b29e5872a17ef888c4a356291792cf5ca79a94078cbf239935120b",
+            "size_bytes": 4915328,
+            "shape": [
+              1,
+              3,
+              640,
+              640
+            ]
+          },
+          "yolo-abc769a4feaed1451a83d418296717d3cc399ab675850a746137852cc3266045.npy": {
+            "sha256": "b8062b1acc579df25cde5013bedf00b76189579bd27d4121dfd33014b9aabff0",
+            "size_bytes": 12583040,
+            "shape": [
+              1,
+              3,
+              1024,
+              1024
+            ]
+          },
+          "retfound-abc769a4feaed1451a83d418296717d3cc399ab675850a746137852cc3266045.npy": {
+            "sha256": "2be232abdc71fa0d9d5114f9c8a49809e019a9e111d93d927e44dd73512d293d",
+            "size_bytes": 602240,
+            "shape": [
+              1,
+              3,
+              224,
+              224
+            ]
+          },
+          "eyeq-0d77fcc0b4fe313f79246eb45fb7451a3d3617f8b60cf27a766e58c48de1884b.npy": {
+            "sha256": "011a0806d6a9d0f625e8bc332def56e48cc3ec749e3009b005d3786cf7ee1c81",
+            "size_bytes": 786560,
+            "shape": [
+              1,
+              3,
+              256,
+              256
+            ]
+          },
+          "eyepacs-0d77fcc0b4fe313f79246eb45fb7451a3d3617f8b60cf27a766e58c48de1884b.npy": {
+            "sha256": "88ef4fc34368e0b2a280ee12b0d4b8ac3151f3f5a82285167564887aa74fed02",
+            "size_bytes": 2408576,
+            "shape": [
+              1,
+              3,
+              448,
+              448
+            ]
+          },
+          "segformer-0d77fcc0b4fe313f79246eb45fb7451a3d3617f8b60cf27a766e58c48de1884b.npy": {
+            "sha256": "ca93d5dbb7b29e5872a17ef888c4a356291792cf5ca79a94078cbf239935120b",
+            "size_bytes": 4915328,
+            "shape": [
+              1,
+              3,
+              640,
+              640
+            ]
+          },
+          "yolo-0d77fcc0b4fe313f79246eb45fb7451a3d3617f8b60cf27a766e58c48de1884b.npy": {
+            "sha256": "b8062b1acc579df25cde5013bedf00b76189579bd27d4121dfd33014b9aabff0",
+            "size_bytes": 12583040,
+            "shape": [
+              1,
+              3,
+              1024,
+              1024
+            ]
+          },
+          "retfound-0d77fcc0b4fe313f79246eb45fb7451a3d3617f8b60cf27a766e58c48de1884b.npy": {
+            "sha256": "2be232abdc71fa0d9d5114f9c8a49809e019a9e111d93d927e44dd73512d293d",
+            "size_bytes": 602240,
+            "shape": [
+              1,
+              3,
+              224,
+              224
+            ]
+          },
+          "eyeq-39bbbb90205619b0780cfac9dfce55e5dfb2c983bbdc70eab9fb00c9857958f9.npy": {
+            "sha256": "bbb2d1642bb12fda12df6ee1db241839955ced2e71b4245936ec187bfdd6b763",
+            "size_bytes": 786560,
+            "shape": [
+              1,
+              3,
+              256,
+              256
+            ]
+          },
+          "eyepacs-39bbbb90205619b0780cfac9dfce55e5dfb2c983bbdc70eab9fb00c9857958f9.npy": {
+            "sha256": "dba02d16abc9154cdd474b1d4e2e96f8277c691ab8c0e99fddbb2426c1f57da2",
+            "size_bytes": 2408576,
+            "shape": [
+              1,
+              3,
+              448,
+              448
+            ]
+          },
+          "segformer-39bbbb90205619b0780cfac9dfce55e5dfb2c983bbdc70eab9fb00c9857958f9.npy": {
+            "sha256": "e19cebc160e49dcc7a069d4b0d26cda0fe37e6dbb13bf992f2bf1438d60bda81",
+            "size_bytes": 4915328,
+            "shape": [
+              1,
+              3,
+              640,
+              640
+            ]
+          },
+          "yolo-39bbbb90205619b0780cfac9dfce55e5dfb2c983bbdc70eab9fb00c9857958f9.npy": {
+            "sha256": "764bceea65c763572f2ad3b461a94c7820002587f7318951517b87aa29a1fb5f",
+            "size_bytes": 7864448,
+            "shape": [
+              1,
+              3,
+              640,
+              1024
+            ]
+          },
+          "retfound-39bbbb90205619b0780cfac9dfce55e5dfb2c983bbdc70eab9fb00c9857958f9.npy": {
+            "sha256": "840f4339f271552b182778123f8f8f6263720abdd88c9b241530c80d3f8df040",
+            "size_bytes": 602240,
+            "shape": [
+              1,
+              3,
+              224,
+              224
+            ]
+          },
+          "eyeq-69e85c61e9b9e7e9df958d40ebea12d7433ce9ba15356a473d8a40808357ebc3.npy": {
+            "sha256": "c6d420f89e876404bf4c9dd5c372b6d40892e7e0e03290ce50fd85401f5a35c4",
+            "size_bytes": 786560,
+            "shape": [
+              1,
+              3,
+              256,
+              256
+            ]
+          },
+          "eyepacs-69e85c61e9b9e7e9df958d40ebea12d7433ce9ba15356a473d8a40808357ebc3.npy": {
+            "sha256": "a4dd7f7ad1e650578f29abbbfc46a94a815d14899f0d081223612d8ec79cf91b",
+            "size_bytes": 2408576,
+            "shape": [
+              1,
+              3,
+              448,
+              448
+            ]
+          },
+          "segformer-69e85c61e9b9e7e9df958d40ebea12d7433ce9ba15356a473d8a40808357ebc3.npy": {
+            "sha256": "c387bd6bf349507f141b650616a839e0d522f14ef55cdbc8fbfc784b4371f380",
+            "size_bytes": 4915328,
+            "shape": [
+              1,
+              3,
+              640,
+              640
+            ]
+          },
+          "yolo-69e85c61e9b9e7e9df958d40ebea12d7433ce9ba15356a473d8a40808357ebc3.npy": {
+            "sha256": "3dd28edd67357897818794a4dff87228636a6725c319eeaa04e43a599f08d2cb",
+            "size_bytes": 12583040,
+            "shape": [
+              1,
+              3,
+              1024,
+              1024
+            ]
+          },
+          "retfound-69e85c61e9b9e7e9df958d40ebea12d7433ce9ba15356a473d8a40808357ebc3.npy": {
+            "sha256": "666b4f7fe387804d901ab7c4b8ad5d22d15e8808e3fff30fb7bd923c433be8b7",
+            "size_bytes": 602240,
+            "shape": [
+              1,
+              3,
+              224,
+              224
+            ]
+          },
+          "eyeq-2c333e43856b447b56080aa1c0efe4878fc8732477328c44c713ea180e33ddd7.npy": {
+            "sha256": "29dcf8551a3c02709a54f77109e6cbb624de12403e10e76b70d387dd7bbd6080",
+            "size_bytes": 786560,
+            "shape": [
+              1,
+              3,
+              256,
+              256
+            ]
+          },
+          "eyeq-a31a28b33261844b154ef08b77bdc2a58d6901b6a6f3bcc9bf9c694ad6db7399.npy": {
+            "sha256": "5df05b7071cce2e7cf23435e90ded42cf291894556d084785501bd98ba2be1a7",
+            "size_bytes": 786560,
+            "shape": [
+              1,
+              3,
+              256,
+              256
+            ]
+          },
+          "eyeq-a0da11cdbcdf232a94d34793dbf03e4ecba5da6a7cbd9c28bff6f31dcf1edb19.npy": {
+            "sha256": "45440ce02ef021775e6df1eb6aa03a1b8abdbd8343387976384649426a8abc31",
+            "size_bytes": 786560,
+            "shape": [
+              1,
+              3,
+              256,
+              256
+            ]
+          }
+        }
+      },
+      "sources": {
+        "segformer": {
+          "path": "artifacts/ml-service/checkpoints/fgadr/best_primary.pt",
+          "size_bytes": 44839737,
+          "sha256": "0344829f46f60fcf6c1ab75e959c0ceca13f0d3e45e0163a819a01b14b940f7c"
+        },
+        "segformer_calibration": {
+          "path": "artifacts/ml-service/checkpoints/fgadr/validation_threshold_audit.json",
+          "size_bytes": 2928,
+          "sha256": "758d62b497667f31266c90f5aa7110bc189c058e17e9aa315686a4b21656cbc3"
+        }
+      },
+      "manifest_entry": {
+        "path": "segformer.mlpackage",
+        "precision": "fp16",
+        "compute_units": "all",
+        "inputs": [
+          {
+            "name": "image",
+            "shape": [
+              1,
+              3,
+              640,
+              640
+            ],
+            "dtype": "float32"
+          }
+        ],
+        "outputs": [
+          {
+            "name": "logits",
+            "shape": [
+              1,
+              4,
+              160,
+              160
+            ],
+            "dtype": "float32"
+          }
+        ]
+      },
+      "files": {
+        "Data/com.apple.CoreML/model.mlmodel": {
+          "sha256": "82d0e33632ef98bf7d9ea8ef8860b6799c84f6842c83f6907aaee7770f7056a0",
+          "size_bytes": 165444
+        },
+        "Data/com.apple.CoreML/weights/weight.bin": {
+          "sha256": "9e791a09aa01deb6a0212ae9dc929e32b816f2ed632785d3557e22c3aa9ddce2",
+          "size_bytes": 7442880
+        },
+        "Manifest.json": {
+          "sha256": "1498e8156093d64f1be826bb88d27189d37649f045eabcbada7e7273ab098161",
+          "size_bytes": 617
+        }
+      },
+      "torch_device": "mps",
+      "torch_version": "2.7.1",
+      "coremltools_version": "9.0",
+      "macos_version": "27.2.1",
+      "torch_latency": {
+        "count": 40,
+        "mean_ms": 59.04746562555374,
+        "median_ms": 58.68520850344794,
+        "p95_ms": 72.24279201182071
+      },
+      "coreml_latency": {
+        "count": 40,
+        "mean_ms": 17.116103100488544,
+        "median_ms": 17.05564600706566,
+        "p95_ms": 17.506000003777444
+      },
+      "torch_checkpoint_bytes": 44842665,
+      "coreml_package_bytes": 7608941,
+      "samples": {
+        "001_no_meta": {
+          "pass": false,
+          "max_area_relative_diff": 0.21978021978021978,
+          "area_relative_diff": {
+            "EX": 0.0,
+            "SE": 0.21978021978021978,
+            "MA": 0.0,
+            "HE": 0.0,
+            "union": 0.21978021978021978
+          },
+          "golden_pixels": {
+            "EX": 0,
+            "SE": 91,
+            "MA": 0,
+            "HE": 0,
+            "union": 91
+          },
+          "coreml_pixels": {
+            "EX": 0,
+            "SE": 111,
+            "MA": 0,
+            "HE": 0,
+            "union": 111
+          }
+        },
+        "001_male_65": {
+          "pass": false,
+          "max_area_relative_diff": 0.21978021978021978,
+          "area_relative_diff": {
+            "EX": 0.0,
+            "SE": 0.21978021978021978,
+            "MA": 0.0,
+            "HE": 0.0,
+            "union": 0.21978021978021978
+          },
+          "golden_pixels": {
+            "EX": 0,
+            "SE": 91,
+            "MA": 0,
+            "HE": 0,
+            "union": 91
+          },
+          "coreml_pixels": {
+            "EX": 0,
+            "SE": 111,
+            "MA": 0,
+            "HE": 0,
+            "union": 111
+          }
+        },
+        "retina_female_48": {
+          "pass": false,
+          "max_area_relative_diff": 0.21978021978021978,
+          "area_relative_diff": {
+            "EX": 0.0,
+            "SE": 0.21978021978021978,
+            "MA": 0.0,
+            "HE": 0.0,
+            "union": 0.21978021978021978
+          },
+          "golden_pixels": {
+            "EX": 0,
+            "SE": 91,
+            "MA": 0,
+            "HE": 0,
+            "union": 91
+          },
+          "coreml_pixels": {
+            "EX": 0,
+            "SE": 111,
+            "MA": 0,
+            "HE": 0,
+            "union": 111
+          }
+        },
+        "moderate_male_65": {
+          "pass": false,
+          "max_area_relative_diff": 0.013953488372093023,
+          "area_relative_diff": {
+            "EX": 0.0,
+            "SE": 0.0,
+            "MA": 0.0,
+            "HE": 0.013953488372093023,
+            "union": 0.013953488372093023
+          },
+          "golden_pixels": {
+            "EX": 0,
+            "SE": 0,
+            "MA": 0,
+            "HE": 215,
+            "union": 215
+          },
+          "coreml_pixels": {
+            "EX": 0,
+            "SE": 0,
+            "MA": 0,
+            "HE": 218,
+            "union": 218
+          }
+        },
+        "moderate_rgba_female_48": {
+          "pass": false,
+          "max_area_relative_diff": 0.013953488372093023,
+          "area_relative_diff": {
+            "EX": 0.0,
+            "SE": 0.0,
+            "MA": 0.0,
+            "HE": 0.013953488372093023,
+            "union": 0.013953488372093023
+          },
+          "golden_pixels": {
+            "EX": 0,
+            "SE": 0,
+            "MA": 0,
+            "HE": 215,
+            "union": 215
+          },
+          "coreml_pixels": {
+            "EX": 0,
+            "SE": 0,
+            "MA": 0,
+            "HE": 218,
+            "union": 218
+          }
+        },
+        "rect_moderate_832x512": {
+          "pass": true,
+          "max_area_relative_diff": 0.0024937655860349127,
+          "area_relative_diff": {
+            "EX": 0.0,
+            "SE": 0.0,
+            "MA": 0.0,
+            "HE": 0.0024937655860349127,
+            "union": 0.0024937655860349127
+          },
+          "golden_pixels": {
+            "EX": 0,
+            "SE": 0,
+            "MA": 0,
+            "HE": 401,
+            "union": 401
+          },
+          "coreml_pixels": {
+            "EX": 0,
+            "SE": 0,
+            "MA": 0,
+            "HE": 402,
+            "union": 402
+          }
+        },
+        "tight_crop_shadow_184x187": {
+          "pass": true,
+          "max_area_relative_diff": 0.0,
+          "area_relative_diff": {
+            "EX": 0.0,
+            "SE": 0.0,
+            "MA": 0.0,
+            "HE": 0.0,
+            "union": 0.0
+          },
+          "golden_pixels": {
+            "EX": 0,
+            "SE": 0,
+            "MA": 0,
+            "HE": 0,
+            "union": 0
+          },
+          "coreml_pixels": {
+            "EX": 0,
+            "SE": 0,
+            "MA": 0,
+            "HE": 0,
+            "union": 0
+          }
+        },
+        "invalid_meta_domain": {
+          "pass": false,
+          "max_area_relative_diff": 0.21978021978021978,
+          "area_relative_diff": {
+            "EX": 0.0,
+            "SE": 0.21978021978021978,
+            "MA": 0.0,
+            "HE": 0.0,
+            "union": 0.21978021978021978
+          },
+          "golden_pixels": {
+            "EX": 0,
+            "SE": 91,
+            "MA": 0,
+            "HE": 0,
+            "union": 91
+          },
+          "coreml_pixels": {
+            "EX": 0,
+            "SE": 111,
+            "MA": 0,
+            "HE": 0,
+            "union": 111
+          }
+        }
+      }
+    },
+    "yolo-fp32": {
+      "pass": true,
+      "model": "yolo",
+      "parity_sha256": "b88672140a19d461581121b6c10e7b908e9a67358e6959c8276111996baa3efa",
+      "reference_inputs": {
+        "parity_sha256": "b88672140a19d461581121b6c10e7b908e9a67358e6959c8276111996baa3efa",
+        "torch_version": "2.10.0",
+        "opencv_version": "5.0.0",
+        "files": {
+          "eyeq-06b1837c76aa3cbece165e13eabd12d13f417336a623ac80c4a3b6dee3f6bb48.npy": {
+            "sha256": "403381de0a5a9444a7fba70b95129eeee7247ced69d75849e06bf3fc32af78b7",
+            "size_bytes": 786560,
+            "shape": [
+              1,
+              3,
+              256,
+              256
+            ]
+          },
+          "eyepacs-06b1837c76aa3cbece165e13eabd12d13f417336a623ac80c4a3b6dee3f6bb48.npy": {
+            "sha256": "23177e584d615410ee23f5871722572c39222626b7f60061c304c7936fdc5796",
+            "size_bytes": 2408576,
+            "shape": [
+              1,
+              3,
+              448,
+              448
+            ]
+          },
+          "segformer-06b1837c76aa3cbece165e13eabd12d13f417336a623ac80c4a3b6dee3f6bb48.npy": {
+            "sha256": "ac9010f5b50001dc33999f87c82f488056bf220f0379b788c024aff4403d44db",
+            "size_bytes": 4915328,
+            "shape": [
+              1,
+              3,
+              640,
+              640
+            ]
+          },
+          "yolo-06b1837c76aa3cbece165e13eabd12d13f417336a623ac80c4a3b6dee3f6bb48.npy": {
+            "sha256": "a19ea04927089692190d6782f349855d6b7782561288fbfb7bdc15c004d86933",
+            "size_bytes": 12583040,
+            "shape": [
+              1,
+              3,
+              1024,
+              1024
+            ]
+          },
+          "retfound-06b1837c76aa3cbece165e13eabd12d13f417336a623ac80c4a3b6dee3f6bb48.npy": {
+            "sha256": "8a8178406bb8f2a37703ebe5005b008491e37fb105a4f733a269b7bacd8fe416",
+            "size_bytes": 602240,
+            "shape": [
+              1,
+              3,
+              224,
+              224
+            ]
+          },
+          "eyeq-abc769a4feaed1451a83d418296717d3cc399ab675850a746137852cc3266045.npy": {
+            "sha256": "011a0806d6a9d0f625e8bc332def56e48cc3ec749e3009b005d3786cf7ee1c81",
+            "size_bytes": 786560,
+            "shape": [
+              1,
+              3,
+              256,
+              256
+            ]
+          },
+          "eyepacs-abc769a4feaed1451a83d418296717d3cc399ab675850a746137852cc3266045.npy": {
+            "sha256": "88ef4fc34368e0b2a280ee12b0d4b8ac3151f3f5a82285167564887aa74fed02",
+            "size_bytes": 2408576,
+            "shape": [
+              1,
+              3,
+              448,
+              448
+            ]
+          },
+          "segformer-abc769a4feaed1451a83d418296717d3cc399ab675850a746137852cc3266045.npy": {
+            "sha256": "ca93d5dbb7b29e5872a17ef888c4a356291792cf5ca79a94078cbf239935120b",
+            "size_bytes": 4915328,
+            "shape": [
+              1,
+              3,
+              640,
+              640
+            ]
+          },
+          "yolo-abc769a4feaed1451a83d418296717d3cc399ab675850a746137852cc3266045.npy": {
+            "sha256": "b8062b1acc579df25cde5013bedf00b76189579bd27d4121dfd33014b9aabff0",
+            "size_bytes": 12583040,
+            "shape": [
+              1,
+              3,
+              1024,
+              1024
+            ]
+          },
+          "retfound-abc769a4feaed1451a83d418296717d3cc399ab675850a746137852cc3266045.npy": {
+            "sha256": "2be232abdc71fa0d9d5114f9c8a49809e019a9e111d93d927e44dd73512d293d",
+            "size_bytes": 602240,
+            "shape": [
+              1,
+              3,
+              224,
+              224
+            ]
+          },
+          "eyeq-0d77fcc0b4fe313f79246eb45fb7451a3d3617f8b60cf27a766e58c48de1884b.npy": {
+            "sha256": "011a0806d6a9d0f625e8bc332def56e48cc3ec749e3009b005d3786cf7ee1c81",
+            "size_bytes": 786560,
+            "shape": [
+              1,
+              3,
+              256,
+              256
+            ]
+          },
+          "eyepacs-0d77fcc0b4fe313f79246eb45fb7451a3d3617f8b60cf27a766e58c48de1884b.npy": {
+            "sha256": "88ef4fc34368e0b2a280ee12b0d4b8ac3151f3f5a82285167564887aa74fed02",
+            "size_bytes": 2408576,
+            "shape": [
+              1,
+              3,
+              448,
+              448
+            ]
+          },
+          "segformer-0d77fcc0b4fe313f79246eb45fb7451a3d3617f8b60cf27a766e58c48de1884b.npy": {
+            "sha256": "ca93d5dbb7b29e5872a17ef888c4a356291792cf5ca79a94078cbf239935120b",
+            "size_bytes": 4915328,
+            "shape": [
+              1,
+              3,
+              640,
+              640
+            ]
+          },
+          "yolo-0d77fcc0b4fe313f79246eb45fb7451a3d3617f8b60cf27a766e58c48de1884b.npy": {
+            "sha256": "b8062b1acc579df25cde5013bedf00b76189579bd27d4121dfd33014b9aabff0",
+            "size_bytes": 12583040,
+            "shape": [
+              1,
+              3,
+              1024,
+              1024
+            ]
+          },
+          "retfound-0d77fcc0b4fe313f79246eb45fb7451a3d3617f8b60cf27a766e58c48de1884b.npy": {
+            "sha256": "2be232abdc71fa0d9d5114f9c8a49809e019a9e111d93d927e44dd73512d293d",
+            "size_bytes": 602240,
+            "shape": [
+              1,
+              3,
+              224,
+              224
+            ]
+          },
+          "eyeq-39bbbb90205619b0780cfac9dfce55e5dfb2c983bbdc70eab9fb00c9857958f9.npy": {
+            "sha256": "bbb2d1642bb12fda12df6ee1db241839955ced2e71b4245936ec187bfdd6b763",
+            "size_bytes": 786560,
+            "shape": [
+              1,
+              3,
+              256,
+              256
+            ]
+          },
+          "eyepacs-39bbbb90205619b0780cfac9dfce55e5dfb2c983bbdc70eab9fb00c9857958f9.npy": {
+            "sha256": "dba02d16abc9154cdd474b1d4e2e96f8277c691ab8c0e99fddbb2426c1f57da2",
+            "size_bytes": 2408576,
+            "shape": [
+              1,
+              3,
+              448,
+              448
+            ]
+          },
+          "segformer-39bbbb90205619b0780cfac9dfce55e5dfb2c983bbdc70eab9fb00c9857958f9.npy": {
+            "sha256": "e19cebc160e49dcc7a069d4b0d26cda0fe37e6dbb13bf992f2bf1438d60bda81",
+            "size_bytes": 4915328,
+            "shape": [
+              1,
+              3,
+              640,
+              640
+            ]
+          },
+          "yolo-39bbbb90205619b0780cfac9dfce55e5dfb2c983bbdc70eab9fb00c9857958f9.npy": {
+            "sha256": "764bceea65c763572f2ad3b461a94c7820002587f7318951517b87aa29a1fb5f",
+            "size_bytes": 7864448,
+            "shape": [
+              1,
+              3,
+              640,
+              1024
+            ]
+          },
+          "retfound-39bbbb90205619b0780cfac9dfce55e5dfb2c983bbdc70eab9fb00c9857958f9.npy": {
+            "sha256": "840f4339f271552b182778123f8f8f6263720abdd88c9b241530c80d3f8df040",
+            "size_bytes": 602240,
+            "shape": [
+              1,
+              3,
+              224,
+              224
+            ]
+          },
+          "eyeq-69e85c61e9b9e7e9df958d40ebea12d7433ce9ba15356a473d8a40808357ebc3.npy": {
+            "sha256": "c6d420f89e876404bf4c9dd5c372b6d40892e7e0e03290ce50fd85401f5a35c4",
+            "size_bytes": 786560,
+            "shape": [
+              1,
+              3,
+              256,
+              256
+            ]
+          },
+          "eyepacs-69e85c61e9b9e7e9df958d40ebea12d7433ce9ba15356a473d8a40808357ebc3.npy": {
+            "sha256": "a4dd7f7ad1e650578f29abbbfc46a94a815d14899f0d081223612d8ec79cf91b",
+            "size_bytes": 2408576,
+            "shape": [
+              1,
+              3,
+              448,
+              448
+            ]
+          },
+          "segformer-69e85c61e9b9e7e9df958d40ebea12d7433ce9ba15356a473d8a40808357ebc3.npy": {
+            "sha256": "c387bd6bf349507f141b650616a839e0d522f14ef55cdbc8fbfc784b4371f380",
+            "size_bytes": 4915328,
+            "shape": [
+              1,
+              3,
+              640,
+              640
+            ]
+          },
+          "yolo-69e85c61e9b9e7e9df958d40ebea12d7433ce9ba15356a473d8a40808357ebc3.npy": {
+            "sha256": "3dd28edd67357897818794a4dff87228636a6725c319eeaa04e43a599f08d2cb",
+            "size_bytes": 12583040,
+            "shape": [
+              1,
+              3,
+              1024,
+              1024
+            ]
+          },
+          "retfound-69e85c61e9b9e7e9df958d40ebea12d7433ce9ba15356a473d8a40808357ebc3.npy": {
+            "sha256": "666b4f7fe387804d901ab7c4b8ad5d22d15e8808e3fff30fb7bd923c433be8b7",
+            "size_bytes": 602240,
+            "shape": [
+              1,
+              3,
+              224,
+              224
+            ]
+          },
+          "eyeq-2c333e43856b447b56080aa1c0efe4878fc8732477328c44c713ea180e33ddd7.npy": {
+            "sha256": "29dcf8551a3c02709a54f77109e6cbb624de12403e10e76b70d387dd7bbd6080",
+            "size_bytes": 786560,
+            "shape": [
+              1,
+              3,
+              256,
+              256
+            ]
+          },
+          "eyeq-a31a28b33261844b154ef08b77bdc2a58d6901b6a6f3bcc9bf9c694ad6db7399.npy": {
+            "sha256": "5df05b7071cce2e7cf23435e90ded42cf291894556d084785501bd98ba2be1a7",
+            "size_bytes": 786560,
+            "shape": [
+              1,
+              3,
+              256,
+              256
+            ]
+          },
+          "eyeq-a0da11cdbcdf232a94d34793dbf03e4ecba5da6a7cbd9c28bff6f31dcf1edb19.npy": {
+            "sha256": "45440ce02ef021775e6df1eb6aa03a1b8abdbd8343387976384649426a8abc31",
+            "size_bytes": 786560,
+            "shape": [
+              1,
+              3,
+              256,
+              256
+            ]
+          }
+        }
+      },
+      "sources": {
+        "yolo": {
+          "path": "attached_assets/best.pt",
+          "size_bytes": 114488274,
+          "sha256": "2c7e5f62e0cb66824772000fe52e46429158f85383fcc9d2926b153748fc477a"
+        }
+      },
+      "manifest_entry": {
+        "path": "yolo.mlpackage",
+        "precision": "fp32",
+        "compute_units": "all",
+        "inputs": [
+          {
+            "name": "image",
+            "shape": [
+              1,
+              3,
+              null,
+              null
+            ],
+            "default_shape": [
+              1,
+              3,
+              1024,
+              1024
+            ],
+            "dtype": "float32"
+          }
+        ],
+        "outputs": [
+          {
+            "name": "head8",
+            "shape": [
+              1,
+              68,
+              null,
+              null
+            ],
+            "default_shape": [
+              1,
+              68,
+              128,
+              128
+            ],
+            "dtype": "float32"
+          },
+          {
+            "name": "head16",
+            "shape": [
+              1,
+              68,
+              null,
+              null
+            ],
+            "default_shape": [
+              1,
+              68,
+              64,
+              64
+            ],
+            "dtype": "float32"
+          },
+          {
+            "name": "head32",
+            "shape": [
+              1,
+              68,
+              null,
+              null
+            ],
+            "default_shape": [
+              1,
+              68,
+              32,
+              32
+            ],
+            "dtype": "float32"
+          }
+        ]
+      },
+      "files": {
+        "Data/com.apple.CoreML/model.mlmodel": {
+          "sha256": "317964b1eea656b9d4e9dd5ed119b711b389d39691c7aa85198b2f1f643a1f6c",
+          "size_bytes": 281701
+        },
+        "Data/com.apple.CoreML/weights/weight.bin": {
+          "sha256": "ace9df400eb9cc39a0babe59446dc60b022ade8b27d0f57facd2d63dcb700991",
+          "size_bytes": 227348480
+        },
+        "Manifest.json": {
+          "sha256": "235b072226f3be0d7545ca06b3ab0b28b020cba81630a42073ab3ac3e2eb9d5c",
+          "size_bytes": 617
+        }
+      },
+      "torch_device": "mps",
+      "torch_version": "2.7.1",
+      "coremltools_version": "9.0",
+      "macos_version": "27.2.1",
+      "torch_latency": {
+        "count": 40,
+        "mean_ms": 344.6360688238201,
+        "median_ms": 355.5393749920768,
+        "p95_ms": 394.3575840094127
+      },
+      "coreml_latency": {
+        "count": 40,
+        "mean_ms": 410.1088146013353,
+        "median_ms": 372.9510624980321,
+        "p95_ms": 603.9801669976441
+      },
+      "torch_checkpoint_bytes": 114488274,
+      "coreml_package_bytes": 227630798,
+      "samples": {
+        "001_no_meta": {
+          "pass": true,
+          "min_iou": 1.0,
+          "max_confidence_diff": 0.0,
+          "matched_boxes": 0,
+          "coreml_boxes": 0,
+          "golden_boxes": 0
+        },
+        "001_male_65": {
+          "pass": true,
+          "min_iou": 1.0,
+          "max_confidence_diff": 0.0,
+          "matched_boxes": 0,
+          "coreml_boxes": 0,
+          "golden_boxes": 0
+        },
+        "retina_female_48": {
+          "pass": true,
+          "min_iou": 1.0,
+          "max_confidence_diff": 0.0,
+          "matched_boxes": 0,
+          "coreml_boxes": 0,
+          "golden_boxes": 0
+        },
+        "moderate_male_65": {
+          "pass": true,
+          "min_iou": 0.999998152256012,
+          "max_confidence_diff": 7.152557373046875e-07,
+          "matched_boxes": 12,
+          "coreml_boxes": 12,
+          "golden_boxes": 12
+        },
+        "moderate_rgba_female_48": {
+          "pass": true,
+          "min_iou": 0.999998152256012,
+          "max_confidence_diff": 7.152557373046875e-07,
+          "matched_boxes": 12,
+          "coreml_boxes": 12,
+          "golden_boxes": 12
+        },
+        "rect_moderate_832x512": {
+          "pass": true,
+          "min_iou": 0.9999974370002747,
+          "max_confidence_diff": 7.152557373046875e-07,
+          "matched_boxes": 4,
+          "coreml_boxes": 4,
+          "golden_boxes": 4
+        },
+        "tight_crop_shadow_184x187": {
+          "pass": true,
+          "min_iou": 1.0,
+          "max_confidence_diff": 0.0,
+          "matched_boxes": 0,
+          "coreml_boxes": 0,
+          "golden_boxes": 0
+        },
+        "invalid_meta_domain": {
+          "pass": true,
+          "min_iou": 1.0,
+          "max_confidence_diff": 0.0,
+          "matched_boxes": 0,
+          "coreml_boxes": 0,
+          "golden_boxes": 0
+        }
+      }
+    },
+    "yolo-fp16": {
+      "pass": false,
+      "model": "yolo",
+      "parity_sha256": "b88672140a19d461581121b6c10e7b908e9a67358e6959c8276111996baa3efa",
+      "reference_inputs": {
+        "parity_sha256": "b88672140a19d461581121b6c10e7b908e9a67358e6959c8276111996baa3efa",
+        "torch_version": "2.10.0",
+        "opencv_version": "5.0.0",
+        "files": {
+          "eyeq-06b1837c76aa3cbece165e13eabd12d13f417336a623ac80c4a3b6dee3f6bb48.npy": {
+            "sha256": "403381de0a5a9444a7fba70b95129eeee7247ced69d75849e06bf3fc32af78b7",
+            "size_bytes": 786560,
+            "shape": [
+              1,
+              3,
+              256,
+              256
+            ]
+          },
+          "eyepacs-06b1837c76aa3cbece165e13eabd12d13f417336a623ac80c4a3b6dee3f6bb48.npy": {
+            "sha256": "23177e584d615410ee23f5871722572c39222626b7f60061c304c7936fdc5796",
+            "size_bytes": 2408576,
+            "shape": [
+              1,
+              3,
+              448,
+              448
+            ]
+          },
+          "segformer-06b1837c76aa3cbece165e13eabd12d13f417336a623ac80c4a3b6dee3f6bb48.npy": {
+            "sha256": "ac9010f5b50001dc33999f87c82f488056bf220f0379b788c024aff4403d44db",
+            "size_bytes": 4915328,
+            "shape": [
+              1,
+              3,
+              640,
+              640
+            ]
+          },
+          "yolo-06b1837c76aa3cbece165e13eabd12d13f417336a623ac80c4a3b6dee3f6bb48.npy": {
+            "sha256": "a19ea04927089692190d6782f349855d6b7782561288fbfb7bdc15c004d86933",
+            "size_bytes": 12583040,
+            "shape": [
+              1,
+              3,
+              1024,
+              1024
+            ]
+          },
+          "retfound-06b1837c76aa3cbece165e13eabd12d13f417336a623ac80c4a3b6dee3f6bb48.npy": {
+            "sha256": "8a8178406bb8f2a37703ebe5005b008491e37fb105a4f733a269b7bacd8fe416",
+            "size_bytes": 602240,
+            "shape": [
+              1,
+              3,
+              224,
+              224
+            ]
+          },
+          "eyeq-abc769a4feaed1451a83d418296717d3cc399ab675850a746137852cc3266045.npy": {
+            "sha256": "011a0806d6a9d0f625e8bc332def56e48cc3ec749e3009b005d3786cf7ee1c81",
+            "size_bytes": 786560,
+            "shape": [
+              1,
+              3,
+              256,
+              256
+            ]
+          },
+          "eyepacs-abc769a4feaed1451a83d418296717d3cc399ab675850a746137852cc3266045.npy": {
+            "sha256": "88ef4fc34368e0b2a280ee12b0d4b8ac3151f3f5a82285167564887aa74fed02",
+            "size_bytes": 2408576,
+            "shape": [
+              1,
+              3,
+              448,
+              448
+            ]
+          },
+          "segformer-abc769a4feaed1451a83d418296717d3cc399ab675850a746137852cc3266045.npy": {
+            "sha256": "ca93d5dbb7b29e5872a17ef888c4a356291792cf5ca79a94078cbf239935120b",
+            "size_bytes": 4915328,
+            "shape": [
+              1,
+              3,
+              640,
+              640
+            ]
+          },
+          "yolo-abc769a4feaed1451a83d418296717d3cc399ab675850a746137852cc3266045.npy": {
+            "sha256": "b8062b1acc579df25cde5013bedf00b76189579bd27d4121dfd33014b9aabff0",
+            "size_bytes": 12583040,
+            "shape": [
+              1,
+              3,
+              1024,
+              1024
+            ]
+          },
+          "retfound-abc769a4feaed1451a83d418296717d3cc399ab675850a746137852cc3266045.npy": {
+            "sha256": "2be232abdc71fa0d9d5114f9c8a49809e019a9e111d93d927e44dd73512d293d",
+            "size_bytes": 602240,
+            "shape": [
+              1,
+              3,
+              224,
+              224
+            ]
+          },
+          "eyeq-0d77fcc0b4fe313f79246eb45fb7451a3d3617f8b60cf27a766e58c48de1884b.npy": {
+            "sha256": "011a0806d6a9d0f625e8bc332def56e48cc3ec749e3009b005d3786cf7ee1c81",
+            "size_bytes": 786560,
+            "shape": [
+              1,
+              3,
+              256,
+              256
+            ]
+          },
+          "eyepacs-0d77fcc0b4fe313f79246eb45fb7451a3d3617f8b60cf27a766e58c48de1884b.npy": {
+            "sha256": "88ef4fc34368e0b2a280ee12b0d4b8ac3151f3f5a82285167564887aa74fed02",
+            "size_bytes": 2408576,
+            "shape": [
+              1,
+              3,
+              448,
+              448
+            ]
+          },
+          "segformer-0d77fcc0b4fe313f79246eb45fb7451a3d3617f8b60cf27a766e58c48de1884b.npy": {
+            "sha256": "ca93d5dbb7b29e5872a17ef888c4a356291792cf5ca79a94078cbf239935120b",
+            "size_bytes": 4915328,
+            "shape": [
+              1,
+              3,
+              640,
+              640
+            ]
+          },
+          "yolo-0d77fcc0b4fe313f79246eb45fb7451a3d3617f8b60cf27a766e58c48de1884b.npy": {
+            "sha256": "b8062b1acc579df25cde5013bedf00b76189579bd27d4121dfd33014b9aabff0",
+            "size_bytes": 12583040,
+            "shape": [
+              1,
+              3,
+              1024,
+              1024
+            ]
+          },
+          "retfound-0d77fcc0b4fe313f79246eb45fb7451a3d3617f8b60cf27a766e58c48de1884b.npy": {
+            "sha256": "2be232abdc71fa0d9d5114f9c8a49809e019a9e111d93d927e44dd73512d293d",
+            "size_bytes": 602240,
+            "shape": [
+              1,
+              3,
+              224,
+              224
+            ]
+          },
+          "eyeq-39bbbb90205619b0780cfac9dfce55e5dfb2c983bbdc70eab9fb00c9857958f9.npy": {
+            "sha256": "bbb2d1642bb12fda12df6ee1db241839955ced2e71b4245936ec187bfdd6b763",
+            "size_bytes": 786560,
+            "shape": [
+              1,
+              3,
+              256,
+              256
+            ]
+          },
+          "eyepacs-39bbbb90205619b0780cfac9dfce55e5dfb2c983bbdc70eab9fb00c9857958f9.npy": {
+            "sha256": "dba02d16abc9154cdd474b1d4e2e96f8277c691ab8c0e99fddbb2426c1f57da2",
+            "size_bytes": 2408576,
+            "shape": [
+              1,
+              3,
+              448,
+              448
+            ]
+          },
+          "segformer-39bbbb90205619b0780cfac9dfce55e5dfb2c983bbdc70eab9fb00c9857958f9.npy": {
+            "sha256": "e19cebc160e49dcc7a069d4b0d26cda0fe37e6dbb13bf992f2bf1438d60bda81",
+            "size_bytes": 4915328,
+            "shape": [
+              1,
+              3,
+              640,
+              640
+            ]
+          },
+          "yolo-39bbbb90205619b0780cfac9dfce55e5dfb2c983bbdc70eab9fb00c9857958f9.npy": {
+            "sha256": "764bceea65c763572f2ad3b461a94c7820002587f7318951517b87aa29a1fb5f",
+            "size_bytes": 7864448,
+            "shape": [
+              1,
+              3,
+              640,
+              1024
+            ]
+          },
+          "retfound-39bbbb90205619b0780cfac9dfce55e5dfb2c983bbdc70eab9fb00c9857958f9.npy": {
+            "sha256": "840f4339f271552b182778123f8f8f6263720abdd88c9b241530c80d3f8df040",
+            "size_bytes": 602240,
+            "shape": [
+              1,
+              3,
+              224,
+              224
+            ]
+          },
+          "eyeq-69e85c61e9b9e7e9df958d40ebea12d7433ce9ba15356a473d8a40808357ebc3.npy": {
+            "sha256": "c6d420f89e876404bf4c9dd5c372b6d40892e7e0e03290ce50fd85401f5a35c4",
+            "size_bytes": 786560,
+            "shape": [
+              1,
+              3,
+              256,
+              256
+            ]
+          },
+          "eyepacs-69e85c61e9b9e7e9df958d40ebea12d7433ce9ba15356a473d8a40808357ebc3.npy": {
+            "sha256": "a4dd7f7ad1e650578f29abbbfc46a94a815d14899f0d081223612d8ec79cf91b",
+            "size_bytes": 2408576,
+            "shape": [
+              1,
+              3,
+              448,
+              448
+            ]
+          },
+          "segformer-69e85c61e9b9e7e9df958d40ebea12d7433ce9ba15356a473d8a40808357ebc3.npy": {
+            "sha256": "c387bd6bf349507f141b650616a839e0d522f14ef55cdbc8fbfc784b4371f380",
+            "size_bytes": 4915328,
+            "shape": [
+              1,
+              3,
+              640,
+              640
+            ]
+          },
+          "yolo-69e85c61e9b9e7e9df958d40ebea12d7433ce9ba15356a473d8a40808357ebc3.npy": {
+            "sha256": "3dd28edd67357897818794a4dff87228636a6725c319eeaa04e43a599f08d2cb",
+            "size_bytes": 12583040,
+            "shape": [
+              1,
+              3,
+              1024,
+              1024
+            ]
+          },
+          "retfound-69e85c61e9b9e7e9df958d40ebea12d7433ce9ba15356a473d8a40808357ebc3.npy": {
+            "sha256": "666b4f7fe387804d901ab7c4b8ad5d22d15e8808e3fff30fb7bd923c433be8b7",
+            "size_bytes": 602240,
+            "shape": [
+              1,
+              3,
+              224,
+              224
+            ]
+          },
+          "eyeq-2c333e43856b447b56080aa1c0efe4878fc8732477328c44c713ea180e33ddd7.npy": {
+            "sha256": "29dcf8551a3c02709a54f77109e6cbb624de12403e10e76b70d387dd7bbd6080",
+            "size_bytes": 786560,
+            "shape": [
+              1,
+              3,
+              256,
+              256
+            ]
+          },
+          "eyeq-a31a28b33261844b154ef08b77bdc2a58d6901b6a6f3bcc9bf9c694ad6db7399.npy": {
+            "sha256": "5df05b7071cce2e7cf23435e90ded42cf291894556d084785501bd98ba2be1a7",
+            "size_bytes": 786560,
+            "shape": [
+              1,
+              3,
+              256,
+              256
+            ]
+          },
+          "eyeq-a0da11cdbcdf232a94d34793dbf03e4ecba5da6a7cbd9c28bff6f31dcf1edb19.npy": {
+            "sha256": "45440ce02ef021775e6df1eb6aa03a1b8abdbd8343387976384649426a8abc31",
+            "size_bytes": 786560,
+            "shape": [
+              1,
+              3,
+              256,
+              256
+            ]
+          }
+        }
+      },
+      "sources": {
+        "yolo": {
+          "path": "attached_assets/best.pt",
+          "size_bytes": 114488274,
+          "sha256": "2c7e5f62e0cb66824772000fe52e46429158f85383fcc9d2926b153748fc477a"
+        }
+      },
+      "manifest_entry": {
+        "path": "yolo.mlpackage",
+        "precision": "fp16",
+        "compute_units": "all",
+        "inputs": [
+          {
+            "name": "image",
+            "shape": [
+              1,
+              3,
+              null,
+              null
+            ],
+            "default_shape": [
+              1,
+              3,
+              1024,
+              1024
+            ],
+            "dtype": "float32"
+          }
+        ],
+        "outputs": [
+          {
+            "name": "head8",
+            "shape": [
+              1,
+              68,
+              null,
+              null
+            ],
+            "default_shape": [
+              1,
+              68,
+              128,
+              128
+            ],
+            "dtype": "float32"
+          },
+          {
+            "name": "head16",
+            "shape": [
+              1,
+              68,
+              null,
+              null
+            ],
+            "default_shape": [
+              1,
+              68,
+              64,
+              64
+            ],
+            "dtype": "float32"
+          },
+          {
+            "name": "head32",
+            "shape": [
+              1,
+              68,
+              null,
+              null
+            ],
+            "default_shape": [
+              1,
+              68,
+              32,
+              32
+            ],
+            "dtype": "float32"
+          }
+        ]
+      },
+      "files": {
+        "Data/com.apple.CoreML/model.mlmodel": {
+          "sha256": "9a60ca92957f97c78bc399ef5dc74aff3bb24247f1b3bce9c71c020488fc6196",
+          "size_bytes": 308155
+        },
+        "Data/com.apple.CoreML/weights/weight.bin": {
+          "sha256": "cac7a6b50112a54a3fe9ef88a75aa3d2b464d0756826c770bfc1a71cc628ac58",
+          "size_bytes": 113685632
+        },
+        "Manifest.json": {
+          "sha256": "03c0b1e872ca9be28f79a3a687a29a8d6940ade82a306fb0a1628a88cbce0422",
+          "size_bytes": 617
+        }
+      },
+      "torch_device": "mps",
+      "torch_version": "2.7.1",
+      "coremltools_version": "9.0",
+      "macos_version": "27.2.1",
+      "torch_latency": {
+        "count": 40,
+        "mean_ms": 346.38766977441264,
+        "median_ms": 357.44170799443964,
+        "p95_ms": 405.10616700339597
+      },
+      "coreml_latency": {
+        "count": 40,
+        "mean_ms": 59.660863500175765,
+        "median_ms": 59.432021000247914,
+        "p95_ms": 68.41237499611452
+      },
+      "torch_checkpoint_bytes": 114488274,
+      "coreml_package_bytes": 113994404,
+      "samples": {
+        "001_no_meta": {
+          "pass": true,
+          "min_iou": 1.0,
+          "max_confidence_diff": 0.0,
+          "matched_boxes": 0,
+          "coreml_boxes": 0,
+          "golden_boxes": 0
+        },
+        "001_male_65": {
+          "pass": true,
+          "min_iou": 1.0,
+          "max_confidence_diff": 0.0,
+          "matched_boxes": 0,
+          "coreml_boxes": 0,
+          "golden_boxes": 0
+        },
+        "retina_female_48": {
+          "pass": true,
+          "min_iou": 1.0,
+          "max_confidence_diff": 0.0,
+          "matched_boxes": 0,
+          "coreml_boxes": 0,
+          "golden_boxes": 0
+        },
+        "moderate_male_65": {
+          "pass": false,
+          "min_iou": 0.8608779311180115,
+          "max_confidence_diff": 0.005185455083847046,
+          "matched_boxes": 12,
+          "coreml_boxes": 12,
+          "golden_boxes": 12
+        },
+        "moderate_rgba_female_48": {
+          "pass": false,
+          "min_iou": 0.8608779311180115,
+          "max_confidence_diff": 0.005185455083847046,
+          "matched_boxes": 12,
+          "coreml_boxes": 12,
+          "golden_boxes": 12
+        },
+        "rect_moderate_832x512": {
+          "pass": true,
+          "min_iou": 0.9977817535400391,
+          "max_confidence_diff": 0.0035782456398010254,
+          "matched_boxes": 4,
+          "coreml_boxes": 4,
+          "golden_boxes": 4
+        },
+        "tight_crop_shadow_184x187": {
+          "pass": true,
+          "min_iou": 1.0,
+          "max_confidence_diff": 0.0,
+          "matched_boxes": 0,
+          "coreml_boxes": 0,
+          "golden_boxes": 0
+        },
+        "invalid_meta_domain": {
+          "pass": true,
+          "min_iou": 1.0,
+          "max_confidence_diff": 0.0,
+          "matched_boxes": 0,
+          "coreml_boxes": 0,
+          "golden_boxes": 0
+        }
+      }
+    },
+    "retfound-fp32": {
+      "pass": true,
+      "model": "retfound",
+      "parity_sha256": "b88672140a19d461581121b6c10e7b908e9a67358e6959c8276111996baa3efa",
+      "reference_inputs": {
+        "parity_sha256": "b88672140a19d461581121b6c10e7b908e9a67358e6959c8276111996baa3efa",
+        "torch_version": "2.10.0",
+        "opencv_version": "5.0.0",
+        "files": {
+          "eyeq-06b1837c76aa3cbece165e13eabd12d13f417336a623ac80c4a3b6dee3f6bb48.npy": {
+            "sha256": "403381de0a5a9444a7fba70b95129eeee7247ced69d75849e06bf3fc32af78b7",
+            "size_bytes": 786560,
+            "shape": [
+              1,
+              3,
+              256,
+              256
+            ]
+          },
+          "eyepacs-06b1837c76aa3cbece165e13eabd12d13f417336a623ac80c4a3b6dee3f6bb48.npy": {
+            "sha256": "23177e584d615410ee23f5871722572c39222626b7f60061c304c7936fdc5796",
+            "size_bytes": 2408576,
+            "shape": [
+              1,
+              3,
+              448,
+              448
+            ]
+          },
+          "segformer-06b1837c76aa3cbece165e13eabd12d13f417336a623ac80c4a3b6dee3f6bb48.npy": {
+            "sha256": "ac9010f5b50001dc33999f87c82f488056bf220f0379b788c024aff4403d44db",
+            "size_bytes": 4915328,
+            "shape": [
+              1,
+              3,
+              640,
+              640
+            ]
+          },
+          "yolo-06b1837c76aa3cbece165e13eabd12d13f417336a623ac80c4a3b6dee3f6bb48.npy": {
+            "sha256": "a19ea04927089692190d6782f349855d6b7782561288fbfb7bdc15c004d86933",
+            "size_bytes": 12583040,
+            "shape": [
+              1,
+              3,
+              1024,
+              1024
+            ]
+          },
+          "retfound-06b1837c76aa3cbece165e13eabd12d13f417336a623ac80c4a3b6dee3f6bb48.npy": {
+            "sha256": "8a8178406bb8f2a37703ebe5005b008491e37fb105a4f733a269b7bacd8fe416",
+            "size_bytes": 602240,
+            "shape": [
+              1,
+              3,
+              224,
+              224
+            ]
+          },
+          "eyeq-abc769a4feaed1451a83d418296717d3cc399ab675850a746137852cc3266045.npy": {
+            "sha256": "011a0806d6a9d0f625e8bc332def56e48cc3ec749e3009b005d3786cf7ee1c81",
+            "size_bytes": 786560,
+            "shape": [
+              1,
+              3,
+              256,
+              256
+            ]
+          },
+          "eyepacs-abc769a4feaed1451a83d418296717d3cc399ab675850a746137852cc3266045.npy": {
+            "sha256": "88ef4fc34368e0b2a280ee12b0d4b8ac3151f3f5a82285167564887aa74fed02",
+            "size_bytes": 2408576,
+            "shape": [
+              1,
+              3,
+              448,
+              448
+            ]
+          },
+          "segformer-abc769a4feaed1451a83d418296717d3cc399ab675850a746137852cc3266045.npy": {
+            "sha256": "ca93d5dbb7b29e5872a17ef888c4a356291792cf5ca79a94078cbf239935120b",
+            "size_bytes": 4915328,
+            "shape": [
+              1,
+              3,
+              640,
+              640
+            ]
+          },
+          "yolo-abc769a4feaed1451a83d418296717d3cc399ab675850a746137852cc3266045.npy": {
+            "sha256": "b8062b1acc579df25cde5013bedf00b76189579bd27d4121dfd33014b9aabff0",
+            "size_bytes": 12583040,
+            "shape": [
+              1,
+              3,
+              1024,
+              1024
+            ]
+          },
+          "retfound-abc769a4feaed1451a83d418296717d3cc399ab675850a746137852cc3266045.npy": {
+            "sha256": "2be232abdc71fa0d9d5114f9c8a49809e019a9e111d93d927e44dd73512d293d",
+            "size_bytes": 602240,
+            "shape": [
+              1,
+              3,
+              224,
+              224
+            ]
+          },
+          "eyeq-0d77fcc0b4fe313f79246eb45fb7451a3d3617f8b60cf27a766e58c48de1884b.npy": {
+            "sha256": "011a0806d6a9d0f625e8bc332def56e48cc3ec749e3009b005d3786cf7ee1c81",
+            "size_bytes": 786560,
+            "shape": [
+              1,
+              3,
+              256,
+              256
+            ]
+          },
+          "eyepacs-0d77fcc0b4fe313f79246eb45fb7451a3d3617f8b60cf27a766e58c48de1884b.npy": {
+            "sha256": "88ef4fc34368e0b2a280ee12b0d4b8ac3151f3f5a82285167564887aa74fed02",
+            "size_bytes": 2408576,
+            "shape": [
+              1,
+              3,
+              448,
+              448
+            ]
+          },
+          "segformer-0d77fcc0b4fe313f79246eb45fb7451a3d3617f8b60cf27a766e58c48de1884b.npy": {
+            "sha256": "ca93d5dbb7b29e5872a17ef888c4a356291792cf5ca79a94078cbf239935120b",
+            "size_bytes": 4915328,
+            "shape": [
+              1,
+              3,
+              640,
+              640
+            ]
+          },
+          "yolo-0d77fcc0b4fe313f79246eb45fb7451a3d3617f8b60cf27a766e58c48de1884b.npy": {
+            "sha256": "b8062b1acc579df25cde5013bedf00b76189579bd27d4121dfd33014b9aabff0",
+            "size_bytes": 12583040,
+            "shape": [
+              1,
+              3,
+              1024,
+              1024
+            ]
+          },
+          "retfound-0d77fcc0b4fe313f79246eb45fb7451a3d3617f8b60cf27a766e58c48de1884b.npy": {
+            "sha256": "2be232abdc71fa0d9d5114f9c8a49809e019a9e111d93d927e44dd73512d293d",
+            "size_bytes": 602240,
+            "shape": [
+              1,
+              3,
+              224,
+              224
+            ]
+          },
+          "eyeq-39bbbb90205619b0780cfac9dfce55e5dfb2c983bbdc70eab9fb00c9857958f9.npy": {
+            "sha256": "bbb2d1642bb12fda12df6ee1db241839955ced2e71b4245936ec187bfdd6b763",
+            "size_bytes": 786560,
+            "shape": [
+              1,
+              3,
+              256,
+              256
+            ]
+          },
+          "eyepacs-39bbbb90205619b0780cfac9dfce55e5dfb2c983bbdc70eab9fb00c9857958f9.npy": {
+            "sha256": "dba02d16abc9154cdd474b1d4e2e96f8277c691ab8c0e99fddbb2426c1f57da2",
+            "size_bytes": 2408576,
+            "shape": [
+              1,
+              3,
+              448,
+              448
+            ]
+          },
+          "segformer-39bbbb90205619b0780cfac9dfce55e5dfb2c983bbdc70eab9fb00c9857958f9.npy": {
+            "sha256": "e19cebc160e49dcc7a069d4b0d26cda0fe37e6dbb13bf992f2bf1438d60bda81",
+            "size_bytes": 4915328,
+            "shape": [
+              1,
+              3,
+              640,
+              640
+            ]
+          },
+          "yolo-39bbbb90205619b0780cfac9dfce55e5dfb2c983bbdc70eab9fb00c9857958f9.npy": {
+            "sha256": "764bceea65c763572f2ad3b461a94c7820002587f7318951517b87aa29a1fb5f",
+            "size_bytes": 7864448,
+            "shape": [
+              1,
+              3,
+              640,
+              1024
+            ]
+          },
+          "retfound-39bbbb90205619b0780cfac9dfce55e5dfb2c983bbdc70eab9fb00c9857958f9.npy": {
+            "sha256": "840f4339f271552b182778123f8f8f6263720abdd88c9b241530c80d3f8df040",
+            "size_bytes": 602240,
+            "shape": [
+              1,
+              3,
+              224,
+              224
+            ]
+          },
+          "eyeq-69e85c61e9b9e7e9df958d40ebea12d7433ce9ba15356a473d8a40808357ebc3.npy": {
+            "sha256": "c6d420f89e876404bf4c9dd5c372b6d40892e7e0e03290ce50fd85401f5a35c4",
+            "size_bytes": 786560,
+            "shape": [
+              1,
+              3,
+              256,
+              256
+            ]
+          },
+          "eyepacs-69e85c61e9b9e7e9df958d40ebea12d7433ce9ba15356a473d8a40808357ebc3.npy": {
+            "sha256": "a4dd7f7ad1e650578f29abbbfc46a94a815d14899f0d081223612d8ec79cf91b",
+            "size_bytes": 2408576,
+            "shape": [
+              1,
+              3,
+              448,
+              448
+            ]
+          },
+          "segformer-69e85c61e9b9e7e9df958d40ebea12d7433ce9ba15356a473d8a40808357ebc3.npy": {
+            "sha256": "c387bd6bf349507f141b650616a839e0d522f14ef55cdbc8fbfc784b4371f380",
+            "size_bytes": 4915328,
+            "shape": [
+              1,
+              3,
+              640,
+              640
+            ]
+          },
+          "yolo-69e85c61e9b9e7e9df958d40ebea12d7433ce9ba15356a473d8a40808357ebc3.npy": {
+            "sha256": "3dd28edd67357897818794a4dff87228636a6725c319eeaa04e43a599f08d2cb",
+            "size_bytes": 12583040,
+            "shape": [
+              1,
+              3,
+              1024,
+              1024
+            ]
+          },
+          "retfound-69e85c61e9b9e7e9df958d40ebea12d7433ce9ba15356a473d8a40808357ebc3.npy": {
+            "sha256": "666b4f7fe387804d901ab7c4b8ad5d22d15e8808e3fff30fb7bd923c433be8b7",
+            "size_bytes": 602240,
+            "shape": [
+              1,
+              3,
+              224,
+              224
+            ]
+          },
+          "eyeq-2c333e43856b447b56080aa1c0efe4878fc8732477328c44c713ea180e33ddd7.npy": {
+            "sha256": "29dcf8551a3c02709a54f77109e6cbb624de12403e10e76b70d387dd7bbd6080",
+            "size_bytes": 786560,
+            "shape": [
+              1,
+              3,
+              256,
+              256
+            ]
+          },
+          "eyeq-a31a28b33261844b154ef08b77bdc2a58d6901b6a6f3bcc9bf9c694ad6db7399.npy": {
+            "sha256": "5df05b7071cce2e7cf23435e90ded42cf291894556d084785501bd98ba2be1a7",
+            "size_bytes": 786560,
+            "shape": [
+              1,
+              3,
+              256,
+              256
+            ]
+          },
+          "eyeq-a0da11cdbcdf232a94d34793dbf03e4ecba5da6a7cbd9c28bff6f31dcf1edb19.npy": {
+            "sha256": "45440ce02ef021775e6df1eb6aa03a1b8abdbd8343387976384649426a8abc31",
+            "size_bytes": 786560,
+            "shape": [
+              1,
+              3,
+              256,
+              256
+            ]
+          }
+        }
+      },
+      "sources": {
+        "retfound_adapter": {
+          "path": "artifacts/ml-service/checkpoints/cvd_retfound/final_adapter.pt",
+          "size_bytes": 549995,
+          "sha256": "873f7faea4f418832cb7c5281c0adace14c93e3d95ace923f0aa09914a11088e"
+        },
+        "retfound_foundation": {
+          "path": "artifacts/ml-service/checkpoints/retfound/RETFound_mae_natureCFP.pth",
+          "size_bytes": 3952489221,
+          "sha256": "e1e4f66a1b792eeb6e2efaf158f33be35c8255f36b3d17ed67cd5129da246485"
+        }
+      },
+      "manifest_entry": {
+        "path": "retfound.mlpackage",
+        "precision": "fp32",
+        "compute_units": "all",
+        "inputs": [
+          {
+            "name": "image",
+            "shape": [
+              1,
+              3,
+              224,
+              224
+            ],
+            "dtype": "float32"
+          }
+        ],
+        "outputs": [
+          {
+            "name": "logits",
+            "shape": [
+              1,
+              3
+            ],
+            "dtype": "float32"
+          }
+        ]
+      },
+      "files": {
+        "Data/com.apple.CoreML/model.mlmodel": {
+          "sha256": "dbd3eb82baf7916111f70bc3812f39cc8cd287554bc11805ddc6ae113a8a8596",
+          "size_bytes": 155831
+        },
+        "Data/com.apple.CoreML/weights/weight.bin": {
+          "sha256": "2d94991584a0990b5ab58fc67940ddad4a7b94e5b6322565666ae9281673847d",
+          "size_bytes": 1213237760
+        },
+        "Manifest.json": {
+          "sha256": "9429aeacd25b93db33c69b14ae05cb32fc48815eafefa56eca67cab7a98213dd",
+          "size_bytes": 617
+        }
+      },
+      "torch_device": "mps",
+      "torch_version": "2.7.1",
+      "coremltools_version": "9.0",
+      "macos_version": "27.2.1",
+      "torch_latency": {
+        "count": 40,
+        "mean_ms": 112.43193422305922,
+        "median_ms": 108.98125000676373,
+        "p95_ms": 142.68612500745803
+      },
+      "coreml_latency": {
+        "count": 40,
+        "mean_ms": 85.63737922522705,
+        "median_ms": 85.99972949741641,
+        "p95_ms": 92.27683399512898
+      },
+      "torch_checkpoint_bytes": 3953039216,
+      "coreml_package_bytes": 1213394208,
+      "samples": {
+        "001_no_meta": {
+          "pass": true,
+          "max_abs_diff": 5.960464477539063e-08,
+          "grade_match": true
+        },
+        "001_male_65": {
+          "pass": true,
+          "max_abs_diff": 5.960464477539063e-08,
+          "grade_match": true
+        },
+        "retina_female_48": {
+          "pass": true,
+          "max_abs_diff": 5.960464477539063e-08,
+          "grade_match": true
+        },
+        "moderate_male_65": {
+          "pass": true,
+          "max_abs_diff": 5.960464477539063e-08,
+          "grade_match": true
+        },
+        "moderate_rgba_female_48": {
+          "pass": true,
+          "max_abs_diff": 5.960464477539063e-08,
+          "grade_match": true
+        },
+        "rect_moderate_832x512": {
+          "pass": true,
+          "max_abs_diff": 5.960464477539063e-08,
+          "grade_match": true
+        },
+        "tight_crop_shadow_184x187": {
+          "pass": true,
+          "max_abs_diff": 2.9802322387695312e-08,
+          "grade_match": true
+        },
+        "invalid_meta_domain": {
+          "pass": true,
+          "max_abs_diff": 5.960464477539063e-08,
+          "grade_match": true
+        }
+      }
+    },
+    "retfound-fp16": {
+      "pass": false,
+      "model": "retfound",
+      "parity_sha256": "b88672140a19d461581121b6c10e7b908e9a67358e6959c8276111996baa3efa",
+      "reference_inputs": {
+        "parity_sha256": "b88672140a19d461581121b6c10e7b908e9a67358e6959c8276111996baa3efa",
+        "torch_version": "2.10.0",
+        "opencv_version": "5.0.0",
+        "files": {
+          "eyeq-06b1837c76aa3cbece165e13eabd12d13f417336a623ac80c4a3b6dee3f6bb48.npy": {
+            "sha256": "403381de0a5a9444a7fba70b95129eeee7247ced69d75849e06bf3fc32af78b7",
+            "size_bytes": 786560,
+            "shape": [
+              1,
+              3,
+              256,
+              256
+            ]
+          },
+          "eyepacs-06b1837c76aa3cbece165e13eabd12d13f417336a623ac80c4a3b6dee3f6bb48.npy": {
+            "sha256": "23177e584d615410ee23f5871722572c39222626b7f60061c304c7936fdc5796",
+            "size_bytes": 2408576,
+            "shape": [
+              1,
+              3,
+              448,
+              448
+            ]
+          },
+          "segformer-06b1837c76aa3cbece165e13eabd12d13f417336a623ac80c4a3b6dee3f6bb48.npy": {
+            "sha256": "ac9010f5b50001dc33999f87c82f488056bf220f0379b788c024aff4403d44db",
+            "size_bytes": 4915328,
+            "shape": [
+              1,
+              3,
+              640,
+              640
+            ]
+          },
+          "yolo-06b1837c76aa3cbece165e13eabd12d13f417336a623ac80c4a3b6dee3f6bb48.npy": {
+            "sha256": "a19ea04927089692190d6782f349855d6b7782561288fbfb7bdc15c004d86933",
+            "size_bytes": 12583040,
+            "shape": [
+              1,
+              3,
+              1024,
+              1024
+            ]
+          },
+          "retfound-06b1837c76aa3cbece165e13eabd12d13f417336a623ac80c4a3b6dee3f6bb48.npy": {
+            "sha256": "8a8178406bb8f2a37703ebe5005b008491e37fb105a4f733a269b7bacd8fe416",
+            "size_bytes": 602240,
+            "shape": [
+              1,
+              3,
+              224,
+              224
+            ]
+          },
+          "eyeq-abc769a4feaed1451a83d418296717d3cc399ab675850a746137852cc3266045.npy": {
+            "sha256": "011a0806d6a9d0f625e8bc332def56e48cc3ec749e3009b005d3786cf7ee1c81",
+            "size_bytes": 786560,
+            "shape": [
+              1,
+              3,
+              256,
+              256
+            ]
+          },
+          "eyepacs-abc769a4feaed1451a83d418296717d3cc399ab675850a746137852cc3266045.npy": {
+            "sha256": "88ef4fc34368e0b2a280ee12b0d4b8ac3151f3f5a82285167564887aa74fed02",
+            "size_bytes": 2408576,
+            "shape": [
+              1,
+              3,
+              448,
+              448
+            ]
+          },
+          "segformer-abc769a4feaed1451a83d418296717d3cc399ab675850a746137852cc3266045.npy": {
+            "sha256": "ca93d5dbb7b29e5872a17ef888c4a356291792cf5ca79a94078cbf239935120b",
+            "size_bytes": 4915328,
+            "shape": [
+              1,
+              3,
+              640,
+              640
+            ]
+          },
+          "yolo-abc769a4feaed1451a83d418296717d3cc399ab675850a746137852cc3266045.npy": {
+            "sha256": "b8062b1acc579df25cde5013bedf00b76189579bd27d4121dfd33014b9aabff0",
+            "size_bytes": 12583040,
+            "shape": [
+              1,
+              3,
+              1024,
+              1024
+            ]
+          },
+          "retfound-abc769a4feaed1451a83d418296717d3cc399ab675850a746137852cc3266045.npy": {
+            "sha256": "2be232abdc71fa0d9d5114f9c8a49809e019a9e111d93d927e44dd73512d293d",
+            "size_bytes": 602240,
+            "shape": [
+              1,
+              3,
+              224,
+              224
+            ]
+          },
+          "eyeq-0d77fcc0b4fe313f79246eb45fb7451a3d3617f8b60cf27a766e58c48de1884b.npy": {
+            "sha256": "011a0806d6a9d0f625e8bc332def56e48cc3ec749e3009b005d3786cf7ee1c81",
+            "size_bytes": 786560,
+            "shape": [
+              1,
+              3,
+              256,
+              256
+            ]
+          },
+          "eyepacs-0d77fcc0b4fe313f79246eb45fb7451a3d3617f8b60cf27a766e58c48de1884b.npy": {
+            "sha256": "88ef4fc34368e0b2a280ee12b0d4b8ac3151f3f5a82285167564887aa74fed02",
+            "size_bytes": 2408576,
+            "shape": [
+              1,
+              3,
+              448,
+              448
+            ]
+          },
+          "segformer-0d77fcc0b4fe313f79246eb45fb7451a3d3617f8b60cf27a766e58c48de1884b.npy": {
+            "sha256": "ca93d5dbb7b29e5872a17ef888c4a356291792cf5ca79a94078cbf239935120b",
+            "size_bytes": 4915328,
+            "shape": [
+              1,
+              3,
+              640,
+              640
+            ]
+          },
+          "yolo-0d77fcc0b4fe313f79246eb45fb7451a3d3617f8b60cf27a766e58c48de1884b.npy": {
+            "sha256": "b8062b1acc579df25cde5013bedf00b76189579bd27d4121dfd33014b9aabff0",
+            "size_bytes": 12583040,
+            "shape": [
+              1,
+              3,
+              1024,
+              1024
+            ]
+          },
+          "retfound-0d77fcc0b4fe313f79246eb45fb7451a3d3617f8b60cf27a766e58c48de1884b.npy": {
+            "sha256": "2be232abdc71fa0d9d5114f9c8a49809e019a9e111d93d927e44dd73512d293d",
+            "size_bytes": 602240,
+            "shape": [
+              1,
+              3,
+              224,
+              224
+            ]
+          },
+          "eyeq-39bbbb90205619b0780cfac9dfce55e5dfb2c983bbdc70eab9fb00c9857958f9.npy": {
+            "sha256": "bbb2d1642bb12fda12df6ee1db241839955ced2e71b4245936ec187bfdd6b763",
+            "size_bytes": 786560,
+            "shape": [
+              1,
+              3,
+              256,
+              256
+            ]
+          },
+          "eyepacs-39bbbb90205619b0780cfac9dfce55e5dfb2c983bbdc70eab9fb00c9857958f9.npy": {
+            "sha256": "dba02d16abc9154cdd474b1d4e2e96f8277c691ab8c0e99fddbb2426c1f57da2",
+            "size_bytes": 2408576,
+            "shape": [
+              1,
+              3,
+              448,
+              448
+            ]
+          },
+          "segformer-39bbbb90205619b0780cfac9dfce55e5dfb2c983bbdc70eab9fb00c9857958f9.npy": {
+            "sha256": "e19cebc160e49dcc7a069d4b0d26cda0fe37e6dbb13bf992f2bf1438d60bda81",
+            "size_bytes": 4915328,
+            "shape": [
+              1,
+              3,
+              640,
+              640
+            ]
+          },
+          "yolo-39bbbb90205619b0780cfac9dfce55e5dfb2c983bbdc70eab9fb00c9857958f9.npy": {
+            "sha256": "764bceea65c763572f2ad3b461a94c7820002587f7318951517b87aa29a1fb5f",
+            "size_bytes": 7864448,
+            "shape": [
+              1,
+              3,
+              640,
+              1024
+            ]
+          },
+          "retfound-39bbbb90205619b0780cfac9dfce55e5dfb2c983bbdc70eab9fb00c9857958f9.npy": {
+            "sha256": "840f4339f271552b182778123f8f8f6263720abdd88c9b241530c80d3f8df040",
+            "size_bytes": 602240,
+            "shape": [
+              1,
+              3,
+              224,
+              224
+            ]
+          },
+          "eyeq-69e85c61e9b9e7e9df958d40ebea12d7433ce9ba15356a473d8a40808357ebc3.npy": {
+            "sha256": "c6d420f89e876404bf4c9dd5c372b6d40892e7e0e03290ce50fd85401f5a35c4",
+            "size_bytes": 786560,
+            "shape": [
+              1,
+              3,
+              256,
+              256
+            ]
+          },
+          "eyepacs-69e85c61e9b9e7e9df958d40ebea12d7433ce9ba15356a473d8a40808357ebc3.npy": {
+            "sha256": "a4dd7f7ad1e650578f29abbbfc46a94a815d14899f0d081223612d8ec79cf91b",
+            "size_bytes": 2408576,
+            "shape": [
+              1,
+              3,
+              448,
+              448
+            ]
+          },
+          "segformer-69e85c61e9b9e7e9df958d40ebea12d7433ce9ba15356a473d8a40808357ebc3.npy": {
+            "sha256": "c387bd6bf349507f141b650616a839e0d522f14ef55cdbc8fbfc784b4371f380",
+            "size_bytes": 4915328,
+            "shape": [
+              1,
+              3,
+              640,
+              640
+            ]
+          },
+          "yolo-69e85c61e9b9e7e9df958d40ebea12d7433ce9ba15356a473d8a40808357ebc3.npy": {
+            "sha256": "3dd28edd67357897818794a4dff87228636a6725c319eeaa04e43a599f08d2cb",
+            "size_bytes": 12583040,
+            "shape": [
+              1,
+              3,
+              1024,
+              1024
+            ]
+          },
+          "retfound-69e85c61e9b9e7e9df958d40ebea12d7433ce9ba15356a473d8a40808357ebc3.npy": {
+            "sha256": "666b4f7fe387804d901ab7c4b8ad5d22d15e8808e3fff30fb7bd923c433be8b7",
+            "size_bytes": 602240,
+            "shape": [
+              1,
+              3,
+              224,
+              224
+            ]
+          },
+          "eyeq-2c333e43856b447b56080aa1c0efe4878fc8732477328c44c713ea180e33ddd7.npy": {
+            "sha256": "29dcf8551a3c02709a54f77109e6cbb624de12403e10e76b70d387dd7bbd6080",
+            "size_bytes": 786560,
+            "shape": [
+              1,
+              3,
+              256,
+              256
+            ]
+          },
+          "eyeq-a31a28b33261844b154ef08b77bdc2a58d6901b6a6f3bcc9bf9c694ad6db7399.npy": {
+            "sha256": "5df05b7071cce2e7cf23435e90ded42cf291894556d084785501bd98ba2be1a7",
+            "size_bytes": 786560,
+            "shape": [
+              1,
+              3,
+              256,
+              256
+            ]
+          },
+          "eyeq-a0da11cdbcdf232a94d34793dbf03e4ecba5da6a7cbd9c28bff6f31dcf1edb19.npy": {
+            "sha256": "45440ce02ef021775e6df1eb6aa03a1b8abdbd8343387976384649426a8abc31",
+            "size_bytes": 786560,
+            "shape": [
+              1,
+              3,
+              256,
+              256
+            ]
+          }
+        }
+      },
+      "sources": {
+        "retfound_adapter": {
+          "path": "artifacts/ml-service/checkpoints/cvd_retfound/final_adapter.pt",
+          "size_bytes": 549995,
+          "sha256": "873f7faea4f418832cb7c5281c0adace14c93e3d95ace923f0aa09914a11088e"
+        },
+        "retfound_foundation": {
+          "path": "artifacts/ml-service/checkpoints/retfound/RETFound_mae_natureCFP.pth",
+          "size_bytes": 3952489221,
+          "sha256": "e1e4f66a1b792eeb6e2efaf158f33be35c8255f36b3d17ed67cd5129da246485"
+        }
+      },
+      "manifest_entry": {
+        "path": "retfound.mlpackage",
+        "precision": "fp16",
+        "compute_units": "all",
+        "inputs": [
+          {
+            "name": "image",
+            "shape": [
+              1,
+              3,
+              224,
+              224
+            ],
+            "dtype": "float32"
+          }
+        ],
+        "outputs": [
+          {
+            "name": "logits",
+            "shape": [
+              1,
+              3
+            ],
+            "dtype": "float32"
+          }
+        ]
+      },
+      "files": {
+        "Data/com.apple.CoreML/model.mlmodel": {
+          "sha256": "5d6e8bc3ba7312b60992259108a1e19b52ded62b5303256b924dc6ce3914bd24",
+          "size_bytes": 178191
+        },
+        "Data/com.apple.CoreML/weights/weight.bin": {
+          "sha256": "3467b4615a02ac57a78e4d4cca1cbe0d889ad5da2f37f2178485341408a131fb",
+          "size_bytes": 606628352
+        },
+        "Manifest.json": {
+          "sha256": "19acbe0eaec20d0544ac095d494334e58688133ad511a5358a706ca2484c7f19",
+          "size_bytes": 617
+        }
+      },
+      "torch_device": "mps",
+      "torch_version": "2.7.1",
+      "coremltools_version": "9.0",
+      "macos_version": "27.2.1",
+      "torch_latency": {
+        "count": 40,
+        "mean_ms": 134.39423327690747,
+        "median_ms": 137.65012500516605,
+        "p95_ms": 157.34862499812152
+      },
+      "coreml_latency": {
+        "count": 40,
+        "mean_ms": 17.022758301027352,
+        "median_ms": 17.10416650166735,
+        "p95_ms": 19.47179200942628
+      },
+      "torch_checkpoint_bytes": 3953039216,
+      "coreml_package_bytes": 606807160,
+      "samples": {
+        "001_no_meta": {
+          "pass": false,
+          "max_abs_diff": 0.0054659247398376465,
+          "grade_match": true
+        },
+        "001_male_65": {
+          "pass": false,
+          "max_abs_diff": 0.0054659247398376465,
+          "grade_match": true
+        },
+        "retina_female_48": {
+          "pass": false,
+          "max_abs_diff": 0.0054659247398376465,
+          "grade_match": true
+        },
+        "moderate_male_65": {
+          "pass": false,
+          "max_abs_diff": 0.005908548831939697,
+          "grade_match": true
+        },
+        "moderate_rgba_female_48": {
+          "pass": false,
+          "max_abs_diff": 0.005908548831939697,
+          "grade_match": true
+        },
+        "rect_moderate_832x512": {
+          "pass": false,
+          "max_abs_diff": 0.005100607872009277,
+          "grade_match": true
+        },
+        "tight_crop_shadow_184x187": {
+          "pass": true,
+          "max_abs_diff": 0.0033468306064605713,
+          "grade_match": true
+        },
+        "invalid_meta_domain": {
+          "pass": false,
+          "max_abs_diff": 0.0054659247398376465,
+          "grade_match": true
+        }
+      }
+    }
+  },
+  "selected": {
+    "eyeq": {
+      "path": "eyeq.mlpackage",
+      "precision": "fp16",
+      "compute_units": "all",
+      "inputs": [
+        {
+          "name": "image",
+          "shape": [
+            1,
+            3,
+            256,
+            256
+          ],
+          "dtype": "float32"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "logits",
+          "shape": [
+            1,
+            3
+          ],
+          "dtype": "float32"
+        }
+      ]
+    },
+    "eyepacs": {
+      "path": "eyepacs.mlpackage",
+      "precision": "fp16",
+      "compute_units": "all",
+      "inputs": [
+        {
+          "name": "image",
+          "shape": [
+            1,
+            3,
+            448,
+            448
+          ],
+          "dtype": "float32"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "logits",
+          "shape": [
+            1,
+            5
+          ],
+          "dtype": "float32"
+        },
+        {
+          "name": "features_last",
+          "shape": [
+            1,
+            768,
+            14,
+            14
+          ],
+          "dtype": "float32"
+        }
+      ]
+    },
+    "segformer": {
+      "path": "segformer.mlpackage",
+      "precision": "fp32",
+      "compute_units": "all",
+      "inputs": [
+        {
+          "name": "image",
+          "shape": [
+            1,
+            3,
+            640,
+            640
+          ],
+          "dtype": "float32"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "logits",
+          "shape": [
+            1,
+            4,
+            160,
+            160
+          ],
+          "dtype": "float32"
+        }
+      ]
+    },
+    "yolo": {
+      "path": "yolo.mlpackage",
+      "precision": "fp32",
+      "compute_units": "all",
+      "inputs": [
+        {
+          "name": "image",
+          "shape": [
+            1,
+            3,
+            null,
+            null
+          ],
+          "default_shape": [
+            1,
+            3,
+            1024,
+            1024
+          ],
+          "dtype": "float32"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "head8",
+          "shape": [
+            1,
+            68,
+            null,
+            null
+          ],
+          "default_shape": [
+            1,
+            68,
+            128,
+            128
+          ],
+          "dtype": "float32"
+        },
+        {
+          "name": "head16",
+          "shape": [
+            1,
+            68,
+            null,
+            null
+          ],
+          "default_shape": [
+            1,
+            68,
+            64,
+            64
+          ],
+          "dtype": "float32"
+        },
+        {
+          "name": "head32",
+          "shape": [
+            1,
+            68,
+            null,
+            null
+          ],
+          "default_shape": [
+            1,
+            68,
+            32,
+            32
+          ],
+          "dtype": "float32"
+        }
+      ]
+    },
+    "retfound": {
+      "path": "retfound.mlpackage",
+      "precision": "fp32",
+      "compute_units": "all",
+      "inputs": [
+        {
+          "name": "image",
+          "shape": [
+            1,
+            3,
+            224,
+            224
+          ],
+          "dtype": "float32"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "logits",
+          "shape": [
+            1,
+            3
+          ],
+          "dtype": "float32"
+        }
+      ]
+    }
+  },
+  "clinical_head_fp32_max_abs_diff": {
+    "001_male_65": 5.960464477539063e-08,
+    "retina_female_48": 2.9802322387695312e-08,
+    "moderate_male_65": 5.960464477539063e-08,
+    "moderate_rgba_female_48": 2.9802322387695312e-08,
+    "rect_moderate_832x512": 5.960464477539063e-08
+  },
+  "torch_checkpoint_bytes": 4780569160,
+  "coreml_artifact_bytes": 1567721453
+}

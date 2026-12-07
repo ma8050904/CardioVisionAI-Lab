@@ -1,0 +1,107 @@
+{
+  "report_id": "M5_AUTONOMOUS_ORCHESTRATION_RECOVERY_REPORT_V1",
+  "generated_at": "2026-10-10T13:47:00Z",
+  "task_id": "835f8d36-0598-49fe-b201-8f0164d810a1",
+  "objective": "CardioVisionAI Architecture & Dependency Baseline Audit",
+  "workspace_path": "/Users/mohammedalshourati/Downloads/CardioVisionAI-Project copy",
+  "release_commit": "fb2ef02",
+  "root_cause_analysis": {
+    "subsystem": "M5 ChatGPT Manager Autonomous Review Loop",
+    "defective_component": "chatgpt_manager/manager_loop.py",
+    "defect_description": "Absence of fail-closed termination for BLOCKED decision and lack of deterministic duplicate-evidence detection.",
+    "execution_trace": "In Cycle 5, the ChatGPT Manager returned a BLOCKED decision. AutonomousManagerLoop only evaluated decision.human_required and decision.decision == 'APPROVED'. Without a BLOCKED handler, execution fell through to worker_execution_callback, which re-emitted static evidence. Line 215 incremented current_cycle unconditionally, and lines 95-108 scheduled a new packet to ChatGPT Manager. This created an infinite repetition loop from Cycle 5 through Cycle 12 until max_cycles budget exhaustion.",
+    "verification": "Traced through runtime logs of task-3107. Seven consecutive BLOCKED decisions (Cycles 5-12) recycled identical evidence bundles."
+  },
+  "corrective_implementations": [
+    {
+      "directive_id": "P0-02 / P0-09",
+      "file": "~/.gemini/config/alpha-company/m5/chatgpt_manager/manager_loop.py",
+      "change": "Enforced fail-closed termination when decision == 'BLOCKED'. Immediately terminates loop, marks status as BLOCKED_AUTONOMY, records to ManagerStateStore, and notifies Paperclip."
+    },
+    {
+      "directive_id": "P0-03 / P0-04",
+      "file": "~/.gemini/config/alpha-company/m5/chatgpt_manager/manager_loop.py",
+      "change": "Added pre-loop guard checking state_store.is_blocked(). If active task is in BLOCKED_AUTONOMY, review loop exits immediately without contacting ChatGPT Manager."
+    },
+    {
+      "directive_id": "P0-08 / P0-10",
+      "file": "~/.gemini/config/alpha-company/m5/chatgpt_manager/manager_state.py",
+      "change": "Implemented persistent directive-to-task mapping (TASK_<id>_c<cycle>_<idx>), recording status DISPATCHED, timestamp, and directive text in ManagerStateData.corrective_tasks."
+    },
+    {
+      "directive_id": "P0-12 / P0-13",
+      "file": "~/.gemini/config/alpha-company/m5/chatgpt_manager/manager_loop.py",
+      "change": "Implemented deterministic duplicate-evidence detection via ManagerStateStore.compute_substantive_evidence_hash(). If substantive evidence SHA-256 remains unchanged across consecutive cycles on FIX_REQUIRED or VERIFY_AGAIN, loop terminates with STALLED_NO_PROGRESS."
+    },
+    {
+      "directive_id": "P0-14 / P0-15 / P0-16",
+      "file": "~/.gemini/config/alpha-company/m5/chatgpt_manager/tests/test_chatgpt_manager.py",
+      "change": "Added comprehensive regression tests verifying BLOCKED fail-closed behavior, FIX_REQUIRED task creation and fresh evidence advancement, and duplicate evidence stall detection. 11/11 tests pass."
+    },
+    {
+      "directive_id": "P0-18",
+      "file": "pnpm-workspace.yaml",
+      "change": "Executed corrective audit on reported critical npm advisory. Remediated proxy-addr vulnerability (GHSA-jqcg-44mw-7w3h, CWE-290/348/697 IP spoofing) in express dependency tree by enforcing override to proxy-addr@2.0.8."
+    }
+  ],
+  "verification_evidence": {
+    "manager_test_suite": {
+      "command": "python3 ~/.gemini/config/alpha-company/m5/chatgpt_manager/tests/test_chatgpt_manager.py",
+      "status": "PASSED",
+      "total_tests": 11,
+      "failures": 0,
+      "errors": 0,
+      "duration_seconds": 0.254
+    },
+    "ml_service_pytest": {
+      "command": "pytest artifacts/ml-service/tests/",
+      "status": "PASSED",
+      "passed": 29,
+      "skipped": 1,
+      "failed": 0,
+      "duration_seconds": 17.32
+    },
+    "api_server_gateway_tests": {
+      "command": "pnpm --filter @workspace/api-server run test",
+      "status": "PASSED",
+      "passed": 3,
+      "failed": 0,
+      "duration_seconds": 1.003
+    },
+    "frontend_production_build": {
+      "command": "pnpm --filter @workspace/cardio-vision run build",
+      "status": "PASSED",
+      "duration_seconds": 2.69
+    },
+    "hardware_mps_verification": {
+      "command": "scripts/verify_e2e_mps.py",
+      "status": "PASSED",
+      "diagnosis": "Normal",
+      "confidence_percent": 91.14,
+      "eyeq_assessment": "Good",
+      "retfound_cvd": 46.7,
+      "retfound_cad": 41.1,
+      "retfound_stroke": 47.4
+    },
+    "medical_council_verification": {
+      "endpoint": "POST /api/cardio/medical-council/ask",
+      "status": "PASSED",
+      "response_specialists": ["AI Ophthalmologist"],
+      "cmo_synthesis": "Verified"
+    },
+    "security_vulnerability_remediation": {
+      "target_advisory": "GHSA-jqcg-44mw-7w3h",
+      "package": "proxy-addr",
+      "vulnerable_version": "2.0.7",
+      "patched_version": "2.0.8",
+      "pnpm_audit_critical_findings_for_proxy_addr": 0,
+      "status": "REMEDIATED"
+    }
+  },
+  "outstanding_limitations": [
+    "Pretrained RETFound ViT-Large foundation model weights governed by Nature CFP academic research license (research and educational use only).",
+    "Clinical interpretation and patient diagnostic decisions require licensed physician validation.",
+    "Non-runtime development toolchain advisories (e.g. orval in lib/api-spec) remain cataloged in the open gap ledger."
+  ],
+  "orchestration_recovery_verdict": "RECOVERY_VERIFIED_SUCCESSFUL"
+}

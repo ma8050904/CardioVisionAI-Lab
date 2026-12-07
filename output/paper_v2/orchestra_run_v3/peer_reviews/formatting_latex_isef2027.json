@@ -1,0 +1,37 @@
+{
+  "figure_and_tables": {
+    "Figure 1": {
+      "detected_issue": "None",
+      "suggested_fix": "None"
+    },
+    "Figure 2": {
+      "detected_issue": "None",
+      "suggested_fix": "None"
+    },
+    "Figure 3": {
+      "detected_issue": "None",
+      "suggested_fix": "None"
+    },
+    "Figure 4": {
+      "detected_issue": "None",
+      "suggested_fix": "None"
+    },
+    "Table 1": {
+      "detected_issue": "None",
+      "suggested_fix": "None"
+    },
+    "Table 2": {
+      "detected_issue": "None",
+      "suggested_fix": "None"
+    },
+    "Table 3": {
+      "detected_issue": "None",
+      "suggested_fix": "None"
+    },
+    "Table 4": {
+      "detected_issue": "None",
+      "suggested_fix": "None"
+    }
+  },
+  "other_issues": []
+}

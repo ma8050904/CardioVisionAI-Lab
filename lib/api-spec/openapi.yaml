@@ -1,0 +1,589 @@
+openapi: 3.1.0
+info:
+  title: Api
+  version: 0.1.0
+  description: Cardio Vision AI API
+servers:
+  - url: /api
+    description: Base API path
+tags:
+  - name: health
+    description: Health operations
+  - name: cardio
+    description: Cardio Vision AI operations
+  - name: gemini
+    description: Gemini AI image generation
+paths:
+  /healthz:
+    get:
+      operationId: healthCheck
+      tags: [health]
+      summary: Health check
+      description: Returns server health status
+      responses:
+        "200":
+          description: Healthy
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/HealthStatus"
+  /cardio/analyze:
+    post:
+      operationId: analyzeRetina
+      tags: [cardio]
+      summary: Analyze retinal image (streaming)
+      description: |
+        Analyze a retinal fundus image and return cardiovascular risk assessment as an
+        NDJSON (newline-delimited JSON) stream. Each line is a JSON object whose
+        `type` discriminates the chunk:
+
+        1. `local` — emitted within ~1s. Contains the local EfficientNet-B0
+           inference results (`diagnosis`, `confidence`, `risk_percent`,
+           `risk_label`, `gradcam_base64`, `is_valid_retina`). The UI should
+           render the diagnosis and Grad-CAM immediately.
+        2. `insights` — emitted at 2-6s. Contains the merged Gemini-generated
+           text fields (`explanation`, `cardio_link`, `advice`).
+        3. `done` — terminal chunk emitted once analysis is complete.
+        4. `error` — emitted in place of `done` if streaming fails after
+           headers have been sent.
+
+        Aggregating all chunks yields the legacy `AnalysisResult` payload.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/AnalyzeRetinaBody"
+      responses:
+        "200":
+          description: NDJSON stream of analysis chunks
+          content:
+            application/x-ndjson:
+              schema:
+                $ref: "#/components/schemas/AnalysisStreamChunk"
+        "400":
+          description: Invalid image or not a retinal image
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/CardioError"
+  /cardio/chat:
+    post:
+      operationId: cardioChat
+      tags: [cardio]
+      summary: Chat about analysis results
+      description: Interactive medical chat about the retinal analysis results
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/CardioChatBody"
+      responses:
+        "200":
+          description: Chat response
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/CardioChatResponse"
+  /cardio/voice:
+    post:
+      operationId: cardioVoice
+      tags: [cardio]
+      summary: Voice assistant
+      description: Voice-based medical assistant with TTS response
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/CardioVoiceBody"
+      responses:
+        "200":
+          description: Voice response with audio
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/CardioVoiceResponse"
+  /cardio/peer-review:
+    post:
+      operationId: peerReview
+      tags: [cardio]
+      summary: Multi-disciplinary peer review consultation
+      description: Clinical peer review simulating multidisciplinary cardiology panel
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/CardioPeerReviewBody"
+      responses:
+        "200":
+          description: Peer review response
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/CardioPeerReviewResponse"
+  /cardio/cross-validation:
+    post:
+      operationId: crossValidation
+      tags: [cardio]
+      summary: Statistical cross-validation
+      description: Monte Carlo cross-validation analysis for inference stability
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/CardioCrossValidationBody"
+      responses:
+        "200":
+          description: Cross validation results
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/CardioCrossValidationResponse"
+  /cardio/translate:
+    post:
+      operationId: translateTexts
+      tags: [cardio]
+      summary: Translate clinical texts
+      description: Translates clinical discussion strings between Arabic and English
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/CardioTranslateBody"
+      responses:
+        "200":
+          description: Translated texts
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/CardioTranslateResponse"
+  /cardio/report/{id}:
+    get:
+      operationId: getReportById
+      tags: [cardio]
+      summary: Retrieve saved encrypted report
+      description: Retrieves and decrypts a persisted patient report by ID with token authentication
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: string
+        - name: token
+          in: query
+          required: true
+          schema:
+            type: string
+      responses:
+        "200":
+          description: Decrypted patient report
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/CardioReportResponse"
+        "401":
+          description: Unauthorized - missing token
+        "403":
+          description: Forbidden - invalid token
+        "404":
+          description: Report not found
+  /cardio/feedback:
+    post:
+      operationId: submitDoctorFeedback
+      tags: [cardio]
+      summary: Submit doctor feedback
+      description: Submits clinical validation feedback from the doctor
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/CardioFeedbackBody"
+      responses:
+        "200":
+          description: Feedback submission result
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/CardioFeedbackResponse"
+  /gemini/generate-image:
+    post:
+      operationId: generateGeminiImage
+      tags: [gemini]
+      summary: Generate an image from a text prompt
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/GenerateGeminiImageBody"
+      responses:
+        "200":
+          description: Generated image data
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/GenerateGeminiImageResponse"
+components:
+  schemas:
+    HealthStatus:
+      type: object
+      properties:
+        status:
+          type: string
+      required:
+        - status
+    AnalyzeRetinaBody:
+      type: object
+      properties:
+        image_base64:
+          type: string
+          description: Base64-encoded image data
+        age:
+          type: number
+          description: Optional patient age in years (used for multimodal CVD research)
+        sex:
+          type: string
+          enum: [male, female]
+          description: Optional patient biological sex (used for multimodal CVD research)
+        lang:
+          type: string
+          enum: [ar, en]
+          default: ar
+        is_from_phone:
+          type: boolean
+          description: Whether image was captured via phone/mobile camera
+      required:
+        - image_base64
+    AnalysisStreamChunk:
+      oneOf:
+        - $ref: "#/components/schemas/AnalysisLocalChunk"
+        - $ref: "#/components/schemas/AnalysisInsightsChunk"
+        - $ref: "#/components/schemas/AnalysisDoneChunk"
+        - $ref: "#/components/schemas/AnalysisErrorChunk"
+      discriminator:
+        propertyName: type
+        mapping:
+          local: "#/components/schemas/AnalysisLocalChunk"
+          insights: "#/components/schemas/AnalysisInsightsChunk"
+          done: "#/components/schemas/AnalysisDoneChunk"
+          error: "#/components/schemas/AnalysisErrorChunk"
+    AnalysisLocalChunk:
+      type: object
+      description: First chunk — local ML inference results, available within ~1s.
+      properties:
+        type:
+          type: string
+          enum: [local]
+        diagnosis: { type: string }
+        confidence: { type: number }
+        risk_percent: { type: number, nullable: true }
+        risk_label: { type: string }
+        gradcam_base64: { type: string }
+        is_valid_retina: { type: boolean }
+        all_probs:
+          type: object
+          additionalProperties:
+            type: number
+          description: "All class probabilities"
+        quality:
+          type: object
+          description: EyeQ image quality screening result
+        cvd_experimental:
+          type: object
+          description: Experimental retrospective cardiovascular association scores
+        segformer_base64:
+          type: string
+          description: Lesion segmentation mask overlay
+        segformer_findings:
+          type: array
+          items:
+            type: object
+          description: Detected retinal lesion segments
+        model_provenance:
+          type: object
+          description: Verified models and versions used for inference
+        research_disclaimer:
+          type: string
+          description: Explicit research scope disclaimer
+      required: [type, diagnosis, confidence, risk_percent, risk_label, gradcam_base64, is_valid_retina]
+    AnalysisInsightsChunk:
+      type: object
+      description: Second chunk — merged Gemini insights, arrives at 2-6s.
+      properties:
+        type:
+          type: string
+          enum: [insights]
+        explanation: { type: string }
+        cardio_link: { type: string }
+        advice: { type: string }
+      required: [type, explanation, cardio_link, advice]
+    AnalysisDoneChunk:
+      type: object
+      description: Terminal chunk emitted once the full analysis is complete.
+      properties:
+        type:
+          type: string
+          enum: [done]
+      required: [type]
+    AnalysisErrorChunk:
+      type: object
+      description: Mid-stream error after the response has begun.
+      properties:
+        type:
+          type: string
+          enum: [error]
+        error: { type: string }
+      required: [type, error]
+    AnalysisResult:
+      type: object
+      properties:
+        diagnosis:
+          type: string
+          description: "Classification: Normal, Mild, Moderate, Severe, or Proliferative"
+        confidence:
+          type: number
+          description: Model confidence percentage
+        risk_percent:
+          type: number
+          nullable: true
+          description: Estimated cardiovascular risk percentage
+        risk_label:
+          type: string
+          description: Human-readable risk label
+        gradcam_base64:
+          type: string
+          description: Base64-encoded Grad-CAM heatmap overlay image
+        explanation:
+          type: string
+          description: Clinical analysis of retinal findings
+        cardio_link:
+          type: string
+          description: Connection between retinal findings and cardiovascular risk
+        advice:
+          type: string
+          description: Medical recommendation
+        is_valid_retina:
+          type: boolean
+          description: Whether the image was confirmed as a retinal fundus image
+        all_probs:
+          type: object
+          additionalProperties:
+            type: number
+          description: "All class probabilities"
+      required:
+        - diagnosis
+        - confidence
+        - risk_percent
+        - risk_label
+        - gradcam_base64
+        - explanation
+        - cardio_link
+        - advice
+        - is_valid_retina
+    CardioChatBody:
+      type: object
+      properties:
+        message:
+          type: string
+          description: User message
+        diagnosis:
+          type: string
+        risk_percent:
+          type: number
+          nullable: true
+        explanation:
+          type: string
+        advice:
+          type: string
+        history:
+          type: array
+          items:
+            $ref: "#/components/schemas/ChatHistoryItem"
+        lang:
+          type: string
+          enum: [ar, en]
+          default: ar
+          description: Preferred response language
+      required:
+        - message
+    ChatHistoryItem:
+      type: object
+      properties:
+        role:
+          type: string
+        content:
+          type: string
+      required:
+        - role
+        - content
+    CardioChatResponse:
+      type: object
+      properties:
+        reply:
+          type: string
+      required:
+        - reply
+    CardioVoiceBody:
+      type: object
+      properties:
+        audio_base64:
+          type: string
+          description: Base64-encoded audio recording
+        audio_mime:
+          type: string
+          description: MIME type of the input audio (e.g. audio/webm, audio/mp4, audio/wav). Defaults to audio/webm.
+        diagnosis:
+          type: string
+        risk_percent:
+          type: number
+          nullable: true
+        explanation:
+          type: string
+        advice:
+          type: string
+        lang:
+          type: string
+          enum: [ar, en]
+          default: ar
+          description: Preferred response language
+      required:
+        - audio_base64
+    CardioVoiceResponse:
+      type: object
+      properties:
+        reply_text:
+          type: string
+          description: Text response from the AI doctor
+        audio_base64:
+          type: string
+          description: Base64-encoded native audio (PCM 24kHz wrapped as needed) response from Gemini 2.5 Flash native audio
+      required:
+        - reply_text
+        - audio_base64
+    CardioError:
+      type: object
+      properties:
+        error:
+          type: string
+      required:
+        - error
+    GenerateGeminiImageBody:
+      type: object
+      properties:
+        prompt:
+          type: string
+      required:
+        - prompt
+    GenerateGeminiImageResponse:
+      type: object
+      properties:
+        b64_json:
+          type: string
+        mimeType:
+          type: string
+      required:
+        - b64_json
+        - mimeType
+    GeminiError:
+      type: object
+      properties:
+        error:
+          type: string
+      required:
+        - error
+    CardioPeerReviewBody:
+      type: object
+      properties:
+        diagnosis: { type: string }
+        risk_percent: { type: number, nullable: true }
+        explanation: { type: string }
+        lang: { type: string, enum: [ar, en] }
+        yolo_boxes:
+          type: array
+          items:
+            type: object
+            properties:
+              class_name: { type: string }
+              confidence: { type: number }
+              box: { type: array, items: { type: number } }
+        image_base64: { type: string }
+      required:
+        - diagnosis
+        - risk_percent
+    CardioPeerReviewResponse:
+      type: object
+      properties:
+        discussion:
+          type: array
+          items:
+            type: object
+            properties:
+              doctor: { type: string }
+              message: { type: string }
+            required:
+              - doctor
+              - message
+      required:
+        - discussion
+    CardioCrossValidationBody:
+      type: object
+      additionalProperties: true
+    CardioCrossValidationResponse:
+      type: object
+      additionalProperties: true
+    CardioTranslateBody:
+      type: object
+      properties:
+        texts:
+          type: array
+          items: { type: string }
+        target_lang: { type: string }
+      required:
+        - texts
+        - target_lang
+    CardioTranslateResponse:
+      type: object
+      properties:
+        translated_texts:
+          type: array
+          items: { type: string }
+      required:
+        - translated_texts
+    CardioReportResponse:
+      type: object
+      properties:
+        id: { type: string }
+        diagnosis: { type: string }
+        confidence: { type: number }
+        risk_percent: { type: number, nullable: true }
+        risk_label: { type: string }
+        gradcam_base64: { type: string }
+        explanation: { type: string }
+        cardio_link: { type: string }
+        advice: { type: string }
+        created_at: { type: string }
+    CardioFeedbackBody:
+      type: object
+      properties:
+        reportId: { type: string }
+        originalDiagnosis: { type: string }
+        doctorCorrection: { type: string }
+        doctorNotes: { type: string }
+      required:
+        - reportId
+        - originalDiagnosis
+    CardioFeedbackResponse:
+      type: object
+      properties:
+        success: { type: boolean }
+        message: { type: string }
+      required:
+        - success
+        - message
+

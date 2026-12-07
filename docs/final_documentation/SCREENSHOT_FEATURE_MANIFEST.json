@@ -1,0 +1,90 @@
+{
+  "2.34.15": {
+    "original_filename": "Screenshot 2026-10-11 at 2.34.15\u202fPM.png",
+    "desktop_path": "/Users/mohammedalshourati/Desktop/Screenshot 2026-10-11 at 2.34.15\u202fPM.png",
+    "canonical_filename": "structured_medical_findings.png",
+    "target_path": "docs/final_documentation/screenshots/structured_medical_findings.png",
+    "feature_title": "STRUCTURED MEDICAL FINDINGS",
+    "feature_description": "Comprehensive clinical assessment report with structured cardiovascular and retinal observations.",
+    "width": 1672,
+    "height": 1832,
+    "size_bytes": 478380
+  },
+  "2.33.03": {
+    "original_filename": "Screenshot 2026-10-11 at 2.33.03\u202fPM.png",
+    "desktop_path": "/Users/mohammedalshourati/Desktop/Screenshot 2026-10-11 at 2.33.03\u202fPM.png",
+    "canonical_filename": "retinal_assessment_card.png",
+    "target_path": "docs/final_documentation/screenshots/retinal_assessment_card.png",
+    "feature_title": "RETINAL ASSESSMENT",
+    "feature_description": "Retinal assessment card displaying 5-class ICDR DR severity grade and confidence distribution.",
+    "width": 994,
+    "height": 1428,
+    "size_bytes": 176123
+  },
+  "2.31.41": {
+    "original_filename": "Screenshot 2026-10-11 at 2.31.41\u202fPM.png",
+    "desktop_path": "/Users/mohammedalshourati/Desktop/Screenshot 2026-10-11 at 2.31.41\u202fPM.png",
+    "canonical_filename": "live_analysis_processing.png",
+    "target_path": "docs/final_documentation/screenshots/live_analysis_processing.png",
+    "feature_title": "LIVE ANALYSIS / PROCESSING",
+    "feature_description": "Real-time multi-stage inference progress pipeline displaying parallel model loading and latency metrics.",
+    "width": 1468,
+    "height": 950,
+    "size_bytes": 361007
+  },
+  "2.33.33": {
+    "original_filename": "Screenshot 2026-10-11 at 2.33.33\u202fPM.png",
+    "desktop_path": "/Users/mohammedalshourati/Desktop/Screenshot 2026-10-11 at 2.33.33\u202fPM.png",
+    "canonical_filename": "gradcam_explainability.png",
+    "target_path": "docs/final_documentation/screenshots/gradcam_explainability.png",
+    "feature_title": "GRAD-CAM EXPLAINABILITY",
+    "feature_description": "Grad-CAM visual attribution heatmap highlighting model spatial attention on vascular arcades and optic disc.",
+    "width": 2040,
+    "height": 1658,
+    "size_bytes": 1693754
+  },
+  "2.33.55": {
+    "original_filename": "Screenshot 2026-10-11 at 2.33.55\u202fPM.png",
+    "desktop_path": "/Users/mohammedalshourati/Desktop/Screenshot 2026-10-11 at 2.33.55\u202fPM.png",
+    "canonical_filename": "vascular_morphometry.png",
+    "target_path": "docs/final_documentation/screenshots/vascular_morphometry.png",
+    "feature_title": "VASCULAR MORPHOMETRY",
+    "feature_description": "Vascular morphometry visualization showing vessel caliber, density, and microvascular branching geometry.",
+    "width": 2022,
+    "height": 1656,
+    "size_bytes": 1970040
+  },
+  "2.33.20": {
+    "original_filename": "Screenshot 2026-10-11 at 2.33.20\u202fPM.png",
+    "desktop_path": "/Users/mohammedalshourati/Desktop/Screenshot 2026-10-11 at 2.33.20\u202fPM.png",
+    "canonical_filename": "yolov11x_lesion_detection.png",
+    "target_path": "docs/final_documentation/screenshots/yolov11x_lesion_detection.png",
+    "feature_title": "YOLOv11x LESION DETECTION",
+    "feature_description": "YOLOv11x object detection bounding boxes localizing microaneurysms, hemorrhages, and exudates.",
+    "width": 2046,
+    "height": 1662,
+    "size_bytes": 1680719
+  },
+  "2.31.09": {
+    "original_filename": "Screenshot 2026-10-11 at 2.31.09\u202fPM.png",
+    "desktop_path": "/Users/mohammedalshourati/Desktop/Screenshot 2026-10-11 at 2.31.09\u202fPM.png",
+    "canonical_filename": "upload_patient_input.png",
+    "target_path": "docs/final_documentation/screenshots/upload_patient_input.png",
+    "feature_title": "UPLOAD & PATIENT INPUT",
+    "feature_description": "Landing page with image upload dropzone, patient demographics (Age, Sex, Clinical History), and RetinaScope connection status.",
+    "width": 1498,
+    "height": 1358,
+    "size_bytes": 531126
+  },
+  "2.32.45": {
+    "original_filename": "Screenshot 2026-10-11 at 2.32.45\u202fPM.png",
+    "desktop_path": "/Users/mohammedalshourati/Desktop/Screenshot 2026-10-11 at 2.32.45\u202fPM.png",
+    "canonical_filename": "cardiac_risk_card.png",
+    "target_path": "docs/final_documentation/screenshots/cardiac_risk_card.png",
+    "feature_title": "CARDIAC RISK",
+    "feature_description": "Bento Box cardiac risk card showing model predictions for CVD, CAD, and Stroke alongside demographics baseline.",
+    "width": 976,
+    "height": 1410,
+    "size_bytes": 183698
+  }
+}

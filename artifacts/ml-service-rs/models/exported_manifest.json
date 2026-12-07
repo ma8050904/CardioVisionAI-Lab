@@ -1,0 +1,573 @@
+{
+  "schema_version": 1,
+  "models": {
+    "eyeq": {
+      "path": "eyeq.mlpackage",
+      "precision": "fp16",
+      "compute_units": "all",
+      "inputs": [
+        {
+          "name": "image",
+          "shape": [
+            1,
+            3,
+            256,
+            256
+          ],
+          "dtype": "float32"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "logits",
+          "shape": [
+            1,
+            3
+          ],
+          "dtype": "float32"
+        }
+      ]
+    },
+    "eyepacs": {
+      "path": "eyepacs.mlpackage",
+      "precision": "fp16",
+      "compute_units": "all",
+      "inputs": [
+        {
+          "name": "image",
+          "shape": [
+            1,
+            3,
+            448,
+            448
+          ],
+          "dtype": "float32"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "logits",
+          "shape": [
+            1,
+            5
+          ],
+          "dtype": "float32"
+        },
+        {
+          "name": "features_last",
+          "shape": [
+            1,
+            768,
+            14,
+            14
+          ],
+          "dtype": "float32"
+        }
+      ]
+    },
+    "segformer": {
+      "path": "segformer.mlpackage",
+      "precision": "fp32",
+      "compute_units": "all",
+      "inputs": [
+        {
+          "name": "image",
+          "shape": [
+            1,
+            3,
+            640,
+            640
+          ],
+          "dtype": "float32"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "logits",
+          "shape": [
+            1,
+            4,
+            160,
+            160
+          ],
+          "dtype": "float32"
+        }
+      ]
+    },
+    "yolo": {
+      "path": "yolo.mlpackage",
+      "precision": "fp32",
+      "compute_units": "all",
+      "inputs": [
+        {
+          "name": "image",
+          "shape": [
+            1,
+            3,
+            null,
+            null
+          ],
+          "default_shape": [
+            1,
+            3,
+            1024,
+            1024
+          ],
+          "dtype": "float32"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "head8",
+          "shape": [
+            1,
+            68,
+            null,
+            null
+          ],
+          "default_shape": [
+            1,
+            68,
+            128,
+            128
+          ],
+          "dtype": "float32"
+        },
+        {
+          "name": "head16",
+          "shape": [
+            1,
+            68,
+            null,
+            null
+          ],
+          "default_shape": [
+            1,
+            68,
+            64,
+            64
+          ],
+          "dtype": "float32"
+        },
+        {
+          "name": "head32",
+          "shape": [
+            1,
+            68,
+            null,
+            null
+          ],
+          "default_shape": [
+            1,
+            68,
+            32,
+            32
+          ],
+          "dtype": "float32"
+        }
+      ]
+    },
+    "retfound": {
+      "path": "retfound.mlpackage",
+      "precision": "fp32",
+      "compute_units": "all",
+      "inputs": [
+        {
+          "name": "image",
+          "shape": [
+            1,
+            3,
+            224,
+            224
+          ],
+          "dtype": "float32"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "logits",
+          "shape": [
+            1,
+            3
+          ],
+          "dtype": "float32"
+        }
+      ]
+    },
+    "av_vessel": {
+      "path": "av_vessel.mlpackage",
+      "precision": "fp32",
+      "compute_units": "all",
+      "inputs": [
+        {
+          "name": "fundus_rgb",
+          "shape": [
+            1,
+            3,
+            768,
+            768
+          ],
+          "dtype": "float32"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "av_logits",
+          "shape": [
+            1,
+            2,
+            768,
+            768
+          ],
+          "dtype": "float32"
+        }
+      ]
+    },
+    "optic_disc": {
+      "path": "optic_disc.mlpackage",
+      "precision": "fp16",
+      "compute_units": "all",
+      "inputs": [
+        {
+          "name": "image",
+          "shape": [
+            1,
+            3,
+            512,
+            512
+          ],
+          "dtype": "float32"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "prediction",
+          "shape": [
+            1,
+            1,
+            2,
+            512,
+            512
+          ],
+          "dtype": "float32"
+        }
+      ]
+    }
+  },
+  "assets": {
+    "clinical_head": "clinical_head.json",
+    "eyepacs_cam_head": "eyepacs_cam_head.json",
+    "fusion_calibrator": "fusion_calibrator.json",
+    "preprocessing": "preprocessing.json",
+    "validation_threshold_audit": "validation_threshold_audit.json"
+  },
+  "source_checkpoints": {
+    "eyeq": {
+      "path": "artifacts/ml-service/checkpoints/eyeq/best_safe_auprc.pt",
+      "size_bytes": 334088831,
+      "sha256": "6f53a87c47c5130ba2bda57f2bd1a8d3877968c55c31e1ce3a839d882e8ce767"
+    },
+    "eyepacs": {
+      "path": "artifacts/ml-service/checkpoints/eyepacs/best_primary.pt",
+      "size_bytes": 334106021,
+      "sha256": "c7c0a18e3e68a36ebe9b7f3d0bf9aaf499e92c8d471d969b58104bb1553895fe"
+    },
+    "segformer": {
+      "path": "artifacts/ml-service/checkpoints/fgadr/best_primary.pt",
+      "size_bytes": 44839737,
+      "sha256": "0344829f46f60fcf6c1ab75e959c0ceca13f0d3e45e0163a819a01b14b940f7c"
+    },
+    "segformer_calibration": {
+      "path": "artifacts/ml-service/checkpoints/fgadr/validation_threshold_audit.json",
+      "size_bytes": 2928,
+      "sha256": "758d62b497667f31266c90f5aa7110bc189c058e17e9aa315686a4b21656cbc3"
+    },
+    "yolo": {
+      "path": "attached_assets/best.pt",
+      "size_bytes": 114488274,
+      "sha256": "2c7e5f62e0cb66824772000fe52e46429158f85383fcc9d2926b153748fc477a"
+    },
+    "clinical_head": {
+      "path": "artifacts/ml-service/checkpoints/cvd_fusion/clinical_head.pt",
+      "size_bytes": 3997,
+      "sha256": "2876afd3021312ccfe22282e401e6cd532c15b3435c3bf2a5602d53459693690"
+    },
+    "clinical_preprocessing": {
+      "path": "artifacts/ml-service/checkpoints/cvd_fusion/preprocessing.json",
+      "size_bytes": 156,
+      "sha256": "bb0290f2c45425a62eee56706666c362810daa21f6ffe83998f664ff8c60316b"
+    },
+    "retfound_foundation": {
+      "path": "artifacts/ml-service/checkpoints/retfound/RETFound_mae_natureCFP.pth",
+      "size_bytes": 3952489221,
+      "sha256": "e1e4f66a1b792eeb6e2efaf158f33be35c8255f36b3d17ed67cd5129da246485"
+    },
+    "retfound_adapter": {
+      "path": "artifacts/ml-service/checkpoints/cvd_retfound/final_adapter.pt",
+      "size_bytes": 549995,
+      "sha256": "873f7faea4f418832cb7c5281c0adace14c93e3d95ace923f0aa09914a11088e"
+    },
+    "av_vessel": {
+      "path": "isef-av-vessel-staging/checkpoints/768/best_av_model.pt",
+      "sha256": "923e118e1560e8517cb63eaa4fab94d77e4ebf8108bdfb1b2c0ca64f27d79974",
+      "size_bytes": 2673383
+    },
+    "optic_disc": {
+      "path": "isef-av-vessel-staging/data/raw/weights/disc_may26.onnx",
+      "upstream_commit": "9a402c068ec1e9296798485e404741dc4f3feb67",
+      "license": "CC BY-NC 4.0",
+      "sha256": "8e3927912004c06a29ae35a8e75158e58e1a3b053e7e8a5d2c37dcfdeb14f2be",
+      "size_bytes": 140576714
+    }
+  },
+  "files": {
+    "eyeq.mlpackage/Data/com.apple.CoreML/model.mlmodel": {
+      "sha256": "ae37a71da0eb02980d648645bfdf8bfc5bd57eeba145557226fe1d90bfadd7cf",
+      "size_bytes": 96978
+    },
+    "eyeq.mlpackage/Data/com.apple.CoreML/weights/weight.bin": {
+      "sha256": "a9dc39d4e8fb102038959022122bb142a6511af0e922bd986d1cb2bdcc2bb12e",
+      "size_bytes": 55656512
+    },
+    "eyeq.mlpackage/Manifest.json": {
+      "sha256": "fec96f2f603d863ff16bb7da2406e22a41053e98c8c15bd0f6d7e785b1aeea34",
+      "size_bytes": 617
+    },
+    "eyepacs.mlpackage/Data/com.apple.CoreML/model.mlmodel": {
+      "sha256": "b4cdc545db9ceec86b9bb74b1d2d729e40dbb4663406ec9141cd72302b6e4235",
+      "size_bytes": 100543
+    },
+    "eyepacs.mlpackage/Data/com.apple.CoreML/weights/weight.bin": {
+      "sha256": "47f963ebac80c25c081d3195e06eefb286e75d9f2c49c723171267404b8d8bd7",
+      "size_bytes": 55659584
+    },
+    "eyepacs.mlpackage/Manifest.json": {
+      "sha256": "570ce82b32763304f0cc6ed2e9b34c083d68e9e55df9f87df61fa8840cbb0fb1",
+      "size_bytes": 617
+    },
+    "segformer.mlpackage/Data/com.apple.CoreML/model.mlmodel": {
+      "sha256": "9f0479465418c416cb4f45ac29dbf01374aa87e411f91cbd72a7d403cb16b82b",
+      "size_bytes": 150927
+    },
+    "segformer.mlpackage/Data/com.apple.CoreML/weights/weight.bin": {
+      "sha256": "b49e2030545ebf6d7bf63d0c574ce01576caf426c575096860eab8519299db55",
+      "size_bytes": 14872704
+    },
+    "segformer.mlpackage/Manifest.json": {
+      "sha256": "93cd92967b0154e955c0397535ba0267c62d3eae068edb64cdda60463fba04dd",
+      "size_bytes": 617
+    },
+    "yolo.mlpackage/Data/com.apple.CoreML/model.mlmodel": {
+      "sha256": "317964b1eea656b9d4e9dd5ed119b711b389d39691c7aa85198b2f1f643a1f6c",
+      "size_bytes": 281701
+    },
+    "yolo.mlpackage/Data/com.apple.CoreML/weights/weight.bin": {
+      "sha256": "ace9df400eb9cc39a0babe59446dc60b022ade8b27d0f57facd2d63dcb700991",
+      "size_bytes": 227348480
+    },
+    "yolo.mlpackage/Manifest.json": {
+      "sha256": "235b072226f3be0d7545ca06b3ab0b28b020cba81630a42073ab3ac3e2eb9d5c",
+      "size_bytes": 617
+    },
+    "retfound.mlpackage/Data/com.apple.CoreML/model.mlmodel": {
+      "sha256": "dbd3eb82baf7916111f70bc3812f39cc8cd287554bc11805ddc6ae113a8a8596",
+      "size_bytes": 155831
+    },
+    "retfound.mlpackage/Data/com.apple.CoreML/weights/weight.bin": {
+      "sha256": "2d94991584a0990b5ab58fc67940ddad4a7b94e5b6322565666ae9281673847d",
+      "size_bytes": 1213237760
+    },
+    "retfound.mlpackage/Manifest.json": {
+      "sha256": "9429aeacd25b93db33c69b14ae05cb32fc48815eafefa56eca67cab7a98213dd",
+      "size_bytes": 617
+    },
+    "clinical_head.json": {
+      "sha256": "32fbbf4aa643fd1e61ff6a46091ae69d47ee0cee4de1a36879aecb00d4ec6d22",
+      "size_bytes": 7789
+    },
+    "eyepacs_cam_head.json": {
+      "sha256": "54a7a33a85f1103db85fc467464dfa11ebbe1006519a0cf785514b82019ed8a9",
+      "size_bytes": 146475
+    },
+    "fusion_calibrator.json": {
+      "sha256": "e4e61b5de97ded3c4b72655efff87bfdf5b2592da18fcba3c88438c34519d28b",
+      "size_bytes": 2366
+    },
+    "preprocessing.json": {
+      "sha256": "bb0290f2c45425a62eee56706666c362810daa21f6ffe83998f664ff8c60316b",
+      "size_bytes": 156
+    },
+    "validation_threshold_audit.json": {
+      "sha256": "758d62b497667f31266c90f5aa7110bc189c058e17e9aa315686a4b21656cbc3",
+      "size_bytes": 2928
+    },
+    "av_vessel.mlpackage/Data/com.apple.CoreML/model.mlmodel": {
+      "sha256": "a40b146efde40e7b962420d6c6e5acd13e2db528b20d21c3dfbae1537c856e90",
+      "size_bytes": 66245
+    },
+    "av_vessel.mlpackage/Data/com.apple.CoreML/weights/weight.bin": {
+      "sha256": "ce24cc0dd2e3a794d36d4610675ffb8fcc8113bb1059acdcdf5bbfdfb1eab5b5",
+      "size_bytes": 2489632
+    },
+    "av_vessel.mlpackage/Manifest.json": {
+      "sha256": "76471b430834e8cd64c862409b771f2e70b83b268c36f929c20739b99f5f2733",
+      "size_bytes": 617
+    },
+    "optic_disc.mlpackage/Data/com.apple.CoreML/model.mlmodel": {
+      "sha256": "7ff28ba82ed5a3d8dde1db74b4a9010b4d07b40155cdbec5bb96b79d7fdd1cce",
+      "size_bytes": 213026
+    },
+    "optic_disc.mlpackage/Data/com.apple.CoreML/weights/weight.bin": {
+      "sha256": "5d04d09ae106aad3bf0a11c9492a9621aad236190fee944668ffc51eef7ae387",
+      "size_bytes": 69478272
+    },
+    "optic_disc.mlpackage/Manifest.json": {
+      "sha256": "979619852834416aeb42dae815c602f39836ef0a29dab27911136ee167204a53",
+      "size_bytes": 617
+    }
+  },
+  "model_manifest": {
+    "eyeq": {
+      "model": "ConvNeXt-Tiny (EyeQ)",
+      "path": "/Users/mohammedalshourati/Downloads/CardioVisionAI-Copy/artifacts/ml-service/checkpoints/eyeq/best_safe_auprc.pt",
+      "sha256": "6f53a87c47c5130ba2bda57f2bd1a8d3877968c55c31e1ce3a839d882e8ce767",
+      "status": "READY",
+      "preprocessing": "EyeQ official process_without_gb; INTER_AREA 800; PIL bilinear 256; ImageNet normalization",
+      "device": "mps",
+      "class_mapping": [
+        "Good",
+        "Usable",
+        "Reject"
+      ],
+      "weight_loading": "strict"
+    },
+    "eyepacs": {
+      "model": "ConvNeXt-Tiny (EyePACS Arm_4 448px)",
+      "path": "/Users/mohammedalshourati/Downloads/CardioVisionAI-Copy/artifacts/ml-service/checkpoints/eyepacs/best_primary.pt",
+      "sha256": "c7c0a18e3e68a36ebe9b7f3d0bf9aaf499e92c8d471d969b58104bb1553895fe",
+      "status": "READY",
+      "preprocessing": "EyePACS fov512 retinal_crop, black square pad; PIL bilinear 448; ImageNet normalization",
+      "device": "mps",
+      "class_mapping": [
+        "Normal",
+        "Mild",
+        "Moderate",
+        "Severe",
+        "Proliferative"
+      ],
+      "input_size": 448,
+      "weight_loading": "strict"
+    },
+    "segformer": {
+      "model": "SegFormer-B0 (FGADR)",
+      "path": "/Users/mohammedalshourati/Downloads/CardioVisionAI-Copy/artifacts/ml-service/checkpoints/fgadr/best_primary.pt",
+      "sha256": "0344829f46f60fcf6c1ab75e959c0ceca13f0d3e45e0163a819a01b14b940f7c",
+      "status": "READY",
+      "preprocessing": "RGB LANCZOS 640; ImageNet normalization; sigmoid; bilinear logits to source image",
+      "device": "mps",
+      "class_mapping": [
+        "EX",
+        "SE",
+        "MA",
+        "HE"
+      ],
+      "thresholds": {
+        "EX": 0.811,
+        "SE": 0.808,
+        "MA": 0.636,
+        "HE": 0.85
+      },
+      "calibration_path": "/Users/mohammedalshourati/Downloads/CardioVisionAI-Copy/artifacts/ml-service/checkpoints/fgadr/validation_threshold_audit.json",
+      "calibration_sha256": "758d62b497667f31266c90f5aa7110bc189c058e17e9aa315686a4b21656cbc3",
+      "weight_loading": "strict",
+      "calibration_split": "validation_only"
+    },
+    "yolo": {
+      "model": "yolo11x (Retinal Findings)",
+      "path": "/Users/mohammedalshourati/Downloads/CardioVisionAI-Copy/attached_assets/best.pt",
+      "sha256": "2c7e5f62e0cb66824772000fe52e46429158f85383fcc9d2926b153748fc477a",
+      "status": "READY",
+      "preprocessing": "Ultralytics native letterbox; xyxy projected to source pixels",
+      "device": "mps",
+      "class_mapping": {
+        "0": "External Bleeding",
+        "1": "Exudates CottonWoolSpots RetinalScarring",
+        "2": "Microaneurysms Hemorrhages",
+        "3": "Venous Beading"
+      },
+      "architecture": "yolo11x.yaml",
+      "scale": "x",
+      "weight_loading": "Ultralytics checkpoint"
+    },
+    "cvd_clinical": {
+      "model": "Clinical-only MLP (GELU, fold 0)",
+      "path": "/Users/mohammedalshourati/Downloads/CardioVisionAI-Copy/artifacts/ml-service/checkpoints/cvd_fusion/clinical_head.pt",
+      "sha256": "2876afd3021312ccfe22282e401e6cd532c15b3435c3bf2a5602d53459693690",
+      "status": "READY",
+      "preprocessing": {
+        "age_median": 57.5,
+        "age_mean": 56.32312925170068,
+        "age_std": 13.273671285347442,
+        "gender_categories_train_only": [
+          "female",
+          "male"
+        ]
+      },
+      "device": "mps",
+      "class_mapping": [
+        "CVD",
+        "CAD",
+        "Stroke"
+      ],
+      "weight_loading": "strict",
+      "preprocessing_sha256": "bb0290f2c45425a62eee56706666c362810daa21f6ffe83998f664ff8c60316b"
+    },
+    "retfound": {
+      "model": "RETFound ViT-Large (Nature CFP + LoRA fold 0)",
+      "path": "/Users/mohammedalshourati/Downloads/CardioVisionAI-Copy/artifacts/ml-service/checkpoints/cvd_retfound/final_adapter.pt",
+      "sha256": "873f7faea4f418832cb7c5281c0adace14c93e3d95ace923f0aa09914a11088e",
+      "status": "READY",
+      "preprocessing": "RGB ImageOps.pad 224 BICUBIC black; ImageNet normalization; sigmoid",
+      "device": "mps",
+      "foundation_path": "/Users/mohammedalshourati/Downloads/CardioVisionAI-Copy/artifacts/ml-service/checkpoints/retfound/RETFound_mae_natureCFP.pth",
+      "foundation_sha256": "e1e4f66a1b792eeb6e2efaf158f33be35c8255f36b3d17ed67cd5129da246485",
+      "class_mapping": [
+        "CVD",
+        "CAD",
+        "Stroke"
+      ],
+      "weight_loading": "292 required encoder tensors + 12 exact adapter tensors"
+    },
+    "av_vessel": {
+      "model": "MobileNetV2 U-Net (Retinal A/V 768px)",
+      "path": "isef-av-vessel-staging/checkpoints/768/best_av_model.pt",
+      "sha256": "923e118e1560e8517cb63eaa4fab94d77e4ebf8108bdfb1b2c0ca64f27d79974",
+      "status": "READY",
+      "preprocessing": "FOV bounding-box crop; aspect-ratio preserved bilinear resize to 768x768 with black padding; ImageNet RGB normalization; no CLAHE",
+      "device": "coreml",
+      "class_mapping": [
+        "Artery",
+        "Vein"
+      ],
+      "input_size": 768,
+      "threshold": 0.5,
+      "weight_loading": "strict"
+    },
+    "optic_disc": {
+      "model": "Eyened VascX disc_may26 (Optic Disc 512px)",
+      "path": "isef-av-vessel-staging/data/raw/weights/disc_may26.onnx",
+      "sha256": "8e3927912004c06a29ae35a8e75158e58e1a3b053e7e8a5d2c37dcfdeb14f2be",
+      "upstream_commit": "9a402c068ec1e9296798485e404741dc4f3feb67",
+      "license": "CC BY-NC 4.0",
+      "status": "READY",
+      "preprocessing": "Circular retinal FOV crop 1024x1024; bilinear resize 512x512; ImageNet RGB normalization",
+      "device": "coreml",
+      "class_mapping": [
+        "Background",
+        "Optic Disc"
+      ],
+      "input_size": 512,
+      "weight_loading": "strict"
+    }
+  }
+}

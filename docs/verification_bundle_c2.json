@@ -1,0 +1,64 @@
+{
+  "bundle_id": "VERIFICATION_BUNDLE_CYCLE_2",
+  "timestamp": 1791630100,
+  "git": {
+    "commit": "04be1e00a33f4794de1f5e7a612b577f9337a476",
+    "branch": "feat/autonomous-release-v1",
+    "clean_tree": true,
+    "status_output": ""
+  },
+  "checkpoints": {
+    "best_safe_auprc.pt": {
+      "path": "/Users/mohammedalshourati/CardioVisionAI-Training/runs/eyeq/full_smart_v1/best_safe_auprc.pt",
+      "sha256": "6f53a87c47c5130ba2bda57f2bd1a8d3877968c55c31e1ce3a839d882e8ce767",
+      "size_bytes": 334088831
+    },
+    "best_primary.pt": {
+      "path": "/Users/mohammedalshourati/CardioVisionAI-Training/runs/fgadr/full_segformer_b0_640_v3_clean/best_primary.pt",
+      "sha256": "0344829f46f60fcf6c1ab75e959c0ceca13f0d3e45e0163a819a01b14b940f7c",
+      "size_bytes": 44839737
+    },
+    "RETFound_mae_natureCFP.pth": {
+      "path": "/Users/mohammedalshourati/CardioVisionAI-Training/pretrained/RETFound/RETFound_mae_natureCFP.pth",
+      "sha256": "e1e4f66a1b792eeb6e2efaf158f33be35c8255f36b3d17ed67cd5129da246485",
+      "size_bytes": 3952489221
+    },
+    "best_adapter.pt": {
+      "path": "/Users/mohammedalshourati/CardioVisionAI-Training/runs/cvd_retfound_v3/20261009_204641_948678/fold_0/best_adapter.pt",
+      "sha256": "bea79970f1c0c03fdc5367f39cce96a7345bc5154d33aee849a16d8b6b7875d5",
+      "size_bytes": 549529
+    },
+    "clinical_head.pt": {
+      "path": "/Users/mohammedalshourati/CardioVisionAI-Training/runs/cvd_fusion_v1/20261010_003448_383776/fold_0/clinical_head.pt",
+      "sha256": "2876afd3021312ccfe22282e401e6cd532c15b3435c3bf2a5602d53459693690",
+      "size_bytes": 3997
+    }
+  },
+  "suites": {
+    "pytest": {
+      "passed": 29,
+      "skipped": 1,
+      "failed": 0,
+      "exit_code": 0
+    },
+    "api_tests": {
+      "passed": 3,
+      "failed": 0,
+      "exit_code": 0
+    },
+    "manager_tests": {
+      "passed": 11,
+      "failed": 0,
+      "exit_code": 0
+    },
+    "mps_inference": {
+      "latency_ms": 1457,
+      "status": "PASS",
+      "device": "mps"
+    }
+  },
+  "machine_verifier": {
+    "status": "OK",
+    "verified": true
+  }
+}

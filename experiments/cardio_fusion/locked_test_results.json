@@ -1,0 +1,783 @@
+{
+  "artifact_path": "artifacts/ml-service-rs/models/fusion_calibrator.json",
+  "artifact_sha256": "e4e61b5de97ded3c4b72655efff87bfdf5b2592da18fcba3c88438c34519d28b",
+  "excluded_duplicate_test_ids": [
+    "70",
+    "93",
+    "165",
+    "228",
+    "229"
+  ],
+  "full_46": {
+    "n_records": 46,
+    "targets": {
+      "CVD": {
+        "clinical_only": {
+          "n": 46,
+          "positives": 15,
+          "auroc": 0.8226,
+          "auroc_95ci": [
+            0.6766,
+            0.933
+          ],
+          "auprc": 0.7414,
+          "auprc_95ci": [
+            0.5242,
+            0.9034
+          ],
+          "brier": 0.1623,
+          "brier_95ci": [
+            0.1097,
+            0.2287
+          ],
+          "ece": 0.0942,
+          "ece_95ci": [
+            0.089,
+            0.2406
+          ],
+          "log_loss": 0.4927
+        },
+        "retfound_only": {
+          "n": 46,
+          "positives": 15,
+          "auroc": 0.8022,
+          "auroc_95ci": [
+            0.6713,
+            0.9168
+          ],
+          "auprc": 0.6189,
+          "auprc_95ci": [
+            0.4059,
+            0.8626
+          ],
+          "brier": 0.1675,
+          "brier_95ci": [
+            0.1272,
+            0.207
+          ],
+          "ece": 0.0885,
+          "ece_95ci": [
+            0.0816,
+            0.2312
+          ],
+          "log_loss": 0.5023
+        },
+        "legacy_heuristic_blend": {
+          "n": 46,
+          "positives": 15,
+          "auroc": 0.8559,
+          "auroc_95ci": [
+            0.7304,
+            0.9513
+          ],
+          "auprc": 0.7676,
+          "auprc_95ci": [
+            0.5609,
+            0.9135
+          ],
+          "brier": 0.2173,
+          "brier_95ci": [
+            0.2071,
+            0.228
+          ],
+          "ece": 0.2575,
+          "ece_95ci": [
+            0.1331,
+            0.3632
+          ],
+          "log_loss": 0.6273
+        },
+        "calibrated_stacker_full": {
+          "n": 46,
+          "positives": 15,
+          "auroc": 0.8323,
+          "auroc_95ci": [
+            0.6942,
+            0.9375
+          ],
+          "auprc": 0.7584,
+          "auprc_95ci": [
+            0.5514,
+            0.9093
+          ],
+          "brier": 0.1593,
+          "brier_95ci": [
+            0.1073,
+            0.2237
+          ],
+          "ece": 0.1493,
+          "ece_95ci": [
+            0.1111,
+            0.2747
+          ],
+          "log_loss": 0.4815
+        },
+        "calibrated_stacker_no_demo": {
+          "n": 46,
+          "positives": 15,
+          "auroc": 0.8065,
+          "auroc_95ci": [
+            0.6674,
+            0.9226
+          ],
+          "auprc": 0.6154,
+          "auprc_95ci": [
+            0.414,
+            0.8773
+          ],
+          "brier": 0.1932,
+          "brier_95ci": [
+            0.1465,
+            0.2446
+          ],
+          "ece": 0.1301,
+          "ece_95ci": [
+            0.0513,
+            0.2547
+          ],
+          "log_loss": 0.567
+        }
+      },
+      "CAD": {
+        "clinical_only": {
+          "n": 46,
+          "positives": 10,
+          "auroc": 0.9028,
+          "auroc_95ci": [
+            0.7917,
+            0.9792
+          ],
+          "auprc": 0.7922,
+          "auprc_95ci": [
+            0.5423,
+            0.9519
+          ],
+          "brier": 0.1059,
+          "brier_95ci": [
+            0.0569,
+            0.1683
+          ],
+          "ece": 0.0998,
+          "ece_95ci": [
+            0.0724,
+            0.2088
+          ],
+          "log_loss": 0.3395
+        },
+        "retfound_only": {
+          "n": 46,
+          "positives": 10,
+          "auroc": 0.8222,
+          "auroc_95ci": [
+            0.6889,
+            0.9333
+          ],
+          "auprc": 0.4811,
+          "auprc_95ci": [
+            0.2678,
+            0.8428
+          ],
+          "brier": 0.1568,
+          "brier_95ci": [
+            0.1252,
+            0.1922
+          ],
+          "ece": 0.1693,
+          "ece_95ci": [
+            0.1232,
+            0.2697
+          ],
+          "log_loss": 0.4874
+        },
+        "legacy_heuristic_blend": {
+          "n": 46,
+          "positives": 10,
+          "auroc": 0.9222,
+          "auroc_95ci": [
+            0.8228,
+            0.9844
+          ],
+          "auprc": 0.821,
+          "auprc_95ci": [
+            0.5847,
+            0.9611
+          ],
+          "brier": 0.2224,
+          "brier_95ci": [
+            0.2158,
+            0.2299
+          ],
+          "ece": 0.2723,
+          "ece_95ci": [
+            0.1892,
+            0.3801
+          ],
+          "log_loss": 0.6377
+        },
+        "calibrated_stacker_full": {
+          "n": 46,
+          "positives": 10,
+          "auroc": 0.9056,
+          "auroc_95ci": [
+            0.7896,
+            0.9833
+          ],
+          "auprc": 0.8108,
+          "auprc_95ci": [
+            0.5697,
+            0.9604
+          ],
+          "brier": 0.1069,
+          "brier_95ci": [
+            0.0581,
+            0.1685
+          ],
+          "ece": 0.0893,
+          "ece_95ci": [
+            0.061,
+            0.2042
+          ],
+          "log_loss": 0.3411
+        },
+        "calibrated_stacker_no_demo": {
+          "n": 46,
+          "positives": 10,
+          "auroc": 0.8444,
+          "auroc_95ci": [
+            0.7071,
+            0.961
+          ],
+          "auprc": 0.6044,
+          "auprc_95ci": [
+            0.3192,
+            0.8881
+          ],
+          "brier": 0.1538,
+          "brier_95ci": [
+            0.0957,
+            0.2242
+          ],
+          "ece": 0.1292,
+          "ece_95ci": [
+            0.0422,
+            0.2379
+          ],
+          "log_loss": 0.4733
+        }
+      },
+      "Stroke": {
+        "clinical_only": {
+          "n": 46,
+          "positives": 7,
+          "auroc": 0.6832,
+          "auroc_95ci": [
+            0.4934,
+            0.8523
+          ],
+          "auprc": 0.2642,
+          "auprc_95ci": [
+            0.1223,
+            0.6038
+          ],
+          "brier": 0.1255,
+          "brier_95ci": [
+            0.0605,
+            0.2039
+          ],
+          "ece": 0.0564,
+          "ece_95ci": [
+            0.0237,
+            0.171
+          ],
+          "log_loss": 0.41
+        },
+        "retfound_only": {
+          "n": 46,
+          "positives": 7,
+          "auroc": 0.5678,
+          "auroc_95ci": [
+            0.3333,
+            0.7898
+          ],
+          "auprc": 0.2005,
+          "auprc_95ci": [
+            0.0901,
+            0.4617
+          ],
+          "brier": 0.1894,
+          "brier_95ci": [
+            0.1536,
+            0.2268
+          ],
+          "ece": 0.227,
+          "ece_95ci": [
+            0.1418,
+            0.3322
+          ],
+          "log_loss": 0.5613
+        },
+        "legacy_heuristic_blend": {
+          "n": 46,
+          "positives": 7,
+          "auroc": 0.5678,
+          "auroc_95ci": [
+            0.3333,
+            0.7834
+          ],
+          "auprc": 0.2004,
+          "auprc_95ci": [
+            0.0896,
+            0.4656
+          ],
+          "brier": 0.1997,
+          "brier_95ci": [
+            0.1745,
+            0.2255
+          ],
+          "ece": 0.2619,
+          "ece_95ci": [
+            0.1579,
+            0.3571
+          ],
+          "log_loss": 0.5888
+        },
+        "calibrated_stacker_full": {
+          "n": 46,
+          "positives": 7,
+          "auroc": 0.7546,
+          "auroc_95ci": [
+            0.5625,
+            0.9025
+          ],
+          "auprc": 0.3366,
+          "auprc_95ci": [
+            0.1452,
+            0.7084
+          ],
+          "brier": 0.1231,
+          "brier_95ci": [
+            0.0601,
+            0.2019
+          ],
+          "ece": 0.0462,
+          "ece_95ci": [
+            0.0201,
+            0.1642
+          ],
+          "log_loss": 0.4
+        },
+        "calibrated_stacker_no_demo": {
+          "n": 46,
+          "positives": 7,
+          "auroc": 0.7106,
+          "auroc_95ci": [
+            0.4344,
+            0.9286
+          ],
+          "auprc": 0.4462,
+          "auprc_95ci": [
+            0.1312,
+            0.7837
+          ],
+          "brier": 0.1202,
+          "brier_95ci": [
+            0.058,
+            0.1926
+          ],
+          "ece": 0.0615,
+          "ece_95ci": [
+            0.0291,
+            0.1712
+          ],
+          "log_loss": 0.394
+        }
+      }
+    }
+  },
+  "duplicate_excluded_41": {
+    "n_records": 41,
+    "targets": {
+      "CVD": {
+        "clinical_only": {
+          "n": 41,
+          "positives": 14,
+          "auroc": 0.8241,
+          "auroc_95ci": [
+            0.65,
+            0.9452
+          ],
+          "auprc": 0.7609,
+          "auprc_95ci": [
+            0.5216,
+            0.9242
+          ],
+          "brier": 0.1665,
+          "brier_95ci": [
+            0.1038,
+            0.2369
+          ],
+          "ece": 0.0877,
+          "ece_95ci": [
+            0.0906,
+            0.2516
+          ],
+          "log_loss": 0.5063
+        },
+        "retfound_only": {
+          "n": 41,
+          "positives": 14,
+          "auroc": 0.8042,
+          "auroc_95ci": [
+            0.6456,
+            0.9207
+          ],
+          "auprc": 0.6313,
+          "auprc_95ci": [
+            0.3983,
+            0.8889
+          ],
+          "brier": 0.1687,
+          "brier_95ci": [
+            0.1268,
+            0.2142
+          ],
+          "ece": 0.0902,
+          "ece_95ci": [
+            0.0831,
+            0.2405
+          ],
+          "log_loss": 0.5044
+        },
+        "legacy_heuristic_blend": {
+          "n": 41,
+          "positives": 14,
+          "auroc": 0.8492,
+          "auroc_95ci": [
+            0.717,
+            0.9487
+          ],
+          "auprc": 0.7779,
+          "auprc_95ci": [
+            0.5446,
+            0.9249
+          ],
+          "brier": 0.2181,
+          "brier_95ci": [
+            0.2064,
+            0.2294
+          ],
+          "ece": 0.2594,
+          "ece_95ci": [
+            0.1384,
+            0.3753
+          ],
+          "log_loss": 0.6289
+        },
+        "calibrated_stacker_full": {
+          "n": 41,
+          "positives": 14,
+          "auroc": 0.8333,
+          "auroc_95ci": [
+            0.67,
+            0.9487
+          ],
+          "auprc": 0.7772,
+          "auprc_95ci": [
+            0.5456,
+            0.9294
+          ],
+          "brier": 0.163,
+          "brier_95ci": [
+            0.1047,
+            0.2309
+          ],
+          "ece": 0.1354,
+          "ece_95ci": [
+            0.1102,
+            0.277
+          ],
+          "log_loss": 0.4928
+        },
+        "calibrated_stacker_no_demo": {
+          "n": 41,
+          "positives": 14,
+          "auroc": 0.8122,
+          "auroc_95ci": [
+            0.6575,
+            0.9276
+          ],
+          "auprc": 0.6278,
+          "auprc_95ci": [
+            0.4169,
+            0.8914
+          ],
+          "brier": 0.1973,
+          "brier_95ci": [
+            0.1472,
+            0.2527
+          ],
+          "ece": 0.1394,
+          "ece_95ci": [
+            0.0579,
+            0.2694
+          ],
+          "log_loss": 0.575
+        }
+      },
+      "CAD": {
+        "clinical_only": {
+          "n": 41,
+          "positives": 10,
+          "auroc": 0.9032,
+          "auroc_95ci": [
+            0.7689,
+            0.9849
+          ],
+          "auprc": 0.8056,
+          "auprc_95ci": [
+            0.532,
+            0.9589
+          ],
+          "brier": 0.1171,
+          "brier_95ci": [
+            0.0589,
+            0.1854
+          ],
+          "ece": 0.1177,
+          "ece_95ci": [
+            0.0902,
+            0.2418
+          ],
+          "log_loss": 0.3685
+        },
+        "retfound_only": {
+          "n": 41,
+          "positives": 10,
+          "auroc": 0.7935,
+          "auroc_95ci": [
+            0.6385,
+            0.9243
+          ],
+          "auprc": 0.4811,
+          "auprc_95ci": [
+            0.2826,
+            0.848
+          ],
+          "brier": 0.1665,
+          "brier_95ci": [
+            0.1291,
+            0.2059
+          ],
+          "ece": 0.1563,
+          "ece_95ci": [
+            0.1183,
+            0.2796
+          ],
+          "log_loss": 0.5072
+        },
+        "legacy_heuristic_blend": {
+          "n": 41,
+          "positives": 10,
+          "auroc": 0.9097,
+          "auroc_95ci": [
+            0.7952,
+            0.9874
+          ],
+          "auprc": 0.821,
+          "auprc_95ci": [
+            0.5625,
+            0.9755
+          ],
+          "brier": 0.2235,
+          "brier_95ci": [
+            0.2161,
+            0.2314
+          ],
+          "ece": 0.2491,
+          "ece_95ci": [
+            0.1594,
+            0.3808
+          ],
+          "log_loss": 0.6399
+        },
+        "calibrated_stacker_full": {
+          "n": 41,
+          "positives": 10,
+          "auroc": 0.9065,
+          "auroc_95ci": [
+            0.7708,
+            0.9896
+          ],
+          "auprc": 0.8239,
+          "auprc_95ci": [
+            0.5551,
+            0.9723
+          ],
+          "brier": 0.1183,
+          "brier_95ci": [
+            0.0589,
+            0.1876
+          ],
+          "ece": 0.1056,
+          "ece_95ci": [
+            0.0754,
+            0.2318
+          ],
+          "log_loss": 0.3702
+        },
+        "calibrated_stacker_no_demo": {
+          "n": 41,
+          "positives": 10,
+          "auroc": 0.829,
+          "auroc_95ci": [
+            0.6769,
+            0.9516
+          ],
+          "auprc": 0.6078,
+          "auprc_95ci": [
+            0.3244,
+            0.8797
+          ],
+          "brier": 0.1684,
+          "brier_95ci": [
+            0.1012,
+            0.243
+          ],
+          "ece": 0.1324,
+          "ece_95ci": [
+            0.0386,
+            0.2551
+          ],
+          "log_loss": 0.5062
+        }
+      },
+      "Stroke": {
+        "clinical_only": {
+          "n": 41,
+          "positives": 6,
+          "auroc": 0.6595,
+          "auroc_95ci": [
+            0.4209,
+            0.86
+          ],
+          "auprc": 0.2552,
+          "auprc_95ci": [
+            0.0845,
+            0.6064
+          ],
+          "brier": 0.1222,
+          "brier_95ci": [
+            0.0535,
+            0.208
+          ],
+          "ece": 0.0407,
+          "ece_95ci": [
+            0.0246,
+            0.1638
+          ],
+          "log_loss": 0.4041
+        },
+        "retfound_only": {
+          "n": 41,
+          "positives": 6,
+          "auroc": 0.5714,
+          "auroc_95ci": [
+            0.2703,
+            0.8158
+          ],
+          "auprc": 0.2033,
+          "auprc_95ci": [
+            0.0776,
+            0.505
+          ],
+          "brier": 0.1894,
+          "brier_95ci": [
+            0.1522,
+            0.23
+          ],
+          "ece": 0.2342,
+          "ece_95ci": [
+            0.1565,
+            0.338
+          ],
+          "log_loss": 0.5616
+        },
+        "legacy_heuristic_blend": {
+          "n": 41,
+          "positives": 6,
+          "auroc": 0.5667,
+          "auroc_95ci": [
+            0.2703,
+            0.8092
+          ],
+          "auprc": 0.2009,
+          "auprc_95ci": [
+            0.0767,
+            0.4988
+          ],
+          "brier": 0.1996,
+          "brier_95ci": [
+            0.1732,
+            0.2271
+          ],
+          "ece": 0.2685,
+          "ece_95ci": [
+            0.1559,
+            0.3647
+          ],
+          "log_loss": 0.5886
+        },
+        "calibrated_stacker_full": {
+          "n": 41,
+          "positives": 6,
+          "auroc": 0.7429,
+          "auroc_95ci": [
+            0.5135,
+            0.9251
+          ],
+          "auprc": 0.3315,
+          "auprc_95ci": [
+            0.1173,
+            0.7271
+          ],
+          "brier": 0.1191,
+          "brier_95ci": [
+            0.0528,
+            0.2024
+          ],
+          "ece": 0.0283,
+          "ece_95ci": [
+            0.0171,
+            0.1554
+          ],
+          "log_loss": 0.3909
+        },
+        "calibrated_stacker_no_demo": {
+          "n": 41,
+          "positives": 6,
+          "auroc": 0.7619,
+          "auroc_95ci": [
+            0.4911,
+            0.9581
+          ],
+          "auprc": 0.4879,
+          "auprc_95ci": [
+            0.1534,
+            0.8445
+          ],
+          "brier": 0.1141,
+          "brier_95ci": [
+            0.0514,
+            0.1917
+          ],
+          "ece": 0.0807,
+          "ece_95ci": [
+            0.0351,
+            0.1927
+          ],
+          "log_loss": 0.3757
+        }
+      }
+    }
+  }
+}

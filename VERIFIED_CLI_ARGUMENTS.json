@@ -1,0 +1,112 @@
+{
+  "audit_task_id": "TASK-023-4c446c",
+  "primary_script": "/Users/mohammedalshourati/CardioVisionAI-Training/scripts/train_cvd_retfound_v3.py",
+  "primary_script_sha256": "618c3493cab98397410ce311af426a85d12571f37481d26f0007884cd5570d4c",
+  "resume_script": "/Users/mohammedalshourati/CardioVisionAI-Training/scripts/train_cvd_retfound_v3_resume.py",
+  "resume_script_sha256": "155b55bc73a42f7f10f72cbdd9d4af68a64dd3aa96549fafdc513536754ab270",
+  "accepted_cli_arguments_v3": {
+    "--smoke": {
+      "action": "store_true",
+      "type": "bool",
+      "default": false,
+      "validation_constraint": "N/A",
+      "description": "Executes one forward/backward/AdamW step on a single development record (record_id=217) and writes smoke.json"
+    },
+    "--epochs": {
+      "type": "int",
+      "default": 35,
+      "validation_constraint": "1 <= epochs <= 80",
+      "description": "Maximum training epochs per fold during inner validation fit and CosineAnnealingLR horizon (T_max)"
+    },
+    "--folds": {
+      "type": "int",
+      "default": 5,
+      "validation_constraint": "1 <= folds <= 5",
+      "description": "Number of outer cross-validation folds to execute (must be 5 to compute pooled_oof over all 184 dev records)"
+    },
+    "--mps-memory-gb": {
+      "type": "float",
+      "default": 4.2,
+      "validation_constraint": "0.5 <= mps_memory_gb <= 5.0",
+      "description": "Per-process MPS memory cap in GiB passed to torch.mps.set_per_process_memory_fraction()"
+    },
+    "--accum": {
+      "type": "int",
+      "default": 8,
+      "validation_constraint": "accum >= 1",
+      "description": "Gradient accumulation steps (with hardcoded batch_size=1, effective batch size equals accum)"
+    }
+  },
+  "additional_cli_arguments_v3_resume": {
+    "--resume": {
+      "type": "str",
+      "default": null,
+      "validation_constraint": "Must point to an existing run directory containing oof_predictions.csv and fold_reports.json; cannot be combined with --smoke",
+      "description": "Resumes an interrupted 5-fold CV run after validating all completed folds and adapters"
+    }
+  },
+  "rejected_phase3_4_cli_arguments": {
+    "--project-root": {
+      "accepted_by_script": false,
+      "actual_resolution_in_code": "Hardcoded at line 312: Path.home() / 'CardioVisionAI-Training'"
+    },
+    "--data-root": {
+      "accepted_by_script": false,
+      "actual_resolution_in_code": "Hardcoded at line 313: Path.home() / 'CardioVisionAI-Datasets/CVD/RET-Amrita'"
+    },
+    "--weights": {
+      "accepted_by_script": false,
+      "actual_resolution_in_code": "Hardcoded at line 314: project / 'pretrained/RETFound/RETFound_mae_natureCFP.pth'"
+    },
+    "--output-dir": {
+      "accepted_by_script": false,
+      "actual_resolution_in_code": "Hardcoded at line 325: project / 'runs/cvd_retfound_v3' / datetime.now().strftime('%Y%m%d_%H%M%S_%f')"
+    },
+    "--device": {
+      "accepted_by_script": false,
+      "actual_resolution_in_code": "Hardcoded at line 318: torch.device('mps' if torch.backends.mps.is_available() else 'cpu')"
+    },
+    "--seed": {
+      "accepted_by_script": false,
+      "actual_resolution_in_code": "Hardcoded at line 31: SEED = 42"
+    }
+  },
+  "hardcoded_hyperparameters_in_script": {
+    "batch_size": 1,
+    "num_workers": 0,
+    "image_resolution": [
+      224,
+      224
+    ],
+    "lora_rank": 8,
+    "lora_alpha": 16,
+    "lora_target_blocks": [
+      "blocks.20.attn.qkv",
+      "blocks.21.attn.qkv",
+      "blocks.22.attn.qkv",
+      "blocks.23.attn.qkv"
+    ],
+    "optimizer": "AdamW",
+    "learning_rate": 0.0001,
+    "weight_decay": 0.0001,
+    "grad_clip_norm": 1.0,
+    "task_loss_weights_raw": [
+      1.0,
+      0.3,
+      0.3
+    ],
+    "task_loss_weights_normalized": [
+      0.625,
+      0.1875,
+      0.1875
+    ],
+    "pos_weight_clip_bounds": [
+      1.0,
+      6.0
+    ],
+    "early_stopping_metric": "inner_validation['CVD']['auprc']",
+    "early_stopping_min_epoch": 15,
+    "early_stopping_patience": 10,
+    "seed": 42
+  }
+}

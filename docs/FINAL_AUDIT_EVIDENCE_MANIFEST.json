@@ -1,0 +1,80 @@
+{
+  "audit_task_id": "835f8d36-0598-49fe-b201-8f0164d810a1",
+  "audit_commit": "6f8ca3a",
+  "audit_branch": "feat/autonomous-release-v1",
+  "timestamp_utc": "2026-10-10 20:01:00 UTC",
+  "source_bundle": {
+    "path": "docs/tested_source_bundle_6f8ca3a.tar.gz",
+    "size_bytes": 91635,
+    "sha256": "6ed5e3168027c8613c40b74ae64cf0ea1584f4cfc79750dd1338e7c10a8cec57",
+    "packed_files_count": 16,
+    "clean_checkout_reconstruction": "VERIFIED_ISOLATED_TEST_PASS (14/14 receipt artifacts SHA-256 match)"
+  },
+  "runtime_models_sha256": {
+    "eyeq": "6f53a87c47c5130ba2bda57f2bd1a8d3877968c55c31e1ce3a839d882e8ce767",
+    "eyepacs": "549a19ee12857739d1a515f403ea03ac4cec9ca242acc2d04f780775afc6d9a7",
+    "segformer": "0344829f46f60fcf6c1ab75e959c0ceca13f0d3e45e0163a819a01b14b940f7c",
+    "yolo": "2c7e5f62e0cb66824772000fe52e46429158f85383fcc9d2926b153748fc477a",
+    "retfound_base": "e1e4f66a1b792eeb6e2efaf158f33be35c8255f36b3d17ed67cd5129da246485",
+    "retfound_adapter_final": "d1d3e99abd1a6f5174ca96f33c64a3bf6fce099cfdb659ce847fe0b6a0d61dda",
+    "clinical_head": "2876afd3021312ccfe22282e401e6cd532c15b3435c3bf2a5602d53459693690",
+    "retfound_adapter_inner_selection": "bea79970f1c0c03fdc5367f39cce96a7345bc5154d33aee849a16d8b6b7875d5"
+  },
+  "primary_test_exit_codes": {
+    "pytest_ml_service": {
+      "exit_code": 0,
+      "tests_passed": 29,
+      "tests_skipped": 1,
+      "duration": "23.17s"
+    },
+    "npm_test_api_server": {
+      "exit_code": 0,
+      "tests_passed": 3,
+      "duration": "1276ms"
+    },
+    "unittest_manager": {
+      "exit_code": 0,
+      "tests_passed": 12,
+      "duration": "0.318s"
+    },
+    "pnpm_typecheck": {
+      "exit_code": 0,
+      "workspace_packages": 9,
+      "duration": "3.04s"
+    },
+    "mps_hardware_e2e": {
+      "exit_code": 0,
+      "total_ms": 1641.49,
+      "retfound_forward_ms": 73.58
+    },
+    "final_release_machine_verifier": {
+      "exit_code": 0,
+      "ok": true,
+      "verified_artifacts": 14,
+      "verified_models": 7
+    }
+  },
+  "medical_council_execution": {
+    "session_id": "council_a9a94c8b91a6",
+    "provider": "google.genai (gemini-2.5-flash)",
+    "generation_status": "GENUINE_AI_GENERATION",
+    "inference_passes": 8,
+    "deliberation_rounds": 4,
+    "privacy_gate": "EXTERNAL_AI_PATIENT_TRANSMISSION_AUTHORIZED (default: false)",
+    "offline_fallback": "deterministic rule-based multi-agent engine"
+  },
+  "manager_cycles_summary": {
+    "total_cycles": 7,
+    "user_relays": 0,
+    "final_manager_decision": "BLOCKED",
+    "decision_reason": "Evidence accessibility barrier for primary artifacts; no demonstrated failure of application tests"
+  },
+  "governance_gate_disposition": {
+    "ARCHITECTURE_AUDIT_STATUS": "BLOCKED",
+    "ZERO_TOUCH_ACCEPTANCE_STATUS": "VERIFIED",
+    "SECURITY_RISK_STATUS": "OPEN",
+    "SCIENTIFIC_VALIDATION_STATUS": "EXPLORATORY_ONLY",
+    "PRODUCT_REQUIREMENT_STATUS": "PENDING_PRODUCT_OWNER_AUTHORIZATION",
+    "RELEASE_AUTHORIZATION_STATUS": "NOT_AUTHORIZED_BY_THIS_REVIEW"
+  }
+}

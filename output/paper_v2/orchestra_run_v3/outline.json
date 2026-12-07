@@ -1,0 +1,337 @@
+{
+    "plotting_plan": [
+        {
+            "figure_id": "fig_latency_loopback_comparison",
+            "title": "Paired 5-Model Loopback Latency Comparison",
+            "plot_type": "plot",
+            "data_source": "experimental_log.md",
+            "objective": "Bar plot comparing paired 5-model core loopback POST /inference latency between Native Rust/Core ML (359.8 ms median) and Python/MPS (550.9 ms median) across benchmarked local fundus images, demonstrating a 1.53x median speedup.",
+            "aspect_ratio": "16:9"
+        },
+        {
+            "figure_id": "fig_av_avr_validation",
+            "title": "Resolution Ablation and Zone B AVR Agreement",
+            "plot_type": "plot",
+            "data_source": "both",
+            "objective": "Panel A shows matched 512x512 vs 768x768 MobileNetV2 U-Net A/V segmentation ablation across 21 validation eyes (Mean A/V Dice 0.6859 vs 0.7126). Panel B shows HRF validation Zone B AVR agreement across 9 eyes.",
+            "aspect_ratio": "16:9"
+        },
+        {
+            "figure_id": "fig_qualitative_avr_overlays",
+            "title": "Qualitative VascX Disc and Zone B AVR Overlays",
+            "plot_type": "diagram",
+            "data_source": "both",
+            "objective": "Visual qualitative overlays illustrating automatic VascX optic disc localization and Zone B AVR computations for HRF-AV 06_dr (DR, Auto AVR 0.643), HRF-AV 13_h (Healthy, Auto AVR 0.640), and RITE 28_training (clipped FOV abstention).",
+            "aspect_ratio": "16:9"
+        },
+        {
+            "figure_id": "fig_diagnostic_benchmarks_fusion",
+            "title": "Ocular Screening Benchmarks and RET-Amrita Calibration",
+            "plot_type": "plot",
+            "data_source": "experimental_log.md",
+            "objective": "Grouped bar and line plots showing Panel A ocular screening metrics (EyeQ AUROC 0.9779, EyePACS AUROC 0.9474) and Panel B RET-Amrita calibrated 5-feature stacker performance resolving neural fusion collapse.",
+            "aspect_ratio": "16:9"
+        }
+    ],
+    "intro_related_work_plan": {
+        "introduction_strategy": {
+            "hook_hypothesis": "Retinal fundus imaging offers a non-invasive microvascular window for diabetic retinopathy (DR) screening and systemic oculomics, but primary care adoption is restricted by capital camera costs, cloud privacy liabilities, and computational latency.",
+            "problem_gap_hypothesis": "Existing AI screening systems rely on cloud processing or monolithic pipelines that lack automated optical quality gating, accurate high-resolution A/V separation, explicit Zone B Arteriolar-to-Venular Ratio (AVR) calculation with clinical abstention, and calibrated multimodal risk integration.",
+            "search_directions": [
+                "Find foundational papers establishing retinal microvascular morphometry and Arteriolar-to-Venular Ratio (AVR) for cardiovascular risk assessment",
+                "Search for published surveys on edge AI clinical decision support systems (CDSS) and handheld smartphone indirect ophthalmoscopy (SIO)",
+                "Identify core literature on foundation models for ophthalmology including RETFound"
+            ]
+        },
+        "related_work_strategy": {
+            "overview": "Investigate three methodology clusters to build a research graph demonstrating the necessity of a local-first edge runtime, 768x768 vessel segmentation with deterministic clinical abstention, and calibrated multimodal stackers.",
+            "subsections": [
+                {
+                    "subsection_title": "2.1 Edge AI & Handheld Smartphone Ophthalmoscopy",
+                    "methodology_cluster": "Handheld Smartphone Indirect Ophthalmoscopy (SIO) & Edge CDSS Runtimes",
+                    "sota_investigation_mission": "Examine low-cost handheld SIO adapters and mobile edge screening software developed through late 2026.",
+                    "limitation_hypothesis": "Current edge software relies on cloud round-trips or unoptimized interpreters, introducing high latency, network fragility, and severe patient privacy liabilities.",
+                    "limitation_search_queries": [
+                        "handheld smartphone indirect ophthalmoscopy edge latency",
+                        "cloud retinal screening privacy liabilities compliance"
+                    ],
+                    "bridge_to_our_method": "CardioVision AI pairs a 3D-printed VisoScope 2.0 optical front-end with a native Rust / Core ML engine executing 7 models in 359.8 ms zero-cloud latency."
+                },
+                {
+                    "subsection_title": "2.2 Retinal Vessel Segmentation and Zone B Morphometry",
+                    "methodology_cluster": "Deep Learning Retinal Vessel Segmentation & Automated Morphometry",
+                    "sota_investigation_mission": "Analyze deep learning architectures for artery/vein classification and automated AVR calculation.",
+                    "limitation_hypothesis": "Standard 512x512 resolution models suffer from thin vessel misclassifications and lack explicit clinical abstention when Zone B FOV is clipped or obscured.",
+                    "limitation_search_queries": [
+                        "retinal artery vein classification thin vessel error",
+                        "Knudtson formula Zone B coverage failure abstention"
+                    ],
+                    "bridge_to_our_method": "Our system employs a 768x768 MobileNetV2 U-Net paired with VascX disc localization and native Rust Knudtson Zone B logic with 4 deterministic abstention gates."
+                },
+                {
+                    "subsection_title": "2.3 Multimodal Oculomics and Clinical Risk Calibration",
+                    "methodology_cluster": "Multimodal Oculomics & Calibration in Foundation Models",
+                    "sota_investigation_mission": "Review multimodal fusion techniques combining foundation model representations (e.g., RETFound) with demographic features.",
+                    "limitation_hypothesis": "Uncalibrated end-to-end neural fusion layers collapse on small clinical target cohorts, yielding high Expected Calibration Error (ECE) and ungrounded predictions.",
+                    "limitation_search_queries": [
+                        "multimodal neural fusion collapse medical risk datasets",
+                        "RETFound clinical risk calibration expected calibration error"
+                    ],
+                    "bridge_to_our_method": "We implement a L2-regularized, temperature-calibrated 5-feature stacker that resolves neural fusion collapse while maintaining strict non-SaMD framing (risk_percent: null)."
+                }
+            ]
+        }
+    },
+    "section_plan": [
+        {
+            "section_title": "Abstract",
+            "subsections": [
+                {
+                    "subsection_title": "Abstract Content",
+                    "content_bullets": [
+                        "State the global burden of diabetic retinopathy (DR) and systemic cardiovascular diseases, highlighting barriers in primary care setup.",
+                        "Introduce CardioVision AI as a local-first edge Clinical Decision Support System (CDSS) for retinal screening, Zone B AVR, and oculomics research.",
+                        "Summarize the optical front-end (VisoScope 2.0 + Samsung Galaxy M53) and zero-cloud native Rust / Apple Core ML runtime executing 7 models in 359.8 ms median latency (1.53x speedup over Python/MPS).",
+                        "Highlight key experimental milestones: 768x768 MobileNetV2 U-Net A/V segmentation (+0.0267 Mean Dice over 512x512 grid), VascX disc detection, Knudtson Zone B AVR agreement (MAE 0.053 expert / 0.065 auto), EyeQ AUROC 0.9779, EyePACS AUROC 0.9474, FGADR Mean Dice 0.4440, and RET-Amrita calibrated 5-feature stacker resolving neural fusion collapse (stroke ECE reduced to 0.0283).",
+                        "Emphasize strict non-SaMD framing, local privacy compliance, and explicit clinical abstention protocols."
+                    ],
+                    "citation_hints": []
+                }
+            ]
+        },
+        {
+            "section_title": "1. Introduction",
+            "subsections": [
+                {
+                    "subsection_title": "1.1 Problem Context and Clinical Urgency",
+                    "content_bullets": [
+                        "Frame DR and systemic cardiovascular/cerebrovascular diseases as major causes of preventable blindness and early mortality.",
+                        "Detail the four key operational barriers: (1) capital cost/immobility of tabletop mydriatic cameras, (2) cloud latency, connectivity dependency, and privacy liabilities, (3) monolithic diagnostic pipelines lacking quality gating and transparent clinical abstention, and (4) unconstrained text generators prone to fabricating risks.",
+                        "Establish the clinical need for an investigational, local-first CDSS workstation operating in low-resource primary care environments."
+                    ],
+                    "citation_hints": [
+                        "research paper or technical report introducing 'EyeQ dataset'",
+                        "research paper or technical report introducing 'RETFound'"
+                    ]
+                },
+                {
+                    "subsection_title": "1.2 Contributions of CardioVision AI",
+                    "content_bullets": [
+                        "Detail Optical Front-End: oDocs Eye Care VisoScope 2.0 (SLS 3D-printed SIO adapter, 20D lens, ~45\u00b0 FOV) with Samsung Galaxy M53 (108 MP 9-in-1 Nona-Binning to 12 MP effective).",
+                        "Detail Local Edge Intake (RetinaScope V2): HTTP/SSE protocol (`retinascope-v2.ts`), constant-time `x-retinascope-key` authentication (`crypto.timingSafeEqual`), POSIX 0o600 atomic `.part` writes, OS `fsync`, SHA-256 receipts, zero cloud transit.",
+                        "Detail 7-Model Native Engine: 26 SHA-256-verified files (1,564.1 MiB), all-core `mmap`, synchronous 5-model warmup reaching `/health` in 863 ms median, background AVR warmup finishing 154-155 ms post-health.",
+                        "Detail VascX + 768x768 U-Net + Zone B AVR: Mixed-FP16 optic disc module, 768x768 MobileNetV2 U-Net, native Rust Knudtson Zone B logic with 4 explicit abstention states.",
+                        "Detail Calibrated Oculomics Stacker: Temperature-calibrated 5-feature stacker resolving neural fusion collapse on RET-Amrita while maintaining `risk_percent: null` and `is_calibrated_clinical_risk: false`."
+                    ],
+                    "citation_hints": [
+                        "Knudtson et al. (Revised formulas for summarizing retinal vessel diameters)",
+                        "Sandler et al. (MobileNetV2: Inverted Residuals and Linear Bottlenecks)"
+                    ]
+                }
+            ]
+        },
+        {
+            "section_title": "2. Related Work",
+            "subsections": [
+                {
+                    "subsection_title": "2.1 Handheld Ophthalmoscopy and Mobile Edge AI",
+                    "content_bullets": [
+                        "Review Smartphone Indirect Ophthalmoscopy (SIO) hardware developments and low-cost adapter designs.",
+                        "Analyze current mobile and edge retinal screening tools, contrasting cloud-dependent systems with local edge execution.",
+                        "Highlight latency, security, and network availability limitations in prospective rural deployments."
+                    ],
+                    "citation_hints": [
+                        "research paper or technical report introducing 'Apple Core ML'"
+                    ]
+                },
+                {
+                    "subsection_title": "2.2 Retinal Vessel Segmentation and Zone B Morphometry",
+                    "content_bullets": [
+                        "Examine deep learning models for retinal vessel extraction and artery/vein classification (e.g., U-Net, SegFormer).",
+                        "Discuss classical and automated Zone B Arteriolar-to-Venular Ratio (AVR) calculation strategies based on Knudtson formulas.",
+                        "Identify vessel identity swapping, thin-vessel loss at lower resolution (512x512), and lack of formal abstention protocols as primary failure modes."
+                    ],
+                    "citation_hints": [
+                        "Knudtson et al. (Revised formulas for summarizing retinal vessel diameters)",
+                        "Frangi et al. (Multiscale vessel enhancement filtering)",
+                        "research paper or technical report introducing 'HRF-AV dataset'",
+                        "research paper or technical report introducing 'RITE dataset'"
+                    ]
+                },
+                {
+                    "subsection_title": "2.3 Multimodal Oculomics and Calibration",
+                    "content_bullets": [
+                        "Discuss foundation models in ophthalmology (RETFound) and their fine-tuning via Low-Rank Adaptation (LoRA).",
+                        "Explain multimodal fusion architectures combining image features with demographic parameters (age, sex).",
+                        "Detail the neural fusion collapse phenomena on small clinical development sets and the role of calibration techniques (e.g., temperature scaling, L2-regularized stackers)."
+                    ],
+                    "citation_hints": [
+                        "research paper or technical report introducing 'RETFound'",
+                        "Hu et al. (LoRA: Low-Rank Adaptation of Large Language Models)",
+                        "research paper or technical report introducing 'Brier Score and Expected Calibration Error'"
+                    ]
+                }
+            ]
+        },
+        {
+            "section_title": "3. System Architecture and Methodology",
+            "subsections": [
+                {
+                    "subsection_title": "3.1 Optical Front-End and Local Edge Intake",
+                    "content_bullets": [
+                        "Describe the VisoScope 2.0 open-source 3D-printed SIO hardware setup with a 20D lens and Samsung Galaxy M53 camera module.",
+                        "Detail the local HTTP/SSE intake pipeline (`retinascope-v2.ts`) implementing constant-time auth via `crypto.timingSafeEqual`.",
+                        "Formalize the atomic write strategy: POSIX 0o600 permissions, `.part` buffer writes, OS `fsync` calls, atomic file rename, and SHA-256 verification receipts ensuring uncropped JPEG preservation without cloud transit."
+                    ],
+                    "citation_hints": []
+                },
+                {
+                    "subsection_title": "3.2 Native Rust / Core ML Runtime and Startup Engineering",
+                    "content_bullets": [
+                        "Detail the 26 SHA-256-verified model files (1,564.1 MiB in `models/`, 1,890.0 MiB unpacked signed `.app`, 208.0 MiB saved via ONNX removal and mixed-FP16 compression).",
+                        "Explain all-core zero-copy `mmap` loading bounded by RETFound single-file hashing (425-429 ms floor).",
+                        "Formalize synchronous 5-model warmup reaching `/health` in 863 ms median, and `Mutex`/`Condvar`-synchronized `LazySlot<AvrModels>` background AVR warmup completing 154-155 ms post-health."
+                    ],
+                    "citation_hints": [
+                        "Paszke et al. (PyTorch: An Imperative Style, High-Performance Deep Learning Library)",
+                        "research paper or technical report introducing 'Apple Core ML'"
+                    ]
+                },
+                {
+                    "subsection_title": "3.3 Optic Disc Localization and 768x768 Vessel Segmentation",
+                    "content_bullets": [
+                        "Describe mixed-FP16 `optic_disc.mlpackage` (69.69 MB, 33.98 ms warm, 1.000000 disc Dice on 06_dr) and explain GRN overflow mitigation (`max_abs_delta = 11.27`) with six deterministic disc acceptance gates.",
+                        "Formalize the 768x768 MobileNetV2 U-Net (`av_vessel.mlpackage`, 2.56 MB FP32, 9.88 ms warm) outputting dual-channel logits ($logit \\ge 0$).",
+                        "Detail training setup: 86/21 split across HRF-AV, LES-AV, and RITE (107 eyes, seed 42, zero cross-split duplicate overlap)."
+                    ],
+                    "citation_hints": [
+                        "Sandler et al. (MobileNetV2: Inverted Residuals and Linear Bottlenecks)",
+                        "research paper or technical report introducing 'ConvNeXtV2'",
+                        "research paper or technical report introducing 'HRF-AV dataset'",
+                        "research paper or technical report introducing 'LES-AV dataset'",
+                        "research paper or technical report introducing 'RITE dataset'"
+                    ]
+                },
+                {
+                    "subsection_title": "3.4 Zone B AVR Computation and Explicit Abstention",
+                    "content_bullets": [
+                        "Formalize Knudtson Zone B formulas ($0.5-1.0 D_d$ / $2-3 R_d$) in native Rust ($k_A = 0.88$, $k_V = 0.95$, $AVR = CRAE / CRVE$).",
+                        "Include exact formulas for Central Retinal Artery Equivalent (CRAE) and Central Retinal Vein Equivalent (CRVE).",
+                        "Define four explicit abstention conditions: `invalid_fundus`, `disc_unavailable`, `insufficient_zone_b_coverage` (< 90%), and `insufficient_vessels` (< 6 per class)."
+                    ],
+                    "citation_hints": [
+                        "Knudtson et al. (Revised formulas for summarizing retinal vessel diameters)"
+                    ]
+                },
+                {
+                    "subsection_title": "3.5 Calibrated Multimodal Stacker and MedGemma 2 Sidecar",
+                    "content_bullets": [
+                        "Formalize the L2-regularized temperature-calibrated stacker combining 5 features: age, sex_male, and 3 raw RETFound out-of-fold (OOF) logits.",
+                        "Explain how the stacker replaces historical collapsing neural fusion models on RET-Amrita (N=184 dev, N=41 duplicate-excluded test).",
+                        "Describe the ephemeral 4-bit text-only MLX worker (`MedGemma 2 E4B`) operating under a single-slot semaphore (`POST /report-stream`), ensuring deterministic post-generation guardrails and enforcing `risk_percent: null` and `is_calibrated_clinical_risk: false`."
+                    ],
+                    "citation_hints": [
+                        "research paper or technical report introducing 'RETFound'",
+                        "research paper or technical report introducing 'MedGemma 2'",
+                        "research paper or technical report introducing 'RET-Amrita dataset'"
+                    ]
+                }
+            ]
+        },
+        {
+            "section_title": "4. Experimental Results",
+            "subsections": [
+                {
+                    "subsection_title": "4.1 Numerical Parity, Telemetry, and Latency Benchmarks",
+                    "content_bullets": [
+                        "Present Table 1: Numerical parity checks across all 7 neural models + native Rust modules (3,532/3,532 golden field checks pass, 11/11 Rust unit tests pass in 0.08 s, 234-request concurrency soak with zero panics).",
+                        "Present Figure 1: Warm 5-model loopback latency comparison on Apple Silicon M5 (16 GiB UMA). Native Rust/Core ML reaches 359.8 ms median (377.2 ms p95) vs 550.9 ms median (595.1 ms p95) for Python/MPS (1.53x median speedup).",
+                        "Report full 7-model E2E performance: RITE median 509.8 ms, HRF median 1,258.9 ms, and peak RSS of 2,259.8 MiB."
+                    ],
+                    "citation_hints": [
+                        "Paszke et al. (PyTorch: An Imperative Style, High-Performance Deep Learning Library)",
+                        "research paper or technical report introducing 'AdamW optimizer'"
+                    ]
+                },
+                {
+                    "subsection_title": "4.2 Resolution Ablation and AVR Validation",
+                    "content_bullets": [
+                        "Present Table 2 & Figure 2 Panel A: Matched 512x512 vs 768x768 U-Net ablation on 21 validation eyes. 768x768 achieves Artery Dice 0.6815 (+0.0312), Vein Dice 0.7438 (+0.0224), Mean A/V Dice 0.7126 (+0.0267), and Mean IoU 0.5545 (+0.0315). Thin vessel accuracy improves to 38.70% (+6.11 pp) with missed thin vessels dropping to 48.60% (-7.91 pp).",
+                        "Present VascX evaluation: 45/45 (100%) acceptance on HRF eyes vs FAU Expert A, median center error 9.3 px (2.5% disc diameter), median diameter error 3.9%.",
+                        "Present Zone B AVR validation (Figure 2 Panel B & Figure 3): HRF validation Zone B AVR agreement (9 eyes, MAE 0.053 expert / 0.065 auto / 0.021 inter-pipeline). Detail abstention handling on RITE 28_training (64.1% FOV < 90%, abstained cleanly)."
+                    ],
+                    "citation_hints": [
+                        "research paper or technical report introducing 'HRF-AV dataset'",
+                        "research paper or technical report introducing 'LES-AV dataset'",
+                        "research paper or technical report introducing 'RITE dataset'",
+                        "research paper or technical report introducing 'DRIVE dataset'"
+                    ]
+                },
+                {
+                    "subsection_title": "4.3 Retinal Screening and Oculomics Risk Calibration",
+                    "content_bullets": [
+                        "Present Table 3: Ocular screening benchmark summary across EyeQ (Test Macro AUROC 0.9779, ECE 0.0152), EyePACS 448px (Val Referable DR AUROC 0.9474, QWK 0.7847), and FGADR SegFormer-B0 (Val Mean Dice 0.4440).",
+                        "Present Table 4 & Figure 4: RET-Amrita multimodal benchmark comparing historical neural fusion against the calibrated 5-feature stacker on Dev CV (N=184) and Locked Duplicate-Excluded Test (N=41).",
+                        "Detail stroke prediction improvements: AUROC reaches 0.7429 on locked test while ECE drops to 0.0283 (9.5x lower calibration error compared to legacy neural blend ECE 0.2685)."
+                    ],
+                    "citation_hints": [
+                        "research paper or technical report introducing 'EyeQ dataset'",
+                        "research paper or technical report introducing 'EyePACS dataset'",
+                        "research paper or technical report introducing 'FGADR dataset'",
+                        "research paper or technical report introducing 'RET-Amrita dataset'",
+                        "Xie et al. (SegFormer: Simple and Efficient Design for Semantic Segmentation with Transformers)",
+                        "research paper or technical report introducing 'YOLO11'",
+                        "research paper or technical report introducing 'Quadratic Weighted Kappa'"
+                    ]
+                }
+            ]
+        },
+        {
+            "section_title": "5. Limitations, Ethics, Clinical Scope, and Licensing",
+            "subsections": [
+                {
+                    "subsection_title": "5.1 System Limitations and Licensing Disclosures",
+                    "content_bullets": [
+                        "Disclose Limitation 1: HRF and RITE lack patient-level linkage metadata beyond image IDs (LES-AV max green-channel correlation 0.9410 < 0.985).",
+                        "Disclose Limitation 2: AVR MAE compares against mask-derived Knudtson reference rather than independent caliper measurements (IVAN/SIVA).",
+                        "Disclose Limitation 3: VascX targets standard fundus photography; clipped FOVs (e.g., RITE eyes at 61.8%-82.3% coverage) trigger explicit clinical abstention.",
+                        "Disclose Limitation 4: EyePACS test, FGADR held-out test (test_images_opened: 0), and YOLO11x local mAP remain unverified; RET-Amrita lacks systemic labs/longitudinal follow-up, requiring prospective IRB-approved VisoScope 2.0 trial validation.",
+                        "Disclose Limitation 5: Eyened VascX disc_may26.onnx (SHA-256 8e392791...) and derived optic_disc.mlpackage are licensed under CC BY-NC 4.0 (attribution required, non-commercial use only)."
+                    ],
+                    "citation_hints": []
+                },
+                {
+                    "subsection_title": "5.2 Clinical Scope, Ethics, and CDSS Positioning",
+                    "content_bullets": [
+                        "Reiterate framing strictly as an investigational Clinical Decision Support System (CDSS) and research workstation (non-SaMD software).",
+                        "Emphasize human-in-the-loop triage operation rather than autonomous diagnostic decision-making.",
+                        "Confirm prospective clinical risk (`risk_percent`) is explicitly `null` and `is_calibrated_clinical_risk` is `false` across all generated outputs."
+                    ],
+                    "citation_hints": []
+                }
+            ]
+        },
+        {
+            "section_title": "6. Conclusion",
+            "subsections": [
+                {
+                    "subsection_title": "6.1 Summary of Contributions",
+                    "content_bullets": [
+                        "Summarize the development and empirical verification of CardioVision AI for local-first retinal screening, automated Zone B AVR calculation, and oculomics research.",
+                        "Reiterate the efficiency of the native Rust / Core ML runtime (359.8 ms median latency, 863 ms cold startup to health).",
+                        "Highlight the diagnostic accuracy of the 768x768 vessel U-Net (0.7126 Mean Dice), VascX disc localization, and the calibrated 5-feature oculomics stacker."
+                    ],
+                    "citation_hints": []
+                },
+                {
+                    "subsection_title": "6.2 Broader Vision and Impact",
+                    "content_bullets": [
+                        "Discuss the broader impact of low-cost, open-source 3D-printed SIO optics combined with edge AI in mitigating preventable vision loss.",
+                        "Outline future work focusing on prospective IRB-approved clinical trial validation in primary care settings."
+                    ],
+                    "citation_hints": []
+                }
+            ]
+        }
+    ]
+}

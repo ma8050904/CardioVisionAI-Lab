@@ -1,0 +1,43 @@
+{
+  "$schema": "https://schema.tauri.app/config/2",
+  "productName": "Cardio Vision AI",
+  "version": "2.0.0",
+  "identifier": "com.cardiovisionai.desktop",
+  "build": {
+    "beforeDevCommand": "pnpm run dev",
+    "devUrl": "http://127.0.0.1:5173",
+    "beforeBuildCommand": "pnpm run build && find frontend-build -name .DS_Store -delete",
+    "frontendDist": "../frontend-build"
+  },
+  "app": {
+    "withGlobalTauri": false,
+    "windows": [],
+    "security": {
+      "csp": null
+    }
+  },
+  "bundle": {
+    "active": true,
+    "targets": ["app"],
+    "category": "Medical",
+    "icon": [
+      "icons/32x32.png",
+      "icons/128x128.png",
+      "icons/128x128@2x.png",
+      "icons/icon.icns",
+      "icons/icon.png"
+    ],
+    "externalBin": [
+      "binaries/cardiovision-server",
+      "binaries/cardio-node"
+    ],
+    "resources": {
+      "staged-resources/artifacts": "artifacts",
+      "../frontend-build": "frontend-build"
+    },
+    "macOS": {
+      "minimumSystemVersion": "15.0",
+      "signingIdentity": null
+    }
+  }
+}

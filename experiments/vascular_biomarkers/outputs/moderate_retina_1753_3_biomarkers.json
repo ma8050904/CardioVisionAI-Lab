@@ -1,0 +1,128 @@
+{
+  "schema_version": "0.1.0-prototype",
+  "scope": "Research-only retinal vascular morphometry prototype; not a calibrated clinical risk score.",
+  "source_image": {
+    "path": "test_imgs/moderate_retina_1753_3.png",
+    "sha256_rgb_bytes": "33f27797a25235bbd3fa54608acdd7fde337c35bd66eaa08a343378599d62627",
+    "image_width": 640,
+    "image_height": 640,
+    "raw_fov_pixels": 318028,
+    "eroded_fov_pixels": 280781,
+    "fov_equivalent_diameter_px": 636.34,
+    "border_erosion_radius_px": 19,
+    "fallback_full_frame": false
+  },
+  "provenance": {
+    "mask_source": "classical_multiscale_frangi_hessian",
+    "trained_vessel_model": false,
+    "segformer_role": "FGADR 4-class retinal lesion segmentation [EX, SE, MA, HE] (not vessels)",
+    "segformer_dark_lesion_exclusion": {
+      "enabled": true,
+      "backend": "coreml",
+      "model": "SegFormer-B0 (FGADR)",
+      "model_path": "/Users/mohammedalshourati/Projects/CardioVisionAI-Lab/artifacts/ml-service-rs/models/segformer.mlpackage",
+      "model_classes": [
+        "EX",
+        "SE",
+        "MA",
+        "HE"
+      ],
+      "excluded_classes": [
+        "MA",
+        "HE"
+      ],
+      "excluded_vessel_overlap_pixels": 41,
+      "lesion_pixels_by_class": {
+        "EX": 0,
+        "SE": 0,
+        "MA": 0,
+        "HE": 215
+      }
+    },
+    "skeletonization": "Zhang-Suen (1984) thinning + Rutovitz Crossing Number (CN >= 3) bifurcation split"
+  },
+  "biomarkers": {
+    "vessel_area_density": {
+      "ratio": 0.20939,
+      "percent": 20.939,
+      "vessel_pixels_in_fov": 58792,
+      "fov_pixels": 280781
+    },
+    "vessel_length_density": {
+      "ratio": 0.04163,
+      "skeleton_pixels_in_fov": 11688,
+      "length_to_fov_diameter_ratio": 18.368
+    },
+    "fractal_dimension_skeleton": {
+      "fractal_dimension": 1.3346,
+      "r_squared": 0.983,
+      "box_sizes_px": [
+        2,
+        4,
+        8,
+        16,
+        32,
+        64,
+        128
+      ],
+      "box_counts": [
+        6531,
+        3469,
+        1748,
+        773,
+        279,
+        87,
+        25
+      ]
+    },
+    "fractal_dimension_vessel_mask": {
+      "fractal_dimension": 1.571,
+      "r_squared": 0.9977,
+      "box_sizes_px": [
+        2,
+        4,
+        8,
+        16,
+        32,
+        64,
+        128
+      ],
+      "box_counts": [
+        18373,
+        6382,
+        2411,
+        879,
+        295,
+        87,
+        25
+      ]
+    },
+    "vessel_tortuosity": {
+      "length_weighted_mean_dm": 1.1072,
+      "mean_dm": 1.1067,
+      "median_dm": 1.08,
+      "p90_dm": 1.1449,
+      "valid_segment_count": 230,
+      "bifurcation_count": 243,
+      "min_arc_length_px": 15.0
+    },
+    "vessel_caliber": {
+      "mean_caliber_px": 5.345,
+      "median_caliber_px": 4.0,
+      "std_caliber_px": 3.0,
+      "p90_caliber_px": 10.0,
+      "mean_caliber_pct_fov_diameter": 0.84,
+      "sampled_centerline_pixels": 9689,
+      "units_note": "Pixel units & % of FOV diameter; absolute microns require optic-disc or camera calibration."
+    },
+    "avr": {
+      "status": "UNAVAILABLE",
+      "value": null,
+      "reason": "No Artery/Vein (A/V) segmentation model exists in CardioVisionAI. SegFormer-B0 (FGADR) outputs 4 lesion masks [EX, SE, MA, HE], and vessel extraction is single-channel classical image processing."
+    }
+  },
+  "artifacts": {
+    "json_path": "experiments/vascular_biomarkers/outputs/moderate_retina_1753_3_biomarkers.json",
+    "overlay_path": "experiments/vascular_biomarkers/outputs/moderate_retina_1753_3_biomarkers_overlay.png"
+  }
+}

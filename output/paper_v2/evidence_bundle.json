@@ -1,0 +1,557 @@
+{
+  "schema_version": "2.0.0",
+  "generated_at": "2026-12-03",
+  "project_brand": "CardioVision AI",
+  "release_version": "2.0.0-research",
+  "authors": [
+    "Mohammad Alshourati",
+    "Qais Alhadeed",
+    "Yara Barjawi"
+  ],
+  "editorial_rules": {
+    "brand_name": "CardioVision AI",
+    "forbidden_brand_spellings": [
+      "CardioVisionAI"
+    ],
+    "lora_spelling": "LoRA",
+    "framing": "Clinical Decision Support System (CDSS) and local retinal fundus research workstation; investigational non-SaMD software with prospective clinical risk explicitly null.",
+    "prospective_clinical_risk": null
+  },
+  "ground_truth_sources": [
+    "SCIENTIFIC_VALIDATION_REPORT.md",
+    "MODEL_REGISTRY.json",
+    "PERFORMANCE_REPORT.md",
+    "TEST_RESULTS.md",
+    "docs/EVALUATION_PROTOCOL_184_PATIENTS.md",
+    "docs/hardware/RETINASCOPE_HARDWARE_SPECIFICATION.md",
+    "artifacts/ml-service-rs/benchmarks/http-latency.json",
+    "artifacts/ml-service-rs/models/validation_threshold_audit.json",
+    "artifacts/ml-service-rs/benchmarks/gate3.json",
+    "artifacts/ml-service-rs/benchmarks/gate4.json",
+    "artifacts/ml-service-rs/models/exported_manifest.json",
+    "output/pdf/CardioVisionAI_Research_Paper.typ"
+  ],
+  "missing_in_repo_markers": [
+    "[MISSING_IN_REPO: EyePACS 448px Arm_4_Res448 independent held-out test split metrics and per-class sensitivity/specificity]",
+    "[MISSING_IN_REPO: SegFormer-B0 FGADR independent held-out test split metrics (test_images_opened: 0)]",
+    "[MISSING_IN_REPO: YOLO11x local validation/test mAP, sample size N, loss logs, and confusion matrix]",
+    "[MISSING_IN_REPO: RET-Amrita quarantined 46-patient held-out test split metrics (heldout_test_accessed: false)]"
+  ],
+  "components": [
+    {
+      "id": "eyeq",
+      "name": "EyeQ Retinal Image Quality Screening",
+      "architecture": "ConvNeXt-Tiny (torchvision.models.convnext_tiny, classifier Linear(768, 3))",
+      "runtime": "Core ML (arm64 Rust Objective-C bridge)",
+      "coreml_bundle": "artifacts/ml-service-rs/models/eyeq.mlpackage",
+      "precision": "FP16",
+      "compute_units": "all",
+      "input_shape": [1, 3, 256, 256],
+      "output_shapes": {
+        "logits": [1, 3]
+      },
+      "preprocessing": "EyeQ official process_without_gb (INTER_AREA 800x800) -> PIL bilinear 256x256 -> ImageNet normalization",
+      "classes": ["Good", "Usable", "Reject"],
+      "source_checkpoint": {
+        "path": "artifacts/ml-service/checkpoints/eyeq/best_safe_auprc.pt",
+        "size_bytes": 334088831,
+        "sha256": "6f53a87c47c5130ba2bda57f2bd1a8d3877968c55c31e1ce3a839d882e8ce767"
+      },
+      "exported_coreml_weights": {
+        "weight_bin_sha256": "a9dc39d4e8fb102038959022122bb142a6511af0e922bd986d1cb2bdcc2bb12e",
+        "weight_bin_bytes": 55656512
+      },
+      "dataset": "EyeQ",
+      "evaluation": {
+        "validation": {
+          "split_type": "Validation (Epoch 2 in checkpoint)",
+          "macro_auprc": 0.9532,
+          "macro_auroc": 0.9914,
+          "macro_f1": 0.9060,
+          "brier": 0.0797
+        },
+        "held_out_test": {
+          "status": "VERIFIED",
+          "split_type": "Independent Held-Out Test",
+          "sample_size_n": 1226,
+          "subjects_n": 848,
+          "macro_auprc": 0.9227,
+          "macro_auroc": 0.9779,
+          "macro_f1": 0.8810,
+          "brier": 0.1076,
+          "ece": 0.0152
+        }
+      },
+      "scientific_verdict": "VERIFIED PRODUCTION READY"
+    },
+    {
+      "id": "eyepacs",
+      "name": "EyePACS Diabetic Retinopathy Grading + Analytical Grad-CAM",
+      "architecture": "ConvNeXt-Tiny (Arm_4_Res448, classifier Linear(768, 5)) + analytical Grad-CAM in Rust from features_last",
+      "runtime": "Core ML + Rust analytical Grad-CAM",
+      "coreml_bundle": "artifacts/ml-service-rs/models/eyepacs.mlpackage",
+      "precision": "FP16",
+      "compute_units": "all",
+      "input_shape": [1, 3, 448, 448],
+      "output_shapes": {
+        "logits": [1, 5],
+        "features_last": [1, 768, 14, 14]
+      },
+      "preprocessing": "EyePACS retinal_crop FOV 512 black square pad -> PIL bilinear 448x448 -> ImageNet normalization",
+      "calibrated_logit_adjustment": [1.0, 2.5, 1.0, 2.0, 1.0],
+      "classes": ["Normal", "Mild", "Moderate", "Severe", "Proliferative"],
+      "source_checkpoint": {
+        "path": "artifacts/ml-service/checkpoints/eyepacs/best_primary.pt",
+        "size_bytes": 334106021,
+        "sha256": "c7c0a18e3e68a36ebe9b7f3d0bf9aaf499e92c8d471d969b58104bb1553895fe"
+      },
+      "exported_coreml_weights": {
+        "weight_bin_sha256": "47f963ebac80c25c081d3195e06eefb286e75d9f2c49c723171267404b8d8bd7",
+        "weight_bin_bytes": 55659584,
+        "cam_head_json_sha256": "54a7a33a85f1103db85fc467464dfa11ebbe1006519a0cf785514b82019ed8a9",
+        "cam_head_json_bytes": 146475
+      },
+      "dataset": "EyePACS",
+      "evaluation": {
+        "validation": {
+          "status": "VERIFIED",
+          "split_type": "Validation (Clean Ablation Arm_4_Res448)",
+          "sample_size_n": 3514,
+          "qwk": 0.7847,
+          "macro_auroc": 0.8933,
+          "macro_auprc": 0.5983,
+          "macro_f1": 0.5769,
+          "balanced_accuracy": 0.5565,
+          "referable_dr_ge_grade2_auroc": 0.9474,
+          "referable_dr_ge_grade2_auprc": 0.8875
+        },
+        "held_out_test": {
+          "status": "UNVERIFIED",
+          "missing_marker": "[MISSING_IN_REPO: EyePACS 448px Arm_4_Res448 independent held-out test split metrics and per-class sensitivity/specificity]",
+          "note": "Historic runs/eyepacs/final_test_v1/test_metrics.json evaluated the older 320px full_smart_v1 checkpoint (best_noncollapse.pt), not the active 448px Arm_4_Res448 production model."
+        }
+      },
+      "scientific_verdict": "VERIFIED WITH LIMITATIONS"
+    },
+    {
+      "id": "segformer",
+      "name": "FGADR Micro-Lesion Semantic Segmentation",
+      "architecture": "SegFormer-B0 (nvidia/segformer-b0-finetuned-ade-512-512 backbone, 4 lesion channels)",
+      "runtime": "Core ML",
+      "coreml_bundle": "artifacts/ml-service-rs/models/segformer.mlpackage",
+      "precision": "FP32",
+      "compute_units": "all",
+      "input_shape": [1, 3, 640, 640],
+      "output_shapes": {
+        "logits": [1, 4, 160, 160]
+      },
+      "preprocessing": "RGB PIL Lanczos 640x640 -> ImageNet normalization -> sigmoid -> bilinear logit upsampling to source resolution",
+      "classes": ["EX (Hard Exudates)", "SE (Soft Exudates / Cotton Wool Spots)", "MA (Microaneurysms)", "HE (Hemorrhages)"],
+      "source_checkpoint": {
+        "path": "artifacts/ml-service/checkpoints/fgadr/best_primary.pt",
+        "size_bytes": 44839737,
+        "sha256": "0344829f46f60fcf6c1ab75e959c0ceca13f0d3e45e0163a819a01b14b940f7c",
+        "checkpoint_epoch": 20
+      },
+      "calibration_file": {
+        "path": "artifacts/ml-service-rs/models/validation_threshold_audit.json",
+        "size_bytes": 2928,
+        "sha256": "758d62b497667f31266c90f5aa7110bc189c058e17e9aa315686a4b21656cbc3",
+        "manifest_sha256": "a3c4d586537ebcc44261f7eeeeff1b4479657d215220ce55fa5462b43311c0bf"
+      },
+      "exported_coreml_weights": {
+        "weight_bin_sha256": "b49e2030545ebf6d7bf63d0c574ce01576caf426c575096860eab8519299db55",
+        "weight_bin_bytes": 14872704
+      },
+      "dataset": "FGADR",
+      "evaluation": {
+        "validation": {
+          "status": "VERIFIED",
+          "split_type": "Validation Only",
+          "sample_size_n": 260,
+          "test_images_opened": 0,
+          "mean_dice_default_0_5": 0.3797,
+          "mean_dice_calibrated": 0.4440,
+          "per_class_calibrated": {
+            "EX": {
+              "threshold": 0.811,
+              "dice": 0.5368,
+              "iou": 0.3668,
+              "precision": 0.5069,
+              "recall": 0.5703,
+              "pixel_auprc_approx": 0.5044,
+              "default_0_5_dice": 0.4689
+            },
+            "SE": {
+              "threshold": 0.808,
+              "dice": 0.3899,
+              "iou": 0.2421,
+              "precision": 0.3932,
+              "recall": 0.3866,
+              "pixel_auprc_approx": 0.3073,
+              "default_0_5_dice": 0.3046
+            },
+            "MA": {
+              "threshold": 0.636,
+              "dice": 0.3279,
+              "iou": 0.1961,
+              "precision": 0.2870,
+              "recall": 0.3823,
+              "pixel_auprc_approx": 0.2132,
+              "default_0_5_dice": 0.3071
+            },
+            "HE": {
+              "threshold": 0.850,
+              "dice": 0.5214,
+              "iou": 0.3527,
+              "precision": 0.4862,
+              "recall": 0.5622,
+              "pixel_auprc_approx": 0.4775,
+              "default_0_5_dice": 0.4381
+            }
+          }
+        },
+        "held_out_test": {
+          "status": "UNVERIFIED",
+          "missing_marker": "[MISSING_IN_REPO: SegFormer-B0 FGADR independent held-out test split metrics (test_images_opened: 0)]"
+        }
+      },
+      "scientific_verdict": "VERIFIED WITH LIMITATIONS"
+    },
+    {
+      "id": "yolo",
+      "name": "YOLO11x Focal Lesion Object Detection",
+      "architecture": "Ultralytics DetectionModel (yolo11x.yaml, scale x)",
+      "runtime": "Core ML",
+      "coreml_bundle": "artifacts/ml-service-rs/models/yolo.mlpackage",
+      "precision": "FP32",
+      "compute_units": "all",
+      "input_shape": [1, 3, null, null],
+      "default_input_shape": [1, 3, 1024, 1024],
+      "output_shapes": {
+        "head8": [1, 68, 128, 128],
+        "head16": [1, 68, 64, 64],
+        "head32": [1, 68, 32, 32]
+      },
+      "preprocessing": "Ultralytics native letterbox (nominal 1024x1024); xyxy projected to source pixels",
+      "classes": [
+        "0: External Bleeding",
+        "1: Exudates CottonWoolSpots RetinalScarring",
+        "2: Microaneurysms Hemorrhages",
+        "3: Venous Beading"
+      ],
+      "source_checkpoint": {
+        "path": "attached_assets/best.pt",
+        "size_bytes": 114488274,
+        "sha256": "2c7e5f62e0cb66824772000fe52e46429158f85383fcc9d2926b153748fc477a",
+        "provenance": "Trained on external server (/home/ma8050904/Diabetic-Retinopathy-15/data.yaml) on 2026-06-21"
+      },
+      "exported_coreml_weights": {
+        "weight_bin_sha256": "ace9df400eb9cc39a0babe59446dc60b022ade8b27d0f57facd2d63dcb700991",
+        "weight_bin_bytes": 227348480
+      },
+      "dataset": "External Diabetic-Retinopathy-15",
+      "evaluation": {
+        "status": "UNVERIFIED",
+        "missing_marker": "[MISSING_IN_REPO: YOLO11x local validation/test mAP, sample size N, loss logs, and confusion matrix]"
+      },
+      "scientific_verdict": "UNVERIFIED EXTERNAL ASSET"
+    },
+    {
+      "id": "retfound",
+      "name": "RETFound ViT-Large + LoRA Cardiovascular Association Branch",
+      "architecture": "RETFound ViT-Large/16 (304M params, Nature CFP) + Fold-0 LoRA adapter across 4 transformer blocks",
+      "runtime": "Core ML",
+      "coreml_bundle": "artifacts/ml-service-rs/models/retfound.mlpackage",
+      "precision": "FP32",
+      "compute_units": "all",
+      "input_shape": [1, 3, 224, 224],
+      "output_shapes": {
+        "logits": [1, 3]
+      },
+      "preprocessing": "RGB ImageOps.pad 224x224 BICUBIC black -> ImageNet normalization -> sigmoid",
+      "targets": ["CVD", "CAD", "Stroke"],
+      "source_checkpoints": {
+        "foundation_backbone": {
+          "path": "artifacts/ml-service/checkpoints/retfound/RETFound_mae_natureCFP.pth",
+          "size_bytes": 3952489221,
+          "sha256": "e1e4f66a1b792eeb6e2efaf158f33be35c8255f36b3d17ed67cd5129da246485"
+        },
+        "lora_adapter_deployed": {
+          "path": "artifacts/ml-service/checkpoints/cvd_retfound/final_adapter.pt",
+          "size_bytes": 549995,
+          "sha256": "873f7faea4f418832cb7c5281c0adace14c93e3d95ace923f0aa09914a11088e",
+          "note": "docs/EVALUATION_PROTOCOL_184_PATIENTS.md also records historical training-run path runs/cvd_retfound_v3/20261009_204641_948678/fold_0/final_adapter.pt (SHA-256 d1d3e99abd1a6f5174ca96f33c64a3bf6fce099cfdb659ce847fe0b6a0d61dda)."
+        }
+      },
+      "exported_coreml_weights": {
+        "weight_bin_sha256": "2d94991584a0990b5ab58fc67940ddad4a7b94e5b6322565666ae9281673847d",
+        "weight_bin_bytes": 1213237760
+      },
+      "dataset": "RET-Amrita Retrospective Multi-Disease Fundus Cohort",
+      "evaluation": {
+        "dev_5fold_oof": {
+          "status": "EXPLORATORY_DEVELOPMENT_VERIFIED",
+          "split_type": "5-Fold Stratified Patient-Level OOF (Development)",
+          "sample_size_n": 184,
+          "positives": {
+            "CVD": 57,
+            "CAD": 39,
+            "Stroke": 26
+          },
+          "metrics": {
+            "CVD": {"auroc": 0.6484, "auprc": 0.4458},
+            "CAD": {"auroc": 0.6460, "auprc": 0.3202},
+            "Stroke": {"auroc": 0.6429, "auprc": 0.2568}
+          }
+        },
+        "held_out_test": {
+          "status": "UNVERIFIED",
+          "sample_size_n": 46,
+          "heldout_test_accessed": false,
+          "missing_marker": "[MISSING_IN_REPO: RET-Amrita quarantined 46-patient held-out test split metrics (heldout_test_accessed: false)]"
+        }
+      },
+      "scientific_verdict": "EXPLORATORY RESEARCH ONLY"
+    },
+    {
+      "id": "cvd_clinical",
+      "name": "Rust Clinical Head Demographic MLP",
+      "architecture": "GELU Multilayer Perceptron (widths 3 -> 8 -> 16 -> 3) in native Rust",
+      "runtime": "Rust (FP32)",
+      "precision": "FP32",
+      "layers": [3, 8, 16, 3],
+      "available_covariates": [
+        "Age (continuous, standardized: mean 56.3231, std 13.2737, median 57.5)",
+        "Sex (categorical one-hot: female, male)"
+      ],
+      "unavailable_covariates": [
+        "Smoking Status",
+        "Blood Pressure / Hypertension",
+        "Lipid Panel (Total Cholesterol, HDL, LDL)",
+        "HbA1c"
+      ],
+      "targets": ["CVD", "CAD", "Stroke"],
+      "source_checkpoints": {
+        "clinical_head_pt": {
+          "path": "artifacts/ml-service/checkpoints/cvd_fusion/clinical_head.pt",
+          "size_bytes": 3997,
+          "sha256": "2876afd3021312ccfe22282e401e6cd532c15b3435c3bf2a5602d53459693690"
+        },
+        "preprocessing_json": {
+          "path": "artifacts/ml-service-rs/models/preprocessing.json",
+          "size_bytes": 156,
+          "sha256": "bb0290f2c45425a62eee56706666c362810daa21f6ffe83998f664ff8c60316b"
+        }
+      },
+      "exported_rust_weights": {
+        "path": "artifacts/ml-service-rs/models/clinical_head.json",
+        "size_bytes": 7789,
+        "sha256": "32fbbf4aa643fd1e61ff6a46091ae69d47ee0cee4de1a36879aecb00d4ec6d22"
+      },
+      "dataset": "RET-Amrita Retrospective Multi-Disease Fundus Cohort",
+      "evaluation": {
+        "dev_5fold_oof": {
+          "status": "EXPLORATORY_DEVELOPMENT_VERIFIED",
+          "split_type": "5-Fold Stratified Patient-Level OOF (Development)",
+          "sample_size_n": 184,
+          "metrics": {
+            "CVD": {"auroc": 0.7516, "auprc": 0.5700},
+            "CAD": {"auroc": 0.7326, "auprc": 0.5532},
+            "Stroke": {"auroc": 0.5235, "auprc": 0.1907}
+          }
+        },
+        "held_out_test": {
+          "status": "UNVERIFIED",
+          "sample_size_n": 46,
+          "heldout_test_accessed": false,
+          "missing_marker": "[MISSING_IN_REPO: RET-Amrita quarantined 46-patient held-out test split metrics (heldout_test_accessed: false)]"
+        }
+      },
+      "scientific_verdict": "EXPLORATORY RESEARCH ONLY"
+    }
+  ],
+  "ret_amrita_multimodal_comparison": {
+    "cohort": "RET-Amrita Retrospective Development Cohort (5-fold stratified patient-level OOF, N=184; CVD=57 pos [30.98%], CAD=39 pos [21.20%], Stroke=26 pos [14.13%])",
+    "quarantined_test_set": {
+      "n": 46,
+      "accessed": false,
+      "missing_marker": "[MISSING_IN_REPO: RET-Amrita quarantined 46-patient held-out test split metrics (heldout_test_accessed: false)]"
+    },
+    "prospective_clinical_risk": null,
+    "comparators": {
+      "comparator_a_efficientnet_b0_image_baseline": {
+        "type": "Image-only baseline (frozen EfficientNet-B0 + logistic heads; NOT a demographic baseline)",
+        "cvd_auroc": 0.5878,
+        "cad_auroc": 0.6622,
+        "stroke_auroc": 0.4552
+      },
+      "comparator_b_clinical_head_mlp": {
+        "type": "Demographic-only baseline (Age + Sex GELU MLP)",
+        "cvd_auroc": 0.7516,
+        "cvd_auprc": 0.5700,
+        "cad_auroc": 0.7326,
+        "cad_auprc": 0.5532,
+        "stroke_auroc": 0.5235,
+        "stroke_auprc": 0.1907
+      },
+      "retfound_vit_l_lora_image_only": {
+        "type": "RETFound ViT-Large + LoRA (retinal image only)",
+        "cvd_auroc": 0.6484,
+        "cvd_auprc": 0.4458,
+        "cad_auroc": 0.6460,
+        "cad_auprc": 0.3202,
+        "stroke_auroc": 0.6429,
+        "stroke_auprc": 0.2568
+      },
+      "trained_neural_fusion_head": {
+        "type": "RETFound embeddings + Age + Sex neural fusion (cvd_fusion_v1)",
+        "cvd_auroc": 0.6397,
+        "cvd_auprc": 0.4007,
+        "cad_auroc": 0.6030,
+        "cad_auprc": 0.2608,
+        "stroke_auroc": 0.6760,
+        "stroke_auprc": 0.2356
+      }
+    },
+    "deltas_neural_fusion_vs_clinical_head": {
+      "Stroke": "+0.1525 AUROC (0.5235 -> 0.6760; also +0.0331 over RETFound image-only 0.6429)",
+      "CVD": "-0.1119 AUROC (0.7516 -> 0.6397; degradation)",
+      "CAD": "-0.1296 AUROC (0.7326 -> 0.6030; degradation)"
+    },
+    "production_heuristic_late_blend": {
+      "cvd_formula": "0.85 * Clinical + 0.15 * Image",
+      "cad_formula": "0.85 * Clinical + 0.15 * Image",
+      "stroke_formula": "0.35 * Clinical + 0.65 * Image",
+      "disclosure": "Fixed empirical weights chosen from development OOF performance; never evaluated on the quarantined 46-patient held-out test set."
+    },
+    "caveats": [
+      "Retrospective cross-sectional disease status labels only; no longitudinal follow-up horizon.",
+      "Developer inspection of held-out evaluation instances during hyperparameter tuning is documented; OOF metrics are exploratory developmental benchmarks.",
+      "Formal bilateral eye-pairing audit and near-duplicate cross-patient image deduplication remain open research limitations."
+    ]
+  },
+  "systems_and_engineering_metrics": {
+    "target_platform": "Apple Silicon arm64, macOS 15+",
+    "golden_parity": {
+      "golden_cases_total": 11,
+      "golden_cases_accepted": 8,
+      "golden_cases_rejected": 3,
+      "field_checks_passed": 3532,
+      "field_checks_failed": 0,
+      "yolo_matched_boxes": 28,
+      "yolo_min_box_iou": 1.0,
+      "yolo_max_confidence_diff": 7.450580596923828e-07,
+      "segformer_relative_area_diff": 0.0,
+      "crop_box_max_diff_pixels": 0.0,
+      "preprocessing_tensor_comparisons_passed": 43,
+      "max_abs_probability_diffs": {
+        "eyeq_fp16": {"observed": 0.0012916326522827148, "cap": 0.005},
+        "eyepacs_fp16": {"observed": 0.0014985203742980957, "cap": 0.005},
+        "segformer_fp32": {"observed": 0.0, "cap": 0.001},
+        "retfound_fp32": {"observed": 8.940696716308594e-08, "cap": 0.001},
+        "clinical_head_fp32": {"observed": 0.0, "cap": 0.001}
+      }
+    },
+    "latency_benchmark": {
+      "scope": "Sequential loopback POST /inference across 3 images (2 warmup + 5 measured rounds per image = 15 measured requests)",
+      "torch_version": "2.10.0",
+      "rust_coreml": {
+        "median_ms": 359.79508399032056,
+        "p95_ms": 377.16005879774457,
+        "per_image_ms": {
+          "001_male_65": [354.1611249966081, 362.19004199665505, 360.1980840030592, 355.8899170020595, 359.79508399032056],
+          "moderate_male_65": [370.6645830097841, 369.0167919994565, 381.32937499904074, 374.8097919888096, 375.37320899718907],
+          "rect_moderate_832x512": [302.0702500070911, 299.50991699297447, 306.89787499431986, 299.6978750015842, 298.3431250031572]
+        }
+      },
+      "python_mps": {
+        "median_ms": 550.915250001708,
+        "p95_ms": 595.094270692789,
+        "per_image_ms": {
+          "001_male_65": [550.915250001708, 550.2051670046058, 551.7098330019508, 560.3240419877693, 549.2764170048758],
+          "moderate_male_65": [589.4212080020225, 590.8799579920014, 604.9276669946266, 587.3812499921769, 585.1935410028091],
+          "rect_moderate_832x512": [490.35595799796283, 484.9738330085529, 497.03012499958277, 484.88658299902454, 481.7242080025608]
+        }
+      },
+      "median_speedup": 1.53119,
+      "p95_speedup": 1.57783
+    },
+    "bundle_footprint": {
+      "total_exported_bytes": 1567721453,
+      "verified_files_count": 19,
+      "composition": "5 Core ML .mlpackage bundles (15 files) + 4 runtime JSON metadata files"
+    },
+    "soak_stability": {
+      "total_requests": 234,
+      "inference_requests": 208,
+      "prepare_retinascope_requests": 13,
+      "health_requests": 13,
+      "max_concurrent_clients": 16,
+      "panics": 0,
+      "process_restarts": 0,
+      "steady_rss_mib_min": 329.27,
+      "steady_rss_mib_max": 336.48,
+      "last_six_batch_rss_range_mib": 7.15625
+    },
+    "integration_and_unit_tests": {
+      "installed_stack_integration_checks": "105/105 passed (with local Gemini contract fixture)",
+      "api_gateway_tests": "5/5 passed",
+      "frontend_tests": "13/13 passed",
+      "typechecks_and_production_build": "Passed",
+      "packaged_smoke_risk_percent": null
+    },
+    "hardware_and_intake": {
+      "optical_adapter": "oDocs Eye Care VisoScope 2.0 (open-source SLS 3D-printed handheld SIO adapter, 20D condensing lens, ~45 deg FOV, universal smartphone mount)",
+      "capture_device": "Samsung Galaxy M53 (108 MP wide-angle sensor with 9-in-1 Nona-Binning -> 12 MP effective binned output, f/1.8 aperture)",
+      "sync_protocol": "RetinaScope V2 local LAN Wi-Fi HTTP/SSE synchronization (GET /retinascope/status, GET /retinascope/events, POST /retinascope/captures, POST /retinascope/prepare, POST /retinascope/analyze)",
+      "security_and_integrity": "Constant-time x-retinascope-key validation (crypto.timingSafeEqual), atomic 0o600 .part write + OS fsync + atomic rename, SHA-256 receipt, byte-for-byte preservation of uncropped JPEGs on intake"
+    }
+  },
+  "bibliography": [
+    {
+      "id": 1,
+      "citation": "Huazhu Fu et al. Evaluation of retinal image quality assessment networks in different color-spaces. In MICCAI, 2019."
+    },
+    {
+      "id": 2,
+      "citation": "Varun Gulshan, Lily Peng, Marc Coram, et al. Development and validation of a deep learning algorithm for detection of diabetic retinopathy in retinal fundus photographs. JAMA, 2016. DOI: 10.1001/jama.2016.17216."
+    },
+    {
+      "id": 3,
+      "citation": "Edward J. Hu, Yelong Shen, Phillip Wallis, et al. LoRA: Low-rank adaptation of large language models. In ICLR, 2022."
+    },
+    {
+      "id": 4,
+      "citation": "Zhuang Liu, Hanzi Mao, Chao-Yuan Wu, et al. A ConvNet for the 2020s. In IEEE/CVF CVPR, 2022. DOI: 10.1109/CVPR52688.2022.01167."
+    },
+    {
+      "id": 5,
+      "citation": "Ramprasaath R. Selvaraju, Michael Cogswell, Abhishek Das, et al. Grad-CAM: Visual explanations from deep networks via gradient-based localization. In IEEE/CVF ICCV, 2017. DOI: 10.1109/ICCV.2017.74."
+    },
+    {
+      "id": 6,
+      "citation": "Ultralytics. Ultralytics YOLO11 model documentation. Ultralytics documentation, 2024."
+    },
+    {
+      "id": 7,
+      "citation": "Enze Xie, Wenhai Wang, Zhiding Yu, et al. SegFormer: Simple and efficient design for semantic segmentation with transformers. In NeurIPS, 2021."
+    },
+    {
+      "id": 8,
+      "citation": "Yukun Zhou, Mark A. Chia, Siegfried K. Wagner, et al. A foundation model for generalizable disease detection from retinal images. Nature, 2023. DOI: 10.1038/s41586-023-06555-x."
+    },
+    {
+      "id": 9,
+      "citation": "Yi Zhou et al. A benchmark for studying diabetic retinopathy: Segmentation, grading, and transferability. IEEE Transactions on Medical Imaging, 2021. DOI: 10.1109/TMI.2020.3037771."
+    },
+    {
+      "id": 10,
+      "citation": "oDocs Eye Care. VisoScope 2.0: Open-source smartphone indirect ophthalmoscopy retinal imaging adapter. oDocs Eye Care, 2024."
+    },
+    {
+      "id": 11,
+      "citation": "Ryan Poplin, Avinash V. Varadarajan, Katy Blumer, Yun Liu, Michael V. McConnell, Greg S. Corrado, Lily Peng, and Dale R. Webster. Prediction of cardiovascular risk factors from retinal fundus photographs via deep learning. Nature Biomedical Engineering, 2, 158-164, 2018. DOI: 10.1038/s41551-018-0195-0."
+    }
+  ]
+}

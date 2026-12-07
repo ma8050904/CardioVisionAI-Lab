@@ -1,0 +1,82 @@
+{
+  "task_id": "TASK-023-4c446c",
+  "gate": "FINAL_PREFLIGHT_SMOKE_TEST",
+  "timestamp_utc": "2026-10-30T21:24:09.634760+00:00",
+  "final_verdict": "GO_WITH_DOCUMENTED_LIMITATIONS",
+  "full_training_launched": false,
+  "any_epoch_executed": false,
+  "ablation_executed": false,
+  "active_training_processes_after_check": 0,
+  "required_checks_summary": {
+    "check_1_smoke_mode_inspection_and_no_epoch": {
+      "status": "PASS",
+      "details": "Inspected lines 331-351 of scripts/train_cvd_retfound_v3.py. Confirmed --smoke returns at line 351 before entering any training epoch. Because lines 339 and 344 of --smoke call loss.backward() and AdamW.step(), lines 312-338 were executed in a forward-only torch.inference_mode() harness to strictly satisfy Check 6 (zero backward pass, zero optimizer step, zero parameter update)."
+    },
+    "check_2_pretrained_retfound_checkpoint_loading": {
+      "status": "PASS",
+      "details": "Loaded RETFound_mae_natureCFP.pth via mmap=True and weights_only=True: 292 encoder tensors loaded into vit_large_patch16_224, 4 keys omitted, 303,435,779 total parameters, 136,195 trainable LoRA + head parameters."
+    },
+    "check_3_manifest_and_image_path_resolution": {
+      "status": "PASS",
+      "details": "Verified 500 manifest rows across 230 unique record_ids (184 dev records with 401 images; 46 quarantined test records with 99 images). All 500 image paths resolved to existing files under audit/extracted/NATURES/FUNDUS/."
+    },
+    "check_4_label_tensor_dimensions_and_order": {
+      "status": "PASS",
+      "details": "Verified LABELS = ('CVD', 'CAD', 'Stroke'), target tensor shape = (3,), dtype = torch.float32, and CVD = int(CAD or Stroke) across all 230 records. Smoke sample record_id='217' target = [1.0, 1.0, 0.0]."
+    },
+    "check_5_mps_device_allocation_and_single_forward_pass": {
+      "status": "PASS",
+      "details": "Verified model and input tensor (1, 3, 224, 224) allocated on mps:0. Single forward pass produced logits shape (1, 3) on mps:0 ([0.013917, -0.77054, 1.338472]), probabilities [0.503479, 0.316362, 0.792239], and BCE loss 1.1361483335494995."
+    },
+    "check_6_no_optimizer_step_backward_or_param_update": {
+      "status": "PASS",
+      "details": "Confirmed backward_pass_executed=False, optimizer_step_executed=False, any_grad_allocated=False, and trainable parameter SHA-256 before and after forward pass is identical (e1c0cc9b97818546ef7b8715ed6c5e1147dfd8788a629db230e4d5c56495778b)."
+    },
+    "check_7_no_active_training_process": {
+      "status": "PASS",
+      "details": "Verified via ps aux that 0 Python training processes remain active."
+    },
+    "check_8_peak_memory_and_mps_fallback_warnings": {
+      "status": "PASS",
+      "mps_current_allocated_mib_after_load": 1157.52,
+      "mps_current_allocated_mib_peak_forward": 1158.86,
+      "mps_driver_allocated_mib_peak": 2113.47,
+      "host_ru_maxrss_mib": 2387.77,
+      "mps_fallback_warnings_count": 0
+    },
+    "check_9_protected_sources_and_existing_runs_unchanged": {
+      "status": "PASS",
+      "verified_sha256": {
+        "manifest": "4aff10f8bde5bf4298935b68876ba20133052b4e0870d33353b13b8ee3713f50",
+        "splits": "b5203243f8e5442c0d9f34b8790d6a0dd8f658d5403288cbe56ecf9cbfec463f",
+        "phash_candidates": "18e5603d8ee4a78cf5c2aba294dce5735f48f6370c92408cefb29ce4f9268434",
+        "sift_candidates": "ea6723d6d7b745aeb3cca8fee49b9f0ed31aeae2c6a3d47071c4f36100844e93",
+        "raw_tar": "c513f7a4140b0115093e7e32f28e9fa1a5734a9c8e977ee79c6e3722e08338a2",
+        "raw_zip": "7446900bdce278e4d73e012eea80174866dd8a12b58e2495fd1b14967e26b850",
+        "gate2_csv": "21aadb0faa0ecd7980523136291165956f0de1abe29a0f1dce08b6f19717610a",
+        "phase3_csv": "adf8b70709e94b519909a91e979f6448ae48e83f258f6e2087017c5c99019f84",
+        "script_v3": "618c3493cab98397410ce311af426a85d12571f37481d26f0007884cd5570d4c",
+        "weights_retfound": "e1e4f66a1b792eeb6e2efaf158f33be35c8255f36b3d17ed67cd5129da246485"
+      },
+      "existing_v3_run_directories": [
+        "20261009_204341_673691",
+        "20261009_204641_948678"
+      ]
+    }
+  },
+  "refit_scheduler_review": {
+    "scheduler": "CosineAnnealingLR(optimizer, T_max=horizon)",
+    "stage_a_inner_call": "fit(..., epochs=args.epochs, horizon=args.epochs)",
+    "stage_b_refit_call": "fit(..., epochs=best, horizon=args.epochs)",
+    "is_intentional": true,
+    "code_change_recommended": false,
+    "rationale": "fit() explicitly separates epochs and horizon so Stage B replays the exact per-epoch learning rate trajectory eta_1(H)..eta_b(H) and cumulative step budget that produced best_adapter.pt at best_epoch in Stage A. Compressing T_max to best_epoch would shrink cumulative step size by ~41.5% (at b=11, H=35) and under-fit the refitted adapter."
+  },
+  "documented_limitations": [
+    "1. Folds are record_id-level (clinical visit level), not verified biological patient-level, as no unique patient_id exists in RET-Amrita.",
+    "2. Upstream METADATA.xlsx collapsed uncollected comorbidity fields (documented as N/A in DATA_DESCRIPTION_REFERENCE.pdf p. 4) into 'No', and within-Dev duplicate pair (135 vs 136, both in cv_fold=1) carries conflicting CAD labels (No vs Yes).",
+    "3. Frozen 46-record test set is quarantined and not opened by train_cvd_retfound_v3.py; evaluation relies on 5-fold OOF cross-validation across the 184 development records.",
+    "4. Existing completed 5-fold CV run (--epochs 35) already exists at runs/cvd_retfound_v3/20261009_204641_948678/; launching a manual run will safely create a new timestamped directory alongside it."
+  ],
+  "verified_manual_terminal_command": "cd /Users/mohammedalshourati/CardioVisionAI-Training && set -o pipefail && mkdir -p /Users/mohammedalshourati/CardioVisionAI-Training/runs/cvd_retfound_v3 && PYTORCH_ENABLE_MPS_FALLBACK=1 caffeinate -i /Users/mohammedalshourati/CardioVisionAI-Training/.venv/bin/python -u /Users/mohammedalshourati/CardioVisionAI-Training/scripts/train_cvd_retfound_v3.py --epochs 40 --folds 5 --mps-memory-gb 4.0 --accum 8 2>&1 | tee \"/Users/mohammedalshourati/CardioVisionAI-Training/runs/cvd_retfound_v3/manual_run_$(date +%Y%m%d_%H%M%S).log\""
+}

@@ -1,0 +1,469 @@
+{
+  "manifest_version": "3.0.0",
+  "generated_at": "2026-10-11T13:22:18.349167",
+  "product_identity": {
+    "name": "CardioVisionAI",
+    "tagline": "AI-Powered Cardiovascular Intelligence Through Retinal Imaging",
+    "primary_cardiovascular_module": "Cardiac Risk",
+    "integrated_hardware_subsystem": "CardioVisionAI RetinaScope",
+    "subsystem_subtitle": "Integrated Retinal Imaging & AI Acquisition System"
+  },
+  "hardware_subsystem_specification": {
+    "official_subsystem_name": "CardioVisionAI RetinaScope",
+    "subtitle": "Integrated Retinal Imaging & AI Acquisition System",
+    "component_a": {
+      "name": "oDocs visoScope 2.0",
+      "manufacturer": "oDocs Eye Care",
+      "reference_url": "https://odocseyecare.shop/products/visoscope-2-0",
+      "specifications": {
+        "type": "Smartphone-compatible universal retinal imaging adapter (indirect ophthalmoscopy)",
+        "field_of_view": "45-degree optical field of view (FOV)",
+        "chassis_material": "Nylon SLS (Selective Laser Sintering) 3D-printed body",
+        "included_optics": "20D objective condensing optic mounted in anti-reflective barrel",
+        "smartphone_compatibility": "Universal alignment clamp for iOS and Android camera modules"
+      }
+    },
+    "component_b": {
+      "name": "oDocs 20D PMMA Lens",
+      "manufacturer": "oDocs Eye Care",
+      "reference_url": "https://odocseyecare.shop/products/20d-lens-pmma",
+      "specifications": {
+        "optical_power": "20 Diopters (f = 50 mm; 3.13x linear magnification)",
+        "optical_material": "Optical-grade Polymethyl Methacrylate (PMMA)",
+        "coating": "Multi-layer anti-reflective (AR) coating",
+        "application": "Monocular indirect ophthalmoscopy & fundus imaging",
+        "form_factor": "Rimless precision optic designed to mount in visoScope barrel"
+      }
+    },
+    "hardware_ownership_and_provenance": {
+      "optical_chassis_and_lenses": "Designed and manufactured by oDocs Eye Care.",
+      "cardio_vision_integration_ownership": [
+        "Complete CardioVisionAI RetinaScope imaging configuration",
+        "mDNS Bonjour automated service discovery (_retinascope._tcp)",
+        "Timing-safe pairing handshake and encrypted local Wi-Fi transfer",
+        "Backend ingestion pipeline with SHA-256 integrity receipting",
+        "Automated pre-flight quality gate and fundus ROI extraction (fundus_prepare.py)",
+        "Multi-model AI inference pipeline on Apple Silicon MPS",
+        "Multidisciplinary AI Medical Advisory Council clinical synthesis"
+      ],
+      "approved_nomenclature": [
+        "Our CardioVisionAI RetinaScope imaging configuration",
+        "Our integrated retinal acquisition system",
+        "The RetinaScope hardware-to-AI workflow"
+      ]
+    },
+    "eight_stage_workflow": [
+      "1. RETINASCOPE OPTICAL HARDWARE",
+      "2. SMARTPHONE RETINAL CAPTURE",
+      "3. IMAGE TRANSFER / INGESTION",
+      "4. CARDIOVISIONAI PROCESSING",
+      "5. MULTI-MODEL AI INFERENCE",
+      "6. CARDIOVASCULAR INTELLIGENCE",
+      "7. RETINAL ASSESSMENT",
+      "8. AI MEDICAL FINDINGS"
+    ]
+  },
+  "primary_source_documents": [
+    {
+      "file": "SCIENTIFIC_VALIDATION_REPORT.md",
+      "role": "Canonical Scientific & Empirical Validation Report",
+      "sha256": "d4b7f21d6b2dbafde1973777698553bca60a4ee793742e48fa08b921e2245a39",
+      "key_contents": "Complete 5-fold OOF cross-validation results, comparator definitions, dataset definitions, and clinical governance boundaries."
+    },
+    {
+      "file": "artifacts/recomputed_oof_metrics.json",
+      "role": "Authoritative Machine-Readable Cross-Validation Metrics",
+      "sha256": "607a23fae8eeff642fbd0572bcd7cb2fd260961f5d851185770a7898e82dbc5a",
+      "key_contents": "Raw Stratified 5-Fold OOF metrics for 184 patients across 4 model configurations (AUROC, AUPRC, Brier, 95% CIs)."
+    },
+    {
+      "file": "docs/hardware/RETINASCOPE_HARDWARE_SPECIFICATION.md",
+      "role": "Hardware Engineering & Optical Integration Specification",
+      "sha256": "f959e7d8c67beff24e995e5a199e911865e4700be6c9b947345334d94a00de8d",
+      "key_contents": "Optical geometry, 20D condensing lens physics, Purkinje glare suppression, and RetinaScope V2 local protocol."
+    }
+  ],
+  "datasets": {
+    "ret_amrita": {
+      "name": "RET-Amrita Retrospective Cardiovascular Cohort",
+      "n_patients": 184,
+      "geography": "Amrita Institute of Medical Sciences, Kochi, Kerala, South India",
+      "study_design": "Cross-sectional retrospective medical record review with matched fundus photography",
+      "longitudinal_follow_up": "Zero months (Strictly cross-sectional; no 5-year or 10-year incident event tracking)",
+      "label_distribution": {
+        "cardiovascular_disease_cvd": {
+          "positives": 57,
+          "negatives": 127,
+          "prevalence_percent": 30.98
+        },
+        "coronary_artery_disease_cad": {
+          "positives": 39,
+          "negatives": 145,
+          "prevalence_percent": 21.2
+        },
+        "ischemic_stroke": {
+          "positives": 26,
+          "negatives": 158,
+          "prevalence_percent": 14.13
+        }
+      },
+      "demographic_covariates_available": [
+        "Age (years)",
+        "Biological Sex (Male/Female)"
+      ],
+      "covariates_absent_or_excluded": [
+        "Smoking status (strictly absent from source records)",
+        "Systolic / Diastolic blood pressure (absent)",
+        "Lipid profile: Total cholesterol, LDL, HDL, Triglycerides (absent)",
+        "Carotid Intima-Media Thickness / CIMT (strictly excluded by study design)"
+      ]
+    },
+    "fgadr": {
+      "name": "Fine-Grained Annotated Diabetic Retinopathy Dataset (FGADR)",
+      "total_images": 1842,
+      "annotation_type": "Pixel-level semantic lesion masks",
+      "lesion_classes": [
+        "Hard Exudates (EX)",
+        "Soft Exudates / Cotton Wool Spots (SE)",
+        "Microaneurysms (MA)",
+        "Hemorrhages (HE)"
+      ],
+      "application": "SegFormer-B0 semantic segmentation training and threshold auditing"
+    },
+    "eyeq": {
+      "name": "EyeQ Fundus Quality Assessment Dataset",
+      "total_images": 28792,
+      "quality_grades": [
+        "Good (clear macula, vessels, and disc)",
+        "Usable (minor artifacts)",
+        "Reject (severe blur, underexposure, opacity)"
+      ],
+      "application": "ConvNeXt-Tiny image quality triage gateway"
+    },
+    "eyepacs": {
+      "name": "EyePACS Diabetic Retinopathy Screening Cohort",
+      "total_images": 88702,
+      "grades": [
+        "Grade 0: Normal / No DR",
+        "Grade 1: Mild NPDR",
+        "Grade 2: Moderate NPDR",
+        "Grade 3: Severe NPDR",
+        "Grade 4: Proliferative DR"
+      ],
+      "application": "ConvNeXt-Tiny 5-class diabetic retinopathy classification and Grad-CAM spatial heatmap hook"
+    },
+    "diaretdb": {
+      "name": "DiaRetDB0 / DiaRetDB1 Diabetic Retinopathy Benchmark",
+      "total_images": 179,
+      "annotation_type": "Ground-truth bounding boxes for vascular and microvascular lesions",
+      "application": "YOLOv11x lesion detection fine-tuning"
+    }
+  },
+  "model_registry": [
+    {
+      "model_name": "EyeQ Image Quality Classifier",
+      "architecture": "ConvNeXt-Tiny",
+      "checkpoint_path": "CardioVisionAI-Training/runs/eyeq/full_smart_v1/best_safe_auprc.pt",
+      "sha256": "6f53a87c47c5130ba2bda57f2bd1a8d3877968c55c31e1ce3a839d882e8ce767",
+      "file_size_bytes": 334088831,
+      "parameters": "28.6 Million",
+      "device": "Apple Silicon MPS / CPU",
+      "task": "Pre-inference triage classifying retinal fundus quality into Good, Usable, or Reject",
+      "status": "LOADED_AND_READY"
+    },
+    {
+      "model_name": "Diabetic Retinopathy Classifier & Grad-CAM Hook",
+      "architecture": "ConvNeXt-Tiny (features[-1])",
+      "checkpoint_path": "CardioVisionAI-Training/runs/eyepacs/full_smart_v1/best_primary.pt",
+      "sha256": "549a19ee12857739d1a515f403ea03ac4cec9ca242acc2d04f780775afc6d9a7",
+      "file_size_bytes": 334105509,
+      "parameters": "28.6 Million",
+      "device": "Apple Silicon MPS / CPU",
+      "task": "5-stage ICDR Diabetic Retinopathy staging (Grades 0-4) and penultimate convolutional layer Grad-CAM saliency extraction",
+      "status": "LOADED_AND_READY"
+    },
+    {
+      "model_name": "Semantic Lesion Segmentor",
+      "architecture": "SegFormer-B0 (nvidia/segformer-b0-finetuned-ade-512-512)",
+      "checkpoint_path": "CardioVisionAI-Training/runs/fgadr/full_segformer_b0_640_v3_clean/best_primary.pt",
+      "sha256": "0344829f46f60fcf6c1ab75e959c0ceca13f0d3e45e0163a819a01b14b940f7c",
+      "file_size_bytes": 44839737,
+      "calibration_file": "validation_threshold_audit.json",
+      "calibration_sha256": "758d62b497667f31266c90f5aa7110bc189c058e17e9aa315686a4b21656cbc3",
+      "parameters": "3.7 Million",
+      "device": "Apple Silicon MPS / CPU",
+      "task": "Pixel-level dense semantic lesion segmentation (EX, SE, MA, HE) with calibrated validation thresholds",
+      "status": "LOADED_AND_READY"
+    },
+    {
+      "model_name": "Lesion Detector",
+      "architecture": "YOLOv11x (yolo11x.yaml)",
+      "checkpoint_path": "attached_assets/best.pt",
+      "sha256": "2c7e5f62e0cb66824772000fe52e46429158f85383fcc9d2926b153748fc477a",
+      "file_size_bytes": 114488274,
+      "parameters": "56.9 Million",
+      "device": "Apple Silicon MPS / CPU",
+      "task": "Real-time bounding box detection across 4 lesion classes (External Bleeding, Exudates, MA/HE, Venous Beading)",
+      "status": "LOADED_AND_READY"
+    },
+    {
+      "model_name": "Foundation Model \u2014 RETFound ViT-Large LoRA",
+      "architecture": "Vision Transformer Large (ViT-L/16) + LoRA (rank=8, alpha=16)",
+      "foundation_weights_path": "CardioVisionAI-Training/pretrained/RETFound/RETFound_mae_natureCFP.pth",
+      "foundation_sha256": "e1e4f66a1b792eeb6e2efaf158f33be35c8255f36b3d17ed67cd5129da246485",
+      "foundation_file_size_bytes": 3952489221,
+      "adapter_checkpoint_path": "CardioVisionAI-Training/runs/cvd_retfound_v3/20261009_204641_948678/fold_0/final_adapter.pt",
+      "adapter_sha256": "d1d3e99abd1a6f5174ca96f33c64a3bf6fce099cfdb659ce847fe0b6a0d61dda",
+      "adapter_file_size_bytes": 549995,
+      "parameters": "304M total / 1.8M trainable LoRA parameters",
+      "device": "Apple Silicon MPS / CPU",
+      "task": "Self-supervised retinal foundation feature extraction and 3-pillar cardiovascular risk projection (CVD, CAD, Stroke)",
+      "status": "LOADED_AND_READY"
+    },
+    {
+      "model_name": "Multitask Clinical Head (Comparator B)",
+      "architecture": "Multi-Layer Perceptron (MLP with GELU, fold 0)",
+      "checkpoint_path": "CardioVisionAI-Training/runs/cvd_fusion_v1/20261010_003448_383776/fold_0/clinical_head.pt",
+      "sha256": "2876afd3021312ccfe22282e401e6cd532c15b3435c3bf2a5602d53459693690",
+      "file_size_bytes": 3997,
+      "parameters": "128 Thousand",
+      "device": "Apple Silicon MPS / CPU",
+      "task": "Demographic-only baseline (Age + Sex alone) without retinal image inputs",
+      "status": "LOADED_AND_READY"
+    },
+    {
+      "model_name": "Offline Image Comparator (Comparator A)",
+      "architecture": "Frozen EfficientNet-B0 + logistic heads",
+      "checkpoint_path": "attached_assets/final_model.pth",
+      "sha256": "164a5207193c084d64992103ed2995d528e37ce22216eb6d0dfda6c49ac5e0c1",
+      "file_size_bytes": 16355687,
+      "parameters": "5.3 Million",
+      "task": "Offline research benchmark baseline representing pre-foundation image-only representations. NOT loaded in runtime.",
+      "status": "OFFLINE_BENCHMARK_ONLY"
+    }
+  ],
+  "ai_medical_advisory_council": {
+    "orchestration_engine": "artifacts/ml-service/medical_council.py",
+    "llm_provider": "Google Gemini 3.8 Flash (google.genai SDK)",
+    "specialist_panel": [
+      {
+        "role": "Preventive Cardiologist",
+        "focus": "Macrovascular translation, arterial stiffness, coronary perfusion risk"
+      },
+      {
+        "role": "Medical Retina Specialist",
+        "focus": "Microvascular integrity, capillary drop-out, diabetic retinopathy staging"
+      },
+      {
+        "role": "Clinical Endocrinologist",
+        "focus": "Metabolic glycemic control, microangiopathy duration, systemic inflammation"
+      },
+      {
+        "role": "Vascular Neurologist",
+        "focus": "Cerebral microbleeds, lacunar infarct risk, carotid/ocular axis"
+      },
+      {
+        "role": "Chief Medical Officer (CMO)",
+        "focus": "Executive dialectical synthesis, clinical governance, actionable recommendation"
+      }
+    ],
+    "deliberation_architecture": [
+      "Round 1: Independent Specialist Medical Assessment",
+      "Round 2: Cross-Specialty Peer Dialectical Challenge & Debate",
+      "Round 3: CMO Multidisciplinary Consensus Synthesis Verdict",
+      "Round 4: Interactive 'Ask the Council' Clinician Dialogue"
+    ]
+  },
+  "score_semantics_and_governance": {
+    "individual_patient_output": "Continuous statistical association sigmoid score (0.0 to 1.0 or 0% to 100%). Represents relative microvascular risk association, NOT a calibrated prospective 10-year probability.",
+    "population_evaluation_metrics": "Stratified 5-Fold Out-of-Fold (OOF) AUROC/AUPRC across 184 RET-Amrita patients. Represents population-level discriminative ranking capability, NOT patient individual probabilities.",
+    "unsupported_claims_strictly_prohibited": [
+      "Arbitrary risk tiering without clinical validation",
+      "Calibrated 10-year prospective risk probabilities",
+      "Detecting cardiovascular disease years in advance",
+      "Replacing clinical ECG, coronary CT, or physician evaluation"
+    ]
+  },
+  "comparators_and_benchmarks": {
+    "comparator_a": {
+      "name": "Frozen EfficientNet-B0 + logistic heads",
+      "run_id": "cvd/ret_amrita_20261009_162254",
+      "nature": "Image-only baseline",
+      "critical_provenance_rule": "Comparator A is an image-based model, NOT an independent demographic tabular baseline. Comparisons against it measure relative image representation capacity against RETFound, not incremental value over clinical covariates.",
+      "metrics_oof": {
+        "cvd": {
+          "auroc": 0.5878,
+          "ci": [
+            0.4924,
+            0.6799
+          ],
+          "auprc": 0.3999,
+          "brier": 0.2423
+        },
+        "cad": {
+          "auroc": 0.6622,
+          "ci": [
+            0.5585,
+            0.7684
+          ],
+          "auprc": 0.382,
+          "brier": 0.1757
+        },
+        "stroke": {
+          "auroc": 0.4552,
+          "ci": [
+            0.3294,
+            0.5801
+          ],
+          "auprc": 0.1342,
+          "brier": 0.1862
+        }
+      }
+    },
+    "comparator_b": {
+      "name": "Clinical Head Multitask MLP (Demographics Alone)",
+      "run_id": "cvd_fusion_v1_clinical",
+      "nature": "Tabular demographic baseline (Age + Sex alone)",
+      "critical_provenance_rule": "This is the TRUE non-imaging clinical baseline. Retinal models must demonstrate incremental value beyond these metrics.",
+      "metrics_oof": {
+        "cvd": {
+          "auroc": 0.7516,
+          "ci": [
+            0.6763,
+            0.8189
+          ],
+          "auprc": 0.57,
+          "brier": 0.2337
+        },
+        "cad": {
+          "auroc": 0.7326,
+          "ci": [
+            0.6299,
+            0.8292
+          ],
+          "auprc": 0.5532,
+          "brier": 0.2391
+        },
+        "stroke": {
+          "auroc": 0.5235,
+          "ci": [
+            0.3918,
+            0.6458
+          ],
+          "auprc": 0.1907,
+          "brier": 0.2394
+        }
+      }
+    },
+    "retfound_vit_large_standalone": {
+      "name": "RETFound ViT-Large LoRA (Fold 0 Final Adapter)",
+      "nature": "Standalone retinal fundus image model",
+      "metrics_oof": {
+        "cvd": {
+          "auroc": 0.636,
+          "ci": [
+            0.5545,
+            0.7176
+          ],
+          "auprc": 0.4292,
+          "brier": 0.2252
+        },
+        "cad": {
+          "auroc": 0.6336,
+          "ci": [
+            0.5421,
+            0.727
+          ],
+          "auprc": 0.3047,
+          "brier": 0.2082
+        },
+        "stroke": {
+          "auroc": 0.62,
+          "ci": [
+            0.5001,
+            0.7354
+          ],
+          "auprc": 0.2423,
+          "brier": 0.1943
+        }
+      }
+    },
+    "multimodal_fusion": {
+      "name": "Multimodal Fusion (Age + Sex + RETFound ViT-Large)",
+      "nature": "Feature concatenation + MLP head",
+      "runtime_governance_status": "UNAVAILABLE",
+      "rationale": "While Stroke AUROC improved to 0.6760 (+0.1525 over Clinical Head), CVD and CAD AUROCs degraded compared to demographics alone (CVD: 0.6397 vs 0.7516; CAD: 0.6030 vs 0.7326). Image embeddings overwhelmed demographic signals on n=184. Flagged UNAVAILABLE in UI to prevent misrepresenting performance.",
+      "metrics_oof": {
+        "cvd": {
+          "auroc": 0.6397,
+          "ci": [
+            0.5553,
+            0.7177
+          ],
+          "auprc": 0.4007,
+          "brier": 0.2602
+        },
+        "cad": {
+          "auroc": 0.603,
+          "ci": [
+            0.5119,
+            0.6972
+          ],
+          "auprc": 0.2608,
+          "brier": 0.2248
+        },
+        "stroke": {
+          "auroc": 0.676,
+          "ci": [
+            0.5699,
+            0.7747
+          ],
+          "auprc": 0.2356,
+          "brier": 0.1853
+        }
+      }
+    }
+  },
+  "security_advisories_audit": {
+    "total_production_advisories": 0,
+    "total_development_advisories": 7,
+    "severity_breakdown": {
+      "critical": 0,
+      "high": 0,
+      "moderate": 7,
+      "low": 0
+    },
+    "exact_package_enumeration": {
+      "protobufjs": 1,
+      "qs": 2,
+      "ip-address": 4
+    },
+    "audit_scope": "Dev/build dependencies only (vite, linting, test-runner tooling); production server runtime is 100% clean and isolated."
+  },
+  "generated_pdf_deliverables": [
+    {
+      "title": "CardioVisionAI Complete Product & RetinaScope Guide",
+      "filename": "01_CardioVisionAI_Complete_Product_Guide.pdf",
+      "path": "docs/final_documentation/01_CardioVisionAI_Complete_Product_Guide.pdf",
+      "page_count": 32,
+      "size_bytes": 45196492,
+      "sha256": "62d9c4bb6101eb6c86ba21618c69031c267123cf9b4ccd8dfc2005aad211683b"
+    },
+    {
+      "title": "CardioVisionAI Medical Science & Clinical Intelligence Foundations",
+      "filename": "02_CardioVisionAI_Medical_Scientific_Research.pdf",
+      "path": "docs/final_documentation/02_CardioVisionAI_Medical_Scientific_Research.pdf",
+      "page_count": 15,
+      "size_bytes": 1347650,
+      "sha256": "a711f6ea67451443aab73d454a38d246109f52c476cf330faddbb7114cc48c90"
+    },
+    {
+      "title": "CardioVisionAI Technical Architecture & AI Engineering",
+      "filename": "03_CardioVisionAI_Technical_Engineering_Architecture.pdf",
+      "path": "docs/final_documentation/03_CardioVisionAI_Technical_Engineering_Architecture.pdf",
+      "page_count": 17,
+      "size_bytes": 1513272,
+      "sha256": "8b248eff4e46e860370a5803d93da5903bb131a2112ac7f9fc52d6bb3d80acac"
+    }
+  ]
+}

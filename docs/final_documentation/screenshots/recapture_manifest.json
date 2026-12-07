@@ -1,0 +1,107 @@
+[
+  {
+    "id": "SCR-001",
+    "file": "01_landing_experience.png",
+    "viewport": "1440x1080 (DPR 2)",
+    "case": "N/A (Pre-Analysis)",
+    "feature": "Homepage, RetinaScope Status, Drag-and-Drop Ingestion Zone, Clinical Inputs"
+  },
+  {
+    "id": "SCR-002",
+    "file": "02_retinascope_status_banner.png",
+    "viewport": "Focused Element",
+    "case": "N/A",
+    "feature": "RetinaScope Hardware Status & Local Ingestion Header"
+  },
+  {
+    "id": "SCR-003",
+    "file": "case_a_cardiac_risk_card.png",
+    "viewport": "Focused Component (Bento Card)",
+    "case": "Case A (Normal Retinal Finding)",
+    "feature": "Cardiac Risk Bento Card \u2014 3 Pillars (CVD, CAD, Stroke) Continuous Scores"
+  },
+  {
+    "id": "SCR-004",
+    "file": "case_a_retinal_assessment_card.png",
+    "viewport": "Focused Component (Bento Card)",
+    "case": "Case A (Normal Retinal Finding)",
+    "feature": "Retinal Assessment Bento Card \u2014 Normal DR (91.1% Conf), Image Quality Good"
+  },
+  {
+    "id": "SCR-005",
+    "file": "case_a_confidence_breakdown.png",
+    "viewport": "Focused Component",
+    "case": "Case A (Normal Retinal Finding)",
+    "feature": "5-Class ICDR Confidence Breakdown (Normal 91.1%, Mild, Moderate, Severe, Proliferative)"
+  },
+  {
+    "id": "SCR-006",
+    "file": "case_a_vis_gradcam.png",
+    "viewport": "Focused Component",
+    "case": "Case A (Normal Retinal Finding)",
+    "feature": "ConvNeXt-Tiny Grad-CAM Saliency Heatmap on Normal Fundus"
+  },
+  {
+    "id": "SCR-007",
+    "file": "case_a_vis_vascular.png",
+    "viewport": "Focused Component",
+    "case": "Case A (Normal Retinal Finding)",
+    "feature": "Retinal Vessel Extraction via CLAHE & Frangi Filter Analysis"
+  },
+  {
+    "id": "SCR-008",
+    "file": "case_a_structured_medical_report.png",
+    "viewport": "Focused Component",
+    "case": "Case A (Normal Retinal Finding)",
+    "feature": "Structured Medical Assessment (Retinal, Cardiovascular, Observations, Boundaries, Follow-up)"
+  },
+  {
+    "id": "SCR-009",
+    "file": "case_a_council_panel.png",
+    "viewport": "Focused Component",
+    "case": "Case A (Normal Retinal Finding)",
+    "feature": "Multidisciplinary AI Medical Advisory Council Panel & Executive CMO Verdict"
+  },
+  {
+    "id": "SCR-011",
+    "file": "case_b_retinal_assessment_moderate.png",
+    "viewport": "Focused Component (Bento Card)",
+    "case": "Case B (Moderate NPDR Pathology)",
+    "feature": "Retinal Assessment Card \u2014 Moderate DR Diagnosis with Lesion Evidence"
+  },
+  {
+    "id": "SCR-012",
+    "file": "case_b_vis_yolov11x_detections.png",
+    "viewport": "Focused Component",
+    "case": "Case B (Moderate NPDR Pathology)",
+    "feature": "YOLOv11x Lesion Detections with 12 Bounding Boxes (Hemorrhages, Exudates)"
+  },
+  {
+    "id": "SCR-013",
+    "file": "case_b_vis_segformer_masks.png",
+    "viewport": "Focused Component",
+    "case": "Case B (Moderate NPDR Pathology)",
+    "feature": "SegFormer-B0 Multi-Class Lesion Mask Overlay (Hemorrhage Pixels Identified)"
+  },
+  {
+    "id": "SCR-014",
+    "file": "case_b_cardiac_risk_card.png",
+    "viewport": "Focused Component (Bento Card)",
+    "case": "Case B (Moderate NPDR Pathology)",
+    "feature": "Cardiac Risk Assessment Card in Moderate Microvascular Pathology Case"
+  },
+  {
+    "id": "SCR-015",
+    "file": "dashboard_tablet_820px.png",
+    "viewport": "820x1180 (Tablet, DPR 2)",
+    "case": "Case A (Normal Retinal Finding)",
+    "feature": "Responsive iPad/Tablet Layout \u2014 2-Column Bento Box Diagnostic Hierarchy"
+  },
+  {
+    "id": "SCR-016",
+    "file": "dashboard_mobile_390px.png",
+    "viewport": "390x844 (Mobile, DPR 2)",
+    "case": "Case A (Normal Retinal Finding)",
+    "feature": "Responsive Mobile Smartphone Layout \u2014 1-Column Vertically Stacked Experience"
+  }
+]

@@ -1,0 +1,33 @@
+{
+  "Summary": "This paper presents CardioVision AI, a local-first, privacy-preserving Clinical Decision Support System (CDSS) and retinal research workstation designed for Apple Silicon (arm64, macOS). The system pairs a smartphone indirect ophthalmoscopy (SIO) hardware front-end (oDocs VisoScope 2.0 on a Samsung Galaxy M53) with a local LAN intake service and a native Rust / Apple Core ML runtime executing seven neural models. Key functionalities include image quality gating (EyeQ), diabetic retinopathy staging with analytical Grad-CAM (EyePACS), micro-lesion segmentation (SegFormer-B0), focal lesion detection (YOLO11x), retrospective cardiovascular association estimation (RETFound ViT-Large + LoRA), optic-disc detection (Eyened VascX), and automated 768x768 MobileNetV2 U-Net artery/vein segmentation coupled with native Rust Knudtson Zone B AVR calculation. The system enforces strict abstention logic when retinal fields or vessel counts are inadequate, and incorporates an offline 4-bit MedGemma 2 E4B sidecar with deterministic guardrails for natural language report generation.",
+  "Strengths": [
+    "Rigorous systems engineering and low-latency edge optimization: Native Rust integration with Apple Core ML via zero-copy mmap verification and Mutex/Condvar lazy background loading achieves sub-second startup (/health in 863 ms) and warm 7-model E2E inference in 509.8\u20131,258.9 ms at bounded RSS memory footprint.",
+    "High level of scientific transparency and reporting integrity: Explicitly identifies limitations such as unverified external assets (YOLO11x), absent held-out test sets in public evaluation splits (FGADR, EyePACS 448px), non-commercial licensing boundaries (CC BY-NC 4.0 for VascX), and strictly sets risk_percent: null to prevent misinterpretation of retrospective association indices as prospective clinical risk.",
+    "Methodological completeness in AVR calculation: Combines 768x768 MobileNetV2 U-Net A/V separation with VascX optic-disc detection and native Rust Knudtson Zone B math, demonstrating improved thin-vessel centerline recovery (38.70%) and explicit, rule-based clinical abstention logic on truncated fields of view.",
+    "Extensive parity and soak testing: Verified end-to-end numerical parity (3,532 golden parity checks) across Rust/Core ML runtime and reference PyTorch/Python implementations, paired with a 234-request concurrency soak test demonstrating memory stability."
+  ],
+  "Weaknesses": [
+    "Algorithmic ML novelty is incremental: The underlying neural architectures (ConvNeXt-Tiny, MobileNetV2 U-Net, SegFormer-B0, RETFound, MedGemma 2 E4B) are established models adapted for edge packaging rather than newly invented machine learning architectures.",
+    "Evaluation on physical smartphone optical intake hardware is limited: While the physical SIO intake hardware (VisoScope 2.0 + Samsung Galaxy M53) is introduced, the primary quantitative benchmark tables rely on standard open fundus datasets (EyeQ, EyePACS, FGADR, HRF, LES-AV, RITE, RET-Amrita) rather than a newly collected paired cohort captured directly through the SIO adapter.",
+    "Small cohort size for specific sub-analyses: Evaluation of prospective/retrospective oculomics association relies on a modest RET-Amrita dataset (N=184 development, N=41 locked test), and Zone B AVR agreement is tested on 9 validation eyes from HRF."
+  ],
+  "Originality": 2,
+  "Quality": 3,
+  "Clarity": 4,
+  "Significance": 3,
+  "Questions": [
+    "How does image quality (e.g., glare, vignetting, optical distortion) from the physical VisoScope 2.0 / Samsung Galaxy M53 setup compare quantitatively against standard tabletop fundus camera images when evaluated by the EyeQ quality gating model?",
+    "Are there plans to perform clinical validation or collect ground-truth independent expert caliper measurements (e.g., IVAN/SIVA standard protocol) for the automated Zone B AVR pipeline on direct smartphone ophthalmoscopy acquisitions?",
+    "Under what specific latency conditions does the MedGemma 2 E4B LLM sidecar execute on Apple Silicon UMA, and what is its peak memory consumption during active inference when running concurrently with the 7-model Core ML core?"
+  ],
+  "Limitations": [
+    "The authors thoroughly document limitations in Section 5, including missing dataset patient linkage metadata in HRF/RITE, reliance on mask-derived ground truth for AVR instead of independent manual calipers, restriction to retrospective cross-sectional cardiovascular associations without longitudinal clinical covariates, missing held-out test evaluation splits for EyePACS 448px and FGADR, and CC BY-NC 4.0 licensing restrictions for the VascX weights."
+  ],
+  "Ethical Concerns": false,
+  "Soundness": 3,
+  "Presentation": 4,
+  "Contribution": 3,
+  "Overall": 6,
+  "Confidence": 4,
+  "Decision": "Accept"
+}

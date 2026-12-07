@@ -1,0 +1,266 @@
+{
+  "fu2019eyeq": {
+    "title": "Evaluation of Retinal Image Quality Assessment Networks in Different Color-Spaces",
+    "authors": [
+      "Fu, Huazhu",
+      "Wang, Boyang",
+      "Shen, Jianbing",
+      "Cui, Shanshan",
+      "Xu, Yanwu",
+      "Liu, Jiang",
+      "Shao, Ling"
+    ],
+    "year": "2019",
+    "venue": "Medical Image Computing and Computer Assisted Intervention (MICCAI)",
+    "abstract": "Verified bibliography entry (Medical Image Computing and Computer Assisted Intervention (MICCAI), 2019)."
+  },
+  "gulshan2016jama": {
+    "title": "Development and Validation of a Deep Learning Algorithm for Detection of Diabetic Retinopathy in Retinal Fundus Photographs",
+    "authors": [
+      "Gulshan, Varun",
+      "Peng, Lily",
+      "Coram, Marc",
+      "Stumpe, Martin C.",
+      "Wu, Derek",
+      "Narayanaswamy, Arunachalam",
+      "Venugopalan, Subhashini",
+      "Widner, Kasumi",
+      "Madams, Tom",
+      "Cuadros, Jorge",
+      "Kim, Ramasamy",
+      "Raman, Rajiv",
+      "Nelson, Philip C.",
+      "Mega, Jessica L.",
+      "Webster, Dale R."
+    ],
+    "year": "2016",
+    "venue": "JAMA",
+    "abstract": "Verified bibliography entry (JAMA, 2016)."
+  },
+  "hu2022lora": {
+    "title": "LoRA: Low-Rank Adaptation of Large Language Models",
+    "authors": [
+      "Hu, Edward J.",
+      "Shen, Yelong",
+      "Wallis, Phillip",
+      "Allen-Zhu, Zeyuan",
+      "Li, Yuanzhi",
+      "Wang, Shean",
+      "Wang, Lu",
+      "Chen, Weizhu"
+    ],
+    "year": "2022",
+    "venue": "International Conference on Learning Representations (ICLR)",
+    "abstract": "Verified bibliography entry (International Conference on Learning Representations (ICLR), 2022)."
+  },
+  "liu2022convnext": {
+    "title": "A ConvNet for the 2020s",
+    "authors": [
+      "Liu, Zhuang",
+      "Mao, Hanzi",
+      "Wu, Chao-Yuan",
+      "Feichtenhofer, Christoph",
+      "Darrell, Trevor",
+      "Xie, Saining"
+    ],
+    "year": "2022",
+    "venue": "Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR)",
+    "abstract": "Verified bibliography entry (Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR), 2022)."
+  },
+  "selvaraju2017gradcam": {
+    "title": "Grad-CAM: Visual Explanations from Deep Networks via Gradient-Based Localization",
+    "authors": [
+      "Selvaraju, Ramprasaath R.",
+      "Cogswell, Michael",
+      "Das, Abhishek",
+      "Vedantam, Ramakrishna",
+      "Parikh, Devi",
+      "Batra, Dhruv"
+    ],
+    "year": "2017",
+    "venue": "Proceedings of the IEEE International Conference on Computer Vision (ICCV)",
+    "abstract": "Verified bibliography entry (Proceedings of the IEEE International Conference on Computer Vision (ICCV), 2017)."
+  },
+  "ultralytics2024yolo11": {
+    "title": "Ultralytics YOLO11 Model Documentation",
+    "authors": [
+      "{Ultralytics}"
+    ],
+    "year": "2024",
+    "venue": "Ultralytics Documentation",
+    "abstract": "Verified bibliography entry (Ultralytics Documentation, 2024)."
+  },
+  "xie2021segformer": {
+    "title": "SegFormer: Simple and Efficient Design for Semantic Segmentation with Transformers",
+    "authors": [
+      "Xie, Enze",
+      "Wang, Wenhai",
+      "Yu, Zhiding",
+      "Anandkumar, Anima",
+      "Alvarez, Jose M.",
+      "Luo, Ping"
+    ],
+    "year": "2021",
+    "venue": "Advances in Neural Information Processing Systems (NeurIPS)",
+    "abstract": "Verified bibliography entry (Advances in Neural Information Processing Systems (NeurIPS), 2021)."
+  },
+  "zhou2023retfound": {
+    "title": "A Foundation Model for Generalizable Disease Detection from Retinal Images",
+    "authors": [
+      "Zhou, Yukun",
+      "Chia, Mark A.",
+      "Wagner, Siegfried K.",
+      "Ayhan, Murat S.",
+      "Williamson, Dominic J.",
+      "Struyven, Robbert R.",
+      "Liu, Timing",
+      "Xu, Moucheng",
+      "Lozano, Mateo G.",
+      "Woodward-Court, Peter",
+      "others"
+    ],
+    "year": "2023",
+    "venue": "Nature",
+    "abstract": "Verified bibliography entry (Nature, 2023)."
+  },
+  "zhou2021fgadr": {
+    "title": "A Benchmark for Studying Diabetic Retinopathy: Segmentation, Grading, and Transferability",
+    "authors": [
+      "Zhou, Yi",
+      "Wang, Boyang",
+      "Huang, Lei",
+      "Cui, Shanshan",
+      "Shao, Ling"
+    ],
+    "year": "2021",
+    "venue": "IEEE Transactions on Medical Imaging",
+    "abstract": "Verified bibliography entry (IEEE Transactions on Medical Imaging, 2021)."
+  },
+  "odocs2024visoscope": {
+    "title": "VisoScope 2.0: Open-Source Smartphone Indirect Ophthalmoscopy Retinal Imaging Adapter",
+    "authors": [
+      "{oDocs Eye Care}"
+    ],
+    "year": "2024",
+    "venue": "oDocs Eye Care",
+    "abstract": "Verified bibliography entry (oDocs Eye Care, 2024)."
+  },
+  "poplin2018naturebme": {
+    "title": "Prediction of Cardiovascular Risk Factors from Retinal Fundus Photographs via Deep Learning",
+    "authors": [
+      "Poplin, Ryan",
+      "Varadarajan, Avinash V.",
+      "Blumer, Katy",
+      "Liu, Yun",
+      "McConnell, Michael V.",
+      "Corrado, Greg S.",
+      "Peng, Lily",
+      "Webster, Dale R."
+    ],
+    "year": "2018",
+    "venue": "Nature Biomedical Engineering",
+    "abstract": "Verified bibliography entry (Nature Biomedical Engineering, 2018)."
+  },
+  "knudtson2003revised": {
+    "title": "Revised Formulas for Summarizing Retinal Vessel Diameters",
+    "authors": [
+      "Knudtson, Michael D.",
+      "Lee, Kristine E.",
+      "Hubbard, Larry D.",
+      "Wong, Tien Y.",
+      "Klein, Ronald",
+      "Klein, Barbara E. K."
+    ],
+    "year": "2003",
+    "venue": "Current Eye Research",
+    "abstract": "Verified bibliography entry (Current Eye Research, 2003)."
+  },
+  "wong2004retinal": {
+    "title": "Computer-Assisted Measurement of Retinal Vessel Diameters in the Beaver Dam Eye Study: Methodology, Correlation Between Eyes, and Effect of Refractive Errors",
+    "authors": [
+      "Wong, Tien Y.",
+      "Knudtson, Michael D.",
+      "Klein, Ronald",
+      "Klein, Barbara E. K.",
+      "Meuer, Stacy M.",
+      "Hubbard, Larry D."
+    ],
+    "year": "2004",
+    "venue": "Ophthalmology",
+    "abstract": "Verified bibliography entry (Ophthalmology, 2004)."
+  },
+  "sandler2018mobilenetv2": {
+    "title": "MobileNetV2: Inverted Residuals and Linear Bottlenecks",
+    "authors": [
+      "Sandler, Mark",
+      "Howard, Andrew",
+      "Zhu, Menglong",
+      "Zhmoginov, Andrey",
+      "Chen, Liang-Chieh"
+    ],
+    "year": "2018",
+    "venue": "Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR)",
+    "abstract": "Verified bibliography entry (Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR), 2018)."
+  },
+  "budai2013hrf": {
+    "title": "Robust Vessel Segmentation in Fundus Images",
+    "authors": [
+      "Budai, Attila",
+      "Bock, R{\\\"u}diger",
+      "Maier, Andreas",
+      "Hornegger, Joachim",
+      "Michelson, Georg"
+    ],
+    "year": "2013",
+    "venue": "International Journal of Biomedical Imaging",
+    "abstract": "Verified bibliography entry (International Journal of Biomedical Imaging, 2013)."
+  },
+  "hemelings2019hrfav": {
+    "title": "Artery--Vein Segmentation in Fundus Images Using a Fully Convolutional Network",
+    "authors": [
+      "Hemelings, Ruben",
+      "Elen, Bart",
+      "Stalmans, Ingeborg",
+      "Van Keer, Karel",
+      "De Boever, Patrick",
+      "Blaschko, Matthew B."
+    ],
+    "year": "2019",
+    "venue": "Computerized Medical Imaging and Graphics",
+    "abstract": "Verified bibliography entry (Computerized Medical Imaging and Graphics, 2019)."
+  },
+  "hu2013rite": {
+    "title": "Automated Separation of Binary Overlapping Trees in Low-Contrast Color Retinal Images",
+    "authors": [
+      "Hu, Qiaoliang",
+      "Abr{\\`a}moff, Michael D.",
+      "Garvin, Mona K."
+    ],
+    "year": "2013",
+    "venue": "Medical Image Computing and Computer-Assisted Intervention (MICCAI)",
+    "abstract": "Verified bibliography entry (Medical Image Computing and Computer-Assisted Intervention (MICCAI), 2013)."
+  },
+  "orlando2018lesav": {
+    "title": "Towards a Glaucoma Risk Index Based on Simulated Hemodynamics from Fundus Images",
+    "authors": [
+      "Orlando, Jos{\\'e} Ignacio",
+      "Breda, Jo{\\~a}o Barbosa",
+      "Van Keer, Karel",
+      "Blaschko, Matthew B.",
+      "Blanco, Pablo J.",
+      "Bulant, Carlos A."
+    ],
+    "year": "2018",
+    "venue": "Medical Image Computing and Computer Assisted Intervention (MICCAI)",
+    "abstract": "Verified bibliography entry (Medical Image Computing and Computer Assisted Intervention (MICCAI), 2018)."
+  },
+  "eyened2026vascx": {
+    "title": "VascX Optic Disc Segmentation Model (\\textttdisc\\_\\allowbreak may26.onnx",
+    "authors": [
+      "{Eyened Research Group}"
+    ],
+    "year": "2026",
+    "venue": "Hugging Face Model Repository: \\url{https://huggingface.co/Eyened/vascx}",
+    "abstract": "Verified bibliography entry (Hugging Face Model Repository: \\url{https://huggingface.co/Eyened/vascx}, 2026)."
+  }
+}

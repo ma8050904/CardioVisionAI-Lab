@@ -1,0 +1,103 @@
+# Dependencies
+node_modules/
+.pnpm-store/
+
+# Environment and Secrets (CRITICAL SECURITY)
+.env
+.env.*
+!.env.example
+*.key
+.encryption_key
+artifacts/.encryption_key
+artifacts/api-server/.env
+artifacts/cardio-vision/.env
+artifacts/cardio-vision/.env.*
+!.env.example
+
+# Hardware / Proprietary Assets
+attached_assets/
+RetinaScope5s.zip
+
+# Logs and runtime diagnostics
+*.log
+api.log
+ml.log
+vite.log
+scratch/
+strix_runs/
+reports/
+ui-audit/
+
+# Temporary / Scratch Python scripts & binaries
+__pycache__/
+*.pyc
+.pytest_cache/
+*.egg-info/
+patch*
+/test_*
+!artifacts/ml-service/tests/*.py
+/check_*
+/clean_*
+/fix_*
+/make_*
+run_audit.py
+main.py
+app.jsx
+start-windows.bat
+UI_UX_*.md
+color_converter.py
+deep_clean_pbx.py
+upgrade_pbx.rb
+reconstruct_project.rb
+pbx_head.txt
+tmp.pbxproj
+*.jpg
+*.txt
+.replit-artifact/
+captures/
+node_modules_backup/
+lib/integrations/
+lib/integrations-gemini-ai/
+
+# Build artifacts
+dist/
+dist-desktop/
+frontend-build/
+*.tsbuildinfo
+.replit
+.replitignore
+replit.nix
+.canvas/
+.config/
+.agents/
+
+# OS artifacts
+.DS_Store
+Thumbs.db
+
+# Python virtual environments & caches
+.venv/
+**/.venv/
+.venv-export/
+.ruff_cache/
+.taskmaster/
+
+# Rust / Tauri build artifacts & compiled sidecars
+target/
+**/target/
+artifacts/cardio-vision/src-tauri/staged-resources/
+artifacts/cardio-vision/src-tauri/binaries/
+*.dmg
+
+# Large ML model weights, checkpoints, and local runtime staging (kept outside git)
+*.mlpackage/
+*.mlmodelc/
+*.pt
+*.pth
+*.onnx
+*.safetensors
+*.bak.*
+isef-medgemma-staging/
+isef-av-vessel-staging/
+artifacts/ml-service/checkpoints/huggingface/
+tools/paper-orchestra/
