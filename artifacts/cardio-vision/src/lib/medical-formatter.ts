@@ -106,6 +106,8 @@ export interface ModelEvidenceInputs {
   yolo_status?: string | null;
   segformer_summary?: any;
   quality?: any;
+  vascular_biomarkers?: any;
+  canonical_evidence?: any;
 }
 
 export function parseStructuredMedicalReport(
@@ -145,7 +147,19 @@ export function parseStructuredMedicalReport(
         ? lesionParts.join(" alongside ")
         : "no discrete focal retinal lesions above screening thresholds";
 
-    retinalFindings = `Automated retinal screening graded the fundus photograph as ${diagnosis} diabetic retinopathy with ${confStr}% confidence. Optical image quality was assessed as ${qLabel}, and retinal lesion mapping identified ${lesionText}.`;
+    const avrNote = (() => {
+      const avr = evidence?.canonical_evidence?.vascular_biomarkers?.avr ?? evidence?.vascular_biomarkers?.avr;
+      if (!avr) return "";
+      if (avr.status === "measured" && typeof avr.avr === "number" && Number.isFinite(avr.avr)) {
+        return ` Knudtson Zone B AVR was measured at ${avr.avr.toFixed(3)} (no validated clinical reference range supplied).`;
+      }
+      if (avr.status) {
+        return ` Knudtson Zone B AVR abstained (${avr.status}${avr.reason ? ` — ${avr.reason}` : ""}).`;
+      }
+      return "";
+    })();
+
+    retinalFindings = `Automated retinal screening graded the fundus photograph as ${diagnosis} diabetic retinopathy with ${confStr}% confidence. Optical image quality was assessed as ${qLabel}, and retinal lesion mapping identified ${lesionText}.${avrNote}`;
   } else if (!retinalFindings && !diagnosis) {
     retinalFindings = "No abnormal retinal findings noted in automated fundus evaluation.";
   }
@@ -177,6 +191,20 @@ export function parseStructuredMedicalReport(
   }
   if (evidence?.segformer_summary?.lesion_ratio) {
     observationParts.push(`Retinal lesion area mapping covered ${(evidence.segformer_summary.lesion_ratio * 100).toFixed(2)}% of the examined field.`);
+  }
+  const avrObj = evidence?.canonical_evidence?.vascular_biomarkers?.avr ?? evidence?.vascular_biomarkers?.avr;
+  if (avrObj) {
+    if (avrObj.status === "measured" && typeof avrObj.avr === "number" && Number.isFinite(avrObj.avr)) {
+      const crae = typeof avrObj.crae_px === "number" ? `${avrObj.crae_px.toFixed(2)} px` : "N/A";
+      const crve = typeof avrObj.crve_px === "number" ? `${avrObj.crve_px.toFixed(2)} px` : "N/A";
+      observationParts.push(
+        `Knudtson Zone B AVR measured at ${avrObj.avr.toFixed(3)} (CRAE ${crae}, CRVE ${crve}; ${avrObj.artery_candidates ?? 0} arteries / ${avrObj.vein_candidates ?? 0} veins; no validated clinical reference range supplied).`
+      );
+    } else if (avrObj.status) {
+      observationParts.push(
+        `Knudtson Zone B AVR abstained (${avrObj.status}${avrObj.reason ? ` — ${avrObj.reason}` : ""}).`
+      );
+    }
   }
   const importantObservations =
     observationParts.length > 0

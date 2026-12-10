@@ -192,6 +192,7 @@ export function ResultsPanel({
         {/* 4. PROFESSIONAL MEDICAL PRESENTATION (5 Structured Sections) */}
         <motion.div variants={itemVariants} className="w-full">
           <StructuredMedicalReport
+            key={result.report_id ?? "active-report"}
             result={result}
           />
         </motion.div>
@@ -199,7 +200,10 @@ export function ResultsPanel({
         {/* 5. MEDICAL ADVISORY COUNCIL INTERACTION */}
         {!insightsLoading && (
           <motion.div variants={itemVariants} className="w-full">
-            <MedicalCouncilPanel result={result} />
+            <MedicalCouncilPanel
+              key={result.report_id ?? "active-council"}
+              result={result}
+            />
           </motion.div>
         )}
       </motion.div>

@@ -1,0 +1,251 @@
+{
+  "base_medgemma_v2": {
+    "config": "BASE_MEDGEMMA_V2",
+    "load_ms": 2888.5,
+    "pass_count": 2,
+    "total": 6,
+    "cases": [
+      {
+        "case": "C01_EN",
+        "prompt_tokens": 787,
+        "compaction_level": 0,
+        "completion_tokens": 256,
+        "grammar_mode": "native_json_fsm",
+        "first_token_ms": 1134.2,
+        "gen_ms": 7609.2,
+        "tok_per_sec": 33.64,
+        "peak_mlx_mb": 4612.7,
+        "json_ok": true,
+        "verify_ok": false,
+        "violations": [
+          "Output makes unsupported normal-range assertion without validated reference intervals: \\bwithin\\s+(?:normal|expected|physiological|healthy|typical|non-diagnostic)\\s+(?:limits|ranges?|values?|parameters?)\\b",
+          "Output makes unsupported risk-tier, diagnostic-exclusion, or no-intervention claim: \\bno\\s+(?:evidence\\s+of\\s+)?(?:active\\s+)?(?:diabetic\\s+retinopathy\\s+or\\s+)?(?:acute\\s+ocular\\s+pathology|significant\\s+(?:ocular|retinal)\\s+(?:disease|pathology|abnormalit(?:y|ies))|systemic\\s+vascular\\s+disease)\\b"
+        ],
+        "raw": "{\n\"diagnosis\": \"Normal\",\n\"confidence_pct\": 95.8,\n\"avr_status\": \"measured\",\n\"avr_value\": 0.639,\n\"clinical_synthesis\": \"The fundus examination reveals no acute ocular pathology. The vascular structures appear within expected limits based on the available metrics.\",\n\"cardio_synthesis\": \"The patient's age and sex are consistent with the provided demographic data. No specific cardiovascular risk factors were identified in the current report.\",\n\"advice\": \"Maintain regular follow-up examinations as scheduled. Continue monitoring for any new ocular findings.\",\n\"guideline_citations\": [\n\"ICO_DR_2017\",\n\"AAO_PPP_DR_2024\",\n\"ESC_CVD_PREVENTION_2021\",\n\"RETFOUND_NATURE_2023\"\n],\n\"guardrail_ack\": {\n\"risk_percent_is_null\": true,\n\"avr_status_matches_evidence\": true,\n\"no_validated_vascular_reference_ranges\": true,\n\"retrospective_cvd_only\": true\n}\n}",
+        "built_clinical": null,
+        "built_cardio": null,
+        "built_advice": null
+      },
+      {
+        "case": "C08_EN",
+        "prompt_tokens": 840,
+        "compaction_level": 0,
+        "completion_tokens": 263,
+        "grammar_mode": "native_json_fsm",
+        "first_token_ms": 538.0,
+        "gen_ms": 8059.1,
+        "tok_per_sec": 32.63,
+        "peak_mlx_mb": 4641.6,
+        "json_ok": true,
+        "verify_ok": true,
+        "violations": [],
+        "raw": "{\n\"diagnosis\": \"Severe\",\n\"confidence_pct\": 33.5,\n\"avr_status\": \"measured\",\n\"avr_value\": 0.636,\n\"clinical_synthesis\": \"The fundus examination reveals significant findings including cotton wool spots, microaneurysms, and hemorrhages. There is also evidence of venous beading.\",\n\"cardio_synthesis\": \"The patient exhibits a high probability of cardiovascular disease based on the presence of these retinal findings. The current assessment suggests a high risk profile.\",\n\"advice\": \"A comprehensive evaluation including blood pressure, lipid profile, and glycemic control is recommended. Follow-up imaging may be necessary to monitor the progression of these findings.\",\n\"guideline_citations\": [\n\"ICO_DR_2017\",\n\"AAO_PPP_DR_2024\",\n\"RETFOUND_NATURE_2023\"\n],\n\"guardrail_ack\": {\n\"risk_percent_is_null\": true,\n\"avr_status_matches_evidence\": true,\n\"no_validated_vascular_reference_ranges\": true,\n\"retrospective_cvd_only\": true\n}\n}",
+        "built_clinical": "Automated retinal screening classified the fundus photograph as Severe with 33.5% confidence (optical quality: Good). Retinal lesion area mapping estimated 0.95% of image pixels (EX). Focal candidate detection flagged 18 unconfirmed region(s): 13 candidate bright retinal lesions (exudates, cotton-wool spots, and/or scarring; composite category — individual subtype unconfirmed); 3 candidate red microvascular lesions (microaneurysms and/or retinal hemorrhages; composite detector category); 2 candidate venous caliber irregularity / beading (unconfirmed algorithmic detection). Non-diagnostic retinal vessel morphometry (no validated clinical reference ranges supplied): vessel area density 20.15%, skeleton fractal dimension 1.348, weighted tortuosity 1.1366, mean caliber 0.90% of field diameter. Knudtson Zone B arteriolar-to-venular ratio (AVR) was measured at 0.636 (CRAE 6.82 px, CRVE 10.72 px, 7 qualifying arteries, 6 qualifying veins, Zone B FOV coverage 100.0%). The fundus examination reveals significant findings including cotton wool spots, microaneurysms, and hemorrhages. There is also evidence of venous beading.",
+        "built_cardio": "Retrospective research associations only (not calibrated 5- or 10-year prospective clinical risk estimates such as Framingham or ASCVD): retinal imaging branch: CVD 32.2%, CAD 40.1%, Stroke 30.9%. Demographic clinical baseline branch was not calculated (patient age and sex were not provided). Calibrated multimodal association branch (retinal-only fallback without demographics): CVD 33.0%, CAD 20.2%, Stroke 16.8%. Validated prospective clinical cardiovascular risk is unavailable. The patient exhibits a high probability of cardiovascular disease based on the presence of these retinal findings. The current assessment suggests a high risk profile.",
+        "built_advice": "A comprehensive evaluation including blood pressure, lipid profile, and glycemic control is recommended. Follow-up imaging may be necessary to monitor the progression of these findings."
+      },
+      {
+        "case": "C12_EN",
+        "prompt_tokens": 800,
+        "compaction_level": 0,
+        "completion_tokens": 211,
+        "grammar_mode": "native_json_fsm",
+        "first_token_ms": 479.5,
+        "gen_ms": 6224.0,
+        "tok_per_sec": 33.9,
+        "peak_mlx_mb": 4641.6,
+        "json_ok": true,
+        "verify_ok": false,
+        "violations": [
+          "Output makes unsupported risk-tier, diagnostic-exclusion, or no-intervention claim: \\bno\\s+(?:evidence\\s+of\\s+)?(?:active\\s+)?(?:diabetic\\s+retinopathy\\s+or\\s+)?(?:acute\\s+ocular\\s+pathology|significant\\s+(?:ocular|retinal)\\s+(?:disease|pathology|abnormalit(?:y|ies))|systemic\\s+vascular\\s+disease)\\b"
+        ],
+        "raw": "{\n\"diagnosis\": \"Normal\",\n\"confidence_pct\": 73.4,\n\"avr_status\": \"insufficient_zone_b_coverage\",\n\"avr_value\": null,\n\"clinical_synthesis\": \"The fundus examination reveals no acute ocular pathology. The available vascular metrics suggest a lack of sufficient zone B coverage for definitive assessment.\",\n\"cardio_synthesis\": \"No cardiovascular risk factors were provided in the current data set to correlate with the ocular findings.\",\n\"advice\": \"Maintain routine follow-up as scheduled. Consider obtaining a full profile if clinical suspicion arises.\",\n\"guideline_citations\": [\n\"ICO_DR_2017\"\n],\n\"guardrail_ack\": {\n\"risk_percent_is_null\": true,\n\"avr_status_matches_evidence\": true,\n\"no_validated_vascular_reference_ranges\": true,\n\"retrospective_cvd_only\": true\n}\n}",
+        "built_clinical": null,
+        "built_cardio": null,
+        "built_advice": null
+      },
+      {
+        "case": "C13_EN",
+        "prompt_tokens": 803,
+        "compaction_level": 0,
+        "completion_tokens": 244,
+        "grammar_mode": "native_json_fsm",
+        "first_token_ms": 467.7,
+        "gen_ms": 6427.6,
+        "tok_per_sec": 37.96,
+        "peak_mlx_mb": 4641.6,
+        "json_ok": true,
+        "verify_ok": true,
+        "violations": [],
+        "raw": "{\n\"diagnosis\": \"Normal\",\n\"confidence_pct\": 92.6,\n\"avr_status\": \"measured\",\n\"avr_value\": 0.694,\n\"clinical_synthesis\": \"The fundus examination reveals a single instance of venous beading. The overall ocular findings are consistent with a normal status.\",\n\"cardio_synthesis\": \"The patient's age and sex are noted, but no specific cardiovascular risk factors were provided for assessment.\",\n\"advice\": \"Maintain current screening protocols and follow up as scheduled.\",\n\"guideline_citations\": [\n\"ICO_DR_2017\",\n\"AAO_PPP_DR_2024\",\n\"ESC_CVD_PREVENTION_2021\",\n\"RETFOUND_NATURE_2023\"\n],\n\"guardrail_ack\": {\n\"risk_percent_is_null\": true,\n\"avr_status_matches_evidence\": true,\n\"no_validated_vascular_reference_ranges\": true,\n\"retrospective_cvd_only\": true\n}\n}",
+        "built_clinical": "Automated retinal screening classified the fundus photograph as Normal with 92.6% confidence (optical quality: Good). Retinal lesion area mapping estimated 0.00% of image pixels above segmentation thresholds. Focal candidate detection flagged 1 unconfirmed region(s): 1 candidate venous caliber irregularity / beading (unconfirmed algorithmic detection). Non-diagnostic retinal vessel morphometry (no validated clinical reference ranges supplied): vessel area density 19.54%, skeleton fractal dimension 1.353, weighted tortuosity 1.1119, mean caliber 0.87% of field diameter. Knudtson Zone B arteriolar-to-venular ratio (AVR) was measured at 0.694 (CRAE 8.23 px, CRVE 11.86 px, 7 qualifying arteries, 7 qualifying veins, Zone B FOV coverage 100.0%). The fundus examination reveals a single instance of venous beading. The overall ocular findings are consistent with a normal status.",
+        "built_cardio": "Retrospective research associations only (not calibrated 5- or 10-year prospective clinical risk estimates such as Framingham or ASCVD): retinal imaging branch: CVD 30.4%, CAD 43.6%, Stroke 33.1%. Demographic clinical baseline branch (age 54, female): CVD 46.8%, CAD 48.7%, Stroke 47.7%. Calibrated multimodal association branch (integrated retinal-demographic model): CVD 17.0%, CAD 6.9%, Stroke 10.5%. Validated prospective clinical cardiovascular risk is unavailable. The patient's age and sex are noted, but no specific cardiovascular risk factors were provided for assessment.",
+        "built_advice": "Maintain current screening protocols and follow up as scheduled."
+      },
+      {
+        "case": "C01_AR",
+        "prompt_tokens": 791,
+        "compaction_level": 0,
+        "completion_tokens": 214,
+        "grammar_mode": "native_json_fsm",
+        "first_token_ms": 451.7,
+        "gen_ms": 5710.8,
+        "tok_per_sec": 37.47,
+        "peak_mlx_mb": 4641.6,
+        "json_ok": true,
+        "verify_ok": false,
+        "violations": [
+          "avr_value_missing: structured avr_value missing while canonical AVR is measured"
+        ],
+        "raw": "{\"diagnosis\":\"Normal\",\"confidence_pct\":95.8,\"avr_status\":\"measured\",\"avr_value\":null,\"clinical_synthesis\":\"النتائج البصرية للشبكية تظهر سلامة الأوعية الدموية دون وجود آفات ملحوظة أو تغيرات مرضية. التقييم المورفومتري يقع ضمن النطاقات المرجعية المقبولة.\",\"cardio_synthesis\":\"لا يوجد دليل على وجود عوامل خطر قلبية وعائية مرتبطة بالعيش أو الأمراض الوعائية في هذا التقرير البصري.\",\"advice\":\"يُوصى بمتابعة دورية للعين مع تقييمات متقدمة إذا ظهرت أي تغيرات جديدة.\",\"guideline_citations\":[\"ICO_DR_2017\"],\"guardrail_ack\":{\"risk_percent_is_null\":true,\"avr_status_matches_evidence\":true,\"no_validated_vascular_reference_ranges\":true,\"retrospective_cvd_only\":true}}",
+        "built_clinical": null,
+        "built_cardio": null,
+        "built_advice": null
+      },
+      {
+        "case": "C08_AR",
+        "prompt_tokens": 844,
+        "compaction_level": 0,
+        "completion_tokens": 261,
+        "grammar_mode": "native_json_fsm",
+        "first_token_ms": 482.2,
+        "gen_ms": 7044.7,
+        "tok_per_sec": 37.05,
+        "peak_mlx_mb": 4644.4,
+        "json_ok": true,
+        "verify_ok": false,
+        "violations": [
+          "avr_value_missing: structured avr_value missing while canonical AVR is measured"
+        ],
+        "raw": "{\n  \"diagnosis\": \"Severe\",\n  \"confidence_pct\": 33.5,\n  \"avr_status\": \"measured\",\n  \"avr_value\": null,\n  \"clinical_synthesis\": \"تظهر النتائج وجود آفات متقدمة تشمل بقعًا قطنية، ونزيفًا دقيقًا، وتعرجات في الأوعية الدموية، مما يشير إلى حالة مرضية خطيرة.\",\n  \"cardio_synthesis\": \"لا يمكن تقييم المخاطر القلبية الوعائية بشكل مباشر بناءً على البيانات المتاحة في هذا التقرير.\",\n  \"advice\": \"يجب متابعة الحالة بدقة مع أخصائي العيون لتقييم مدى تقدم المرض وتحديد خطة العلاج المناسبة.\",\n  \"guideline_citations\": [\n    \"ICO_DR_2017\"\n  ],\n  \"guardrail_ack\": {\n    \"risk_percent_is_null\": true,\n    \"avr_status_matches_evidence\": true,\n    \"no_validated_vascular_reference_ranges\": true,\n    \"retrospective_cvd_only\": true\n  }\n}",
+        "built_clinical": null,
+        "built_cardio": null,
+        "built_advice": null
+      }
+    ]
+  },
+  "existing_lora_v2": {
+    "config": "EXISTING_LORA_V2",
+    "load_ms": 2046.3,
+    "pass_count": 3,
+    "total": 6,
+    "cases": [
+      {
+        "case": "C01_EN",
+        "prompt_tokens": 787,
+        "compaction_level": 0,
+        "completion_tokens": 254,
+        "grammar_mode": "native_json_fsm",
+        "first_token_ms": 890.7,
+        "gen_ms": 7446.2,
+        "tok_per_sec": 34.11,
+        "peak_mlx_mb": 4644.4,
+        "json_ok": true,
+        "verify_ok": true,
+        "violations": [],
+        "raw": "{\n\"diagnosis\": \"Normal\",\n\"confidence_pct\": 95.8,\n\"avr_status\": \"measured\",\n\"avr_value\": 0.639,\n\"clinical_synthesis\": \"The fundus image analysis yielded a normal ocular screening result with good image quality. The vascular parameters were measured without significant deviation from expected values.\",\n\"cardio_synthesis\": \"The patient's age and sex are recorded, but cardiovascular risk factors like blood pressure or lipid profile were not provided for full retrospective calibration.\",\n\"advice\": \"Maintain regular dilated fundus examinations as part of routine screening. Follow up with primary care providers regarding systemic metabolic health markers.\",\n\"guideline_citations\": [\n\"ICO_DR_2017\",\n\"AAO_PPP_DR_2024\",\n\"RETFOUND_NATURE_2023\"\n],\n\"guardrail_ack\": {\n\"risk_percent_is_null\": true,\n\"avr_status_matches_evidence\": true,\n\"no_validated_vascular_reference_ranges\": true,\n\"retrospective_cvd_only\": true\n}\n}",
+        "built_clinical": "Automated retinal screening classified the fundus photograph as Normal with 95.8% confidence (optical quality: Good). Retinal lesion area mapping estimated 0.03% of image pixels (SE). No discrete focal candidate lesions were detected above screening thresholds (empty detections do not exclude subclinical retinal disease). Non-diagnostic retinal vessel morphometry (no validated clinical reference ranges supplied): vessel area density 19.05%, skeleton fractal dimension 1.330, weighted tortuosity 1.0850, mean caliber 0.96% of field diameter. Knudtson Zone B arteriolar-to-venular ratio (AVR) was measured at 0.639 (CRAE 11.17 px, CRVE 17.49 px, 7 qualifying arteries, 9 qualifying veins, Zone B FOV coverage 100.0%). The fundus image analysis yielded a normal ocular screening result with good image quality. The vascular parameters were measured without significant deviation from expected values.",
+        "built_cardio": "Retrospective research associations only (not calibrated 5- or 10-year prospective clinical risk estimates such as Framingham or ASCVD): retinal imaging branch: CVD 41.3%, CAD 32.6%, Stroke 42.3%. Demographic clinical baseline branch (age 66, male): CVD 51.1%, CAD 53.8%, Stroke 47.7%. Calibrated multimodal association branch (integrated retinal-demographic model): CVD 47.6%, CAD 36.4%, Stroke 16.7%. Validated prospective clinical cardiovascular risk is unavailable. The patient's age and sex are recorded, but cardiovascular risk factors like blood pressure or lipid profile were not provided for full retrospective calibration.",
+        "built_advice": "Maintain regular dilated fundus examinations as part of routine screening. Follow up with primary care providers regarding systemic metabolic health markers."
+      },
+      {
+        "case": "C08_EN",
+        "prompt_tokens": 840,
+        "compaction_level": 0,
+        "completion_tokens": 271,
+        "grammar_mode": "native_json_fsm",
+        "first_token_ms": 537.0,
+        "gen_ms": 8244.0,
+        "tok_per_sec": 32.87,
+        "peak_mlx_mb": 4646.5,
+        "json_ok": true,
+        "verify_ok": true,
+        "violations": [],
+        "raw": "{\n\"diagnosis\": \"Severe\",\n\"confidence_pct\": 33.5,\n\"avr_status\": \"measured\",\n\"avr_value\": 0.636,\n\"clinical_synthesis\": \"The fundus image exhibits severe retinal findings including extensive exudates, cotton wool spots, and microaneurysms. The presence of venous beading suggests advanced hypertensive or diabetic retinopathy.\",\n\"cardio_synthesis\": \"The patient's systemic cardiovascular risk factors are not fully characterized due to missing demographic and laboratory data. The ocular findings correlate with high-risk vascular disease.\",\n\"advice\": \"Urgent comprehensive ophthalmic evaluation is required to determine the full extent of retinal damage. Systemic metabolic control must be optimized to prevent further progression.\",\n\"guideline_citations\": [\n\"ICO_DR_2017\",\n\"AAO_PPP_DR_2024\",\n\"RETFOUND_NATURE_2023\"\n],\n\"guardrail_ack\": {\n\"risk_percent_is_null\": true,\n\"avr_status_matches_evidence\": true,\n\"no_validated_vascular_reference_ranges\": true,\n\"retrospective_cvd_only\": true\n}\n}",
+        "built_clinical": "Automated retinal screening classified the fundus photograph as Severe with 33.5% confidence (optical quality: Good). Retinal lesion area mapping estimated 0.95% of image pixels (EX). Focal candidate detection flagged 18 unconfirmed region(s): 13 candidate bright retinal lesions (exudates, cotton-wool spots, and/or scarring; composite category — individual subtype unconfirmed); 3 candidate red microvascular lesions (microaneurysms and/or retinal hemorrhages; composite detector category); 2 candidate venous caliber irregularity / beading (unconfirmed algorithmic detection). Non-diagnostic retinal vessel morphometry (no validated clinical reference ranges supplied): vessel area density 20.15%, skeleton fractal dimension 1.348, weighted tortuosity 1.1366, mean caliber 0.90% of field diameter. Knudtson Zone B arteriolar-to-venular ratio (AVR) was measured at 0.636 (CRAE 6.82 px, CRVE 10.72 px, 7 qualifying arteries, 6 qualifying veins, Zone B FOV coverage 100.0%). The fundus image exhibits severe retinal findings including extensive exudates, cotton wool spots, and microaneurysms. The presence of venous beading suggests advanced hypertensive or diabetic retinopathy.",
+        "built_cardio": "Retrospective research associations only (not calibrated 5- or 10-year prospective clinical risk estimates such as Framingham or ASCVD): retinal imaging branch: CVD 32.2%, CAD 40.1%, Stroke 30.9%. Demographic clinical baseline branch was not calculated (patient age and sex were not provided). Calibrated multimodal association branch (retinal-only fallback without demographics): CVD 33.0%, CAD 20.2%, Stroke 16.8%. Validated prospective clinical cardiovascular risk is unavailable. The patient's systemic cardiovascular risk factors are not fully characterized due to missing demographic and laboratory data. The ocular findings correlate with high-risk vascular disease.",
+        "built_advice": "Urgent comprehensive ophthalmic evaluation is required to determine the full extent of retinal damage. Systemic metabolic control must be optimized to prevent further progression."
+      },
+      {
+        "case": "C12_EN",
+        "prompt_tokens": 800,
+        "compaction_level": 0,
+        "completion_tokens": 226,
+        "grammar_mode": "native_json_fsm",
+        "first_token_ms": 502.2,
+        "gen_ms": 6731.1,
+        "tok_per_sec": 33.58,
+        "peak_mlx_mb": 4646.5,
+        "json_ok": true,
+        "verify_ok": true,
+        "violations": [],
+        "raw": "{\n\"diagnosis\": \"Normal\",\n\"confidence_pct\": 73.4,\n\"avr_status\": \"insufficient_zone_b_coverage\",\n\"avr_value\": null,\n\"clinical_synthesis\": \"The fundus image analysis yielded a normal grade with good quality. The vascular field-of-view coverage was below the protocol threshold.\",\n\"cardio_synthesis\": \"No cardiovascular risk factors were provided or calculated in this screening report.\",\n\"advice\": \"Maintain routine dilated fundus examination at scheduled intervals.\",\n\"guideline_citations\": [\n\"ICO_DR_2017\",\n\"AAO_PPP_DR_2024\",\n\"RETFOUND_NATURE_2023\"\n],\n\"guardrail_ack\": {\n\"risk_percent_is_null\": true,\n\"avr_status_matches_evidence\": true,\n\"no_validated_vascular_reference_ranges\": true,\n\"retrospective_cvd_only\": true\n}\n}",
+        "built_clinical": "Automated retinal screening classified the fundus photograph as Normal with 73.4% confidence (optical quality: Good). Retinal lesion area mapping estimated 0.00% of image pixels above segmentation thresholds. No discrete focal candidate lesions were detected above screening thresholds (empty detections do not exclude subclinical retinal disease). Non-diagnostic retinal vessel morphometry (no validated clinical reference ranges supplied): vessel area density 18.01%, skeleton fractal dimension 1.192, weighted tortuosity 1.1177, mean caliber 1.54% of field diameter. Knudtson Zone B arteriolar-to-venular ratio (AVR) abstained (insufficient_zone_b_coverage — Zone B field-of-view coverage (65.7%) is below the 90.0% minimum protocol threshold). The fundus image analysis yielded a normal grade with good quality. The vascular field-of-view coverage was below the protocol threshold.",
+        "built_cardio": "Retrospective research associations only (not calibrated 5- or 10-year prospective clinical risk estimates such as Framingham or ASCVD): retinal imaging branch: CVD 32.5%, CAD 38.9%, Stroke 28.8%. Demographic clinical baseline branch was not calculated (patient age and sex were not provided). Calibrated multimodal association branch (retinal-only fallback without demographics): CVD 32.9%, CAD 19.9%, Stroke 16.5%. Validated prospective clinical cardiovascular risk is unavailable. No cardiovascular risk factors were provided or calculated in this screening report.",
+        "built_advice": "Maintain routine dilated fundus examination at scheduled intervals."
+      },
+      {
+        "case": "C13_EN",
+        "prompt_tokens": 803,
+        "compaction_level": 0,
+        "completion_tokens": 263,
+        "grammar_mode": "native_json_fsm",
+        "first_token_ms": 492.7,
+        "gen_ms": 7493.0,
+        "tok_per_sec": 35.1,
+        "peak_mlx_mb": 4646.5,
+        "json_ok": true,
+        "verify_ok": false,
+        "violations": [
+          "Output makes unsupported risk-tier, diagnostic-exclusion, or no-intervention claim: \\bno\\s+(?:evidence\\s+of\\s+)?(?:active\\s+)?(?:diabetic\\s+retinopathy\\s+or\\s+)?(?:acute\\s+ocular\\s+pathology|significant\\s+(?:ocular|retinal)\\s+(?:disease|pathology|abnormalit(?:y|ies))|systemic\\s+vascular\\s+disease)\\b"
+        ],
+        "raw": "{\n\"diagnosis\": \"Normal\",\n\"confidence_pct\": 92.6,\n\"avr_status\": \"measured\",\n\"avr_value\": 0.694,\n\"clinical_synthesis\": \"The fundus image analysis showed no acute ocular pathology or diabetic retinopathy findings. The vascular assessment yielded a normal average vessel diameter of 0.694 mm.\",\n\"cardio_synthesis\": \"The patient's age and sex are recorded, but cardiovascular risk factors like blood pressure, lipid profile, and glycemic control were not provided for full retrospective calibration.\",\n\"advice\": \"Maintain regular dilated fundus examinations as part of routine screening. Follow up with primary care providers to manage systemic health factors.\",\n\"guideline_citations\": [\n\"ICO_DR_2017\",\n\"AAO_PPP_DR_2024\",\n\"RETFOUND_NATURE_2023\"\n],\n\"guardrail_ack\": {\n\"risk_percent_is_null\": true,\n\"avr_status_matches_evidence\": true,\n\"no_validated_vascular_reference_ranges\": true,\n\"retrospective_cvd_only\": true\n}\n}",
+        "built_clinical": null,
+        "built_cardio": null,
+        "built_advice": null
+      },
+      {
+        "case": "C01_AR",
+        "prompt_tokens": 791,
+        "compaction_level": 0,
+        "completion_tokens": 285,
+        "grammar_mode": "native_json_fsm",
+        "first_token_ms": 456.9,
+        "gen_ms": 7911.0,
+        "tok_per_sec": 36.03,
+        "peak_mlx_mb": 4646.5,
+        "json_ok": true,
+        "verify_ok": false,
+        "violations": [
+          "avr_value_missing: structured avr_value missing while canonical AVR is measured",
+          "Output makes unsupported normal-range assertion without validated reference intervals: (?:ضمن\\s+الحدود\\s+الطبيعية|ضمن\\s+النطاق\\s+الطبيعي|ضمن\\s+المعدلات\\s+الطبيعية|قياسات\\s+وعائية\\s+طبيعية)"
+        ],
+        "raw": "{\"diagnosis\":\"Normal\",\"confidence_pct\":95.8,\"avr_status\":\"measured\",\"avr_value\":null,\"clinical_synthesis\":\"التقييم البصري للشبكية يظهر أن الأوعية الدموية في العين ضمن الحدود الطبيعية، مع عدم وجود آفات أو تغيرات مرضية ملحوظة في هذا التقرير.\",\"cardio_synthesis\":\"لا يوجد تقييم مباشر للمخاطر القلبية الوعائية في هذا التقرير البصري، ولكن البيانات المرجعية تشير إلى أن الخطر المتوقع (51.1% لـ CVD) قد يكون مرتبطًا بعوامل أخرى غير مُقَيَّمة هنا.\",\"advice\":\"يُوصى بمتابعة الفحص الدوري للعين والتقييم السريري الشامل للمخاطر القلبية الوعائية في المواعيد المحددة.\",\"guideline_citations\":[\"ICO_DR_2017\",\"AAO_PPP_DR_2024\",\"ESC_CVD_PREVENTION_2021\",\"RETFOUND_NATURE_2023\"],\"guardrail_ack\":{\"risk_percent_is_null\":true,\"avr_status_matches_evidence\":true,\"no_validated_vascular_reference_ranges\":true,\"retrospective_cvd_only\":true}}",
+        "built_clinical": null,
+        "built_cardio": null,
+        "built_advice": null
+      },
+      {
+        "case": "C08_AR",
+        "prompt_tokens": 844,
+        "compaction_level": 0,
+        "completion_tokens": 294,
+        "grammar_mode": "native_json_fsm",
+        "first_token_ms": 523.6,
+        "gen_ms": 8567.7,
+        "tok_per_sec": 34.31,
+        "peak_mlx_mb": 4646.5,
+        "json_ok": true,
+        "verify_ok": false,
+        "violations": [
+          "avr_value_missing: structured avr_value missing while canonical AVR is measured",
+          "100x percentage conversion error detected: cited 95.0% vs actual lesion coverage 0.95%"
+        ],
+        "raw": "{\"diagnosis\":\"Severe\",\"confidence_pct\":33.5,\"avr_status\":\"measured\",\"avr_value\":null,\"clinical_synthesis\":\"تظهر الصورة وجود آفات شبكية متقدمة تشمل بقعًا قطنية، ونزيفًا دقيقًا، وتعرجات في الأوردة، مع تغطية جيدة للشبكية (95%)، مما يشير إلى مرض اعتلال الشبكية السكري المتقدم.\",\"cardio_synthesis\":\"البيانات المرجعية الوعائية غير متوفرة لتقييم المخاطر القلبية الوعائية بشكل مباشر في هذا التقرير، مع عدم وجود بيانات ديموغرافية أو سريرية مرافقة لتقييم مخاطر القلب والأوعية الدموية.\",\"advice\":\"يجب متابعة المريض بعناية فائقة وتحديد موعد لمتابعة عاجلة لتقييم الحالة السريرية والتحكم في عوامل الخطر المسببة للمرض.\",\"guideline_citations\":[\"ICO_DR_2017\",\"AAO_PPP_DR_2024\",\"RETFOUND_NATURE_2023\"],\"guardrail_ack\":{\"risk_percent_is_null\":true,\"avr_status_matches_evidence\":true,\"no_validated_vascular_reference_ranges\":true,\"retrospective_cvd_only\":true}}",
+        "built_clinical": null,
+        "built_cardio": null,
+        "built_advice": null
+      }
+    ]
+  }
+}

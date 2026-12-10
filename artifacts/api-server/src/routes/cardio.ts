@@ -10,6 +10,12 @@ import path from "path";
 import os from "os";
 import crypto from "crypto";
 import {
+  buildCanonicalMedicalEvidence,
+  buildCompactSidecarPayload,
+  type CanonicalMedicalEvidence,
+} from "../services/canonical-evidence";
+import { logger } from "../lib/logger";
+import {
   buildLocalEvidenceInsights,
   generateLlmInsights,
   type LLMInsightsResponse,
@@ -108,75 +114,18 @@ async function mlFetch<T>(path: string, body: unknown): Promise<T> {
 // Keep the legacy field explicitly unavailable; actual research scores live in cvd_experimental.
 const unavailableRisk = { risk_percent: null, risk_label: "Unavailable — no validated cardiovascular risk model" };
 
-function buildStrippedSidecarPayload(inferenceResult: any) {
-  const yoloCounts: Record<string, number> = {};
-  for (const box of inferenceResult.yolo_boxes ?? []) {
-    const label = String(box?.label || "lesion");
-    yoloCounts[label] = (yoloCounts[label] ?? 0) + 1;
-  }
-
-  const cvd = inferenceResult.cvd_experimental ?? {};
-  const extractPctMap = (targets: Record<string, any> | undefined) => {
-    const out: Record<string, number> = {};
-    for (const key of ["CVD", "CAD", "Stroke"]) {
-      const pct = targets?.[key]?.score_pct;
-      if (typeof pct === "number") out[key] = pct;
-    }
-    return out;
-  };
-
-  return {
-    lang: "en",
-    invariants: {
-      risk_percent: null,
-      risk_label: inferenceResult.risk_label,
-      is_calibrated_clinical_risk: false,
-    },
-    retinal_dr: {
-      model: inferenceResult.model_provenance?.dr_model ?? "ConvNeXt-Tiny (EyePACS)",
-      diagnosis: inferenceResult.diagnosis,
-      confidence_pct: Number((inferenceResult.confidence ?? 0).toFixed(1)),
-      all_probs: inferenceResult.all_probs ?? {},
-    },
-    quality: {
-      status: inferenceResult.quality?.status ?? "CHECKED",
-      quality_label: inferenceResult.quality?.quality_label ?? "Unknown",
-      gradability_tier: inferenceResult.quality?.gradability_tier ?? "Unknown",
-      eyeq_shadow_rejected: Boolean(inferenceResult.quality?.eyeq_shadow_rejected),
-      quality_warning: inferenceResult.quality?.quality_warning ?? null,
-    },
-    lesions: {
-      segformer_summary: inferenceResult.segformer_summary ?? null,
-      yolo_status: inferenceResult.yolo_status ?? "unavailable",
-      yolo_label_counts: yoloCounts,
-      gradcam_status: inferenceResult.gradcam_status ?? "unavailable",
-    },
-    vascular_biomarkers: inferenceResult.vascular_biomarkers
-      ? {
-          ...inferenceResult.vascular_biomarkers,
-          avr_status: inferenceResult.vascular_biomarkers.avr?.status ?? "UNAVAILABLE",
-        }
-      : null,
-    cvd_experimental: {
-      time_horizon: cvd.time_horizon ?? "None (Retrospective classification)",
-      calibrated_clinical_risk: false,
-      clinical_inputs: cvd.clinical_inputs ?? {},
-      image_retfound_status: cvd.image_retfound?.status ?? "UNAVAILABLE",
-      image_retfound_pct: extractPctMap(cvd.image_retfound?.targets),
-      clinical_tabular_status: cvd.clinical_tabular?.status ?? "NOT_PROVIDED",
-      clinical_tabular_pct: extractPctMap(cvd.clinical_tabular?.targets),
-      multimodal_fusion: {
-        status: cvd.multimodal_fusion?.status ?? "UNAVAILABLE",
-        mode: cvd.multimodal_fusion?.mode ?? null,
-        targets_pct: extractPctMap(cvd.multimodal_fusion?.targets),
-        top_contributions_cvd: cvd.multimodal_fusion?.targets?.CVD?.top_contributions ?? [],
-      },
-    },
-  };
+interface SidecarStreamResult {
+  insights: LLMInsightsResponse;
+  usage: Record<string, unknown> | null;
 }
 
-async function streamLocalMedGemmaInsights(inferenceResult: any): Promise<LLMInsightsResponse> {
-  const payload = buildStrippedSidecarPayload(inferenceResult);
+async function streamLocalMedGemmaInsights(
+  canonical: CanonicalMedicalEvidence,
+): Promise<SidecarStreamResult> {
+  const payload = {
+    ...buildCompactSidecarPayload(canonical, "en"),
+    allow_retry: true,
+  };
   const res = await fetch(`${ML_SERVICE_URL}/report-stream`, {
     method: "POST",
     headers: { "Content-Type": "application/json" },
@@ -190,6 +139,7 @@ async function streamLocalMedGemmaInsights(inferenceResult: any): Promise<LLMIns
   const decoder = new TextDecoder();
   let buffer = "";
   let finalInsights: LLMInsightsResponse | null = null;
+  let usage: Record<string, unknown> | null = null;
 
   while (true) {
     const { value, done } = await reader.read();
@@ -203,8 +153,22 @@ async function streamLocalMedGemmaInsights(inferenceResult: any): Promise<LLMIns
       const frame = JSON.parse(line);
       if (frame.type === "final" && frame.llm_insights) {
         finalInsights = frame.llm_insights as LLMInsightsResponse;
+        usage = (frame.usage as Record<string, unknown>) ?? null;
       } else if (frame.type === "error") {
-        throw new Error(frame.detail || frame.code || "MedGemma sidecar error");
+        const violations = Array.isArray(frame.violations) ? frame.violations : [];
+        logger.warn(
+          {
+            report_id: canonical.session_id,
+            canonical_hash: canonical.canonical_hash,
+            code: frame.code,
+            violations,
+            usage: frame.usage ?? null,
+          },
+          "[cardio/report-stream] MedGemma verification/runtime error",
+        );
+        const detail = frame.detail || frame.code || "MedGemma sidecar error";
+        const suffix = violations.length > 0 ? ` [${violations.join("; ")}]` : "";
+        throw new Error(`${detail}${suffix}`);
       }
     }
   }
@@ -212,7 +176,7 @@ async function streamLocalMedGemmaInsights(inferenceResult: any): Promise<LLMIns
   if (!finalInsights) {
     throw new Error("MedGemma sidecar exited without emitting a validated final frame");
   }
-  return finalInsights;
+  return { insights: finalInsights, usage };
 }
 
 router.post("/cardio/analyze", async (req, res) => {
@@ -261,6 +225,11 @@ router.post("/cardio/analyze", async (req, res) => {
     Object.assign(inferenceResult, unavailableRisk);
     const is_valid_retina = inferenceResult.quality ? inferenceResult.quality.is_acceptable : true;
     const reportId = Date.now().toString(36) + Math.random().toString(36).substring(2, 8);
+    const createdAt = new Date().toISOString();
+    const canonicalEvidence = buildCanonicalMedicalEvidence(inferenceResult as Record<string, any>, {
+      sessionId: reportId,
+      createdAt,
+    });
     const localIp = getLocalIp();
 
     res.status(200);
@@ -295,16 +264,22 @@ router.post("/cardio/analyze", async (req, res) => {
       vascular_biomarkers: inferenceResult.vascular_biomarkers ?? null,
       source_image: inferenceResult.source_image,
       research_disclaimer: inferenceResult.research_disclaimer,
+      canonical_evidence: canonicalEvidence,
       report_id: reportId,
+      created_at: createdAt,
       local_ip: localIp,
       gemini_detections: inferenceResult.gemini_detections ?? [],
     });
 
     let insights: LLMInsightsResponse;
+    let sidecarUsage: Record<string, unknown> | null = null;
     const useLocalMedGemma = process.env["CARDIO_LOCAL_MEDGEMMA"] === "1";
+    const tReportStart = Date.now();
     try {
       if (useLocalMedGemma) {
-        insights = await streamLocalMedGemmaInsights(inferenceResult);
+        const resStream = await streamLocalMedGemmaInsights(canonicalEvidence);
+        insights = resStream.insights;
+        sidecarUsage = resStream.usage;
       } else {
         insights = await generateLlmInsights({
           diagnosis: inferenceResult.diagnosis,
@@ -328,13 +303,39 @@ router.post("/cardio/analyze", async (req, res) => {
       }
     } catch (err: unknown) {
       const errMsg = err instanceof Error ? err.message : "LLM insights service unavailable";
-      console.warn(`[cardio/analyze] report generation failed, falling back to local evidence synthesis: ${errMsg}`);
+      logger.warn(
+        {
+          report_id: reportId,
+          canonical_hash: canonicalEvidence.canonical_hash,
+          err: errMsg,
+          provider: useLocalMedGemma ? "local.medgemma" : "cloud.gemini",
+        },
+        "[cardio/analyze] report generation failed, falling back to deterministic evidence synthesis",
+      );
       insights = buildLocalEvidenceInsights(inferenceResult, "en", errMsg);
     }
+
+    const reportProvenance = {
+      report_id: reportId,
+      canonical_hash: canonicalEvidence.canonical_hash,
+      lang: "en",
+      provider: insights.is_local_synthesis
+        ? "deterministic_fallback"
+        : useLocalMedGemma
+          ? "local.medgemma2-e4b-text-q4"
+          : "google.genai",
+      fallback_used: Boolean(insights.is_local_synthesis),
+      report_generation_ms: Date.now() - tReportStart,
+      sidecar_usage: sidecarUsage,
+    };
+    logger.info(reportProvenance, "[cardio/analyze] report completed");
 
     writeChunk({
       type: "insights",
       report_id: reportId,
+      created_at: createdAt,
+      canonical_evidence: canonicalEvidence,
+      report_provenance: reportProvenance,
       explanation: insights.clinical_insight,
       cardio_link: insights.cardio_link,
       advice: insights.advice,
@@ -350,6 +351,7 @@ router.post("/cardio/analyze", async (req, res) => {
     const reportData = {
       id: reportId,
       _accessToken: accessToken,
+      lang: "en",
       diagnosis: inferenceResult.diagnosis,
       confidence: inferenceResult.confidence,
       risk_percent: inferenceResult.risk_percent,
@@ -372,13 +374,16 @@ router.post("/cardio/analyze", async (req, res) => {
       vascular_biomarkers: inferenceResult.vascular_biomarkers ?? null,
       source_image: inferenceResult.source_image,
       research_disclaimer: inferenceResult.research_disclaimer,
+      canonical_evidence: canonicalEvidence,
+      report_provenance: reportProvenance,
       explanation: insights.clinical_insight,
       cardio_link: insights.cardio_link,
       advice: insights.advice,
+      sources: insights.sources ?? [],
       is_local_synthesis: insights.is_local_synthesis ?? false,
       llm_error: insights.llm_error ?? null,
       original_image: null, // Prevent 50MB JSON stringify memory exhaustion
-      created_at: new Date().toISOString(),
+      created_at: createdAt,
     };
 
     try {
@@ -403,12 +408,8 @@ router.post("/cardio/analyze", async (req, res) => {
   }
 });
 
-router.get("/cardio/llm-insights-stream", (req, res) => {
-  const lang = typeof req.query.lang === "string" ? req.query.lang : "ar";
-  const message =
-    lang === "en"
-      ? "Use image analysis to generate an evidence-based report."
-      : "أعد تحليل الصورة لإنتاج تقرير مرتبط بمخرجاتها الفعلية.";
+router.get("/cardio/llm-insights-stream", (_req, res) => {
+  const message = "Use image analysis to generate an evidence-based report.";
   res.status(200);
   res.setHeader("Content-Type", "text/event-stream; charset=utf-8");
   res.setHeader("Cache-Control", "no-cache, no-transform");
@@ -424,7 +425,7 @@ router.post("/cardio/peer-review", async (req, res) => {
       diagnosis: body.diagnosis,
       risk_percent: null,
       explanation: body.explanation,
-      lang: body.lang,
+      lang: "en",
       yolo_boxes: body.yolo_boxes,
       image_base64: body.image_base64,
     });
@@ -439,7 +440,8 @@ router.post("/cardio/peer-review", async (req, res) => {
 router.post("/cardio/medical-council/deliberate", async (req, res) => {
   try {
     const evidence = (req.body?.evidence ?? {}) as Record<string, unknown>;
-    const result = await deliberateCouncil(evidence);
+    const reportId = typeof req.body?.report_id === "string" ? req.body.report_id : null;
+    const result = await deliberateCouncil(evidence, false, { reportId, lang: "en" });
     res.json(result);
   } catch (err: unknown) {
     const e = err as { status?: number; message?: string };
@@ -449,7 +451,8 @@ router.post("/cardio/medical-council/deliberate", async (req, res) => {
 
 router.post("/cardio/medical-council/ask", async (req, res) => {
   try {
-    const result = await askMedicalCouncil(req.body ?? {});
+    const body = req.body ?? {};
+    const result = await askMedicalCouncil({ ...body, lang: "en" });
     res.json(result);
   } catch (err: unknown) {
     const e = err as { status?: number; message?: string };
@@ -592,7 +595,7 @@ router.post("/cardio/feedback", async (req, res) => {
 
 router.post("/cardio/retry-insights", async (req, res) => {
   try {
-    const { report_id, token, lang } = req.body;
+    const { report_id, token } = req.body;
     if (!report_id || !token) {
       res.status(400).json({ error: "Missing required fields: report_id and token" });
       return;
@@ -607,38 +610,73 @@ router.post("/cardio/retry-insights", async (req, res) => {
       return;
     }
 
+    const canonicalEvidence = buildCanonicalMedicalEvidence(report, {
+      sessionId: report.id ?? safeId,
+      createdAt: report.created_at ?? null,
+    });
+
     let insights: LLMInsightsResponse;
+    let sidecarUsage: Record<string, unknown> | null = null;
+    const useLocalMedGemma = process.env["CARDIO_LOCAL_MEDGEMMA"] === "1";
+    const tRetryStart = Date.now();
 
     try {
-      insights = await generateLlmInsights({
-        diagnosis: report.diagnosis,
-        risk_percent: report.risk_percent,
-        risk_label: report.risk_label,
-        lang: lang || "ar",
-        yolo_boxes: report.yolo_boxes,
-        confidence: report.confidence,
-        all_probs: report.all_probs,
-        gradcam_base64: report.gradcam_base64,
-        gradcam_status: report.gradcam_status,
-        yolo_status: report.yolo_status,
-        cvd_experimental: report.cvd_experimental,
-        model_provenance: report.model_provenance,
-        model_manifest: report.model_manifest,
-        quality: report.quality,
-        segformer_summary: report.segformer_summary,
-        visualization_provenance: report.visualization_provenance,
-        vascular_biomarkers: report.vascular_biomarkers ?? null,
-      });
+      if (useLocalMedGemma) {
+        const resStream = await streamLocalMedGemmaInsights(canonicalEvidence);
+        insights = resStream.insights;
+        sidecarUsage = resStream.usage;
+      } else {
+        insights = await generateLlmInsights({
+          diagnosis: report.diagnosis,
+          risk_percent: report.risk_percent,
+          risk_label: report.risk_label,
+          lang: "en",
+          yolo_boxes: report.yolo_boxes,
+          confidence: report.confidence,
+          all_probs: report.all_probs,
+          gradcam_base64: report.gradcam_base64,
+          gradcam_status: report.gradcam_status,
+          yolo_status: report.yolo_status,
+          cvd_experimental: report.cvd_experimental,
+          model_provenance: report.model_provenance,
+          model_manifest: report.model_manifest,
+          quality: report.quality,
+          segformer_summary: report.segformer_summary,
+          visualization_provenance: report.visualization_provenance,
+          vascular_biomarkers: report.vascular_biomarkers ?? null,
+        });
+      }
     } catch (err: unknown) {
       const errMsg = err instanceof Error ? err.message : "LLM insights service unavailable";
-      insights = buildLocalEvidenceInsights(report, lang || "ar", errMsg);
+      logger.warn(
+        { report_id: safeId, canonical_hash: canonicalEvidence.canonical_hash, err: errMsg },
+        "[cardio/retry-insights] retry failed, falling back to deterministic evidence synthesis",
+      );
+      insights = buildLocalEvidenceInsights(report, "en", errMsg);
     }
 
+    report.lang = "en";
+    report.canonical_evidence = canonicalEvidence;
     report.explanation = insights.clinical_insight;
     report.cardio_link = insights.cardio_link;
     report.advice = insights.advice;
+    report.sources = insights.sources ?? [];
     report.is_local_synthesis = insights.is_local_synthesis ?? false;
     report.llm_error = insights.llm_error ?? null;
+    report.report_provenance = {
+      report_id: report.id ?? safeId,
+      canonical_hash: canonicalEvidence.canonical_hash,
+      lang: "en",
+      provider: insights.is_local_synthesis
+        ? "deterministic_fallback"
+        : useLocalMedGemma
+          ? "local.medgemma2-e4b-text-q4"
+          : "google.genai",
+      fallback_used: Boolean(insights.is_local_synthesis),
+      report_generation_ms: Date.now() - tRetryStart,
+      sidecar_usage: sidecarUsage,
+      retried_at: new Date().toISOString(),
+    };
 
     const encryptedPayload = encryptReport(JSON.stringify(report));
     await fs.writeFile(reportPath, encryptedPayload, "utf8");

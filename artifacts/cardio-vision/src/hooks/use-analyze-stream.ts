@@ -1,5 +1,6 @@
 import { useCallback, useRef, useState } from "react";
 import { getApiUrl } from "../lib/utils";
+import type { CanonicalMedicalEvidence } from "../lib/canonical-evidence";
 
 export type PartialAnalysis = {
   all_probs?: Record<string, number>;
@@ -18,6 +19,9 @@ export type PartialAnalysis = {
   cardio_link?: string;
   advice?: string;
   report_id?: string;
+  created_at?: string;
+  canonical_evidence?: CanonicalMedicalEvidence;
+  report_provenance?: Record<string, unknown>;
   is_local_synthesis?: boolean;
   llm_error?: string | null;
   local_ip?: string;
@@ -181,8 +185,10 @@ type AnalyzeChunk =
 export function useAnalyzeStream() {
   const [state, setState] = useState<AnalyzeStreamState>(initialState);
   const abortRef = useRef<AbortController | null>(null);
+  const streamSeqRef = useRef(0);
 
   const reset = useCallback(() => {
+    streamSeqRef.current += 1;
     abortRef.current?.abort();
     abortRef.current = null;
     setState(initialState);
@@ -198,6 +204,7 @@ export function useAnalyzeStream() {
         onError?: (msg: string) => void;
       },
     ) => {
+      const seq = ++streamSeqRef.current;
       abortRef.current?.abort();
       const ctrl = new AbortController();
       abortRef.current = ctrl;
@@ -205,8 +212,16 @@ export function useAnalyzeStream() {
 
       let merged: PartialAnalysis = {};
       let receivedDone = false;
+      let lockedReportId: string | null = null;
       const apply = (chunk: PartialAnalysis) => {
+        if (chunk.report_id) {
+          if (lockedReportId && chunk.report_id !== lockedReportId) {
+            return false; // Reject cross-session chunk mismatch
+          }
+          lockedReportId = chunk.report_id;
+        }
         merged = { ...merged, ...chunk };
+        return true;
       };
 
       try {
@@ -244,6 +259,7 @@ export function useAnalyzeStream() {
         let buffer = "";
 
         const handleLine = (line: string) => {
+          if (seq !== streamSeqRef.current) return; // Stale stream guard
           const trimmed = line.trim();
           if (!trimmed) return;
           let chunk: AnalyzeChunk;
@@ -260,13 +276,13 @@ export function useAnalyzeStream() {
           if (chunk.type === "local") {
             const { type: _t, ...rest } = chunk;
             void _t;
-            apply(rest);
+            if (!apply(rest)) return;
             setState((s) => ({ ...s, partial: { ...merged }, hasLocal: true }));
             handlers?.onLocal?.({ ...merged });
           } else if (chunk.type === "insights") {
             const { type: _t, ...rest } = chunk;
             void _t;
-            apply(rest);
+            if (!apply(rest)) return;
             setState((s) => ({ ...s, partial: { ...merged }, hasInsights: true }));
             handlers?.onInsights?.({ ...merged });
           } else if (chunk.type === "done") {

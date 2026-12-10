@@ -1,0 +1,728 @@
+{
+  "ready_frame": {
+    "type": "ready",
+    "load_ms": 3512.8,
+    "peak_rss_mb": 2354.67
+  },
+  "total_cases": 13,
+  "verified_pass_count": 11,
+  "fail_closed_fallback_count": 2,
+  "avr_accurate_count": 11,
+  "cvd_branch_accurate_count": 11,
+  "zero_context_drop_count": 13,
+  "warm_wall_ms": {
+    "min": 6160.8,
+    "median": 7055.7,
+    "p95": 13310.6,
+    "max": 14328.6
+  },
+  "first_token_ms": {
+    "min": 502.5,
+    "median": 536.0,
+    "max": 885.4
+  },
+  "peak_mlx_mb": 4684.5,
+  "cases": [
+    {
+      "case_id": "C01",
+      "report_id": "mxi05fiu8e0os6",
+      "image": "test_imgs/001.jpg",
+      "avr_status": "measured",
+      "avr_expected": 0.639,
+      "ok": true,
+      "avr_accurate": true,
+      "cvd_branch_ok": true,
+      "no_avr_denial": true,
+      "no_normal_claim": true,
+      "wall_ms": 13310.6,
+      "usage": {
+        "prompt_tokens": 860,
+        "sequence_token_limit": 2048,
+        "compaction_level": 0,
+        "completion_tokens": 219,
+        "tok_per_sec": 33.14,
+        "load_ms": 3512.8,
+        "first_token_ms": 885.4,
+        "total_ms": 13309.9,
+        "peak_rss_mb": 2354.67,
+        "peak_mlx_memory_bytes": 4878316114,
+        "grammar_mode": "native_json_fsm",
+        "adapter_loaded": true,
+        "retry_attempted": true
+      },
+      "violations": null,
+      "clinical_insight": "Automated retinal screening classified the fundus photograph as Normal with 95.8% confidence (optical quality: Good). Retinal lesion area mapping estimated 0.03% of image pixels (SE). No discrete focal candidate lesions were detected above screening thresholds (empty detections do not exclude subclinical retinal disease). Non-diagnostic retinal vessel morphometry (no validated clinical reference ranges supplied): vessel area density 19.05%, skeleton fractal dimension 1.330, weighted tortuosity 1.0850, mean caliber 0.96% of field diameter. Knudtson Zone B arteriolar-to-venular ratio (AVR) was measured at 0.639 (CRAE 11.17 px, CRVE 17.49 px, 7 qualifying arteries, 9 qualifying veins, Zone B FOV coverage 100.0%). Automated screening observations indicate ocular findings requiring dilated ophthalmic confirmation; full retinal assessment is needed for definitive diagnosis.",
+      "cardio_link": "Retrospective research associations only (not calibrated 5- or 10-year prospective clinical risk estimates such as Framingham or ASCVD): retinal imaging branch: CVD 41.3%, CAD 32.6%, Stroke 42.3%. Demographic clinical baseline branch (age 66, male): CVD 51.1%, CAD 53.8%, Stroke 47.7%. Calibrated multimodal association branch (integrated retinal-demographic model): CVD 47.6%, CAD 36.4%, Stroke 16.7%. Validated prospective clinical cardiovascular risk is unavailable. Retrospective association modeling yielded exploratory cardiovascular risk scores lacking systemic laboratory validation or prospective clinical follow-up.",
+      "advice": "Dilated ophthalmic examination should be scheduled to confirm automated screening observations.",
+      "sources": [
+        {
+          "id": "ICO_DR_2017",
+          "organization": "International Council of Ophthalmology",
+          "title": "Guidelines for Diabetic Eye Care",
+          "year": "2017",
+          "citation": "International Council of Ophthalmology. Guidelines for Diabetic Eye Care. 2017."
+        },
+        {
+          "id": "AAO_PPP_DR_2024",
+          "organization": "American Academy of Ophthalmology",
+          "title": "Diabetic Retinopathy Preferred Practice Pattern",
+          "year": "2024",
+          "citation": "American Academy of Ophthalmology. Diabetic Retinopathy Preferred Practice Pattern. 2024."
+        },
+        {
+          "id": "ESC_CVD_PREVENTION_2021",
+          "organization": "European Society of Cardiology",
+          "title": "Guidelines on Cardiovascular Disease Prevention in Clinical Practice",
+          "year": "2021",
+          "citation": "European Society of Cardiology. Guidelines on Cardiovascular Disease Prevention in Clinical Practice. 2021."
+        },
+        {
+          "id": "RETFOUND_NATURE_2023",
+          "organization": "Zhou et al., Nature",
+          "title": "A Foundation Model for Generalizable Disease Detection from Retinal Images",
+          "year": "2023",
+          "citation": "Zhou et al. A Foundation Model for Generalizable Disease Detection from Retinal Images. Nature. 2023."
+        }
+      ]
+    },
+    {
+      "case_id": "C02",
+      "report_id": "mxi1cevlqi2r2s",
+      "image": "test_imgs/moderate_retina_1753_3.png",
+      "avr_status": "measured",
+      "avr_expected": 0.556,
+      "ok": true,
+      "avr_accurate": true,
+      "cvd_branch_ok": true,
+      "no_avr_denial": true,
+      "no_normal_claim": true,
+      "wall_ms": 6838.6,
+      "usage": {
+        "prompt_tokens": 874,
+        "sequence_token_limit": 2048,
+        "compaction_level": 0,
+        "completion_tokens": 236,
+        "tok_per_sec": 34.53,
+        "load_ms": 0.0,
+        "first_token_ms": 505.6,
+        "total_ms": 6837.9,
+        "peak_rss_mb": 2354.67,
+        "peak_mlx_memory_bytes": 4898612460,
+        "grammar_mode": "native_json_fsm",
+        "adapter_loaded": true
+      },
+      "violations": null,
+      "clinical_insight": "Automated retinal screening classified the fundus photograph as Severe with 32.6% confidence (optical quality: Good). Retinal lesion area mapping estimated 0.05% of image pixels (HE). Focal candidate detection flagged 12 unconfirmed region(s): 12 candidate red microvascular lesions (microaneurysms and/or retinal hemorrhages; composite detector category). Non-diagnostic retinal vessel morphometry (no validated clinical reference ranges supplied): vessel area density 20.94%, skeleton fractal dimension 1.335, weighted tortuosity 1.1072, mean caliber 0.84% of field diameter. Knudtson Zone B arteriolar-to-venular ratio (AVR) was measured at 0.556 (CRAE 12.97 px, CRVE 23.34 px, 7 qualifying arteries, 11 qualifying veins, Zone B FOV coverage 100.0%). Automated screening observations indicate severe diabetic retinopathy with 12 microaneurysms and hemorrhages requiring dilated ophthalmic confirmation.",
+      "cardio_link": "Retrospective research associations only (not calibrated 5- or 10-year prospective clinical risk estimates such as Framingham or ASCVD): retinal imaging branch: CVD 84.4%, CAD 67.7%, Stroke 71.3%. Demographic clinical baseline branch was not calculated (patient age and sex were not provided). Calibrated multimodal association branch (retinal-only fallback without demographics): CVD 45.7%, CAD 34.0%, Stroke 19.6%. Validated prospective clinical cardiovascular risk is unavailable. Exploratory retrospective associations suggest cardiovascular risk profiles without systemic laboratory values or validated Framingham/ASCVD risk scores.",
+      "advice": "Dilated ophthalmic examination is required to confirm automated screening findings.",
+      "sources": [
+        {
+          "id": "ICO_DR_2017",
+          "organization": "International Council of Ophthalmology",
+          "title": "Guidelines for Diabetic Eye Care",
+          "year": "2017",
+          "citation": "International Council of Ophthalmology. Guidelines for Diabetic Eye Care. 2017."
+        },
+        {
+          "id": "AAO_PPP_DR_2024",
+          "organization": "American Academy of Ophthalmology",
+          "title": "Diabetic Retinopathy Preferred Practice Pattern",
+          "year": "2024",
+          "citation": "American Academy of Ophthalmology. Diabetic Retinopathy Preferred Practice Pattern. 2024."
+        },
+        {
+          "id": "RETFOUND_NATURE_2023",
+          "organization": "Zhou et al., Nature",
+          "title": "A Foundation Model for Generalizable Disease Detection from Retinal Images",
+          "year": "2023",
+          "citation": "Zhou et al. A Foundation Model for Generalizable Disease Detection from Retinal Images. Nature. 2023."
+        }
+      ]
+    },
+    {
+      "case_id": "C03",
+      "report_id": "mxi1wgdcu1vra5",
+      "image": "JISETF.../NEI_EDA01_proliferative.jpg",
+      "avr_status": "insufficient_vessels",
+      "avr_expected": null,
+      "ok": true,
+      "avr_accurate": true,
+      "cvd_branch_ok": true,
+      "no_avr_denial": true,
+      "no_normal_claim": true,
+      "wall_ms": 6316.6,
+      "usage": {
+        "prompt_tokens": 895,
+        "sequence_token_limit": 2048,
+        "compaction_level": 0,
+        "completion_tokens": 214,
+        "tok_per_sec": 33.89,
+        "load_ms": 0.0,
+        "first_token_ms": 516.0,
+        "total_ms": 6315.9,
+        "peak_rss_mb": 2354.67,
+        "peak_mlx_memory_bytes": 4898612460,
+        "grammar_mode": "native_json_fsm",
+        "adapter_loaded": true
+      },
+      "violations": null,
+      "clinical_insight": "Automated retinal screening classified the fundus photograph as Proliferative with 93.7% confidence (optical quality: Reject). Automatic quality monitoring flagged suboptimal illumination or contrast requiring cautious interpretation. Retinal lesion area mapping estimated 0.69% of image pixels (SE). Focal candidate detection flagged 4 unconfirmed region(s): 4 candidate bright retinal lesions (exudates, cotton-wool spots, and/or scarring; composite category \u2014 individual subtype unconfirmed). Non-diagnostic retinal vessel morphometry (no validated clinical reference ranges supplied): vessel area density 21.77%, skeleton fractal dimension 1.411, weighted tortuosity 1.1594, mean caliber 1.00% of field diameter. Knudtson Zone B arteriolar-to-venular ratio (AVR) abstained (insufficient_vessels \u2014 Found 3 qualifying arteries and 7 qualifying veins in Zone B (at least 6 per class required)). Automated screening observations indicate proliferative retinopathy requiring dilated ophthalmic confirmation.",
+      "cardio_link": "Retrospective research associations only (not calibrated 5- or 10-year prospective clinical risk estimates such as Framingham or ASCVD): retinal imaging branch: CVD 59.6%, CAD 56.7%, Stroke 43.1%. Demographic clinical baseline branch was not calculated (patient age and sex were not provided). Calibrated multimodal association branch (retinal-only fallback without demographics): CVD 41.7%, CAD 26.0%, Stroke 21.3%. Validated prospective clinical cardiovascular risk is unavailable. Retrospective cardiovascular association scores are exploratory and lack systemic laboratory validation.",
+      "advice": "Follow-up dilated ophthalmic examination is required for definitive diagnosis.",
+      "sources": [
+        {
+          "id": "ICO_DR_2017",
+          "organization": "International Council of Ophthalmology",
+          "title": "Guidelines for Diabetic Eye Care",
+          "year": "2017",
+          "citation": "International Council of Ophthalmology. Guidelines for Diabetic Eye Care. 2017."
+        },
+        {
+          "id": "AAO_PPP_DR_2024",
+          "organization": "American Academy of Ophthalmology",
+          "title": "Diabetic Retinopathy Preferred Practice Pattern",
+          "year": "2024",
+          "citation": "American Academy of Ophthalmology. Diabetic Retinopathy Preferred Practice Pattern. 2024."
+        },
+        {
+          "id": "RETFOUND_NATURE_2023",
+          "organization": "Zhou et al., Nature",
+          "title": "A Foundation Model for Generalizable Disease Detection from Retinal Images",
+          "year": "2023",
+          "citation": "Zhou et al. A Foundation Model for Generalizable Disease Detection from Retinal Images. Nature. 2023."
+        }
+      ]
+    },
+    {
+      "case_id": "C04",
+      "report_id": "mxi1ythl3zfajf",
+      "image": "JISETF.../NEI_EDA06_normal.jpg",
+      "avr_status": "insufficient_vessels",
+      "avr_expected": null,
+      "ok": false,
+      "avr_accurate": false,
+      "cvd_branch_ok": false,
+      "no_avr_denial": false,
+      "no_normal_claim": false,
+      "wall_ms": 14328.6,
+      "usage": {
+        "prompt_tokens": 869,
+        "sequence_token_limit": 2048,
+        "compaction_level": 0,
+        "completion_tokens": 237,
+        "tok_per_sec": 33.99,
+        "load_ms": 0.0,
+        "first_token_ms": 520.2,
+        "total_ms": 14327.7,
+        "peak_rss_mb": 2354.67,
+        "peak_mlx_memory_bytes": 4898612460,
+        "grammar_mode": "native_json_fsm",
+        "adapter_loaded": true,
+        "retry_attempted": true
+      },
+      "violations": [
+        "Output makes unsupported risk-tier, diagnostic-exclusion, or no-intervention claim: \\bno\\s+(?:evidence\\s+of\\s+)?(?:active\\s+)?(?:diabetic\\s+retinopathy\\s+or\\s+)?(?:acute\\s+ocular\\s+pathology|significant\\s+(?:ocular|retinal)\\s+(?:disease|pathology|abnormalit(?:y|ies))|systemic\\s+vascular\\s+disease)\\b"
+      ],
+      "clinical_insight": null,
+      "cardio_link": null,
+      "advice": null,
+      "sources": null
+    },
+    {
+      "case_id": "C05",
+      "report_id": "mxi1zqo9x882zg",
+      "image": "datasets/hrf/01_h.jpg",
+      "avr_status": "measured",
+      "avr_expected": 0.899,
+      "ok": true,
+      "avr_accurate": true,
+      "cvd_branch_ok": true,
+      "no_avr_denial": true,
+      "no_normal_claim": true,
+      "wall_ms": 7055.7,
+      "usage": {
+        "prompt_tokens": 863,
+        "sequence_token_limit": 2048,
+        "compaction_level": 0,
+        "completion_tokens": 244,
+        "tok_per_sec": 34.6,
+        "load_ms": 0.0,
+        "first_token_ms": 538.2,
+        "total_ms": 7055.1,
+        "peak_rss_mb": 2354.67,
+        "peak_mlx_memory_bytes": 4898612460,
+        "grammar_mode": "native_json_fsm",
+        "adapter_loaded": true
+      },
+      "violations": null,
+      "clinical_insight": "Automated retinal screening classified the fundus photograph as Normal with 92.0% confidence (optical quality: Good). Retinal lesion area mapping estimated 0.00% of image pixels above segmentation thresholds. Focal candidate detection flagged 4 unconfirmed region(s): 4 candidate venous caliber irregularity / beading (unconfirmed algorithmic detection). Non-diagnostic retinal vessel morphometry (no validated clinical reference ranges supplied): vessel area density 17.37%, skeleton fractal dimension 1.307, weighted tortuosity 1.1365, mean caliber 0.93% of field diameter. Knudtson Zone B arteriolar-to-venular ratio (AVR) was measured at 0.899 (CRAE 8.19 px, CRVE 9.11 px, 9 qualifying arteries, 6 qualifying veins, Zone B FOV coverage 100.0%). Automated screening observations indicate the absence of acute ocular pathology requiring dilated ophthalmic confirmation.",
+      "cardio_link": "Retrospective research associations only (not calibrated 5- or 10-year prospective clinical risk estimates such as Framingham or ASCVD): retinal imaging branch: CVD 40.9%, CAD 46.7%, Stroke 37.6%. Demographic clinical baseline branch was not calculated (patient age and sex were not provided). Calibrated multimodal association branch (retinal-only fallback without demographics): CVD 35.8%, CAD 22.3%, Stroke 18.3%. Validated prospective clinical cardiovascular risk is unavailable. Exploratory retrospective associations suggest systemic metabolic markers are absent, lacking necessary systemic laboratory values for definitive cardiovascular risk stratification.",
+      "advice": "Follow-up dilated ophthalmic examination is required to confirm automated screening findings.",
+      "sources": [
+        {
+          "id": "ICO_DR_2017",
+          "organization": "International Council of Ophthalmology",
+          "title": "Guidelines for Diabetic Eye Care",
+          "year": "2017",
+          "citation": "International Council of Ophthalmology. Guidelines for Diabetic Eye Care. 2017."
+        },
+        {
+          "id": "AAO_PPP_DR_2024",
+          "organization": "American Academy of Ophthalmology",
+          "title": "Diabetic Retinopathy Preferred Practice Pattern",
+          "year": "2024",
+          "citation": "American Academy of Ophthalmology. Diabetic Retinopathy Preferred Practice Pattern. 2024."
+        },
+        {
+          "id": "ESC_CVD_PREVENTION_2021",
+          "organization": "European Society of Cardiology",
+          "title": "Guidelines on Cardiovascular Disease Prevention in Clinical Practice",
+          "year": "2021",
+          "citation": "European Society of Cardiology. Guidelines on Cardiovascular Disease Prevention in Clinical Practice. 2021."
+        },
+        {
+          "id": "RETFOUND_NATURE_2023",
+          "organization": "Zhou et al., Nature",
+          "title": "A Foundation Model for Generalizable Disease Detection from Retinal Images",
+          "year": "2023",
+          "citation": "Zhou et al. A Foundation Model for Generalizable Disease Detection from Retinal Images. Nature. 2023."
+        }
+      ]
+    },
+    {
+      "case_id": "C06",
+      "report_id": "mxi20pw7dk96t4",
+      "image": "datasets/hrf/02_h.jpg",
+      "avr_status": "measured",
+      "avr_expected": 0.737,
+      "ok": true,
+      "avr_accurate": true,
+      "cvd_branch_ok": true,
+      "no_avr_denial": true,
+      "no_normal_claim": true,
+      "wall_ms": 6736.6,
+      "usage": {
+        "prompt_tokens": 863,
+        "sequence_token_limit": 2048,
+        "compaction_level": 0,
+        "completion_tokens": 237,
+        "tok_per_sec": 35.19,
+        "load_ms": 0.0,
+        "first_token_ms": 536.0,
+        "total_ms": 6736.0,
+        "peak_rss_mb": 2354.67,
+        "peak_mlx_memory_bytes": 4898612460,
+        "grammar_mode": "native_json_fsm",
+        "adapter_loaded": true
+      },
+      "violations": null,
+      "clinical_insight": "Automated retinal screening classified the fundus photograph as Normal with 87.1% confidence (optical quality: Good). Retinal lesion area mapping estimated 0.00% of image pixels above segmentation thresholds. Focal candidate detection flagged 5 unconfirmed region(s): 5 candidate venous caliber irregularity / beading (unconfirmed algorithmic detection). Non-diagnostic retinal vessel morphometry (no validated clinical reference ranges supplied): vessel area density 18.70%, skeleton fractal dimension 1.337, weighted tortuosity 1.1277, mean caliber 0.88% of field diameter. Knudtson Zone B arteriolar-to-venular ratio (AVR) was measured at 0.737 (CRAE 7.47 px, CRVE 10.14 px, 9 qualifying arteries, 6 qualifying veins, Zone B FOV coverage 100.0%). Automated screening observations showed 5 instances of venous beading requiring dilated ophthalmic confirmation.",
+      "cardio_link": "Retrospective research associations only (not calibrated 5- or 10-year prospective clinical risk estimates such as Framingham or ASCVD): retinal imaging branch: CVD 49.6%, CAD 50.1%, Stroke 39.1%. Demographic clinical baseline branch was not calculated (patient age and sex were not provided). Calibrated multimodal association branch (retinal-only fallback without demographics): CVD 38.1%, CAD 23.8%, Stroke 19.2%. Validated prospective clinical cardiovascular risk is unavailable. Exploratory retrospective associations calculated without systemic laboratory values or demographic baseline data.",
+      "advice": "Follow-up dilated ophthalmic examination is required to confirm automated screening findings.",
+      "sources": [
+        {
+          "id": "ICO_DR_2017",
+          "organization": "International Council of Ophthalmology",
+          "title": "Guidelines for Diabetic Eye Care",
+          "year": "2017",
+          "citation": "International Council of Ophthalmology. Guidelines for Diabetic Eye Care. 2017."
+        },
+        {
+          "id": "AAO_PPP_DR_2024",
+          "organization": "American Academy of Ophthalmology",
+          "title": "Diabetic Retinopathy Preferred Practice Pattern",
+          "year": "2024",
+          "citation": "American Academy of Ophthalmology. Diabetic Retinopathy Preferred Practice Pattern. 2024."
+        },
+        {
+          "id": "ESC_CVD_PREVENTION_2021",
+          "organization": "European Society of Cardiology",
+          "title": "Guidelines on Cardiovascular Disease Prevention in Clinical Practice",
+          "year": "2021",
+          "citation": "European Society of Cardiology. Guidelines on Cardiovascular Disease Prevention in Clinical Practice. 2021."
+        },
+        {
+          "id": "RETFOUND_NATURE_2023",
+          "organization": "Zhou et al., Nature",
+          "title": "A Foundation Model for Generalizable Disease Detection from Retinal Images",
+          "year": "2023",
+          "citation": "Zhou et al. A Foundation Model for Generalizable Disease Detection from Retinal Images. Nature. 2023."
+        }
+      ]
+    },
+    {
+      "case_id": "C07",
+      "report_id": "mxi21riqu1pr1k",
+      "image": "datasets/hrf/01_dr.JPG",
+      "avr_status": "insufficient_vessels",
+      "avr_expected": null,
+      "ok": true,
+      "avr_accurate": true,
+      "cvd_branch_ok": true,
+      "no_avr_denial": true,
+      "no_normal_claim": true,
+      "wall_ms": 6510.7,
+      "usage": {
+        "prompt_tokens": 891,
+        "sequence_token_limit": 2048,
+        "compaction_level": 0,
+        "completion_tokens": 224,
+        "tok_per_sec": 34.43,
+        "load_ms": 0.0,
+        "first_token_ms": 532.4,
+        "total_ms": 6510.2,
+        "peak_rss_mb": 2354.67,
+        "peak_mlx_memory_bytes": 4912063724,
+        "grammar_mode": "native_json_fsm",
+        "adapter_loaded": true
+      },
+      "violations": null,
+      "clinical_insight": "Automated retinal screening classified the fundus photograph as Moderate with 76.3% confidence (optical quality: Good). Retinal lesion area mapping estimated 0.00% of image pixels above segmentation thresholds. Focal candidate detection flagged 18 unconfirmed region(s): 18 candidate red microvascular lesions (microaneurysms and/or retinal hemorrhages; composite detector category). Non-diagnostic retinal vessel morphometry (no validated clinical reference ranges supplied): vessel area density 22.50%, skeleton fractal dimension 1.376, weighted tortuosity 1.1166, mean caliber 0.93% of field diameter. Knudtson Zone B arteriolar-to-venular ratio (AVR) abstained (insufficient_vessels \u2014 Found 5 qualifying arteries and 6 qualifying veins in Zone B (at least 6 per class required)). Automated screening observed 18 microaneurysms hemorrhages requiring dilated ophthalmic confirmation.",
+      "cardio_link": "Retrospective research associations only (not calibrated 5- or 10-year prospective clinical risk estimates such as Framingham or ASCVD): retinal imaging branch: CVD 27.8%, CAD 36.7%, Stroke 28.7%. Demographic clinical baseline branch was not calculated (patient age and sex were not provided). Calibrated multimodal association branch (retinal-only fallback without demographics): CVD 31.3%, CAD 19.1%, Stroke 15.8%. Validated prospective clinical cardiovascular risk is unavailable. Retrospective association analysis yielded exploratory cardiovascular risk percentages without systemic laboratory values or demographic baseline data.",
+      "advice": "Dilated ophthalmic examination is required to confirm automated screening observations.",
+      "sources": [
+        {
+          "id": "ICO_DR_2017",
+          "organization": "International Council of Ophthalmology",
+          "title": "Guidelines for Diabetic Eye Care",
+          "year": "2017",
+          "citation": "International Council of Ophthalmology. Guidelines for Diabetic Eye Care. 2017."
+        },
+        {
+          "id": "AAO_PPP_DR_2024",
+          "organization": "American Academy of Ophthalmology",
+          "title": "Diabetic Retinopathy Preferred Practice Pattern",
+          "year": "2024",
+          "citation": "American Academy of Ophthalmology. Diabetic Retinopathy Preferred Practice Pattern. 2024."
+        },
+        {
+          "id": "RETFOUND_NATURE_2023",
+          "organization": "Zhou et al., Nature",
+          "title": "A Foundation Model for Generalizable Disease Detection from Retinal Images",
+          "year": "2023",
+          "citation": "Zhou et al. A Foundation Model for Generalizable Disease Detection from Retinal Images. Nature. 2023."
+        }
+      ]
+    },
+    {
+      "case_id": "C08",
+      "report_id": "mxi22ued82k714",
+      "image": "datasets/hrf/06_dr.JPG",
+      "avr_status": "measured",
+      "avr_expected": 0.636,
+      "ok": true,
+      "avr_accurate": true,
+      "cvd_branch_ok": true,
+      "no_avr_denial": true,
+      "no_normal_claim": true,
+      "wall_ms": 6160.8,
+      "usage": {
+        "prompt_tokens": 913,
+        "sequence_token_limit": 2048,
+        "compaction_level": 0,
+        "completion_tokens": 216,
+        "tok_per_sec": 35.08,
+        "load_ms": 0.0,
+        "first_token_ms": 566.6,
+        "total_ms": 6159.7,
+        "peak_rss_mb": 2354.67,
+        "peak_mlx_memory_bytes": 4912063724,
+        "grammar_mode": "native_json_fsm",
+        "adapter_loaded": true
+      },
+      "violations": null,
+      "clinical_insight": "Automated retinal screening classified the fundus photograph as Severe with 33.5% confidence (optical quality: Good). Retinal lesion area mapping estimated 0.95% of image pixels (EX). Focal candidate detection flagged 18 unconfirmed region(s): 13 candidate bright retinal lesions (exudates, cotton-wool spots, and/or scarring; composite category \u2014 individual subtype unconfirmed); 3 candidate red microvascular lesions (microaneurysms and/or retinal hemorrhages; composite detector category); 2 candidate venous caliber irregularity / beading (unconfirmed algorithmic detection). Non-diagnostic retinal vessel morphometry (no validated clinical reference ranges supplied): vessel area density 20.15%, skeleton fractal dimension 1.348, weighted tortuosity 1.1366, mean caliber 0.90% of field diameter. Knudtson Zone B arteriolar-to-venular ratio (AVR) was measured at 0.636 (CRAE 6.82 px, CRVE 10.72 px, 7 qualifying arteries, 6 qualifying veins, Zone B FOV coverage 100.0%). Automated screening observations indicate severe retinal findings requiring dilated ophthalmic confirmation.",
+      "cardio_link": "Retrospective research associations only (not calibrated 5- or 10-year prospective clinical risk estimates such as Framingham or ASCVD): retinal imaging branch: CVD 32.2%, CAD 40.1%, Stroke 30.9%. Demographic clinical baseline branch was not calculated (patient age and sex were not provided). Calibrated multimodal association branch (retinal-only fallback without demographics): CVD 33.0%, CAD 20.2%, Stroke 16.8%. Validated prospective clinical cardiovascular risk is unavailable. Exploratory retrospective associations suggest potential cardiovascular disease risk without systemic laboratory validation.",
+      "advice": "Follow-up dilated ophthalmic examination is required for definitive diagnosis.",
+      "sources": [
+        {
+          "id": "ICO_DR_2017",
+          "organization": "International Council of Ophthalmology",
+          "title": "Guidelines for Diabetic Eye Care",
+          "year": "2017",
+          "citation": "International Council of Ophthalmology. Guidelines for Diabetic Eye Care. 2017."
+        },
+        {
+          "id": "AAO_PPP_DR_2024",
+          "organization": "American Academy of Ophthalmology",
+          "title": "Diabetic Retinopathy Preferred Practice Pattern",
+          "year": "2024",
+          "citation": "American Academy of Ophthalmology. Diabetic Retinopathy Preferred Practice Pattern. 2024."
+        },
+        {
+          "id": "RETFOUND_NATURE_2023",
+          "organization": "Zhou et al., Nature",
+          "title": "A Foundation Model for Generalizable Disease Detection from Retinal Images",
+          "year": "2023",
+          "citation": "Zhou et al. A Foundation Model for Generalizable Disease Detection from Retinal Images. Nature. 2023."
+        }
+      ]
+    },
+    {
+      "case_id": "C09",
+      "report_id": "mxi23vw76ebgtb",
+      "image": "datasets/hrf/01_g.jpg",
+      "avr_status": "measured",
+      "avr_expected": 0.781,
+      "ok": true,
+      "avr_accurate": true,
+      "cvd_branch_ok": true,
+      "no_avr_denial": true,
+      "no_normal_claim": true,
+      "wall_ms": 6560.5,
+      "usage": {
+        "prompt_tokens": 865,
+        "sequence_token_limit": 2048,
+        "compaction_level": 0,
+        "completion_tokens": 236,
+        "tok_per_sec": 35.99,
+        "load_ms": 0.0,
+        "first_token_ms": 507.4,
+        "total_ms": 6559.6,
+        "peak_rss_mb": 2354.67,
+        "peak_mlx_memory_bytes": 4912063724,
+        "grammar_mode": "native_json_fsm",
+        "adapter_loaded": true
+      },
+      "violations": null,
+      "clinical_insight": "Automated retinal screening classified the fundus photograph as Normal with 92.3% confidence (optical quality: Good). Retinal lesion area mapping estimated 0.00% of image pixels above segmentation thresholds. Focal candidate detection flagged 15 unconfirmed region(s): 15 candidate venous caliber irregularity / beading (unconfirmed algorithmic detection). Non-diagnostic retinal vessel morphometry (no validated clinical reference ranges supplied): vessel area density 18.67%, skeleton fractal dimension 1.321, weighted tortuosity 1.1168, mean caliber 0.93% of field diameter. Knudtson Zone B arteriolar-to-venular ratio (AVR) was measured at 0.781 (CRAE 7.49 px, CRVE 9.59 px, 8 qualifying arteries, 6 qualifying veins, Zone B FOV coverage 100.0%). Automated screening observed 15 retinal vein lesions requiring dilated ophthalmic confirmation.",
+      "cardio_link": "Retrospective research associations only (not calibrated 5- or 10-year prospective clinical risk estimates such as Framingham or ASCVD): retinal imaging branch: CVD 29.2%, CAD 41.0%, Stroke 31.5%. Demographic clinical baseline branch was not calculated (patient age and sex were not provided). Calibrated multimodal association branch (retinal-only fallback without demographics): CVD 33.0%, CAD 20.0%, Stroke 17.5%. Validated prospective clinical cardiovascular risk is unavailable. Retrospective association modeling yielded exploratory values lacking systemic laboratory validation or demographic baseline data.",
+      "advice": "Follow-up dilated ophthalmic examination is required to confirm automated screening observations.",
+      "sources": [
+        {
+          "id": "ICO_DR_2017",
+          "organization": "International Council of Ophthalmology",
+          "title": "Guidelines for Diabetic Eye Care",
+          "year": "2017",
+          "citation": "International Council of Ophthalmology. Guidelines for Diabetic Eye Care. 2017."
+        },
+        {
+          "id": "AAO_PPP_DR_2024",
+          "organization": "American Academy of Ophthalmology",
+          "title": "Diabetic Retinopathy Preferred Practice Pattern",
+          "year": "2024",
+          "citation": "American Academy of Ophthalmology. Diabetic Retinopathy Preferred Practice Pattern. 2024."
+        },
+        {
+          "id": "ESC_CVD_PREVENTION_2021",
+          "organization": "European Society of Cardiology",
+          "title": "Guidelines on Cardiovascular Disease Prevention in Clinical Practice",
+          "year": "2021",
+          "citation": "European Society of Cardiology. Guidelines on Cardiovascular Disease Prevention in Clinical Practice. 2021."
+        },
+        {
+          "id": "RETFOUND_NATURE_2023",
+          "organization": "Zhou et al., Nature",
+          "title": "A Foundation Model for Generalizable Disease Detection from Retinal Images",
+          "year": "2023",
+          "citation": "Zhou et al. A Foundation Model for Generalizable Disease Detection from Retinal Images. Nature. 2023."
+        }
+      ]
+    },
+    {
+      "case_id": "C10",
+      "report_id": "mxi24unlciac22",
+      "image": "artifacts/cardio-vision/public/media/retina_poster.jpg",
+      "avr_status": "measured",
+      "avr_expected": 0.873,
+      "ok": false,
+      "avr_accurate": false,
+      "cvd_branch_ok": false,
+      "no_avr_denial": false,
+      "no_normal_claim": false,
+      "wall_ms": 12929.1,
+      "usage": {
+        "prompt_tokens": 845,
+        "sequence_token_limit": 2048,
+        "compaction_level": 0,
+        "completion_tokens": 222,
+        "tok_per_sec": 35.05,
+        "load_ms": 0.0,
+        "first_token_ms": 502.5,
+        "total_ms": 12928.6,
+        "peak_rss_mb": 2354.67,
+        "peak_mlx_memory_bytes": 4912063724,
+        "grammar_mode": "native_json_fsm",
+        "adapter_loaded": true,
+        "retry_attempted": true
+      },
+      "violations": [
+        "Output makes unsupported normal-range assertion without validated reference intervals: \\bwithin\\s+(?:normal|expected|physiological|healthy|typical|non-diagnostic)\\s+(?:limits|ranges?|values?|parameters?)\\b",
+        "Output makes unsupported risk-tier, diagnostic-exclusion, or no-intervention claim: \\bno\\s+(?:evidence\\s+of\\s+)?(?:active\\s+)?(?:diabetic\\s+retinopathy\\s+or\\s+)?(?:acute\\s+ocular\\s+pathology|significant\\s+(?:ocular|retinal)\\s+(?:disease|pathology|abnormalit(?:y|ies))|systemic\\s+vascular\\s+disease)\\b"
+      ],
+      "clinical_insight": null,
+      "cardio_link": null,
+      "advice": null,
+      "sources": null
+    },
+    {
+      "case_id": "C11",
+      "report_id": "mxi25xyirg2v8v",
+      "image": "datasets/hrf/02_dr.JPG",
+      "avr_status": "insufficient_vessels",
+      "avr_expected": null,
+      "ok": true,
+      "avr_accurate": true,
+      "cvd_branch_ok": true,
+      "no_avr_denial": true,
+      "no_normal_claim": true,
+      "wall_ms": 7585.1,
+      "usage": {
+        "prompt_tokens": 936,
+        "sequence_token_limit": 2048,
+        "compaction_level": 0,
+        "completion_tokens": 254,
+        "tok_per_sec": 33.5,
+        "load_ms": 0.0,
+        "first_token_ms": 576.3,
+        "total_ms": 7584.3,
+        "peak_rss_mb": 2354.67,
+        "peak_mlx_memory_bytes": 4912063724,
+        "grammar_mode": "native_json_fsm",
+        "adapter_loaded": true
+      },
+      "violations": null,
+      "clinical_insight": "Automated retinal screening classified the fundus photograph as Moderate with 68.2% confidence (optical quality: Good). Retinal lesion area mapping estimated 0.04% of image pixels (SE, HE). Focal candidate detection flagged 16 unconfirmed region(s): 2 candidate bright retinal lesions (exudates, cotton-wool spots, and/or scarring; composite category \u2014 individual subtype unconfirmed); 13 candidate red microvascular lesions (microaneurysms and/or retinal hemorrhages; composite detector category); 1 candidate venous caliber irregularity / beading (unconfirmed algorithmic detection). Non-diagnostic retinal vessel morphometry (no validated clinical reference ranges supplied): vessel area density 23.01%, skeleton fractal dimension 1.376, weighted tortuosity 1.1100, mean caliber 0.96% of field diameter. Knudtson Zone B arteriolar-to-venular ratio (AVR) abstained (insufficient_vessels \u2014 Found 7 qualifying arteries and 5 qualifying veins in Zone B (at least 6 per class required)). Automated screening observed retinal findings including microaneurysms, hemorrhages, and cotton wool spots requiring dilated ophthalmic confirmation.",
+      "cardio_link": "Retrospective research associations only (not calibrated 5- or 10-year prospective clinical risk estimates such as Framingham or ASCVD): retinal imaging branch: CVD 36.2%, CAD 40.8%, Stroke 33.6%. Demographic clinical baseline branch was not calculated (patient age and sex were not provided). Calibrated multimodal association branch (retinal-only fallback without demographics): CVD 33.3%, CAD 20.8%, Stroke 16.3%. Validated prospective clinical cardiovascular risk is unavailable. Retrospective association scores of 20.8% for CAD, 33.3% for CVD, and 16.3% for Stroke were calculated without systemic laboratory values or patient demographics.",
+      "advice": "Dilated ophthalmic examination is required to confirm automated screening observations.",
+      "sources": [
+        {
+          "id": "ICO_DR_2017",
+          "organization": "International Council of Ophthalmology",
+          "title": "Guidelines for Diabetic Eye Care",
+          "year": "2017",
+          "citation": "International Council of Ophthalmology. Guidelines for Diabetic Eye Care. 2017."
+        },
+        {
+          "id": "AAO_PPP_DR_2024",
+          "organization": "American Academy of Ophthalmology",
+          "title": "Diabetic Retinopathy Preferred Practice Pattern",
+          "year": "2024",
+          "citation": "American Academy of Ophthalmology. Diabetic Retinopathy Preferred Practice Pattern. 2024."
+        },
+        {
+          "id": "RETFOUND_NATURE_2023",
+          "organization": "Zhou et al., Nature",
+          "title": "A Foundation Model for Generalizable Disease Detection from Retinal Images",
+          "year": "2023",
+          "citation": "Zhou et al. A Foundation Model for Generalizable Disease Detection from Retinal Images. Nature. 2023."
+        }
+      ]
+    },
+    {
+      "case_id": "C12",
+      "report_id": "mxi270bggpkt4n",
+      "image": "golden_inputs/tight_crop_shadow_184x187.png",
+      "avr_status": "insufficient_zone_b_coverage",
+      "avr_expected": null,
+      "ok": true,
+      "avr_accurate": true,
+      "cvd_branch_ok": true,
+      "no_avr_denial": true,
+      "no_normal_claim": true,
+      "wall_ms": 8469.3,
+      "usage": {
+        "prompt_tokens": 873,
+        "sequence_token_limit": 2048,
+        "compaction_level": 0,
+        "completion_tokens": 279,
+        "tok_per_sec": 32.96,
+        "load_ms": 0.0,
+        "first_token_ms": 549.7,
+        "total_ms": 8467.6,
+        "peak_rss_mb": 2354.67,
+        "peak_mlx_memory_bytes": 4912063724,
+        "grammar_mode": "native_json_fsm",
+        "adapter_loaded": true
+      },
+      "violations": null,
+      "clinical_insight": "Automated retinal screening classified the fundus photograph as Normal with 73.4% confidence (optical quality: Good). Retinal lesion area mapping estimated 0.00% of image pixels above segmentation thresholds. No discrete focal candidate lesions were detected above screening thresholds (empty detections do not exclude subclinical retinal disease). Non-diagnostic retinal vessel morphometry (no validated clinical reference ranges supplied): vessel area density 18.01%, skeleton fractal dimension 1.192, weighted tortuosity 1.1177, mean caliber 1.54% of field diameter. Knudtson Zone B arteriolar-to-venular ratio (AVR) abstained (insufficient_zone_b_coverage \u2014 Zone B field-of-view coverage (65.7%) is below the 90.0% minimum protocol threshold). Automated screening observations indicate the fundus image quality was good but lacked sufficient zone B field-of-view coverage (65.7%) for full automated assessment; dilated ophthalmic confirmation is required.",
+      "cardio_link": "Retrospective research associations only (not calibrated 5- or 10-year prospective clinical risk estimates such as Framingham or ASCVD): retinal imaging branch: CVD 32.5%, CAD 38.9%, Stroke 28.8%. Demographic clinical baseline branch was not calculated (patient age and sex were not provided). Calibrated multimodal association branch (retinal-only fallback without demographics): CVD 32.9%, CAD 19.9%, Stroke 16.5%. Validated prospective clinical cardiovascular risk is unavailable. Retrospective cardiovascular association modeling yielded exploratory values of 19.9% CAD, 32.9% CVD, and 16.5% Stroke, but systemic metabolic labs were absent.",
+      "advice": "Dilated ophthalmic examination with full-field fundus photography is necessary to confirm the automated screening findings.",
+      "sources": [
+        {
+          "id": "ICO_DR_2017",
+          "organization": "International Council of Ophthalmology",
+          "title": "Guidelines for Diabetic Eye Care",
+          "year": "2017",
+          "citation": "International Council of Ophthalmology. Guidelines for Diabetic Eye Care. 2017."
+        },
+        {
+          "id": "AAO_PPP_DR_2024",
+          "organization": "American Academy of Ophthalmology",
+          "title": "Diabetic Retinopathy Preferred Practice Pattern",
+          "year": "2024",
+          "citation": "American Academy of Ophthalmology. Diabetic Retinopathy Preferred Practice Pattern. 2024."
+        },
+        {
+          "id": "RETFOUND_NATURE_2023",
+          "organization": "Zhou et al., Nature",
+          "title": "A Foundation Model for Generalizable Disease Detection from Retinal Images",
+          "year": "2023",
+          "citation": "Zhou et al. A Foundation Model for Generalizable Disease Detection from Retinal Images. Nature. 2023."
+        }
+      ]
+    },
+    {
+      "case_id": "C13",
+      "report_id": "mxi28hhzeq513c",
+      "image": "datasets/hrf/03_h.jpg (Age 54 Female)",
+      "avr_status": "measured",
+      "avr_expected": 0.694,
+      "ok": true,
+      "avr_accurate": true,
+      "cvd_branch_ok": true,
+      "no_avr_denial": true,
+      "no_normal_claim": true,
+      "wall_ms": 7558.1,
+      "usage": {
+        "prompt_tokens": 876,
+        "sequence_token_limit": 2048,
+        "compaction_level": 0,
+        "completion_tokens": 241,
+        "tok_per_sec": 31.97,
+        "load_ms": 0.0,
+        "first_token_ms": 807.7,
+        "total_ms": 7556.8,
+        "peak_rss_mb": 2354.67,
+        "peak_mlx_memory_bytes": 4912063724,
+        "grammar_mode": "native_json_fsm",
+        "adapter_loaded": true
+      },
+      "violations": null,
+      "clinical_insight": "Automated retinal screening classified the fundus photograph as Normal with 92.6% confidence (optical quality: Good). Retinal lesion area mapping estimated 0.00% of image pixels above segmentation thresholds. Focal candidate detection flagged 1 unconfirmed region(s): 1 candidate venous caliber irregularity / beading (unconfirmed algorithmic detection). Non-diagnostic retinal vessel morphometry (no validated clinical reference ranges supplied): vessel area density 19.54%, skeleton fractal dimension 1.353, weighted tortuosity 1.1119, mean caliber 0.87% of field diameter. Knudtson Zone B arteriolar-to-venular ratio (AVR) was measured at 0.694 (CRAE 8.23 px, CRVE 11.86 px, 7 qualifying arteries, 7 qualifying veins, Zone B FOV coverage 100.0%). Automated screening observations indicate the presence of one lesion classified as venous beading, requiring dilated ophthalmic confirmation.",
+      "cardio_link": "Retrospective research associations only (not calibrated 5- or 10-year prospective clinical risk estimates such as Framingham or ASCVD): retinal imaging branch: CVD 30.4%, CAD 43.6%, Stroke 33.1%. Demographic clinical baseline branch (age 54, female): CVD 46.8%, CAD 48.7%, Stroke 47.7%. Calibrated multimodal association branch (integrated retinal-demographic model): CVD 17.0%, CAD 6.9%, Stroke 10.5%. Validated prospective clinical cardiovascular risk is unavailable. Retrospective association analysis yielded exploratory values lacking systemic laboratory confirmation or prospective cardiovascular risk calibration.",
+      "advice": "Dilated ophthalmic examination is required to confirm automated screening findings.",
+      "sources": [
+        {
+          "id": "ICO_DR_2017",
+          "organization": "International Council of Ophthalmology",
+          "title": "Guidelines for Diabetic Eye Care",
+          "year": "2017",
+          "citation": "International Council of Ophthalmology. Guidelines for Diabetic Eye Care. 2017."
+        },
+        {
+          "id": "AAO_PPP_DR_2024",
+          "organization": "American Academy of Ophthalmology",
+          "title": "Diabetic Retinopathy Preferred Practice Pattern",
+          "year": "2024",
+          "citation": "American Academy of Ophthalmology. Diabetic Retinopathy Preferred Practice Pattern. 2024."
+        },
+        {
+          "id": "ESC_CVD_PREVENTION_2021",
+          "organization": "European Society of Cardiology",
+          "title": "Guidelines on Cardiovascular Disease Prevention in Clinical Practice",
+          "year": "2021",
+          "citation": "European Society of Cardiology. Guidelines on Cardiovascular Disease Prevention in Clinical Practice. 2021."
+        },
+        {
+          "id": "RETFOUND_NATURE_2023",
+          "organization": "Zhou et al., Nature",
+          "title": "A Foundation Model for Generalizable Disease Detection from Retinal Images",
+          "year": "2023",
+          "citation": "Zhou et al. A Foundation Model for Generalizable Disease Detection from Retinal Images. Nature. 2023."
+        }
+      ]
+    }
+  ]
+}

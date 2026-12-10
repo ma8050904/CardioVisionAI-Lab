@@ -129,18 +129,24 @@ function createMockGeminiServer() {
       const idx = textPart.indexOf(marker);
       const inputArr = idx >= 0 ? JSON.parse(textPart.slice(idx + marker.length)) : [];
       replyText = JSON.stringify(inputArr.map(t => `[TR] ${t}`));
-    } else if (contentsStr.includes('author the final case conference synthesis')) {
+    } else if (contentsStr.includes('VALIDATED SPECIALIST REVIEWS')) {
       replyText = JSON.stringify({
-        consensus_agreements: ['EyeQ quality verified.', 'RETFound scores are exploratory only.'],
-        active_disagreements: ['Need metabolic labs to differentiate etiology.'],
-        supported_findings: ['EyePACS classification and Grad-CAM attribution recorded.'],
+        consensus_agreements: ['Optical quality is usable for automated screening.', 'Exploratory retinal-vascular signals are retrospective only.'],
+        active_disagreements: ['Metabolic laboratory panels are missing to clarify etiology.'],
+        supported_findings: ['Automated retinal screening recorded Mild grade at 91.2% confidence.'],
         evidence_gaps: ['Lipid panel and longitudinal blood pressure missing.'],
-        scientific_limitations: ['Retrospective associations are not ASCVD 10-year risk.'],
-        recommended_clinical_actions: ['Dilated fundus exam and primary care evaluation.'],
-        final_verdict: 'Council synthesis: confirm retinal findings clinically; cardiac risk uncalibrated.',
+        scientific_limitations: ['Retrospective associations are not prospective 10-year risk calculators.'],
+        recommended_clinical_actions: ['Arrange dilated fundus exam and primary care evaluation.'],
+        final_verdict: 'Council synthesis: confirm automated retinal screening findings clinically; cardiovascular associations remain retrospective only.',
       });
-    } else if (contentsStr.includes('=== ROLE:')) {
-      replyText = 'Specialist evaluation grounded strictly in supplied model outputs and clinical limitations.';
+    } else if (contentsStr.includes('Return ONLY a single valid JSON object') && contentsStr.includes('three keys:')) {
+      replyText = JSON.stringify({
+        interpretation: 'Specialist evaluation grounded strictly in supplied canonical screening outputs and clinical limitations.',
+        observations: ['Automated retinal screening requires in-person dilated confirmation.', 'Retrospective signals are exploratory research outputs only.'],
+        limitation: 'Blood pressure, HbA1c, and lipid panels are absent.',
+      });
+    } else if (contentsStr.includes('Peer inquiry from') || contentsStr.includes('Clinician Question:')) {
+      replyText = 'Specialist response grounded strictly in canonical evidence: automated screening outputs require in-person clinical correlation and missing metabolic panels prevent prospective risk stratification.';
     } else if (contentsStr.includes('Cardio Vision AI')) {
       replyText = 'Hello from your Cardio Vision AI consultant. Validated cardiac risk is unavailable; consult your physician.';
     }
@@ -283,6 +289,7 @@ test('2. End-to-End Gateway, Migrated Non-ML Services, Email Removal & Decryptio
       ENCRYPTION_KEY: encryptionKey,
       REPORTS_DIR: reportsDir,
       CARDIO_ENABLE_LAN: "0",
+      CARDIO_LOCAL_MEDGEMMA: "0",
       CARDIO_NETWORK_TRACE_PATH: path.join(reportsDir, "network.ndjson"),
       CARDIO_LOCAL_TEST_MODE: "1",
       CARDIO_RUNTIME_ID: "gateway-contract-fixture",
@@ -359,8 +366,8 @@ test('2. End-to-End Gateway, Migrated Non-ML Services, Email Removal & Decryptio
     assert.ok(geminiInsightParts.some(p => p.inlineData?.mimeType === 'image/jpeg' && p.inlineData?.data === 'bW9ja0dyYWRDYW0='));
 
     assert.ok(insightsChunk, 'Must emit insights chunk');
-    assert.ok(insightsChunk.explanation.includes('تشير الملاحظات'), 'Insights must have clinical explanation');
-    assert.ok(insightsChunk.advice.includes('إجراء متابعة'), 'Insights must have advice');
+    assert.ok(insightsChunk.explanation.includes('Mild'), 'Insights must have English clinical explanation');
+    assert.ok(insightsChunk.advice.includes('dilated ophthalmic review'), 'Insights must have English advice');
     assert.deepEqual(insightsChunk.risk_calculations, {}, 'Unverified LLM arithmetic must not reach the results');
     assert.deepEqual(insightsChunk.sources, []);
     assert.equal(insightsChunk.is_local_synthesis, false);
@@ -430,7 +437,7 @@ test('2. End-to-End Gateway, Migrated Non-ML Services, Email Removal & Decryptio
     assert.ok(repairedInsights.advice.length > 0, 'Missing field filled from local fallback');
     mockGemini.setMode('normal');
 
-    // 2. GET /api/cardio/llm-insights-stream SSE stub (EN and AR)
+    // 2. GET /api/cardio/llm-insights-stream SSE stub (English-only final release)
     const sseEnRes = await fetch(`${api}/cardio/llm-insights-stream?diagnosis=Mild&lang=en`);
     assert.equal(sseEnRes.status, 200);
     assert.ok(sseEnRes.headers.get('content-type')?.includes('text/event-stream'));
@@ -438,11 +445,11 @@ test('2. End-to-End Gateway, Migrated Non-ML Services, Email Removal & Decryptio
     assert.match(sseEnBody, /event: error/);
     assert.match(sseEnBody, /Use image analysis to generate an evidence-based report/);
 
-    const sseArRes = await fetch(`${api}/cardio/llm-insights-stream?diagnosis=Mild&lang=ar`);
-    assert.equal(sseArRes.status, 200);
-    const sseArBody = await sseArRes.text();
-    assert.match(sseArBody, /event: error/);
-    assert.match(sseArBody, /أعد تحليل الصورة/);
+    const sseFallbackRes = await fetch(`${api}/cardio/llm-insights-stream?diagnosis=Mild`);
+    assert.equal(sseFallbackRes.status, 200);
+    const sseFallbackBody = await sseFallbackRes.text();
+    assert.match(sseFallbackBody, /event: error/);
+    assert.match(sseFallbackBody, /Use image analysis to generate an evidence-based report/);
 
     // 3. POST /api/cardio/cross-validation (200, 502 invalid JSON, 503 upstream error, 400 >15MB)
     const cvRes = await fetch(`${api}/cardio/cross-validation`, {
@@ -597,8 +604,8 @@ test('2. End-to-End Gateway, Migrated Non-ML Services, Email Removal & Decryptio
     assert.equal(councilSession.provider_called, 'google.genai');
     assert.equal(councilSession.generation_status, 'COMPLETED');
     assert.equal(councilSession.execution_telemetry.rounds_executed, 4);
-    assert.equal(councilSession.execution_telemetry.specialist_passes, 8);
-    assert.equal(mockGemini.requests.length, 8, 'Deliberation must execute 8 specialist/CMO passes');
+    assert.equal(councilSession.execution_telemetry.specialist_passes, 7);
+    assert.equal(mockGemini.requests.length, 7, 'Deliberation must execute 7 specialist/CMO passes');
 
     // 8. POST /api/cardio/medical-council/ask (keyword routing + CMO verdict)
     const askRes = await fetch(`${api}/cardio/medical-council/ask`, {
@@ -612,7 +619,7 @@ test('2. End-to-End Gateway, Migrated Non-ML Services, Email Removal & Decryptio
     });
     assert.equal(askRes.status, 200);
     const askData = await askRes.json();
-    assert.deepEqual(askData.targeted_specialists, ['AI Ophthalmologist', 'AI Cardiologist']);
+    assert.deepEqual(askData.targeted_specialists, ['Retina Specialist (Simulated AI)', 'Cardiologist (Simulated AI)']);
     assert.equal(askData.specialist_replies.length, 2);
     assert.ok(askData.supervisor_verdict.length > 0);
     assert.ok(askData.limitations.length > 0);

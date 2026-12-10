@@ -506,6 +506,47 @@ impl Engine {
         } else {
             "UNAVAILABLE"
         };
+        let model_provenance = json!({
+            "quality_model": "ConvNeXt-Tiny (EyeQ)",
+            "dr_model": "ConvNeXt-Tiny (EyePACS)",
+            "lesion_segmentation": "SegFormer-B0 (FGADR)",
+            "lesion_detection": self.manifest["yolo"]["model"],
+            "av_vessel_segmentation": "MobileNetV2 U-Net (Retinal A/V 768px)",
+            "optic_disc_detection": "Eyened VascX disc_may26 (CC BY-NC 4.0)",
+            "avr_protocol": "Knudtson Zone B (0.5-1.0 DD from disc margin; >=90% FOV coverage & >=6 A/6 V required)",
+            "cvd_image_foundation": "RETFound ViT-Large (Nature CFP + LoRA Fold 0)",
+            "cvd_clinical_head": if cvd["clinical_tabular"]["status"] == "CALCULATED" {
+                "Clinical-only MLP (GELU, fold 0)"
+            } else {
+                "Clinical-only MLP (GELU, fold 0; covariates not provided)"
+            },
+            "cvd_association": match fusion_mode {
+                Some("full") => {
+                    "Calibrated L2 multimodal stacker calculated (Clinical Age/Sex + RETFound logits, temperature-calibrated)"
+                }
+                Some("no_demographics") => {
+                    "Calibrated L2 retinal-only stacker fallback calculated (Age/Sex omitted; temperature-calibrated RETFound logits)"
+                }
+                _ => {
+                    "Independent exploratory research branches; calibrated multimodal stacker unavailable"
+                }
+            },
+        });
+        let yolo_boxes_json = json!(yolo_boxes);
+        let canonical_evidence = crate::canonical::build_canonical_evidence(
+            &source_hash,
+            size,
+            diagnosis,
+            confidence,
+            &quality,
+            &segformer_summary,
+            yolo_status,
+            &yolo_boxes_json,
+            gradcam_status,
+            &vascular.biomarkers,
+            &cvd,
+            &model_provenance,
+        );
         let response = json!({
             "diagnosis": diagnosis,
             "confidence": confidence,
@@ -563,32 +604,8 @@ impl Engine {
                     "status": vessel_status,
                 },
             },
-            "model_provenance": {
-                "quality_model": "ConvNeXt-Tiny (EyeQ)",
-                "dr_model": "ConvNeXt-Tiny (EyePACS)",
-                "lesion_segmentation": "SegFormer-B0 (FGADR)",
-                "lesion_detection": self.manifest["yolo"]["model"],
-                "av_vessel_segmentation": "MobileNetV2 U-Net (Retinal A/V 768px)",
-                "optic_disc_detection": "Eyened VascX disc_may26 (CC BY-NC 4.0)",
-                "avr_protocol": "Knudtson Zone B (0.5-1.0 DD from disc margin; >=90% FOV coverage & >=6 A/6 V required)",
-                "cvd_image_foundation": "RETFound ViT-Large (Nature CFP + LoRA Fold 0)",
-                "cvd_clinical_head": if cvd["clinical_tabular"]["status"] == "CALCULATED" {
-                    "Clinical-only MLP (GELU, fold 0)"
-                } else {
-                    "Clinical-only MLP (GELU, fold 0; covariates not provided)"
-                },
-                "cvd_association": match fusion_mode {
-                    Some("full") => {
-                        "Calibrated L2 multimodal stacker calculated (Clinical Age/Sex + RETFound logits, temperature-calibrated)"
-                    }
-                    Some("no_demographics") => {
-                        "Calibrated L2 retinal-only stacker fallback calculated (Age/Sex omitted; temperature-calibrated RETFound logits)"
-                    }
-                    _ => {
-                        "Independent exploratory research branches; calibrated multimodal stacker unavailable"
-                    }
-                },
-            },
+            "model_provenance": model_provenance,
+            "canonical_evidence": canonical_evidence,
             "research_disclaimer": "CardioVisionAI is an experimental research system. Retinal classifications and experimental scores reflect statistical associations in development cohorts. They do NOT provide diagnostic certainty, prospective 5/10-year risk assessment, or therapeutic validation.",
         });
         Ok(Inference {

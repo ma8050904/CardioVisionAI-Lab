@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from "react";
+import React, { useState, useEffect, useRef } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import {
   Users,
@@ -210,14 +210,38 @@ export function MedicalCouncilPanel({ result }: MedicalCouncilPanelProps) {
   // TTS Integration via shared Global Audio Playback Manager
   const tts = useGeminiTTS();
 
-  // Stop playback on unmount to prevent orphaned background audio
+  // Strict session isolation: reset council state and abort in-flight requests on report_id change
+  const activeReportIdRef = useRef<string | null>(result.report_id ?? null);
+  const councilAbortRef = useRef<AbortController | null>(null);
+
+  useEffect(() => {
+    const nextReportId = result.report_id ?? null;
+    if (activeReportIdRef.current !== nextReportId) {
+      activeReportIdRef.current = nextReportId;
+      councilAbortRef.current?.abort();
+      councilAbortRef.current = null;
+      audioPlaybackManager.stop();
+      setSession(null);
+      setCouncilAnswers([]);
+      setUserQuery("");
+      setLoading(false);
+      setAsking(false);
+    }
+  }, [result.report_id]);
+
+  // Stop playback and abort in-flight requests on unmount
   useEffect(() => {
     return () => {
+      councilAbortRef.current?.abort();
       audioPlaybackManager.stop();
     };
   }, []);
 
   const conveneCouncil = async () => {
+    const requestReportId = result.report_id ?? null;
+    councilAbortRef.current?.abort();
+    const ctrl = new AbortController();
+    councilAbortRef.current = ctrl;
     setLoading(true);
     try {
       const baseUrl = getApiUrl().replace(/\/$/, "");
@@ -225,8 +249,13 @@ export function MedicalCouncilPanel({ result }: MedicalCouncilPanelProps) {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         credentials: "omit",
+        signal: ctrl.signal,
         body: JSON.stringify({
+          report_id: requestReportId,
+          lang: "en",
           evidence: {
+            report_id: requestReportId,
+            canonical_evidence: result.canonical_evidence,
             diagnosis: result.diagnosis,
             confidence: result.confidence,
             quality: result.quality,
@@ -242,18 +271,25 @@ export function MedicalCouncilPanel({ result }: MedicalCouncilPanelProps) {
 
       if (!res.ok) throw new Error(`Deliberation request failed (${res.status})`);
       const data: CouncilSession = await res.json();
+      if (activeReportIdRef.current !== requestReportId) return; // Reject stale session response
       setSession(data);
       setActiveTab("verdict");
     } catch (err) {
-      console.error("Council convening error:", err);
+      if ((err as { name?: string })?.name !== "AbortError") {
+        console.error("Council convening error:", err);
+      }
     } finally {
-      setLoading(false);
+      if (activeReportIdRef.current === requestReportId) {
+        setLoading(false);
+      }
     }
   };
 
   const handleAskCouncil = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!userQuery.trim() || asking) return;
+    const requestReportId = result.report_id ?? null;
+    const queryText = userQuery;
 
     setAsking(true);
     try {
@@ -263,9 +299,13 @@ export function MedicalCouncilPanel({ result }: MedicalCouncilPanelProps) {
         headers: { "Content-Type": "application/json" },
         credentials: "omit",
         body: JSON.stringify({
-          question: userQuery,
+          report_id: requestReportId,
+          lang: "en",
+          question: queryText,
           session,
           evidence: {
+            report_id: requestReportId,
+            canonical_evidence: result.canonical_evidence,
             diagnosis: result.diagnosis,
             confidence: result.confidence,
             quality: result.quality,
@@ -279,10 +319,11 @@ export function MedicalCouncilPanel({ result }: MedicalCouncilPanelProps) {
 
       if (!res.ok) throw new Error("Council query failed");
       const answerData = await res.json();
+      if (activeReportIdRef.current !== requestReportId) return; // Reject stale session response
       setCouncilAnswers((prev) => [
         ...prev,
         {
-          q: userQuery,
+          q: queryText,
           replies: answerData.specialist_replies || [],
           verdict: sanitizeMedicalText(answerData.supervisor_verdict),
         },
@@ -291,7 +332,9 @@ export function MedicalCouncilPanel({ result }: MedicalCouncilPanelProps) {
     } catch (err) {
       console.error("Ask council error:", err);
     } finally {
-      setAsking(false);
+      if (activeReportIdRef.current === requestReportId) {
+        setAsking(false);
+      }
     }
   };
 

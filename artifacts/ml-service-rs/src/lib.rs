@@ -1,4 +1,5 @@
 mod base64;
+pub mod canonical;
 mod coreml;
 pub mod cv;
 mod engine;

@@ -1,0 +1,83 @@
+{
+  "generated_at": "2026-12-10T22:07:14.515Z",
+  "release_version": "2.0.0-integrity-closure",
+  "backup_path": "/Users/mohammedalshourati/Backups/CardioVisionAI-v2.0.0-pre-recovery/Cardio Vision AI.app",
+  "backup_exists": true,
+  "artifacts": [
+    {
+      "path": "/Applications/Cardio Vision AI.app/Contents/MacOS/cardio-vision-tauri",
+      "size_bytes": 11557008,
+      "sha256": "e0e58e5240f795947bc7d3a811ecf5247ae296594e39fdabef950cd27f5bf605"
+    },
+    {
+      "path": "/Applications/Cardio Vision AI.app/Contents/MacOS/cardio-node",
+      "size_bytes": 121201936,
+      "sha256": "211f54a86b104aacd1afd0b7779d1d72bd27315dc1e4e5a383989a6d02f55233"
+    },
+    {
+      "path": "/Applications/Cardio Vision AI.app/Contents/MacOS/cardiovision-server",
+      "size_bytes": 4886640,
+      "sha256": "14c85737df26c2e3892ae95387f6bb1a4bb1e1541374e936e9d2edfecff7320e"
+    },
+    {
+      "path": "/Users/mohammedalshourati/Projects/CardioVisionAI-Lab/artifacts/cardio-vision/src-tauri/target/aarch64-apple-darwin/release/bundle/dmg/CardioVisionAI-2.0.0-arm64.dmg",
+      "size_bytes": 1562661060,
+      "sha256": "6828190725ee2ca1335185445ffb5881e993fd0afad0ea171c4cd9c82d878a9e"
+    },
+    {
+      "path": "/Users/mohammedalshourati/Projects/CardioVisionAI-Lab/artifacts/ml-service-rs/src/canonical.rs",
+      "size_bytes": 11753,
+      "sha256": "60c80ed78ae42eb9dd6d39800676f2e2be24c534a5e044d852afe715c1b8e7ed"
+    },
+    {
+      "path": "/Users/mohammedalshourati/Projects/CardioVisionAI-Lab/artifacts/api-server/src/services/canonical-evidence.ts",
+      "size_bytes": 22652,
+      "sha256": "21bb9fa1f31446a8ae5512e92dbcba29b13999f86feeadaea6c9182e737b816d"
+    },
+    {
+      "path": "/Users/mohammedalshourati/Projects/CardioVisionAI-Lab/artifacts/api-server/src/services/evidence-validator.ts",
+      "size_bytes": 15335,
+      "sha256": "0b490f3f9083d16c9d4dc31d111737b993b00fbb99e174d47a52f179c63a48b0"
+    },
+    {
+      "path": "/Users/mohammedalshourati/Projects/CardioVisionAI-Lab/artifacts/api-server/src/services/medical-council.ts",
+      "size_bytes": 66024,
+      "sha256": "a7edd38d7988578717429aad7b482d8ba33405757362dfff3b7bf3b4e9125952"
+    },
+    {
+      "path": "/Users/mohammedalshourati/Projects/CardioVisionAI-Lab/artifacts/api-server/src/routes/cardio.ts",
+      "size_bytes": 25405,
+      "sha256": "191e54ad1abc4458168af64ede87601a1918740cbe486118ea3d8756eb2efe8e"
+    },
+    {
+      "path": "/Users/mohammedalshourati/Projects/CardioVisionAI-Lab/isef-medgemma-staging/sidecar/canonical_evidence.py",
+      "size_bytes": 19155,
+      "sha256": "7a0f612641909cb1ecc3e520ba9ef4d18885afd6e5dadda9971ceeb3fef95d46"
+    },
+    {
+      "path": "/Users/mohammedalshourati/Projects/CardioVisionAI-Lab/isef-medgemma-staging/sidecar/prompts.py",
+      "size_bytes": 7175,
+      "sha256": "6bd3cea8f5867c64420be58e1b45352cc63712049425d00a5605ac1f3f17036b"
+    },
+    {
+      "path": "/Users/mohammedalshourati/Projects/CardioVisionAI-Lab/isef-medgemma-staging/sidecar/schemas.py",
+      "size_bytes": 46111,
+      "sha256": "070d73f419a0638c15934aef4a54dd490a3056223f4bde428b683d5818036957"
+    },
+    {
+      "path": "/Users/mohammedalshourati/Projects/CardioVisionAI-Lab/isef-medgemma-staging/sidecar/medgemma_sidecar.py",
+      "size_bytes": 24759,
+      "sha256": "3fe61384dd914e36d2dcdc9702969a5133d02b12320ce4222b570f7ebff860b0"
+    },
+    {
+      "path": "/Applications/Cardio Vision AI.app/Contents/Resources/artifacts/api-server/dist/index.mjs",
+      "size_bytes": 4410402,
+      "sha256": "16e464f32d7620c9a4ee593dad98b32c1494866f3db7d7f472dca2538eb14efb"
+    },
+    {
+      "path": "/Applications/Cardio Vision AI.app/Contents/Resources/artifacts/ml-service-rs/models/exported_manifest.json",
+      "size_bytes": 17543,
+      "sha256": "d0a010d9be3acc227cea28fea8172433d757b9911d84217cc16ac1cb2e69d569"
+    }
+  ]
+}

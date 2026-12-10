@@ -29,16 +29,23 @@ export function StructuredMedicalReport({ result, className }: StructuredMedical
       yolo_boxes: result.yolo_boxes,
       segformer_summary: result.segformer_summary,
       quality: result.quality,
+      vascular_biomarkers: result.vascular_biomarkers,
+      canonical_evidence: result.canonical_evidence,
     }
   );
 
-  const examDate = new Date().toLocaleDateString("en-US", {
-    year: "numeric",
-    month: "long",
-    day: "numeric",
-  });
+  const parsedExamDate = result.created_at ? new Date(result.created_at) : null;
+  const examDate =
+    parsedExamDate && !Number.isNaN(parsedExamDate.getTime())
+      ? parsedExamDate.toLocaleDateString("en-US", {
+          year: "numeric",
+          month: "long",
+          day: "numeric",
+        })
+      : "Timestamp unavailable";
   const qualityLabel = (result.quality as any)?.quality_label || "Assessed";
-  const reportId = (result as any)?.report_id || null;
+  const reportId = result.report_id || null;
+  const isDeterministicFallback = Boolean(result.is_local_synthesis);
 
   return (
     <article
@@ -78,6 +85,14 @@ export function StructuredMedicalReport({ result, className }: StructuredMedical
               <dd className="inline tabular-nums text-[13px] font-medium text-cyan-200">{reportId}</dd>
             </div>
           )}
+          <div>
+            <dt className="inline text-slate-400">Source: </dt>
+            <dd className="inline text-[13px] font-medium text-slate-200">
+              {isDeterministicFallback
+                ? "Deterministic Evidence Summary (Fallback)"
+                : "Verified On-Device MedGemma Synthesis"}
+            </dd>
+          </div>
         </dl>
       </header>
 

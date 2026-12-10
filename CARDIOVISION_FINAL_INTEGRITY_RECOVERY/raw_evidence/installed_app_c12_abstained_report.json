@@ -1,0 +1,1001 @@
+{
+  "id": "mxi3ll4e53bco4",
+  "lang": "en",
+  "diagnosis": "Normal",
+  "confidence": 73.41192960739136,
+  "risk_percent": null,
+  "risk_label": "Unavailable — no validated cardiovascular risk model",
+  "gradcam_base64": "[BASE64_9096_CHARS]",
+  "gradcam_status": "ok",
+  "yolo_status": "ok",
+  "vessel_base64": "[BASE64_254728_CHARS]",
+  "yolo_base64": "[BASE64_8968_CHARS]",
+  "all_probs": {
+    "Mild": 0.2046554535627365,
+    "Moderate": 0.046793386340141296,
+    "Normal": 0.7341192960739136,
+    "Proliferative": 0.006228529382497072,
+    "Severe": 0.008203254081308842
+  },
+  "yolo_boxes": [],
+  "quality": {
+    "confidence": 0.6798377633094788,
+    "decision_rule": "EyeQ shadow monitoring (non-blocking); gradability_tier=Interpretable",
+    "eyeq_shadow_rejected": false,
+    "gradability_tier": "Interpretable",
+    "is_acceptable": true,
+    "mode": "shadow_monitoring",
+    "model": {
+      "class_mapping": [
+        "Good",
+        "Usable",
+        "Reject"
+      ],
+      "device": "mps",
+      "model": "ConvNeXt-Tiny (EyeQ)",
+      "path": "/Users/mohammedalshourati/Downloads/CardioVisionAI-Copy/artifacts/ml-service/checkpoints/eyeq/best_safe_auprc.pt",
+      "preprocessing": "EyeQ official process_without_gb; INTER_AREA 800; PIL bilinear 256; ImageNet normalization",
+      "sha256": "6f53a87c47c5130ba2bda57f2bd1a8d3877968c55c31e1ce3a839d882e8ce767",
+      "status": "READY",
+      "weight_loading": "strict"
+    },
+    "probabilities": {
+      "Good": 0.6798377633094788,
+      "Reject": 0.025474410504102707,
+      "Usable": 0.2946878671646118
+    },
+    "quality_index": 0,
+    "quality_label": "Good",
+    "quality_warning": null,
+    "status": "CHECKED",
+    "usability": {
+      "coherence_ratio": 0.9592,
+      "dynamic_range_p99_p1": 82,
+      "fg_fraction": 1,
+      "grad_energy": 12.9232,
+      "gradability_tier": "Interpretable",
+      "is_interpretable": true,
+      "lap_var": 21.68,
+      "mean_brightness": 135.27,
+      "reason": "interpretable_retinal_field",
+      "rgb_means": [
+        171.5,
+        123.14,
+        102.72
+      ],
+      "std_brightness": 17.31,
+      "vessel_density": 0.2851
+    }
+  },
+  "cvd_experimental": {
+    "calibrated_clinical_risk": false,
+    "caveats": [
+      "Retrospective developmental cohort association only",
+      "Not future cardiovascular risk",
+      "Not a medical diagnosis"
+    ],
+    "clinical_inputs": {
+      "age": 66,
+      "sex": "male"
+    },
+    "clinical_tabular": {
+      "calibrated_clinical_risk": false,
+      "disclaimer": "Experimental research model scores based on retrospective developmental cohort. These values reflect exploratory statistical associations, NOT a validated 5-year or 10-year cardiovascular risk probability, and do not constitute a medical diagnosis.",
+      "is_experimental": true,
+      "model": "Clinical-only MLP (GELU, fold 0)",
+      "source": {
+        "class_mapping": [
+          "CVD",
+          "CAD",
+          "Stroke"
+        ],
+        "device": "mps",
+        "model": "Clinical-only MLP (GELU, fold 0)",
+        "path": "/Users/mohammedalshourati/Downloads/CardioVisionAI-Copy/artifacts/ml-service/checkpoints/cvd_fusion/clinical_head.pt",
+        "preprocessing": {
+          "age_mean": 56.32312925170068,
+          "age_median": 57.5,
+          "age_std": 13.273671285347442,
+          "gender_categories_train_only": [
+            "female",
+            "male"
+          ]
+        },
+        "preprocessing_sha256": "bb0290f2c45425a62eee56706666c362810daa21f6ffe83998f664ff8c60316b",
+        "sha256": "2876afd3021312ccfe22282e401e6cd532c15b3435c3bf2a5602d53459693690",
+        "status": "READY",
+        "weight_loading": "strict"
+      },
+      "status": "CALCULATED",
+      "targets": {
+        "CAD": {
+          "description": "Coronary Artery Disease",
+          "score": 0.5382,
+          "score_pct": 53.8
+        },
+        "CVD": {
+          "description": "Cardiovascular Disease indicator",
+          "score": 0.5108,
+          "score_pct": 51.1
+        },
+        "Stroke": {
+          "description": "Stroke",
+          "score": 0.477,
+          "score_pct": 47.7
+        }
+      },
+      "time_horizon": "None (Retrospective classification)"
+    },
+    "disclaimer": "Experimental research model scores from a retrospective development cohort; uncalibrated and not prospective risk or a medical diagnosis.",
+    "image_retfound": {
+      "calibrated_clinical_risk": false,
+      "disclaimer": "Experimental research model scores based on retrospective developmental cohort. These values reflect exploratory statistical associations, NOT a validated 5-year or 10-year cardiovascular risk probability, and do not constitute a medical diagnosis.",
+      "is_experimental": true,
+      "model": "RETFound ViT-Large (Nature CFP + LoRA final fold 0)",
+      "source": {
+        "class_mapping": [
+          "CVD",
+          "CAD",
+          "Stroke"
+        ],
+        "device": "mps",
+        "foundation_path": "/Users/mohammedalshourati/Downloads/CardioVisionAI-Copy/artifacts/ml-service/checkpoints/retfound/RETFound_mae_natureCFP.pth",
+        "foundation_sha256": "e1e4f66a1b792eeb6e2efaf158f33be35c8255f36b3d17ed67cd5129da246485",
+        "model": "RETFound ViT-Large (Nature CFP + LoRA fold 0)",
+        "path": "/Users/mohammedalshourati/Downloads/CardioVisionAI-Copy/artifacts/ml-service/checkpoints/cvd_retfound/final_adapter.pt",
+        "preprocessing": "RGB ImageOps.pad 224 BICUBIC black; ImageNet normalization; sigmoid",
+        "sha256": "873f7faea4f418832cb7c5281c0adace14c93e3d95ace923f0aa09914a11088e",
+        "status": "READY",
+        "weight_loading": "292 required encoder tensors + 12 exact adapter tensors"
+      },
+      "status": "CALCULATED",
+      "targets": {
+        "CAD": {
+          "description": "Coronary Artery Disease",
+          "score": 0.3887,
+          "score_pct": 38.9
+        },
+        "CVD": {
+          "description": "Cardiovascular Disease indicator",
+          "score": 0.3253,
+          "score_pct": 32.5
+        },
+        "Stroke": {
+          "description": "Stroke",
+          "score": 0.2879,
+          "score_pct": 28.8
+        }
+      },
+      "time_horizon": "None (Retrospective classification)"
+    },
+    "is_experimental": true,
+    "method": "RETFound ViT-Large (Nature CFP + LoRA final fold 0)",
+    "multimodal_fusion": {
+      "calibrated_clinical_risk": false,
+      "disclaimer": "Experimental research model scores based on retrospective developmental cohort. These values reflect exploratory statistical associations, NOT a validated 5-year or 10-year cardiovascular risk probability, and do not constitute a medical diagnosis.",
+      "is_experimental": true,
+      "mode": "full",
+      "model": "Calibrated L2 Multimodal Stacker (RET-Amrita Dev, Compact 5f + Temp)",
+      "status": "CALCULATED",
+      "targets": {
+        "CAD": {
+          "cal_logit": -0.599046,
+          "clinical_score": 0.5382,
+          "image_score": 0.3887,
+          "raw_logit": -0.564394,
+          "score": 0.3546,
+          "score_pct": 35.5,
+          "top_contributions": [
+            {
+              "contribution": 0.774012,
+              "direction": "increases_association",
+              "feature": "age",
+              "label": "Age"
+            },
+            {
+              "contribution": 0.395391,
+              "direction": "increases_association",
+              "feature": "sex_male",
+              "label": "Sex (Male)"
+            },
+            {
+              "contribution": -0.018171,
+              "direction": "decreases_association",
+              "feature": "retfound_logit_Stroke",
+              "label": "RETFound Stroke Logit"
+            },
+            {
+              "contribution": 0.002966,
+              "direction": "increases_association",
+              "feature": "retfound_logit_CAD",
+              "label": "RETFound CAD Logit"
+            },
+            {
+              "contribution": -0.001629,
+              "direction": "decreases_association",
+              "feature": "retfound_logit_CVD",
+              "label": "RETFound CVD Logit"
+            }
+          ]
+        },
+        "CVD": {
+          "cal_logit": -0.03666,
+          "clinical_score": 0.5108,
+          "image_score": 0.3253,
+          "raw_logit": -0.035136,
+          "score": 0.4908,
+          "score_pct": 49.1,
+          "top_contributions": [
+            {
+              "contribution": 0.606707,
+              "direction": "increases_association",
+              "feature": "age",
+              "label": "Age"
+            },
+            {
+              "contribution": 0.323956,
+              "direction": "increases_association",
+              "feature": "sex_male",
+              "label": "Sex (Male)"
+            },
+            {
+              "contribution": 0.035434,
+              "direction": "increases_association",
+              "feature": "retfound_logit_CAD",
+              "label": "RETFound CAD Logit"
+            },
+            {
+              "contribution": 0.001228,
+              "direction": "increases_association",
+              "feature": "retfound_logit_CVD",
+              "label": "RETFound CVD Logit"
+            },
+            {
+              "contribution": -0.001017,
+              "direction": "decreases_association",
+              "feature": "retfound_logit_Stroke",
+              "label": "RETFound Stroke Logit"
+            }
+          ]
+        },
+        "Stroke": {
+          "cal_logit": -1.621479,
+          "clinical_score": 0.477,
+          "image_score": 0.2879,
+          "raw_logit": -1.619301,
+          "score": 0.165,
+          "score_pct": 16.5,
+          "top_contributions": [
+            {
+              "contribution": 0.195051,
+              "direction": "increases_association",
+              "feature": "sex_male",
+              "label": "Sex (Male)"
+            },
+            {
+              "contribution": 0.095927,
+              "direction": "increases_association",
+              "feature": "age",
+              "label": "Age"
+            },
+            {
+              "contribution": 0.038891,
+              "direction": "increases_association",
+              "feature": "retfound_logit_CAD",
+              "label": "RETFound CAD Logit"
+            },
+            {
+              "contribution": -0.020152,
+              "direction": "decreases_association",
+              "feature": "retfound_logit_Stroke",
+              "label": "RETFound Stroke Logit"
+            },
+            {
+              "contribution": -0.009451,
+              "direction": "decreases_association",
+              "feature": "retfound_logit_CVD",
+              "label": "RETFound CVD Logit"
+            }
+          ]
+        }
+      },
+      "time_horizon": "None (Retrospective classification)",
+      "top_contributions": {
+        "CAD": [
+          {
+            "contribution": 0.774012,
+            "direction": "increases_association",
+            "feature": "age",
+            "label": "Age"
+          },
+          {
+            "contribution": 0.395391,
+            "direction": "increases_association",
+            "feature": "sex_male",
+            "label": "Sex (Male)"
+          },
+          {
+            "contribution": -0.018171,
+            "direction": "decreases_association",
+            "feature": "retfound_logit_Stroke",
+            "label": "RETFound Stroke Logit"
+          },
+          {
+            "contribution": 0.002966,
+            "direction": "increases_association",
+            "feature": "retfound_logit_CAD",
+            "label": "RETFound CAD Logit"
+          },
+          {
+            "contribution": -0.001629,
+            "direction": "decreases_association",
+            "feature": "retfound_logit_CVD",
+            "label": "RETFound CVD Logit"
+          }
+        ],
+        "CVD": [
+          {
+            "contribution": 0.606707,
+            "direction": "increases_association",
+            "feature": "age",
+            "label": "Age"
+          },
+          {
+            "contribution": 0.323956,
+            "direction": "increases_association",
+            "feature": "sex_male",
+            "label": "Sex (Male)"
+          },
+          {
+            "contribution": 0.035434,
+            "direction": "increases_association",
+            "feature": "retfound_logit_CAD",
+            "label": "RETFound CAD Logit"
+          },
+          {
+            "contribution": 0.001228,
+            "direction": "increases_association",
+            "feature": "retfound_logit_CVD",
+            "label": "RETFound CVD Logit"
+          },
+          {
+            "contribution": -0.001017,
+            "direction": "decreases_association",
+            "feature": "retfound_logit_Stroke",
+            "label": "RETFound Stroke Logit"
+          }
+        ],
+        "Stroke": [
+          {
+            "contribution": 0.195051,
+            "direction": "increases_association",
+            "feature": "sex_male",
+            "label": "Sex (Male)"
+          },
+          {
+            "contribution": 0.095927,
+            "direction": "increases_association",
+            "feature": "age",
+            "label": "Age"
+          },
+          {
+            "contribution": 0.038891,
+            "direction": "increases_association",
+            "feature": "retfound_logit_CAD",
+            "label": "RETFound CAD Logit"
+          },
+          {
+            "contribution": -0.020152,
+            "direction": "decreases_association",
+            "feature": "retfound_logit_Stroke",
+            "label": "RETFound Stroke Logit"
+          },
+          {
+            "contribution": -0.009451,
+            "direction": "decreases_association",
+            "feature": "retfound_logit_CVD",
+            "label": "RETFound CVD Logit"
+          }
+        ]
+      }
+    },
+    "status": "CALCULATED",
+    "target_predictions": {
+      "cad": 0.3887,
+      "cvd": 0.3253,
+      "stroke": 0.2879
+    },
+    "targets": {
+      "CAD": {
+        "description": "Coronary Artery Disease",
+        "score": 0.3887,
+        "score_pct": 38.9
+      },
+      "CVD": {
+        "description": "Cardiovascular Disease indicator",
+        "score": 0.3253,
+        "score_pct": 32.5
+      },
+      "Stroke": {
+        "description": "Stroke",
+        "score": 0.2879,
+        "score_pct": 28.8
+      }
+    },
+    "time_horizon": "None (Retrospective classification)"
+  },
+  "segformer_base64": "[BASE64_8968_CHARS]",
+  "segformer_findings": [],
+  "model_provenance": {
+    "av_vessel_segmentation": "MobileNetV2 U-Net (Retinal A/V 768px)",
+    "avr_protocol": "Knudtson Zone B (0.5-1.0 DD from disc margin; >=90% FOV coverage & >=6 A/6 V required)",
+    "cvd_association": "Calibrated L2 multimodal stacker calculated (Clinical Age/Sex + RETFound logits, temperature-calibrated)",
+    "cvd_clinical_head": "Clinical-only MLP (GELU, fold 0)",
+    "cvd_image_foundation": "RETFound ViT-Large (Nature CFP + LoRA Fold 0)",
+    "dr_model": "ConvNeXt-Tiny (EyePACS)",
+    "lesion_detection": "yolo11x (Retinal Findings)",
+    "lesion_segmentation": "SegFormer-B0 (FGADR)",
+    "optic_disc_detection": "Eyened VascX disc_may26 (CC BY-NC 4.0)",
+    "quality_model": "ConvNeXt-Tiny (EyeQ)"
+  },
+  "segformer_summary": {
+    "area_definition": "union of class masks divided by full source image pixels; overlaps counted once",
+    "has_lesions": false,
+    "lesion_classes_present": [],
+    "lesion_pixels": 0,
+    "lesion_ratio": 0,
+    "status": "SEGMENTED",
+    "thresholds": {
+      "EX": 0.811,
+      "HE": 0.85,
+      "MA": 0.636,
+      "SE": 0.808
+    },
+    "total_pixels": 34408
+  },
+  "model_manifest": {
+    "av_vessel": {
+      "class_mapping": [
+        "Artery",
+        "Vein"
+      ],
+      "device": "coreml",
+      "input_size": 768,
+      "model": "MobileNetV2 U-Net (Retinal A/V 768px)",
+      "path": "isef-av-vessel-staging/checkpoints/768/best_av_model.pt",
+      "preprocessing": "FOV bounding-box crop; aspect-ratio preserved bilinear resize to 768x768 with black padding; ImageNet RGB normalization; no CLAHE",
+      "sha256": "923e118e1560e8517cb63eaa4fab94d77e4ebf8108bdfb1b2c0ca64f27d79974",
+      "status": "READY",
+      "threshold": 0.5,
+      "weight_loading": "strict"
+    },
+    "cvd_clinical": {
+      "class_mapping": [
+        "CVD",
+        "CAD",
+        "Stroke"
+      ],
+      "device": "mps",
+      "model": "Clinical-only MLP (GELU, fold 0)",
+      "path": "/Users/mohammedalshourati/Downloads/CardioVisionAI-Copy/artifacts/ml-service/checkpoints/cvd_fusion/clinical_head.pt",
+      "preprocessing": {
+        "age_mean": 56.32312925170068,
+        "age_median": 57.5,
+        "age_std": 13.273671285347442,
+        "gender_categories_train_only": [
+          "female",
+          "male"
+        ]
+      },
+      "preprocessing_sha256": "bb0290f2c45425a62eee56706666c362810daa21f6ffe83998f664ff8c60316b",
+      "sha256": "2876afd3021312ccfe22282e401e6cd532c15b3435c3bf2a5602d53459693690",
+      "status": "READY",
+      "weight_loading": "strict"
+    },
+    "eyepacs": {
+      "class_mapping": [
+        "Normal",
+        "Mild",
+        "Moderate",
+        "Severe",
+        "Proliferative"
+      ],
+      "device": "mps",
+      "input_size": 448,
+      "model": "ConvNeXt-Tiny (EyePACS Arm_4 448px)",
+      "path": "/Users/mohammedalshourati/Downloads/CardioVisionAI-Copy/artifacts/ml-service/checkpoints/eyepacs/best_primary.pt",
+      "preprocessing": "EyePACS fov512 retinal_crop, black square pad; PIL bilinear 448; ImageNet normalization",
+      "sha256": "c7c0a18e3e68a36ebe9b7f3d0bf9aaf499e92c8d471d969b58104bb1553895fe",
+      "status": "READY",
+      "weight_loading": "strict"
+    },
+    "eyeq": {
+      "class_mapping": [
+        "Good",
+        "Usable",
+        "Reject"
+      ],
+      "device": "mps",
+      "model": "ConvNeXt-Tiny (EyeQ)",
+      "path": "/Users/mohammedalshourati/Downloads/CardioVisionAI-Copy/artifacts/ml-service/checkpoints/eyeq/best_safe_auprc.pt",
+      "preprocessing": "EyeQ official process_without_gb; INTER_AREA 800; PIL bilinear 256; ImageNet normalization",
+      "sha256": "6f53a87c47c5130ba2bda57f2bd1a8d3877968c55c31e1ce3a839d882e8ce767",
+      "status": "READY",
+      "weight_loading": "strict"
+    },
+    "optic_disc": {
+      "class_mapping": [
+        "Background",
+        "Optic Disc"
+      ],
+      "device": "coreml",
+      "input_size": 512,
+      "license": "CC BY-NC 4.0",
+      "model": "Eyened VascX disc_may26 (Optic Disc 512px)",
+      "path": "isef-av-vessel-staging/data/raw/weights/disc_may26.onnx",
+      "preprocessing": "Circular retinal FOV crop 1024x1024; bilinear resize 512x512; ImageNet RGB normalization",
+      "sha256": "8e3927912004c06a29ae35a8e75158e58e1a3b053e7e8a5d2c37dcfdeb14f2be",
+      "status": "READY",
+      "upstream_commit": "9a402c068ec1e9296798485e404741dc4f3feb67",
+      "weight_loading": "strict"
+    },
+    "retfound": {
+      "class_mapping": [
+        "CVD",
+        "CAD",
+        "Stroke"
+      ],
+      "device": "mps",
+      "foundation_path": "/Users/mohammedalshourati/Downloads/CardioVisionAI-Copy/artifacts/ml-service/checkpoints/retfound/RETFound_mae_natureCFP.pth",
+      "foundation_sha256": "e1e4f66a1b792eeb6e2efaf158f33be35c8255f36b3d17ed67cd5129da246485",
+      "model": "RETFound ViT-Large (Nature CFP + LoRA fold 0)",
+      "path": "/Users/mohammedalshourati/Downloads/CardioVisionAI-Copy/artifacts/ml-service/checkpoints/cvd_retfound/final_adapter.pt",
+      "preprocessing": "RGB ImageOps.pad 224 BICUBIC black; ImageNet normalization; sigmoid",
+      "sha256": "873f7faea4f418832cb7c5281c0adace14c93e3d95ace923f0aa09914a11088e",
+      "status": "READY",
+      "weight_loading": "292 required encoder tensors + 12 exact adapter tensors"
+    },
+    "segformer": {
+      "calibration_path": "/Users/mohammedalshourati/Downloads/CardioVisionAI-Copy/artifacts/ml-service/checkpoints/fgadr/validation_threshold_audit.json",
+      "calibration_sha256": "758d62b497667f31266c90f5aa7110bc189c058e17e9aa315686a4b21656cbc3",
+      "calibration_split": "validation_only",
+      "class_mapping": [
+        "EX",
+        "SE",
+        "MA",
+        "HE"
+      ],
+      "device": "mps",
+      "model": "SegFormer-B0 (FGADR)",
+      "path": "/Users/mohammedalshourati/Downloads/CardioVisionAI-Copy/artifacts/ml-service/checkpoints/fgadr/best_primary.pt",
+      "preprocessing": "RGB LANCZOS 640; ImageNet normalization; sigmoid; bilinear logits to source image",
+      "sha256": "0344829f46f60fcf6c1ab75e959c0ceca13f0d3e45e0163a819a01b14b940f7c",
+      "status": "READY",
+      "thresholds": {
+        "EX": 0.811,
+        "HE": 0.85,
+        "MA": 0.636,
+        "SE": 0.808
+      },
+      "weight_loading": "strict"
+    },
+    "yolo": {
+      "architecture": "yolo11x.yaml",
+      "class_mapping": {
+        "0": "External Bleeding",
+        "1": "Exudates CottonWoolSpots RetinalScarring",
+        "2": "Microaneurysms Hemorrhages",
+        "3": "Venous Beading"
+      },
+      "device": "mps",
+      "model": "yolo11x (Retinal Findings)",
+      "path": "/Users/mohammedalshourati/Downloads/CardioVisionAI-Copy/attached_assets/best.pt",
+      "preprocessing": "Ultralytics native letterbox; xyxy projected to source pixels",
+      "scale": "x",
+      "sha256": "2c7e5f62e0cb66824772000fe52e46429158f85383fcc9d2926b153748fc477a",
+      "status": "READY",
+      "weight_loading": "Ultralytics checkpoint"
+    }
+  },
+  "visualization_provenance": {
+    "gradcam": {
+      "coordinate_system": "source RGB image pixel coordinates",
+      "crop_box_xyxy": [
+        0,
+        0,
+        184,
+        187
+      ],
+      "kind": "model_attention",
+      "mapping": "CAM inverse-resized to fov square; padding removed; placed inside source crop box",
+      "model": {
+        "class_mapping": [
+          "Normal",
+          "Mild",
+          "Moderate",
+          "Severe",
+          "Proliferative"
+        ],
+        "device": "mps",
+        "input_size": 448,
+        "model": "ConvNeXt-Tiny (EyePACS Arm_4 448px)",
+        "path": "/Users/mohammedalshourati/Downloads/CardioVisionAI-Copy/artifacts/ml-service/checkpoints/eyepacs/best_primary.pt",
+        "preprocessing": "EyePACS fov512 retinal_crop, black square pad; PIL bilinear 448; ImageNet normalization",
+        "sha256": "c7c0a18e3e68a36ebe9b7f3d0bf9aaf499e92c8d471d969b58104bb1553895fe",
+        "status": "READY",
+        "weight_loading": "strict"
+      },
+      "preprocessing": "EyePACS fov512 retinal_crop, black square pad; PIL bilinear 448; ImageNet normalization",
+      "source_image_sha256": "a9f09d3d0dca7f1097621949e9256cf6e28391e059c780fe6c697d61cca345ca",
+      "source_size": [
+        184,
+        187
+      ],
+      "target_class": "Normal"
+    },
+    "segformer": {
+      "coordinate_system": "source RGB image pixel coordinates",
+      "kind": "model_segmentation",
+      "mask_union_pixels": 0,
+      "model": {
+        "calibration_path": "/Users/mohammedalshourati/Downloads/CardioVisionAI-Copy/artifacts/ml-service/checkpoints/fgadr/validation_threshold_audit.json",
+        "calibration_sha256": "758d62b497667f31266c90f5aa7110bc189c058e17e9aa315686a4b21656cbc3",
+        "calibration_split": "validation_only",
+        "class_mapping": [
+          "EX",
+          "SE",
+          "MA",
+          "HE"
+        ],
+        "device": "mps",
+        "model": "SegFormer-B0 (FGADR)",
+        "path": "/Users/mohammedalshourati/Downloads/CardioVisionAI-Copy/artifacts/ml-service/checkpoints/fgadr/best_primary.pt",
+        "preprocessing": "RGB LANCZOS 640; ImageNet normalization; sigmoid; bilinear logits to source image",
+        "sha256": "0344829f46f60fcf6c1ab75e959c0ceca13f0d3e45e0163a819a01b14b940f7c",
+        "status": "READY",
+        "thresholds": {
+          "EX": 0.811,
+          "HE": 0.85,
+          "MA": 0.636,
+          "SE": 0.808
+        },
+        "weight_loading": "strict"
+      },
+      "preprocessing": "RGB LANCZOS 640; ImageNet normalization; sigmoid; bilinear logits to source image",
+      "source_image_sha256": "a9f09d3d0dca7f1097621949e9256cf6e28391e059c780fe6c697d61cca345ca",
+      "source_size": [
+        184,
+        187
+      ],
+      "thresholds": {
+        "EX": 0.811,
+        "HE": 0.85,
+        "MA": 0.636,
+        "SE": 0.808
+      }
+    },
+    "vessel": {
+      "avr_status": "insufficient_zone_b_coverage",
+      "coordinate_system": "768x768 FOV-cropped model grid for A/V + Zone B AVR; source RGB coordinates for Frangi morphometry",
+      "kind": "model_av_segmentation_and_morphometry",
+      "model": {
+        "class_mapping": [
+          "Artery",
+          "Vein"
+        ],
+        "device": "coreml",
+        "input_size": 768,
+        "model": "MobileNetV2 U-Net (Retinal A/V 768px)",
+        "path": "isef-av-vessel-staging/checkpoints/768/best_av_model.pt",
+        "preprocessing": "FOV bounding-box crop; aspect-ratio preserved bilinear resize to 768x768 with black padding; ImageNet RGB normalization; no CLAHE",
+        "sha256": "923e118e1560e8517cb63eaa4fab94d77e4ebf8108bdfb1b2c0ca64f27d79974",
+        "status": "READY",
+        "threshold": 0.5,
+        "weight_loading": "strict"
+      },
+      "optic_disc_model": {
+        "class_mapping": [
+          "Background",
+          "Optic Disc"
+        ],
+        "device": "coreml",
+        "input_size": 512,
+        "license": "CC BY-NC 4.0",
+        "model": "Eyened VascX disc_may26 (Optic Disc 512px)",
+        "path": "isef-av-vessel-staging/data/raw/weights/disc_may26.onnx",
+        "preprocessing": "Circular retinal FOV crop 1024x1024; bilinear resize 512x512; ImageNet RGB normalization",
+        "sha256": "8e3927912004c06a29ae35a8e75158e58e1a3b053e7e8a5d2c37dcfdeb14f2be",
+        "status": "READY",
+        "upstream_commit": "9a402c068ec1e9296798485e404741dc4f3feb67",
+        "weight_loading": "strict"
+      },
+      "preprocessing": "768x768 MobileNetV2 U-Net A/V segmentation + VascX disc_may26 optic-disc detector + Knudtson Zone B AVR with explicit abstention; paired with Frangi Hessian morphometry (SegFormer MA/HE dark-lesion exclusion)",
+      "source_image_sha256": "a9f09d3d0dca7f1097621949e9256cf6e28391e059c780fe6c697d61cca345ca",
+      "source_size": [
+        184,
+        187
+      ],
+      "status": "GENERATED",
+      "trained_vessel_model": true
+    },
+    "yolo": {
+      "coordinate_system": "source RGB image pixel coordinates",
+      "kind": "model_detection",
+      "model": {
+        "architecture": "yolo11x.yaml",
+        "class_mapping": {
+          "0": "External Bleeding",
+          "1": "Exudates CottonWoolSpots RetinalScarring",
+          "2": "Microaneurysms Hemorrhages",
+          "3": "Venous Beading"
+        },
+        "device": "mps",
+        "model": "yolo11x (Retinal Findings)",
+        "path": "/Users/mohammedalshourati/Downloads/CardioVisionAI-Copy/attached_assets/best.pt",
+        "preprocessing": "Ultralytics native letterbox; xyxy projected to source pixels",
+        "scale": "x",
+        "sha256": "2c7e5f62e0cb66824772000fe52e46429158f85383fcc9d2926b153748fc477a",
+        "status": "READY",
+        "weight_loading": "Ultralytics checkpoint"
+      },
+      "preprocessing": "Ultralytics native letterbox; xyxy projected to source pixels",
+      "source_image_sha256": "a9f09d3d0dca7f1097621949e9256cf6e28391e059c780fe6c697d61cca345ca",
+      "source_size": [
+        184,
+        187
+      ]
+    }
+  },
+  "vascular_biomarkers": {
+    "avr": {
+      "arteries": [],
+      "artery_candidates": 0,
+      "avr": null,
+      "crae_px": null,
+      "crve_px": null,
+      "disc": {
+        "diameter_px": 171.3186525123724,
+        "x": 106.67234850832675,
+        "y": 445.3911205102888
+      },
+      "disc_source": "automatic",
+      "fov_source": "automatic",
+      "method": "Knudtson Zone B",
+      "native_disc": {
+        "diameter_px": 41.70545434779586,
+        "x": 24.123957838005452,
+        "y": 108.06984314508333
+      },
+      "optic_disc_detection": {
+        "diameter_fraction_of_fundus": 0.15776891556737382,
+        "mean_component_probability": 0.9860637225176138,
+        "model": "Eyened VascX disc_may26 (Core ML FP32 / pinned ONNX)",
+        "native_disc": {
+          "diameter_px": 41.70545434779586,
+          "x": 24.123957838005452,
+          "y": 108.06984314508333
+        },
+        "reason": null,
+        "status": "detected"
+      },
+      "reason": "Zone B field-of-view coverage (65.7%) is below the 90.0% minimum protocol threshold",
+      "status": "insufficient_zone_b_coverage",
+      "vein_candidates": 0,
+      "veins": [],
+      "zone_b_fov_fraction": 0.6572240567509471
+    },
+    "excluded_lesion_px": 0,
+    "fractal_dimension_skeleton": 1.1917,
+    "mean_caliber_fov_pct": 1.5377,
+    "r_squared": 0.9901,
+    "tortuosity_median": 1.0742,
+    "tortuosity_wmean": 1.1177,
+    "trained_vessel_model": true,
+    "vad": 0.18012,
+    "vld": 0.06203
+  },
+  "source_image": {
+    "hash_definition": "decoded RGB pixel bytes",
+    "height": 187,
+    "sha256": "a9f09d3d0dca7f1097621949e9256cf6e28391e059c780fe6c697d61cca345ca",
+    "width": 184
+  },
+  "research_disclaimer": "CardioVisionAI is an experimental research system. Retinal classifications and experimental scores reflect statistical associations in development cohorts. They do NOT provide diagnostic certainty, prospective 5/10-year risk assessment, or therapeutic validation.",
+  "canonical_evidence": {
+    "clinical_limitations": [
+      "Automated retinal screening outputs are unvalidated decision-support observations, not a standalone clinical diagnosis.",
+      "No validated normal or abnormal clinical reference intervals are supplied for retinal vessel morphometry or Zone B AVR.",
+      "Cardiovascular, coronary artery disease, and stroke scores are exploratory retrospective cohort associations, not calibrated 5- or 10-year prospective clinical risk estimates (e.g., Framingham or ASCVD).",
+      "Negative or empty focal detections do not exclude subclinical diabetic retinopathy or non-DR ocular pathology.",
+      "In-person dilated ophthalmic examination and primary-care cardiometabolic evaluation are required before clinical decisions."
+    ],
+    "created_at": "2026-12-10T21:57:44.366Z",
+    "cvd_experimental": {
+      "calibrated_clinical_risk": false,
+      "clinical_tabular": {
+        "status": "CALCULATED",
+        "targets_pct": {
+          "CAD": 53.8,
+          "CVD": 51.1,
+          "Stroke": 47.7
+        }
+      },
+      "demographics": {
+        "age": 66,
+        "provided": true,
+        "sex": "male"
+      },
+      "image_retfound": {
+        "status": "CALCULATED",
+        "targets_pct": {
+          "CAD": 38.9,
+          "CVD": 32.5,
+          "Stroke": 28.8
+        }
+      },
+      "multimodal_fusion": {
+        "mode": "full",
+        "status": "CALCULATED",
+        "targets_pct": {
+          "CAD": 35.5,
+          "CVD": 49.1,
+          "Stroke": 16.5
+        }
+      },
+      "time_horizon": "None (Retrospective classification)"
+    },
+    "image": {
+      "height": 187,
+      "sha256": "a9f09d3d0dca7f1097621949e9256cf6e28391e059c780fe6c697d61cca345ca",
+      "width": 184
+    },
+    "invariants": {
+      "risk_percent": null,
+      "risk_label": "Unavailable — no validated cardiovascular risk model",
+      "is_calibrated_clinical_risk": false
+    },
+    "lesions": {
+      "gradcam_status": "ok",
+      "segformer": {
+        "has_lesions": false,
+        "lesion_classes_present": [],
+        "lesion_coverage_pct": 0,
+        "lesion_pixels": 0,
+        "lesion_ratio_fraction": 0,
+        "status": "SEGMENTED",
+        "total_pixels": 34408,
+        "unit": "percent_of_image_pixels"
+      },
+      "yolo": {
+        "candidates": [],
+        "status": "ok",
+        "total_detections": 0
+      }
+    },
+    "missing_data": [
+      "blood_pressure",
+      "hba1c_glycemic_panel",
+      "lipid_profile",
+      "renal_function",
+      "longitudinal_medical_history",
+      "validated_vascular_reference_ranges",
+      "prospective_cvd_risk_calibration",
+      "measured_zone_b_avr"
+    ],
+    "provenance": {
+      "av_vessel_segmentation": "MobileNetV2 U-Net (Retinal A/V 768px)",
+      "avr_protocol": "Knudtson Zone B (0.5-1.0 DD from disc margin; >=90% FOV coverage & >=6 A/6 V required)",
+      "cvd_association": "Calibrated L2 multimodal stacker calculated (Clinical Age/Sex + RETFound logits, temperature-calibrated)",
+      "cvd_image_foundation": "RETFound ViT-Large (Nature CFP + LoRA Fold 0)",
+      "dr_model": "ConvNeXt-Tiny (EyePACS)",
+      "lesion_detection": "yolo11x (Retinal Findings)",
+      "lesion_segmentation": "SegFormer-B0 (FGADR)",
+      "optic_disc_detection": "Eyened VascX disc_may26 (CC BY-NC 4.0)",
+      "quality_model": "ConvNeXt-Tiny (EyeQ)"
+    },
+    "quality": {
+      "eyeq_shadow_rejected": false,
+      "gradability_tier": "Interpretable",
+      "is_acceptable": true,
+      "quality_label": "Good",
+      "quality_warning": null,
+      "status": "CHECKED"
+    },
+    "retinal_dr": {
+      "confidence_pct": 73.4,
+      "diagnosis": "Normal",
+      "model": "ConvNeXt-Tiny (EyePACS)"
+    },
+    "schema_version": "1.0.0",
+    "session_id": "mxi3ll4e53bco4",
+    "vascular_biomarkers": {
+      "available": true,
+      "avr": {
+        "artery_candidates": 0,
+        "avr": null,
+        "crae_px": null,
+        "crve_px": null,
+        "measured": false,
+        "method": "Knudtson Zone B",
+        "reason": "Zone B field-of-view coverage (65.7%) is below the 90.0% minimum protocol threshold",
+        "reference_ranges_available": false,
+        "status": "insufficient_zone_b_coverage",
+        "vein_candidates": 0,
+        "zone_b_fov_pct": 65.7
+      },
+      "morphometry": {
+        "excluded_lesion_px": 0,
+        "fractal_dimension_skeleton": 1.192,
+        "mean_caliber_fov_pct": 1.54,
+        "r_squared": 0.99,
+        "tortuosity_median": 1.0742,
+        "tortuosity_wmean": 1.1177,
+        "vad_pct": 18.01,
+        "vld": 0.062
+      },
+      "reference_ranges_available": false,
+      "trained_vessel_model": true
+    },
+    "canonical_hash": "1e8bfe5b4a44869ff09e1ed4b2e43550162b6dd96c0641d0356abbb81b712b25"
+  },
+  "report_provenance": {
+    "report_id": "mxi3ll4e53bco4",
+    "canonical_hash": "1e8bfe5b4a44869ff09e1ed4b2e43550162b6dd96c0641d0356abbb81b712b25",
+    "lang": "en",
+    "provider": "local.medgemma2-e4b-text-q4",
+    "fallback_used": false,
+    "report_generation_ms": 21335,
+    "sidecar_usage": {
+      "prompt_tokens": 893,
+      "sequence_token_limit": 2048,
+      "compaction_level": 0,
+      "completion_tokens": 247,
+      "tok_per_sec": 26.98,
+      "load_ms": 4307,
+      "first_token_ms": 1146.3,
+      "total_ms": 16955.9,
+      "peak_rss_mb": 1671.36,
+      "peak_mlx_memory_bytes": 4903465686,
+      "grammar_mode": "native_json_fsm",
+      "adapter_loaded": true,
+      "retry_attempted": true
+    }
+  },
+  "explanation": "Automated retinal screening classified the fundus photograph as Normal with 73.4% confidence (optical quality: Good). Retinal lesion area mapping estimated 0.00% of image pixels above segmentation thresholds. No discrete focal candidate lesions were detected above screening thresholds (empty detections do not exclude subclinical retinal disease). Non-diagnostic retinal vessel morphometry (no validated clinical reference ranges supplied): vessel area density 18.01%, skeleton fractal dimension 1.192, weighted tortuosity 1.1177, mean caliber 1.54% of field diameter. Knudtson Zone B arteriolar-to-venular ratio (AVR) abstained (insufficient_zone_b_coverage — Zone B field-of-view coverage (65.7%) is below the 90.0% minimum protocol threshold). Automated screening observations indicate the fundus image quality was good but lacked sufficient zone B field-of-view coverage, necessitating dilated ophthalmic confirmation;",
+  "cardio_link": "Retrospective research associations only (not calibrated 5- or 10-year prospective clinical risk estimates such as Framingham or ASCVD): retinal imaging branch: CVD 32.5%, CAD 38.9%, Stroke 28.8%. Demographic clinical baseline branch (age 66, male): CVD 51.1%, CAD 53.8%, Stroke 47.7%. Calibrated multimodal association branch (integrated retinal-demographic model): CVD 49.1%, CAD 35.5%, Stroke 16.5%. Validated prospective clinical cardiovascular risk is unavailable. Retrospective association modeling yielded exploratory demographic baseline probabilities of cardiovascular disease without systemic laboratory validation or prospective risk calibration.",
+  "advice": "Follow-up dilated ophthalmic examination is required to establish definitive ocular screening status and systemic metabolic profiles.",
+  "sources": [
+    {
+      "id": "ICO_DR_2017",
+      "organization": "International Council of Ophthalmology",
+      "title": "Guidelines for Diabetic Eye Care",
+      "year": "2017",
+      "citation": "International Council of Ophthalmology. Guidelines for Diabetic Eye Care. 2017."
+    },
+    {
+      "id": "AAO_PPP_DR_2024",
+      "organization": "American Academy of Ophthalmology",
+      "title": "Diabetic Retinopathy Preferred Practice Pattern",
+      "year": "2024",
+      "citation": "American Academy of Ophthalmology. Diabetic Retinopathy Preferred Practice Pattern. 2024."
+    },
+    {
+      "id": "ESC_CVD_PREVENTION_2021",
+      "organization": "European Society of Cardiology",
+      "title": "Guidelines on Cardiovascular Disease Prevention in Clinical Practice",
+      "year": "2021",
+      "citation": "European Society of Cardiology. Guidelines on Cardiovascular Disease Prevention in Clinical Practice. 2021."
+    },
+    {
+      "id": "RETFOUND_NATURE_2023",
+      "organization": "Zhou et al., Nature",
+      "title": "A Foundation Model for Generalizable Disease Detection from Retinal Images",
+      "year": "2023",
+      "citation": "Zhou et al. A Foundation Model for Generalizable Disease Detection from Retinal Images. Nature. 2023."
+    }
+  ],
+  "is_local_synthesis": false,
+  "llm_error": null,
+  "original_image": null,
+  "created_at": "2026-12-10T21:57:44.366Z"
+}

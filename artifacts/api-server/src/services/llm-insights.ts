@@ -101,10 +101,10 @@ export function buildLocalEvidenceInsights(
     model_provenance?: Record<string, any> | null;
     vascular_biomarkers?: VascularBiomarkers | null;
   },
-  lang: string = "ar",
+  lang: string = "en",
   llmError?: string | null,
 ): LLMInsightsResponse {
-  const isAr = (lang || "ar") !== "en";
+  const isAr = (lang || "en") === "ar";
   const drModel =
     (req.model_provenance?.dr_model as string | undefined) ||
     "ConvNeXt-Tiny (EyePACS)";

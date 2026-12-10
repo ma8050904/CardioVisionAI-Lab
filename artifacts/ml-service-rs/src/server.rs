@@ -58,6 +58,7 @@ struct AppState {
 #[derive(Deserialize)]
 struct InferenceRequest {
     image_base64: String,
+    #[allow(dead_code)]
     lang: Option<String>,
     age: Option<f64>,
     sex: Option<String>,
@@ -157,12 +158,7 @@ async fn inference(
     let response = tokio::task::spawn_blocking(move || {
         let _permit = permit;
         let invalid = |error: &str| {
-            let label = if request.lang.as_deref() == Some("en") {
-                "Invalid image"
-            } else {
-                "الصورة غير صالحة"
-            };
-            ApiError(StatusCode::BAD_REQUEST, format!("{label}: {error}"))
+            ApiError(StatusCode::BAD_REQUEST, format!("Invalid image: {error}"))
         };
         let bytes =
             base64::decode(&request.image_base64).ok_or_else(|| invalid("invalid base64"))?;
@@ -311,15 +307,16 @@ fn spawn_sidecar_command(is_chat_mode: bool, warm_idle_secs: Option<u64>) -> Res
     Ok(cmd)
 }
 
-async fn run_warm_chat_request(
+async fn run_warm_sidecar_request(
     state: &AppState,
     payload: &Value,
+    is_chat_mode: bool,
 ) -> Result<String, ApiError> {
     let mut guard = state.warm_sidecar.lock().await;
 
-    // Drop stale or exited warm worker before reusing.
+    // Drop mismatched-mode or exited warm worker so ONLY ONE MedGemma instance ever occupies UMA.
     if let Some(worker) = guard.as_mut() {
-        if !worker.is_chat || worker.child.try_wait().ok().flatten().is_some() {
+        if worker.is_chat != is_chat_mode || worker.child.try_wait().ok().flatten().is_some() {
             if let Some(old) = guard.take() {
                 old.terminate().await;
             }
@@ -328,7 +325,7 @@ async fn run_warm_chat_request(
 
     // Spawn warm worker if not active.
     if guard.is_none() {
-        let mut cmd = spawn_sidecar_command(true, Some(SIDECAR_WARM_IDLE_SECS))?;
+        let mut cmd = spawn_sidecar_command(is_chat_mode, Some(SIDECAR_WARM_IDLE_SECS))?;
         let mut child = cmd.spawn().map_err(|e| {
             ApiError(
                 StatusCode::SERVICE_UNAVAILABLE,
@@ -396,7 +393,7 @@ async fn run_warm_chat_request(
             pid,
             stdin,
             lines,
-            is_chat: true,
+            is_chat: is_chat_mode,
         });
     }
 
@@ -458,70 +455,7 @@ async fn report_stream(
     let _permit = take_slot(&state.sidecar_slots).await?;
     let is_chat_mode = payload.get("mode").and_then(|m| m.as_str()) == Some("chat");
 
-    let ndjson = if is_chat_mode {
-        run_warm_chat_request(&state, &payload).await?
-    } else {
-        // Terminate any warm chat worker first so only ONE MedGemma instance ever occupies UMA.
-        if let Some(warm) = state.warm_sidecar.lock().await.take() {
-            warm.terminate().await;
-        }
-
-        let mut cmd = spawn_sidecar_command(false, None)?;
-        let mut child = cmd.spawn().map_err(|e| {
-            ApiError(
-                StatusCode::SERVICE_UNAVAILABLE,
-                format!("Failed to spawn MedGemma sidecar: {e}"),
-            )
-        })?;
-        let child_pid = child.id();
-
-        if let Some(mut stdin) = child.stdin.take() {
-            let mut line = serde_json::to_vec(&payload)
-                .map_err(|e| ApiError(StatusCode::BAD_REQUEST, e.to_string()))?;
-            line.push(b'\n');
-            stdin.write_all(&line).await.map_err(|_| worker_error())?;
-            let _ = stdin.shutdown().await;
-        }
-
-        let stdout = child.stdout.take().ok_or_else(worker_error)?;
-        let mut lines = BufReader::new(stdout).lines();
-        let deadline = tokio::time::Instant::now() + SIDECAR_TOTAL_TIMEOUT;
-        let mut saw_first = false;
-        let mut out = String::new();
-
-        loop {
-            let next_timeout = if !saw_first {
-                SIDECAR_FIRST_FRAME_TIMEOUT
-            } else {
-                deadline.saturating_duration_since(tokio::time::Instant::now())
-            };
-            if next_timeout.is_zero() {
-                if let Some(pid) = child_pid {
-                    kill_process_group(pid);
-                }
-                out.push_str("{\"type\":\"error\",\"code\":\"timeout\"}\n");
-                break;
-            }
-
-            match tokio::time::timeout(next_timeout, lines.next_line()).await {
-                Ok(Ok(Some(line))) => {
-                    saw_first = true;
-                    out.push_str(&line);
-                    out.push('\n');
-                }
-                Ok(Ok(None)) => break,
-                Ok(Err(_)) | Err(_) => {
-                    if let Some(pid) = child_pid {
-                        kill_process_group(pid);
-                    }
-                    out.push_str("{\"type\":\"error\",\"code\":\"stream_timeout\"}\n");
-                    break;
-                }
-            }
-        }
-        let _ = child.wait().await;
-        out
-    };
+    let ndjson = run_warm_sidecar_request(&state, &payload, is_chat_mode).await?;
 
     Response::builder()
         .status(StatusCode::OK)
