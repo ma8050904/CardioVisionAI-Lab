@@ -27,6 +27,21 @@ import {
   type CanonicalMedicalEvidence,
 } from "./canonical-evidence";
 import { validateClinicalTextAgainstEvidence } from "./evidence-validator";
+import {
+  CMO_ACTION_SPECS,
+  CMO_CONSENSUS_SPECS,
+  CMO_DISAGREEMENT_SPECS,
+  CMO_GAP_SPECS,
+  COUNCIL_LIMITATIONS,
+  ROLE_CLAIM_BANKS,
+  describeAvrFact,
+  listEligibleIds,
+  renderVerifiedCmoSynthesis,
+  renderVerifiedRoleAssessment,
+  requiredRoleClaims,
+  verifyCmoClaimSelection,
+  verifyRoleClaimSelection,
+} from "./council-claims";
 import { logger } from "../lib/logger";
 
 export interface SpecialistProfile {
@@ -655,20 +670,30 @@ async function callAgent(
   roleId: string,
   prompt: string,
   lang: "en" | "ar",
-  maxOutputTokens: number = 320,
+  maxOutputTokens: number = 220,
+  jsonMode: boolean = true,
 ): Promise<string> {
+  delUnused(lang);
   const profile = SPECIALIST_PROFILES[roleId];
   if (!profile) {
     throw new Error(`Unknown specialist role: ${roleId}`);
   }
-  const sysInstruction = lang === "ar" ? profile.instructionsAr : profile.instructions;
+  const sysInstruction =
+    `${profile.instructions} ` +
+    (jsonMode
+      ? "Output ONLY one strict valid JSON object using ONLY the allowed evidence-linked claim IDs provided in the prompt. Never write unrestricted clinical prose."
+      : "");
   const res = await generateGeminiContent(prompt, {
     systemInstruction: sysInstruction,
-    temperature: 0.1,
+    temperature: 0.0,
     maxOutputTokens,
+    ...(jsonMode ? { responseMimeType: "application/json" } : {}),
   });
-  return cleanClinicalProse(extractTextParts(res));
+  const text = extractTextParts(res);
+  return jsonMode ? stripMarkdownFences(text) : cleanClinicalProse(text);
 }
+
+function delUnused(_x: unknown): void {}
 
 async function runValidatedSpecialistRound1(
   roleId: string,
@@ -677,60 +702,59 @@ async function runValidatedSpecialistRound1(
   lang: "en" | "ar",
   audit: CouncilSession["validation_audit"],
 ): Promise<SpecialistAssessment> {
+  delUnused(lang);
   const profile = SPECIALIST_PROFILES[roleId];
-  const title = lang === "ar" ? profile.titleAr : profile.title;
+  const title = profile.title;
+  const bank = ROLE_CLAIM_BANKS[roleId];
+  const eligibleClaims = listEligibleIds(bank, ev);
+  const requiredClaims = requiredRoleClaims(roleId, ev);
+  const eligibleLims = listEligibleIds(COUNCIL_LIMITATIONS, ev);
+
   const basePrompt =
-    lang === "ar"
-      ? `${evidenceText}\n\nأخرج كائن JSON صالحاً واحداً فقط (بلا نص إضافي أو علامات Markdown) بالمفاتيح الثلاثة: "interpretation" (سلسلة من 2 إلى 3 جمل عربية فصحى)، "observations" (مصفوفة من سلسلتين سريريتين موجزتين)، "limitation" (جملة واحدة عن القيد السريري الأهم).`
-      : `${evidenceText}\n\nReturn ONLY a single valid JSON object (no markdown fences, no commentary) with three keys: "interpretation" (2-3 flowing clinical English sentences), "observations" (array of 2 concise clinical observation strings), and "limitation" (1 concise sentence on the main clinical limitation or missing data).`;
+    `${evidenceText}\n\n` +
+    `STRUCTURAL CLAIM SELECTION (Simulated ${title}):\n` +
+    `Allowed evidence-supported claim_ids for this case (pick 2 to 4; MUST include ${requiredClaims.join(", ")}): ${eligibleClaims.join(", ")}\n` +
+    `Allowed limitation_id (pick 1): ${eligibleLims.join(", ")}\n` +
+    `Return ONLY a strict JSON object: {"claim_ids":["..."],"limitation_id":"..."}`;
 
   let prompt = basePrompt;
   for (let attempt = 0; attempt < 2; attempt++) {
     audit.passes_validated += 1;
     if (attempt === 1) audit.retries_triggered += 1;
     try {
-      const raw = await callAgent(roleId, prompt, lang, 320);
+      const raw = await callAgent(roleId, prompt, "en", 180, true);
       const parsed = tryExtractJsonObject(raw);
-      const interp = typeof parsed?.["interpretation"] === "string" ? cleanClinicalProse(parsed["interpretation"]) : "";
-      const obs = Array.isArray(parsed?.["observations"])
-        ? parsed["observations"].map((x) => cleanClinicalProse(String(x))).filter((x) => x.length > 8).slice(0, 3)
-        : [];
-      const lim = typeof parsed?.["limitation"] === "string" ? cleanClinicalProse(parsed["limitation"]) : "";
-
-      if (!interp || interp.length < 25 || obs.length === 0 || !lim) {
-        audit.violations_caught.push({ stage: `r1_${roleId}_attempt${attempt + 1}`, violations: ["malformed_specialist_json"] });
-        prompt = `${basePrompt}\n\nPrevious output was not valid JSON with required keys. Return ONLY strict valid JSON.`;
+      const sel = verifyRoleClaimSelection(roleId, ev, parsed);
+      if (sel.valid && sel.limitation_id) {
+        const rendered = renderVerifiedRoleAssessment(roleId, ev, sel.claim_ids, sel.limitation_id);
+        const fullText = [rendered.interpretation, ...rendered.observations, rendered.limitation].join(" ");
+        const check = validateClinicalTextAgainstEvidence(ev, fullText);
+        if (check.valid) {
+          audit.ai_passes_accepted += 1;
+          return {
+            specialist_id: roleId,
+            specialist_title: title,
+            key_observations: rendered.observations,
+            clinical_interpretation: rendered.interpretation,
+            evidence_limitations: [rendered.limitation],
+            unanswered_questions: [],
+            claims: sel.claim_ids.map((cid, idx) => ({
+              claim_id: cid,
+              specialist: title,
+              statement: bank[cid].shortObs(ev),
+              evidence_basis: `${bank[cid].evidence_ref} (canonical v${ev.schema_version} ${ev.canonical_hash.slice(0, 12)})`,
+              uncertainty: idx === 0 ? rendered.limitation : "",
+              status: "validated_ai",
+            })),
+            validation_status: "VALIDATED_AI",
+          };
+        }
+        audit.violations_caught.push({ stage: `r1_${roleId}_attempt${attempt + 1}`, violations: check.violations });
+        prompt = `${basePrompt}\nCORRECTION: Secondary text verification failed (${check.violations.join(", ")}). Select ONLY valid IDs from the allowed lists.`;
         continue;
       }
-
-      const fullText = [interp, ...obs, lim].join(" ");
-      const check = validateClinicalTextAgainstEvidence(ev, fullText);
-      if (check.valid) {
-        audit.ai_passes_accepted += 1;
-        return {
-          specialist_id: roleId,
-          specialist_title: title,
-          key_observations: obs,
-          clinical_interpretation: interp,
-          evidence_limitations: [lim],
-          unanswered_questions: [],
-          claims: [
-            {
-              claim_id: `${roleId}_c1`,
-              specialist: title,
-              statement: obs[0],
-              evidence_basis: `Validated against canonical evidence v${ev.schema_version} (${ev.canonical_hash.slice(0, 12)})`,
-              uncertainty: lim,
-              status: "validated_ai",
-            },
-          ],
-          validation_status: "VALIDATED_AI",
-        };
-      }
-      audit.violations_caught.push({ stage: `r1_${roleId}_attempt${attempt + 1}`, violations: check.violations });
-      prompt =
-        `${basePrompt}\n\nCORRECTION REQUIRED: Previous draft failed safety/grounding validation (${check.violations.join(", ")}). ` +
-        `Rewrite strictly adhering to canonical evidence: zero normal/abnormal range claims, zero 100x percentage errors, exact AVR status, zero unconfirmed scarring/diagnoses.`;
+      audit.violations_caught.push({ stage: `r1_${roleId}_attempt${attempt + 1}`, violations: sel.violations });
+      prompt = `${basePrompt}\nCORRECTION: Previous selection failed (${sel.violations.join(", ")}). Return strict JSON with claim_ids from [${eligibleClaims.join(", ")}] (including ${requiredClaims.join(", ")}) and limitation_id from [${eligibleLims.join(", ")}].`;
     } catch (err) {
       logger.warn({ err, roleId, attempt }, "Specialist round 1 call failed");
       audit.violations_caught.push({ stage: `r1_${roleId}_attempt${attempt + 1}`, violations: ["agent_call_error"] });
@@ -738,7 +762,7 @@ async function runValidatedSpecialistRound1(
   }
 
   audit.fallbacks_triggered += 1;
-  return buildDeterministicSpecialistFallback(roleId, ev, lang);
+  return buildDeterministicSpecialistFallback(roleId, ev, "en");
 }
 
 function buildRound2Challenges(
@@ -796,18 +820,23 @@ async function runValidatedRound3Reconciliation(
   lang: "en" | "ar",
   audit: CouncilSession["validation_audit"],
 ): Promise<CouncilSession["round_3_reconciliations"]> {
+  delUnused(lang);
   const reconciliations: CouncilSession["round_3_reconciliations"] = [];
 
   for (const ch of challenges) {
     const profile = SPECIALIST_PROFILES[ch.target_specialist_id];
     const challenger = SPECIALIST_PROFILES[ch.challenger_id];
-    const respondentTitle = lang === "ar" ? profile.titleAr : profile.title;
-    const challengerTitle = lang === "ar" ? challenger.titleAr : challenger.title;
+    const respondentTitle = profile.title;
+    const challengerTitle = challenger.title;
+    const bank = ROLE_CLAIM_BANKS[ch.target_specialist_id];
+    const eligibleClaims = listEligibleIds(bank, ev);
+    const requiredClaims = requiredRoleClaims(ch.target_specialist_id, ev);
+    const eligibleLims = listEligibleIds(COUNCIL_LIMITATIONS, ev);
 
     const basePrompt =
-      lang === "ar"
-        ? `${evidenceText}\n\nاستفسار من ${challengerTitle}: "${ch.challenge_question}"\nأجب في 2 إلى 3 جمل عربية فصحى مباشرة دون نقاط أو نجوم أو ادعاء حدود طبيعية أو ضرب النسب الصغيرة في 100.`
-        : `${evidenceText}\n\nPeer inquiry from ${challengerTitle}: "${ch.challenge_question}"\nRespond in 2-3 flowing clinical sentences directly addressing the inquiry, stating what is supported vs limited by missing data. No bullets, no asterisks, no unsupported normal/abnormal ranges, exact percentages only.`;
+      `${evidenceText}\n\nPeer inquiry from ${challengerTitle}: "${ch.challenge_question}"\n` +
+      `Select 2 to 3 evidence-supported rebuttal claim_ids from [${eligibleClaims.join(", ")}] (include ${requiredClaims.join(", ")}) and 1 limitation_id from [${eligibleLims.join(", ")}].\n` +
+      `Return ONLY strict JSON: {"claim_ids":["..."],"limitation_id":"..."}`;
 
     let acceptedText: string | null = null;
     let prompt = basePrompt;
@@ -815,18 +844,23 @@ async function runValidatedRound3Reconciliation(
       audit.passes_validated += 1;
       if (attempt === 1) audit.retries_triggered += 1;
       try {
-        const reply = await callAgent(ch.target_specialist_id, prompt, lang, 260);
-        const check = validateClinicalTextAgainstEvidence(ev, reply);
-        if (check.valid && reply.length >= 25) {
-          audit.ai_passes_accepted += 1;
-          acceptedText = reply;
-          break;
+        const raw = await callAgent(ch.target_specialist_id, prompt, "en", 160, true);
+        const parsed = tryExtractJsonObject(raw);
+        const sel = verifyRoleClaimSelection(ch.target_specialist_id, ev, parsed);
+        if (sel.valid && sel.limitation_id) {
+          const rendered = renderVerifiedRoleAssessment(ch.target_specialist_id, ev, sel.claim_ids, sel.limitation_id);
+          const reply = `${rendered.interpretation} ${rendered.limitation}`.trim();
+          const check = validateClinicalTextAgainstEvidence(ev, reply);
+          if (check.valid) {
+            audit.ai_passes_accepted += 1;
+            acceptedText = reply;
+            break;
+          }
+          audit.violations_caught.push({ stage: `r3_${ch.target_specialist_id}_attempt${attempt + 1}`, violations: check.violations });
+        } else {
+          audit.violations_caught.push({ stage: `r3_${ch.target_specialist_id}_attempt${attempt + 1}`, violations: sel.violations });
+          prompt = `${basePrompt}\nCORRECTION: Failed (${sel.violations.join(", ")}). Return ONLY valid JSON with IDs from the allowed lists.`;
         }
-        audit.violations_caught.push({
-          stage: `r3_${ch.target_specialist_id}_attempt${attempt + 1}`,
-          violations: check.violations,
-        });
-        prompt = `${basePrompt}\n\nCORRECTION REQUIRED: Previous draft failed grounding (${check.violations.join(", ")}). Rewrite strictly grounded in canonical evidence.`;
       } catch (err) {
         logger.warn({ err, target: ch.target_specialist_id, attempt }, "Round 3 rebuttal call failed");
         audit.violations_caught.push({
@@ -839,7 +873,7 @@ async function runValidatedRound3Reconciliation(
     const validation_status = acceptedText ? "VALIDATED_AI" : "DETERMINISTIC_FALLBACK";
     if (!acceptedText) {
       audit.fallbacks_triggered += 1;
-      acceptedText = buildDeterministicRebuttalFallback(ch.target_specialist_id, ev, lang);
+      acceptedText = buildDeterministicRebuttalFallback(ch.target_specialist_id, ev, "en");
     }
 
     ch.response = acceptedText;
@@ -864,69 +898,54 @@ async function runValidatedRound4CmoSynthesis(
   lang: "en" | "ar",
   audit: CouncilSession["validation_audit"],
 ): Promise<{ synthesis: CouncilSynthesis; usedFallback: boolean }> {
-  const compactReviews = Object.values(round1)
-    .map((a) => `${a.specialist_title}: ${a.clinical_interpretation}`)
+  delUnused(lang);
+  const compactClaims = Object.values(round1)
+    .map((a) => `${a.specialist_title}: [${a.claims.map((c) => c.claim_id).join(", ")}]`)
     .join("\n");
-  const compactDebate = challenges
-    .map((c) => `Inquiry: ${c.challenge_question}\nResponse: ${c.response ?? ""}`)
-    .join("\n");
+  const eligibleCon = listEligibleIds(CMO_CONSENSUS_SPECS, ev);
+  const eligibleDis = listEligibleIds(CMO_DISAGREEMENT_SPECS, ev);
+  const eligibleGap = listEligibleIds(CMO_GAP_SPECS, ev);
+  const eligibleAct = listEligibleIds(CMO_ACTION_SPECS, ev);
 
   const basePrompt =
-    lang === "ar"
-      ? `${evidenceText}\n\nمراجعات التخصصات المتحقّق منها:\n${compactReviews}\n\nالاستفسارات والردود:\n${compactDebate}\n\nأخرج كائن JSON صالحاً واحداً فقط (بلا نص إضافي أو Markdown أو نجوم) بالمفاتيح السبعة: "consensus_agreements" (مصفوفة من جملتين), "active_disagreements" (مصفوفة من جملتين), "supported_findings" (مصفوفة من جملتين), "evidence_gaps" (مصفوفة من جملتين), "scientific_limitations" (مصفوفة من جملتين), "recommended_clinical_actions" (مصفوفة من جملتين), و"final_verdict" (2-3 جمل عربية فصحى). التزم بالأرقام الدقيقة فقط ولا تدّعِ حدوداً طبيعية.`
-      : `${evidenceText}\n\nVALIDATED SPECIALIST REVIEWS:\n${compactReviews}\n\nVALIDATED PEER INQUIRIES & RESPONSES:\n${compactDebate}\n\nReturn ONLY a single valid JSON object (no markdown fences, no commentary, no asterisks) with these seven keys: "consensus_agreements" (array of 2 concise strings), "active_disagreements" (array of 2 concise strings), "supported_findings" (array of 2 concise strings), "evidence_gaps" (array of 2 concise strings), "scientific_limitations" (array of 2 concise strings), "recommended_clinical_actions" (array of 2 concise strings), and "final_verdict" (2-3 flowing clinical English sentences). Preserve exact canonical numbers (never 100x lesion %) and never claim normal/abnormal ranges or confirmed diagnoses.`;
+    `${evidenceText}\n\nVERIFIED ROUND-1 SPECIALIST CLAIM IDS:\n${compactClaims}\n\n` +
+    `CHALLENGES ADDRESSED: ${challenges.length}\n` +
+    `Select CMO consensus synthesis IDs strictly from these case-eligible lists:\n` +
+    `consensus_ids (3-4; MUST include CON_DR_SCREEN, CON_AVR_STATUS, CON_DILATED_CONFIRM): ${eligibleCon.join(", ")}\n` +
+    `disagreement_ids (1-3): ${eligibleDis.join(", ")}\n` +
+    `gap_ids (2-3): ${eligibleGap.join(", ")}\n` +
+    `action_ids (2-3; MUST include ACT_DILATED_EXAM): ${eligibleAct.join(", ")}\n` +
+    `Return ONLY strict JSON: {"consensus_ids":["..."],"disagreement_ids":["..."],"gap_ids":["..."],"action_ids":["..."]}`;
 
   let prompt = basePrompt;
   for (let attempt = 0; attempt < 2; attempt++) {
     audit.passes_validated += 1;
     if (attempt === 1) audit.retries_triggered += 1;
     try {
-      const raw = await callAgent("cmo", prompt, lang, 700);
+      const raw = await callAgent("cmo", prompt, "en", 240, true);
       const parsed = tryExtractJsonObject(raw);
-      if (!parsed || typeof parsed["final_verdict"] !== "string" || parsed["final_verdict"].trim().length < 25) {
-        audit.violations_caught.push({ stage: `r4_cmo_attempt${attempt + 1}`, violations: ["malformed_cmo_json"] });
-        prompt = `${basePrompt}\n\nPrevious response was not valid JSON with all 7 required keys. Output ONLY valid JSON.`;
-        continue;
-      }
-
-      const fallbackBase = buildDeterministicCmoSynthesis(ev, lang);
-      const pickArr = (key: keyof Omit<CouncilSynthesis, "final_verdict">): string[] => {
-        const val = parsed[key];
-        if (Array.isArray(val)) {
-          const cleaned = val.map((x) => cleanClinicalProse(String(x))).filter((x) => x.length > 8).slice(0, 3);
-          if (cleaned.length > 0) return cleaned;
+      const sel = verifyCmoClaimSelection(ev, parsed);
+      if (sel.valid) {
+        const candidate = renderVerifiedCmoSynthesis(ev, sel);
+        const combined = [
+          ...candidate.consensus_agreements,
+          ...candidate.active_disagreements,
+          ...candidate.supported_findings,
+          ...candidate.evidence_gaps,
+          ...candidate.scientific_limitations,
+          ...candidate.recommended_clinical_actions,
+          candidate.final_verdict,
+        ].join(" ");
+        const check = validateClinicalTextAgainstEvidence(ev, combined);
+        if (check.valid) {
+          audit.ai_passes_accepted += 1;
+          return { synthesis: candidate, usedFallback: false };
         }
-        return fallbackBase[key];
-      };
-
-      const candidate: CouncilSynthesis = {
-        consensus_agreements: pickArr("consensus_agreements"),
-        active_disagreements: pickArr("active_disagreements"),
-        supported_findings: pickArr("supported_findings"),
-        evidence_gaps: pickArr("evidence_gaps"),
-        scientific_limitations: pickArr("scientific_limitations"),
-        recommended_clinical_actions: pickArr("recommended_clinical_actions"),
-        final_verdict: cleanClinicalProse(parsed["final_verdict"]),
-      };
-
-      const combined = [
-        ...candidate.consensus_agreements,
-        ...candidate.active_disagreements,
-        ...candidate.supported_findings,
-        ...candidate.evidence_gaps,
-        ...candidate.scientific_limitations,
-        ...candidate.recommended_clinical_actions,
-        candidate.final_verdict,
-      ].join(" ");
-
-      const check = validateClinicalTextAgainstEvidence(ev, combined);
-      if (check.valid) {
-        audit.ai_passes_accepted += 1;
-        return { synthesis: candidate, usedFallback: false };
+        audit.violations_caught.push({ stage: `r4_cmo_attempt${attempt + 1}`, violations: check.violations });
+      } else {
+        audit.violations_caught.push({ stage: `r4_cmo_attempt${attempt + 1}`, violations: sel.violations });
+        prompt = `${basePrompt}\nCORRECTION: Failed (${sel.violations.join(", ")}). Return strict valid JSON using ONLY the eligible IDs listed above.`;
       }
-
-      audit.violations_caught.push({ stage: `r4_cmo_attempt${attempt + 1}`, violations: check.violations });
-      prompt = `${basePrompt}\n\nCORRECTION REQUIRED: Previous CMO synthesis failed safety/grounding verification (${check.violations.join(", ")}). Rewrite strictly adhering to canonical evidence.`;
     } catch (err) {
       logger.warn({ err, attempt }, "Round 4 CMO synthesis call failed");
       audit.violations_caught.push({ stage: `r4_cmo_attempt${attempt + 1}`, violations: ["agent_call_error"] });
@@ -934,7 +953,7 @@ async function runValidatedRound4CmoSynthesis(
   }
 
   audit.fallbacks_triggered += 1;
-  return { synthesis: buildDeterministicCmoSynthesis(ev, lang), usedFallback: true };
+  return { synthesis: buildDeterministicCmoSynthesis(ev, "en"), usedFallback: true };
 }
 
 export async function deliberateCouncil(
@@ -946,10 +965,8 @@ export async function deliberateCouncil(
     throw new HttpError(503, "On-device MedGemma clinical service is not configured.");
   }
 
-  const lang: "en" | "ar" =
-    (opts?.lang || (evidenceInput?.["lang"] as string | undefined) || "en").toLowerCase() === "ar"
-      ? "ar"
-      : "en";
+  // Final release is strictly English-only.
+  const lang: "en" = "en";
   const reportId =
     opts?.reportId ??
     (typeof evidenceInput?.["report_id"] === "string" ? (evidenceInput["report_id"] as string) : null) ??
@@ -1001,7 +1018,7 @@ export async function deliberateCouncil(
   const totalDuration = Math.round((Date.now() - startMs) * 100) / 100;
   const participants = Object.entries(SPECIALIST_PROFILES).map(([id, v]) => ({
     id,
-    title: lang === "ar" ? v.titleAr : v.title,
+    title: v.title,
     specialty: v.specialty,
     focus: v.focus,
   }));
@@ -1034,9 +1051,7 @@ export async function deliberateCouncil(
     round_4_synthesis: r4,
     participating_agents: participants,
     disclaimer:
-      lang === "ar"
-        ? "مجلس التخصصات الطبية هو أداة دعم قرار بحثية محلية تعتمد على أدوار ذكاء اصطناعي محاكاة (MedGemma 2) وليست تقييماً من أطباء مرخّصين. جميع المخرجات تتطلب تقييماً مستقلاً من طبيب مختص."
-        : "The Multidisciplinary Clinical Case Review consists strictly of simulated AI specialist roles powered by on-device MedGemma 2 — NOT licensed physicians. All findings require independent in-person evaluation by a qualified clinician.",
+      "The Multidisciplinary Clinical Case Review consists strictly of simulated AI specialist roles powered by on-device MedGemma 2 — NOT licensed physicians. All findings require independent in-person evaluation by a qualified clinician.",
     model_identifier: modelIdentifier,
     provider_called: providerName,
     generation_status: "COMPLETED",
@@ -1070,8 +1085,8 @@ export async function askMedicalCouncil(
     throw new HttpError(400, "question is required");
   }
 
-  const lang: "en" | "ar" =
-    (req.lang || req.session?.lang || "en").toLowerCase() === "ar" ? "ar" : "en";
+  // Final release is strictly English-only.
+  const lang: "en" = "en";
   const reportId = req.report_id ?? req.session?.report_id ?? null;
   const canonical = buildCanonicalMedicalEvidence((req.evidence || {}) as Record<string, any>, {
     sessionId: reportId,
@@ -1079,46 +1094,57 @@ export async function askMedicalCouncil(
 
   const qLower = req.question.toLowerCase();
   const targets: string[] = [];
-  if (["retina", "eye", "lesion", "vision", "dr", "exudate", "hemorrhage", "avr", "شبكية", "عين", "آف"].some((w) => qLower.includes(w))) {
+  if (["retina", "eye", "lesion", "vision", "dr", "exudate", "hemorrhage", "avr"].some((w) => qLower.includes(w))) {
     targets.push("ophthalmologist");
   }
-  if (["heart", "cardio", "cad", "cvd", "stroke", "artery", "infarction", "risk", "قلب", "سكتة", "شريان"].some((w) => qLower.includes(w))) {
+  if (["heart", "cardio", "cad", "cvd", "stroke", "artery", "infarction", "risk"].some((w) => qLower.includes(w))) {
     targets.push("cardiologist");
   }
-  if (["medicine", "drug", "pill", "statin", "metformin", "aspirin", "pharm", "دواء", "علاج"].some((w) => qLower.includes(w))) {
+  if (["medicine", "drug", "pill", "statin", "metformin", "aspirin", "pharm"].some((w) => qLower.includes(w))) {
     targets.push("pharmacist");
   }
   if (targets.length === 0) {
     targets.push("internist", "cardiologist");
   }
 
-  const evText = formatEvidenceSummary(canonical, lang);
+  const evText = formatEvidenceSummary(canonical, "en");
   const replies: AskCouncilResponse["specialist_replies"] = [];
 
   for (const tid of targets) {
     const profile = SPECIALIST_PROFILES[tid];
-    const title = lang === "ar" ? profile.titleAr : profile.title;
+    const title = profile.title;
+    const bank = ROLE_CLAIM_BANKS[tid];
+    const eligibleClaims = listEligibleIds(bank, canonical);
+    const requiredClaims = requiredRoleClaims(tid, canonical);
+    const eligibleLims = listEligibleIds(COUNCIL_LIMITATIONS, canonical);
     const basePrompt =
-      lang === "ar"
-        ? `${evText}\n\nسؤال الطبيب: "${req.question}"\nأجب بإيجاز في جملتين إلى ثلاث جمل عربية فصحى مسندة حصراً بالأدلة المرجعية، بدون نجوم أو ادعاء حدود طبيعية أو وصف أدوية.`
-        : `${evText}\n\nClinician Question: "${req.question}"\nAnswer concisely in 2-3 flowing clinical English sentences strictly grounded in canonical evidence. No bullets, no asterisks, no unsupported normal/abnormal ranges, no prescriptions.`;
+      `${evText}\n\nClinician Question: "${req.question}"\n` +
+      `Select 2 to 3 evidence-supported claim_ids from [${eligibleClaims.join(", ")}] (include ${requiredClaims.join(", ")}) and 1 limitation_id from [${eligibleLims.join(", ")}] addressing the question.\n` +
+      `Return ONLY strict JSON: {"claim_ids":["..."],"limitation_id":"..."}`;
 
     let accepted: string | null = null;
     let prompt = basePrompt;
     for (let attempt = 0; attempt < 2; attempt++) {
       try {
-        const ans = await callAgent(tid, prompt, lang, 260);
-        const check = validateClinicalTextAgainstEvidence(canonical, ans);
-        if (check.valid && ans.length >= 20) {
-          accepted = ans;
-          break;
+        const raw = await callAgent(tid, prompt, "en", 160, true);
+        const parsed = tryExtractJsonObject(raw);
+        const sel = verifyRoleClaimSelection(tid, canonical, parsed);
+        if (sel.valid && sel.limitation_id) {
+          const rendered = renderVerifiedRoleAssessment(tid, canonical, sel.claim_ids, sel.limitation_id);
+          const ans = `${rendered.interpretation} ${rendered.limitation}`.trim();
+          const check = validateClinicalTextAgainstEvidence(canonical, ans);
+          if (check.valid) {
+            accepted = ans;
+            break;
+          }
+        } else {
+          prompt = `${basePrompt}\nCORRECTION: Failed (${sel.violations.join(", ")}). Use ONLY eligible IDs listed above.`;
         }
-        prompt = `${basePrompt}\n\nCORRECTION REQUIRED: Failed grounding (${check.violations.join(", ")}). Rewrite strictly grounded in canonical evidence.`;
       } catch {
         // Retry or fall back
       }
     }
-    const fb = buildDeterministicSpecialistFallback(tid, canonical, lang).clinical_interpretation;
+    const fb = buildDeterministicSpecialistFallback(tid, canonical, "en").clinical_interpretation;
     replies.push({
       specialist: title,
       reply: accepted ?? fb,
@@ -1126,22 +1152,36 @@ export async function askMedicalCouncil(
     });
   }
 
+  const eligibleCon = listEligibleIds(CMO_CONSENSUS_SPECS, canonical);
+  const eligibleDis = listEligibleIds(CMO_DISAGREEMENT_SPECS, canonical);
+  const eligibleGap = listEligibleIds(CMO_GAP_SPECS, canonical);
+  const eligibleAct = listEligibleIds(CMO_ACTION_SPECS, canonical);
   const cmoBasePrompt =
-    lang === "ar"
-      ? `سؤال الطبيب: "${req.question}"\nردود التخصصات المتحقّق منها:\n${replies.map((r) => `${r.specialist}: ${r.reply}`).join("\n")}\n\n${evText}\n\nقدّم خلاصة موجزة من جملتين إلى ثلاث جمل بالعربية الفصحى مسندة حصراً بالأدلة المرجعية دون نجوم أو ادعاءات غير مسندة.`
-      : `Clinician Question: "${req.question}"\nValidated Specialist Replies:\n${replies.map((r) => `${r.specialist}: ${r.reply}`).join("\n")}\n\n${evText}\n\nProvide a concise 2-3 sentence Chief Medical Officer summary strictly grounded in canonical evidence. No bullets, no asterisks, no unsupported ranges or diagnoses.`;
+    `Clinician Question: "${req.question}"\n${evText}\n\n` +
+    `Select CMO summary IDs strictly from these eligible lists:\n` +
+    `consensus_ids (3-4; MUST include CON_DR_SCREEN, CON_AVR_STATUS, CON_DILATED_CONFIRM): ${eligibleCon.join(", ")}\n` +
+    `disagreement_ids (1-2): ${eligibleDis.join(", ")}\n` +
+    `gap_ids (2): ${eligibleGap.join(", ")}\n` +
+    `action_ids (2; MUST include ACT_DILATED_EXAM): ${eligibleAct.join(", ")}\n` +
+    `Return ONLY strict JSON: {"consensus_ids":["..."],"disagreement_ids":["..."],"gap_ids":["..."],"action_ids":["..."]}`;
 
   let acceptedVerdict: string | null = null;
   let cmoPrompt = cmoBasePrompt;
   for (let attempt = 0; attempt < 2; attempt++) {
     try {
-      const verdict = await callAgent("cmo", cmoPrompt, lang, 260);
-      const check = validateClinicalTextAgainstEvidence(canonical, verdict);
-      if (check.valid && verdict.length >= 20) {
-        acceptedVerdict = verdict;
-        break;
+      const raw = await callAgent("cmo", cmoPrompt, "en", 220, true);
+      const parsed = tryExtractJsonObject(raw);
+      const sel = verifyCmoClaimSelection(canonical, parsed);
+      if (sel.valid) {
+        const verdict = renderVerifiedCmoSynthesis(canonical, sel).final_verdict;
+        const check = validateClinicalTextAgainstEvidence(canonical, verdict);
+        if (check.valid) {
+          acceptedVerdict = verdict;
+          break;
+        }
+      } else {
+        cmoPrompt = `${cmoBasePrompt}\nCORRECTION: Failed (${sel.violations.join(", ")}). Use ONLY eligible IDs listed above.`;
       }
-      cmoPrompt = `${cmoBasePrompt}\n\nCORRECTION REQUIRED: Failed grounding (${check.violations.join(", ")}). Rewrite strictly grounded in canonical evidence.`;
     } catch {
       // Retry or fall back
     }
@@ -1152,15 +1192,11 @@ export async function askMedicalCouncil(
     report_id: reportId,
     lang,
     is_simulated_ai_council: true,
-    targeted_specialists: targets.map((tid) =>
-      lang === "ar" ? SPECIALIST_PROFILES[tid].titleAr : SPECIALIST_PROFILES[tid].title,
-    ),
+    targeted_specialists: targets.map((tid) => SPECIALIST_PROFILES[tid].title),
     specialist_replies: replies,
-    supervisor_verdict: acceptedVerdict ?? buildDeterministicCmoSynthesis(canonical, lang).final_verdict,
+    supervisor_verdict: acceptedVerdict ?? `${describeAvrFact(canonical)}. ${buildDeterministicCmoSynthesis(canonical, "en").final_verdict}`,
     verdict_validation_status: acceptedVerdict ? "VALIDATED_AI" : "DETERMINISTIC_FALLBACK",
     limitations:
-      lang === "ar"
-        ? "ردود مجلس التخصصات هي مخرجات ذكاء اصطناعي محاكاة لأغراض البحث السريري وليست نصيحة طبية شخصية أو تقييماً من طبيب مرخّص."
-        : "Case review responses are simulated AI research decision-support outputs and do not constitute personal medical advice or licensed physician assessment.",
+      "Case review responses are simulated AI research decision-support outputs and do not constitute personal medical advice or licensed physician assessment.",
   };
 }

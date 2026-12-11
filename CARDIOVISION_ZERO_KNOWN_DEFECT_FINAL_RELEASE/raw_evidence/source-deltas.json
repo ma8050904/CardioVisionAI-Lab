@@ -1,0 +1,30 @@
+{
+  "starting_commit": "f9adf14f1f37ca6e3c205bb8da85d95a8663afd5",
+  "sha256_of_source_deltas": {
+    "artifacts/api-server/src/assets/siri_tts.swift": "c52731a2a28c023af4fa50b14bd811a205316317d27ce83c20c104ed779f849b",
+    "artifacts/api-server/src/routes/cardio.ts": "5b5ccaefa690df34d86acc191e3d142834462cc2ccf09b1ed715fe5dcae7e0bf",
+    "artifacts/api-server/src/services/council-claims.ts": "58dc241c427f518f887375f7486afef4269ae5d4deb1acfcf0026fd2c51e0676",
+    "artifacts/api-server/src/services/evidence-validator.ts": "bd0286ff2df869d88b5fd238c66ac4a9588d613bbec2992a23fab8cfca984c77",
+    "artifacts/api-server/src/services/gemini-client.ts": "30aa3b0e3211721bb122884eab55a7c604daaffc786228502066654d8f49790c",
+    "artifacts/api-server/src/services/medical-council.ts": "fe41d92e7036513e5859bede506c9b6531091a013981e5691411ff9dea8e33cf",
+    "artifacts/api-server/src/services/siri-tts.ts": "36b03d60cb3dd9b8dd447abf3f9b144d0f557dd034279cbaae66361d8b406d06",
+    "artifacts/api-server/tests/cardio-contract.test.mjs": "f574d46623197e61a1a08984dc355048f86d7d5fe43ce37decea28ecbeed6f32",
+    "artifacts/api-server/tests/medical-integrity.test.mjs": "3376dd5a083c93c31b0aa96195b7e2c5c2bf986064dde7a497779d21501fd89e",
+    "artifacts/cardio-vision/index.html": "439ef057e9aa465db749004e5c82838cebc0d9684a4b81b30f59fb8d4e96d4ec",
+    "artifacts/cardio-vision/public/fonts/Inter-OFL.license": "5b9321a4298cfeb6b34354164a1c3afc3db114569984c502b9b35d988fd58c57",
+    "artifacts/cardio-vision/public/fonts/inter-latin.woff2": "b7d69bafd0704aab5f420a560e89d7d1d9794670d298c0f9c643313cc15fbe38",
+    "artifacts/cardio-vision/src/components/cardio/medical-council-panel.tsx": "b4da2d0fb770cbd46235347d2d285161f7533fe190ca7280acbb0415c54c139c",
+    "artifacts/cardio-vision/src/components/cardio/results-panel.tsx": "92b47c3045fc20de6599f1a27c938b4bfbb638a39b96a49a578677496c62097e",
+    "artifacts/cardio-vision/src/hooks/use-analyze-stream.ts": "f2ff2dc92491c7c560b2e5c5b6894870a9b2b5db618a6ebf319ddc5d28cb5041",
+    "artifacts/cardio-vision/src/index.css": "b03c8caf8b512412fa5a3f3417eea38419871559e3e839f6c314ab21caf90794",
+    "artifacts/cardio-vision/src/lib/medical-formatter.ts": "06c94d14010d956fd43b1953fd171019dc7b59fd616304f0df1b8af3f0baaf44",
+    "artifacts/ml-service/pytest.ini": "2a77418893ee72d3e7334884c2446e572bd2f6704284cb5e8ca6932550ddd6df",
+    "artifacts/ml-service/tests/test_main.py": "523f299510cc8b48fdb40339b724662d63898b5ecca404b172f8c718569d182e",
+    "artifacts/ml-service/tests/test_runtime_remediation.py": "a962d58c7e3b14aab3eb2b5fb9670f54c403be5956e277ba6239d752d34a2f89",
+    "artifacts/ml-service/tests/test_unified_engine.py": "efa67a3720012e8f9355d53b9eb5e696f6b7ed07c955ba3a929ec34b74c798da",
+    "isef-medgemma-staging/sidecar/canonical_evidence.py": "b64ca96defefbb2a0ec4096166267b6854426d35a6a695a52b1905d2c7d9e466",
+    "isef-medgemma-staging/sidecar/medgemma_sidecar.py": "21396de87dd29ec8e874602ebbf8f36ab7a217d63f939527eb1c39278a3e2a75",
+    "isef-medgemma-staging/sidecar/prompts.py": "74d6396d84ab0cb44ba011745a3769c28cbf8957a1f736f39ddd7381b1c0b6fd",
+    "isef-medgemma-staging/sidecar/schemas.py": "fd2f6faf11a6858ad02e4ea7941683bee85b55a2931483ccc2d1c5dd7f6fe778"
+  }
+}

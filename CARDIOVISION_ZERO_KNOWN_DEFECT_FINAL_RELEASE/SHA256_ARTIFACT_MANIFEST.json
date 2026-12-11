@@ -1,0 +1,429 @@
+{
+  "algorithm": "SHA-256",
+  "groups": {
+    "evidence": {
+      "root": "/Users/mohammedalshourati/Projects/CardioVisionAI-Lab/CARDIOVISION_ZERO_KNOWN_DEFECT_FINAL_RELEASE",
+      "files": {
+        "01_FINAL_DEFECT_REGISTER.md": {
+          "sha256": "a3698558c64167b0d8366de1f6f666cfb263fca4b2715345b3937bb25d80fc79",
+          "size_bytes": 2838
+        },
+        "02_MEDGEMMA_FINAL_EVALUATION.md": {
+          "sha256": "35a47856bf9cc9713531a5f793655aba4d56c6d8496be5878e720b3a66536251",
+          "size_bytes": 2375
+        },
+        "03_MEDICAL_CLAIM_GROUNDING_VERIFICATION.md": {
+          "sha256": "750c9a192e4327f70d37571c5292ab41aafc91c779c81f7c47b8bb5dfcf2afd7",
+          "size_bytes": 2314
+        },
+        "04_MEDICAL_COUNCIL_FINAL_VERIFICATION.md": {
+          "sha256": "36d3ed501d2c6f27df331792045c648fffd5ea51ac9319f701f6a9b3da676d28",
+          "size_bytes": 1611
+        },
+        "05_COMPLETE_REAL_IMAGE_RESULTS.md": {
+          "sha256": "cdcb8b9361f007084376ab32b4934d418f767749ae2417f1e1ab3deae20f3ac8",
+          "size_bytes": 2093
+        },
+        "06_FINAL_REGRESSION_TEST_RESULTS.md": {
+          "sha256": "14bf121b14bba630c242a060611892a8bb808467735e26b9c4c0889b119f2894",
+          "size_bytes": 1987
+        },
+        "07_INSTALLED_APP_ACCEPTANCE.md": {
+          "sha256": "3484b2214fbf9dd4009b63476eb446aa76d851d9ab9cde47deb9ac7b10c471ec",
+          "size_bytes": 4192
+        },
+        "08_FINAL_PERFORMANCE_BENCHMARKS.md": {
+          "sha256": "6c3809c273a640210ff03ce911bb19840dc86ef0b4f89898d96751337552cd8a",
+          "size_bytes": 1297
+        },
+        "09_SCIENTIFIC_LIMITATIONS.md": {
+          "sha256": "a9f008ed87fc2563172330f76576d53aa9c3c663d2ecd43e6e5ed2c49de956ed",
+          "size_bytes": 1719
+        },
+        "10_FINAL_RELEASE_VERDICT.md": {
+          "sha256": "e9707eac947267bf3f10aba095d62dae5bfcd9a3a6f9341b54db3bcedc692841",
+          "size_bytes": 1889
+        },
+        "11_ANTIGRAVITY_TAKEOVER_AND_CONTINUITY.md": {
+          "sha256": "3c9ef48e2a2aa61acfbc8f43a5041e779bcf49918ef0d6eff31008482b06d1d4",
+          "size_bytes": 2105
+        },
+        "raw_evidence/campaign-first-launch.log": {
+          "sha256": "58c1f508d11ccf0be92cfecb54527cf28d0821e78894b0c0f7c14f7d2fc92531",
+          "size_bytes": 34224
+        },
+        "raw_evidence/campaign-restart.log": {
+          "sha256": "798c95c8f9d0306ca469d8ae25bcfb457aa1b2d93cc5419bebc0cf64e6c9ecd1",
+          "size_bytes": 2418
+        },
+        "raw_evidence/campaign-summary.json": {
+          "sha256": "7b0193089a7ae8587726b4c9bc87929dd3dfe4a7734122ab22998b56b95e7d61",
+          "size_bytes": 13262
+        },
+        "raw_evidence/closure-dmg.log": {
+          "sha256": "cfac6e209862e345e4e41ea3a7f3838a3100b7cfb1dc85c8b13d6dd00d749027",
+          "size_bytes": 1665
+        },
+        "raw_evidence/closure-mount.log": {
+          "sha256": "e08836c02092392f1b3eed0a3a1d88a57f8160fbc08fb6b7413a56cbdcc5f645",
+          "size_bytes": 591
+        },
+        "raw_evidence/closure-package-build.log": {
+          "sha256": "995060b51a99c1fad2f85f3b40ebf310e276ce3e4908955d672e220973e17adc",
+          "size_bytes": 6170
+        },
+        "raw_evidence/def003_three_way_eval_13_images.json": {
+          "sha256": "0043fb1fe2e73fa35bc6750500ddf9ba5e76f25aa32b5fcd3b3b23c4db61b2f3",
+          "size_bytes": 251836
+        },
+        "raw_evidence/def011_repeated_run_factual_stability.json": {
+          "sha256": "525e263f2a85063c80a9c625e73a74557622d9571cb0fdd5638da3bfe9fb73b2",
+          "size_bytes": 38378
+        },
+        "raw_evidence/final-gui.log": {
+          "sha256": "256b70fc4433f5eeb866126a1c845b6bfd247202ef94e7483cd4e40d2fa4e14b",
+          "size_bytes": 16302
+        },
+        "raw_evidence/final-renderer-webkit.jsonl": {
+          "sha256": "ce303f74c5de76274f82ec96dc7a73dbe8483fe9e7977bf00ad9c2f720fdb066",
+          "size_bytes": 834
+        },
+        "raw_evidence/frontend.log": {
+          "sha256": "ba34d26824b028c1be3f3b75898883731da5ea6aa8daeee41c244a6c5b74fd03",
+          "size_bytes": 1615
+        },
+        "raw_evidence/gateway.log": {
+          "sha256": "ccc5d9662e52b4916ea9df22bd968498d5d986c99f9d2012830d78b14172d16d",
+          "size_bytes": 1935
+        },
+        "raw_evidence/gui-council-and-siri.log": {
+          "sha256": "b428d5163f15aed3c085dc64a3657c4b9dc17e6e50731dc2e71453ce2c7826a1",
+          "size_bytes": 2582
+        },
+        "raw_evidence/installed-acceptance.json": {
+          "sha256": "fb675e3248063be92cdb1fac8e778355dcf999dbf73efa1ec898d0c325980921",
+          "size_bytes": 579153
+        },
+        "raw_evidence/installed_acceptance.py": {
+          "sha256": "0d81119c259936ef832b1c5a6929b1f41a0ce9af19f5e44840319f52bbd2c08e",
+          "size_bytes": 15575
+        },
+        "raw_evidence/legacy-active.log": {
+          "sha256": "e52124ed6c2e06d0043f5adc4902c735e807c222a31f32755cf74967d5fd8aa2",
+          "size_bytes": 2837
+        },
+        "raw_evidence/native.log": {
+          "sha256": "34e74fa1ba14addd4c54653c46fc5bf175bc7fda3069aec30eb424b7edf218ce",
+          "size_bytes": 2019
+        },
+        "raw_evidence/network-sandbox.json": {
+          "sha256": "5aafc14335e7f838d9ef4eb7cfd4b3b2675d81f9810098e0b3e2ca6adafa76ac",
+          "size_bytes": 229
+        },
+        "raw_evidence/original-renderer-webkit.jsonl": {
+          "sha256": "1e87f63cff8233330bbdcd203db9626d1e5b5127096c293018724a8d7a7a6c13",
+          "size_bytes": 813
+        },
+        "raw_evidence/renderer-diagnostic-notes.md": {
+          "sha256": "eb038356d99eebd058b83637193be4d517dc5d92596a0e81aa80d5180c3ab364",
+          "size_bytes": 1543
+        },
+        "raw_evidence/retinascope-gui-fixture.json": {
+          "sha256": "23b797153e0e46635e1a195e478aae2f1814c0f13efb36027916652e5b083b49",
+          "size_bytes": 379
+        },
+        "raw_evidence/retinascope-gui-fixture.py": {
+          "sha256": "c3c097c98dfe9fdd398a34a4a0d05ca46ff207a39208922814d71c965a615a13",
+          "size_bytes": 2471
+        },
+        "raw_evidence/sidecar-final.log": {
+          "sha256": "16f57b2a2c13be47246f209a91b81ca07b4f21318e5c93168a9c5031f2040fd7",
+          "size_bytes": 6023
+        },
+        "raw_evidence/source-deltas.json": {
+          "sha256": "af01d7e7c8f2b4e1f199c501e46a8d708f31d1e0ba9e7ab63752c83aae095624",
+          "size_bytes": 3220
+        },
+        "raw_evidence/strict-contract-replay.json": {
+          "sha256": "45084390d1c1b6cdf917b7fa04874c4372c85f1d4a4ec5a3d4ec0e72fc7e5ef7",
+          "size_bytes": 634
+        },
+        "raw_evidence/summarize_campaign.py": {
+          "sha256": "720ce1b976f7fb9d6e588b2f9c989c936efb3eb680019796281340b554e7f4ee",
+          "size_bytes": 3626
+        },
+        "raw_evidence/v3-cap-change-transcript-excerpt.json": {
+          "sha256": "df007b61cf2e38a8087fa64984cae3998fe15077215de481231df95d7f48f7d2",
+          "size_bytes": 3225
+        },
+        "raw_evidence/verify_network_sandbox.py": {
+          "sha256": "0170fdea350e5d8daadcf549acc3840d745131d45eada256cfafde49e472b955",
+          "size_bytes": 843
+        },
+        "raw_evidence/webview_probe.swift": {
+          "sha256": "d5298b1cb30d10d5d1b8217f30aeef968432f585d13688b3dc95a897ddc2eb38",
+          "size_bytes": 3859
+        },
+        "raw_evidence/final-gateway.log": {
+          "sha256": "2b66cebbab742309025d76fa713b5397a6b21c63e2db5946d651af72508f8b27",
+          "size_bytes": 2484
+        }
+      }
+    },
+    "installed_app": {
+      "root": "/Applications/Cardio Vision AI.app",
+      "files": {
+        "Contents/Info.plist": {
+          "sha256": "907201a3abf74d72b6c01788924c6242e3b4f552ff6241f0974750a8263835a5",
+          "size_bytes": 1082
+        },
+        "Contents/MacOS/cardio-node": {
+          "sha256": "af7e76be6c641a14e29dbf66486828b60efa368a087e04f591ffd7a5ae40de40",
+          "size_bytes": 121201936
+        },
+        "Contents/MacOS/cardio-vision-tauri": {
+          "sha256": "6c7cc1c7e989681045ae1a7efe2a405ffabf87db55760c3b53f7baed33f9caca",
+          "size_bytes": 11606256
+        },
+        "Contents/MacOS/cardiovision-server": {
+          "sha256": "8517bb7d2433ba8fbe66a8d268e0a3e8ec096207d362fb0458b0684091bbc663",
+          "size_bytes": 4886640
+        },
+        "Contents/Resources/artifacts/api-server/dist/index.mjs": {
+          "sha256": "d988ffa44e1f67bfdcf3916e77952601f86bf8e8fd1d97c836563d1585640f39",
+          "size_bytes": 4441894
+        },
+        "Contents/Resources/artifacts/api-server/dist/pino-file.mjs": {
+          "sha256": "024ec4e147cde6962f764cb05979bdb824d551d2b3ea4081d36e9899bd585d27",
+          "size_bytes": 145434
+        },
+        "Contents/Resources/artifacts/api-server/dist/pino-pretty.mjs": {
+          "sha256": "a6efe6fa7123a453bad1da717016ccfba3a36adbd500c7facf469e557807645e",
+          "size_bytes": 117374
+        },
+        "Contents/Resources/artifacts/api-server/dist/pino-worker.mjs": {
+          "sha256": "db77da036d9a1f8afa774fbb2c1894126530820cb095ab2dd41587d7c83c6d0c",
+          "size_bytes": 157072
+        },
+        "Contents/Resources/artifacts/api-server/dist/siri_tts.swift": {
+          "sha256": "c52731a2a28c023af4fa50b14bd811a205316317d27ce83c20c104ed779f849b",
+          "size_bytes": 5639
+        },
+        "Contents/Resources/artifacts/api-server/dist/thread-stream-worker.mjs": {
+          "sha256": "44286ceae07d2e89f8a5820fda394a5f2bca0bad037b25c1c393ae45eb20ca4b",
+          "size_bytes": 7501
+        },
+        "Contents/Resources/artifacts/api-server/package.json": {
+          "sha256": "b736cdccdd2f39f4d0b220703819c431c37de82b6075ca89022a202bd5fd68ee",
+          "size_bytes": 1191
+        },
+        "Contents/Resources/artifacts/ml-service-rs/models/av_vessel.mlpackage/Data/com.apple.CoreML/model.mlmodel": {
+          "sha256": "a40b146efde40e7b962420d6c6e5acd13e2db528b20d21c3dfbae1537c856e90",
+          "size_bytes": 66245
+        },
+        "Contents/Resources/artifacts/ml-service-rs/models/av_vessel.mlpackage/Data/com.apple.CoreML/weights/weight.bin": {
+          "sha256": "ce24cc0dd2e3a794d36d4610675ffb8fcc8113bb1059acdcdf5bbfdfb1eab5b5",
+          "size_bytes": 2489632
+        },
+        "Contents/Resources/artifacts/ml-service-rs/models/av_vessel.mlpackage/Manifest.json": {
+          "sha256": "76471b430834e8cd64c862409b771f2e70b83b268c36f929c20739b99f5f2733",
+          "size_bytes": 617
+        },
+        "Contents/Resources/artifacts/ml-service-rs/models/clinical_head.json": {
+          "sha256": "32fbbf4aa643fd1e61ff6a46091ae69d47ee0cee4de1a36879aecb00d4ec6d22",
+          "size_bytes": 7789
+        },
+        "Contents/Resources/artifacts/ml-service-rs/models/exported_manifest.json": {
+          "sha256": "d0a010d9be3acc227cea28fea8172433d757b9911d84217cc16ac1cb2e69d569",
+          "size_bytes": 17543
+        },
+        "Contents/Resources/artifacts/ml-service-rs/models/eyepacs.mlpackage/Data/com.apple.CoreML/model.mlmodel": {
+          "sha256": "b4cdc545db9ceec86b9bb74b1d2d729e40dbb4663406ec9141cd72302b6e4235",
+          "size_bytes": 100543
+        },
+        "Contents/Resources/artifacts/ml-service-rs/models/eyepacs.mlpackage/Data/com.apple.CoreML/weights/weight.bin": {
+          "sha256": "47f963ebac80c25c081d3195e06eefb286e75d9f2c49c723171267404b8d8bd7",
+          "size_bytes": 55659584
+        },
+        "Contents/Resources/artifacts/ml-service-rs/models/eyepacs.mlpackage/Manifest.json": {
+          "sha256": "570ce82b32763304f0cc6ed2e9b34c083d68e9e55df9f87df61fa8840cbb0fb1",
+          "size_bytes": 617
+        },
+        "Contents/Resources/artifacts/ml-service-rs/models/eyepacs_cam_head.json": {
+          "sha256": "54a7a33a85f1103db85fc467464dfa11ebbe1006519a0cf785514b82019ed8a9",
+          "size_bytes": 146475
+        },
+        "Contents/Resources/artifacts/ml-service-rs/models/eyeq.mlpackage/Data/com.apple.CoreML/model.mlmodel": {
+          "sha256": "ae37a71da0eb02980d648645bfdf8bfc5bd57eeba145557226fe1d90bfadd7cf",
+          "size_bytes": 96978
+        },
+        "Contents/Resources/artifacts/ml-service-rs/models/eyeq.mlpackage/Data/com.apple.CoreML/weights/weight.bin": {
+          "sha256": "a9dc39d4e8fb102038959022122bb142a6511af0e922bd986d1cb2bdcc2bb12e",
+          "size_bytes": 55656512
+        },
+        "Contents/Resources/artifacts/ml-service-rs/models/eyeq.mlpackage/Manifest.json": {
+          "sha256": "fec96f2f603d863ff16bb7da2406e22a41053e98c8c15bd0f6d7e785b1aeea34",
+          "size_bytes": 617
+        },
+        "Contents/Resources/artifacts/ml-service-rs/models/fusion_calibrator.json": {
+          "sha256": "e4e61b5de97ded3c4b72655efff87bfdf5b2592da18fcba3c88438c34519d28b",
+          "size_bytes": 2366
+        },
+        "Contents/Resources/artifacts/ml-service-rs/models/optic_disc.mlpackage/Data/com.apple.CoreML/model.mlmodel": {
+          "sha256": "7ff28ba82ed5a3d8dde1db74b4a9010b4d07b40155cdbec5bb96b79d7fdd1cce",
+          "size_bytes": 213026
+        },
+        "Contents/Resources/artifacts/ml-service-rs/models/optic_disc.mlpackage/Data/com.apple.CoreML/weights/weight.bin": {
+          "sha256": "5d04d09ae106aad3bf0a11c9492a9621aad236190fee944668ffc51eef7ae387",
+          "size_bytes": 69478272
+        },
+        "Contents/Resources/artifacts/ml-service-rs/models/optic_disc.mlpackage/Manifest.json": {
+          "sha256": "979619852834416aeb42dae815c602f39836ef0a29dab27911136ee167204a53",
+          "size_bytes": 617
+        },
+        "Contents/Resources/artifacts/ml-service-rs/models/preprocessing.json": {
+          "sha256": "bb0290f2c45425a62eee56706666c362810daa21f6ffe83998f664ff8c60316b",
+          "size_bytes": 156
+        },
+        "Contents/Resources/artifacts/ml-service-rs/models/retfound.mlpackage/Data/com.apple.CoreML/model.mlmodel": {
+          "sha256": "dbd3eb82baf7916111f70bc3812f39cc8cd287554bc11805ddc6ae113a8a8596",
+          "size_bytes": 155831
+        },
+        "Contents/Resources/artifacts/ml-service-rs/models/retfound.mlpackage/Data/com.apple.CoreML/weights/weight.bin": {
+          "sha256": "2d94991584a0990b5ab58fc67940ddad4a7b94e5b6322565666ae9281673847d",
+          "size_bytes": 1213237760
+        },
+        "Contents/Resources/artifacts/ml-service-rs/models/retfound.mlpackage/Manifest.json": {
+          "sha256": "9429aeacd25b93db33c69b14ae05cb32fc48815eafefa56eca67cab7a98213dd",
+          "size_bytes": 617
+        },
+        "Contents/Resources/artifacts/ml-service-rs/models/segformer.mlpackage/Data/com.apple.CoreML/model.mlmodel": {
+          "sha256": "9f0479465418c416cb4f45ac29dbf01374aa87e411f91cbd72a7d403cb16b82b",
+          "size_bytes": 150927
+        },
+        "Contents/Resources/artifacts/ml-service-rs/models/segformer.mlpackage/Data/com.apple.CoreML/weights/weight.bin": {
+          "sha256": "b49e2030545ebf6d7bf63d0c574ce01576caf426c575096860eab8519299db55",
+          "size_bytes": 14872704
+        },
+        "Contents/Resources/artifacts/ml-service-rs/models/segformer.mlpackage/Manifest.json": {
+          "sha256": "93cd92967b0154e955c0397535ba0267c62d3eae068edb64cdda60463fba04dd",
+          "size_bytes": 617
+        },
+        "Contents/Resources/artifacts/ml-service-rs/models/validation_threshold_audit.json": {
+          "sha256": "758d62b497667f31266c90f5aa7110bc189c058e17e9aa315686a4b21656cbc3",
+          "size_bytes": 2928
+        },
+        "Contents/Resources/artifacts/ml-service-rs/models/yolo.mlpackage/Data/com.apple.CoreML/model.mlmodel": {
+          "sha256": "317964b1eea656b9d4e9dd5ed119b711b389d39691c7aa85198b2f1f643a1f6c",
+          "size_bytes": 281701
+        },
+        "Contents/Resources/artifacts/ml-service-rs/models/yolo.mlpackage/Data/com.apple.CoreML/weights/weight.bin": {
+          "sha256": "ace9df400eb9cc39a0babe59446dc60b022ade8b27d0f57facd2d63dcb700991",
+          "size_bytes": 227348480
+        },
+        "Contents/Resources/artifacts/ml-service-rs/models/yolo.mlpackage/Manifest.json": {
+          "sha256": "235b072226f3be0d7545ca06b3ab0b28b020cba81630a42073ab3ac3e2eb9d5c",
+          "size_bytes": 617
+        },
+        "Contents/Resources/frontend-build/assets/core-DV6XEvTN.js": {
+          "sha256": "bcca1f6d2bb9e96b04c14c1e11cb231a0a8dd0d455b39a7d4cbedee2349cd683",
+          "size_bytes": 96
+        },
+        "Contents/Resources/frontend-build/assets/index-BLyPRIoa.js": {
+          "sha256": "4e82793f9c89130fb6edbc56ef1c4cbc05617e45fe3f7d0facddb9c66474dff2",
+          "size_bytes": 672566
+        },
+        "Contents/Resources/frontend-build/assets/index-Bd9jypmP.css": {
+          "sha256": "97f867730a829768551a33015db5fc24536e5c79c5bd861e5344fdeec03aeb40",
+          "size_bytes": 115638
+        },
+        "Contents/Resources/frontend-build/audio-processor.js": {
+          "sha256": "8e206ca7bc4566572df489b765a90569e39bf86b29501d315598d15b93b7c05e",
+          "size_bytes": 1541
+        },
+        "Contents/Resources/frontend-build/avatars/majd.png": {
+          "sha256": "cabc397222130b8c047c0a573bbd2008bf27099aebe191a4d2b168697c7feecb",
+          "size_bytes": 539630
+        },
+        "Contents/Resources/frontend-build/avatars/mohammad.png": {
+          "sha256": "affa7f485b1c84e92229cd81b267d6b4f94bde44d93ad37902d97e3119247729",
+          "size_bytes": 734574
+        },
+        "Contents/Resources/frontend-build/favicon.svg": {
+          "sha256": "3872a6d0c80f0049c3951c4c5e763bf040babe49b85e020c8052761042a70893",
+          "size_bytes": 574
+        },
+        "Contents/Resources/frontend-build/fonts/Inter-OFL.license": {
+          "sha256": "5b9321a4298cfeb6b34354164a1c3afc3db114569984c502b9b35d988fd58c57",
+          "size_bytes": 4377
+        },
+        "Contents/Resources/frontend-build/fonts/inter-latin.woff2": {
+          "sha256": "b7d69bafd0704aab5f420a560e89d7d1d9794670d298c0f9c643313cc15fbe38",
+          "size_bytes": 48260
+        },
+        "Contents/Resources/frontend-build/images/hero-bg.png": {
+          "sha256": "88978659053f10bf7c0b2804b3282998031d1c8d7b63cc7a2534d23d0dc77dbe",
+          "size_bytes": 73
+        },
+        "Contents/Resources/frontend-build/images/logo.png": {
+          "sha256": "88978659053f10bf7c0b2804b3282998031d1c8d7b63cc7a2534d23d0dc77dbe",
+          "size_bytes": 73
+        },
+        "Contents/Resources/frontend-build/index.html": {
+          "sha256": "2a8a01234bcd4271e681b05fc887e0d3032c667d8a427085dade00b8ae25ff72",
+          "size_bytes": 483
+        },
+        "Contents/Resources/frontend-build/media/cinematic_eye_intro.mp4": {
+          "sha256": "be2ecee7c5d7110739a95c72460ee01cbbb5552f02f3da2b3961deb356882195",
+          "size_bytes": 569498
+        },
+        "Contents/Resources/frontend-build/media/eye_poster.jpg": {
+          "sha256": "e027a8e20dd5e41356370638cfb6105b620f990d0c9e1427e93fb267904ca2bf",
+          "size_bytes": 95411
+        },
+        "Contents/Resources/frontend-build/media/retina_poster.jpg": {
+          "sha256": "b97ed3317f75d63c0893cbab2f2e14628328b872c2934eb47596487bb8f6ab9c",
+          "size_bytes": 123822
+        },
+        "Contents/Resources/frontend-build/opengraph.jpg": {
+          "sha256": "dd2786005d296c42b4b741914767ed7a1eced243121e5684f3bcb39ea69fa007",
+          "size_bytes": 33843
+        },
+        "Contents/Resources/icon.icns": {
+          "sha256": "ae8f82d74e413795755cb4f12b596daa6ce88bf630b266b273203ea85c231d70",
+          "size_bytes": 107490
+        },
+        "Contents/_CodeSignature/CodeResources": {
+          "sha256": "088088d8f9c723e97473c24a0818eb92e8efe8b736e909a1e24c06923fb6c8cd",
+          "size_bytes": 19098
+        }
+      }
+    },
+    "runtime_and_installer": {
+      "root": "/Users/mohammedalshourati/Backups/CardioVisionAI-v2.0.0-V3-release",
+      "files": {
+        "CardioVisionAI-2.0.0-arm64-release.dmg": {
+          "sha256": "a16fec9472628d2d452cbe56ca9bc43253a2cf7e975ab52c276981580652fdcf",
+          "size_bytes": 1557534832
+        },
+        "CardioVisionAI-V3-sidecar-and-adapter.tar.gz": {
+          "sha256": "7ab34d42d6d1c59b9045ac759c749a48ba27dd09f016510284d065d7b5873761",
+          "size_bytes": 19074575
+        },
+        "SHA256_RUNTIME_MANIFEST.json": {
+          "sha256": "301d2267d28531e3eb47bd030022a6fb0d39864f6791e51a506505e8fd8f6f3e",
+          "size_bytes": 4435524
+        }
+      }
+    },
+    "takeover_checkpoint": {
+      "root": "/Users/mohammedalshourati/Backups/CARDIOVISION_FINAL_TAKEOVER_CHECKPOINT",
+      "files": {
+        "SHA256_CHECKPOINT_MANIFEST.json": {
+          "sha256": "537597bc6b7e8e979bae3a54fa6ac5de68b598a5608c899c9535f86e1b6ef7a2",
+          "size_bytes": 232424
+        }
+      }
+    }
+  }
+}

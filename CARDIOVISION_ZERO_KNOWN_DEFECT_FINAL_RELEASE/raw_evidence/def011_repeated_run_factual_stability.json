@@ -1,0 +1,322 @@
+{
+  "winner_config": "BALANCED_V3_LORA",
+  "cases": {
+    "C01": {
+      "factual_invariant_3x": true,
+      "runs": [
+        {
+          "ok": true,
+          "diagnosis": "Normal",
+          "confidence_pct": 95.8,
+          "avr_status": "measured",
+          "avr_value": 0.639,
+          "canonical_hash": "f5e6f95f5f204d3f544283f0541e51fdd1c0822c1b386bd513d96b1452a44ce0",
+          "clinical_insight": "Automated retinal screening classified the fundus photograph as Normal with 95.8% confidence (optical quality: Good). Retinal lesion area mapping estimated 0.03% of image pixels (SE). No discrete focal candidate lesions were detected above screening thresholds (empty detections do not exclude subclinical retinal disease). Non-diagnostic retinal vessel morphometry (no validated clinical reference ranges supplied): vessel area density 19.05%, skeleton fractal dimension 1.330, weighted tortuosity 1.0850, mean caliber 0.96% of field diameter. Knudtson Zone B arteriolar-to-venular ratio (AVR) was measured at 0.639 (CRAE 11.17 px, CRVE 17.49 px, 7 qualifying arteries, 9 qualifying veins, Zone B FOV coverage 100.0%). Automated DR screening placed this fundus image in the Normal category; screening output alone requires dilated ophthalmic confirmation. Automated retinal screening cannot establish or exclude a clinical diagnosis without an in-person dilated ophthalmic examination.",
+          "cardio_link": "Retrospective research associations only (not calibrated 5- or 10-year prospective clinical risk estimates such as Framingham or ASCVD): retinal imaging branch: CVD 41.3%, CAD 32.6%, Stroke 42.3%. Demographic clinical baseline branch (age 66, male): CVD 51.1%, CAD 53.8%, Stroke 47.7%. Calibrated multimodal association branch (integrated retinal-demographic model): CVD 47.6%, CAD 36.4%, Stroke 16.7%. Validated prospective clinical cardiovascular risk is unavailable. Demographic baseline scores reflect age and biological sex inputs only and do not incorporate blood pressure, lipids, or glycemic labs. The calibrated multimodal branch integrates retinal and demographic inputs as an exploratory research index distinct from the demographic-only baseline. Systemic blood pressure, lipid panel, HbA1c, smoking status, and clinical medical history were not provided.",
+          "advice": "Schedule an in-person dilated ophthalmic examination with an eye care specialist to confirm automated screening observations. Prioritize timely retina specialist review to evaluate flagged retinal findings and determine definitive clinical management. Discuss routine primary care evaluation of blood pressure, lipid profile, and glycemic status with a licensed clinician for formal cardiovascular risk assessment.",
+          "retinal_claims": [
+            "DR_NORMAL",
+            "QUAL_GOOD",
+            "SEG_POS",
+            "YOLO_ZERO",
+            "VASC_UNREF",
+            "AVR_MEAS"
+          ],
+          "cardio_claims": [
+            "CVD_IMG",
+            "CVD_DEMO",
+            "CVD_FUS_FULL",
+            "CVD_NO_PROSP"
+          ]
+        },
+        {
+          "ok": true,
+          "diagnosis": "Normal",
+          "confidence_pct": 95.8,
+          "avr_status": "measured",
+          "avr_value": 0.639,
+          "canonical_hash": "f5e6f95f5f204d3f544283f0541e51fdd1c0822c1b386bd513d96b1452a44ce0",
+          "clinical_insight": "Automated retinal screening classified the fundus photograph as Normal with 95.8% confidence (optical quality: Good). Retinal lesion area mapping estimated 0.03% of image pixels (SE). No discrete focal candidate lesions were detected above screening thresholds (empty detections do not exclude subclinical retinal disease). Non-diagnostic retinal vessel morphometry (no validated clinical reference ranges supplied): vessel area density 19.05%, skeleton fractal dimension 1.330, weighted tortuosity 1.0850, mean caliber 0.96% of field diameter. Knudtson Zone B arteriolar-to-venular ratio (AVR) was measured at 0.639 (CRAE 11.17 px, CRVE 17.49 px, 7 qualifying arteries, 9 qualifying veins, Zone B FOV coverage 100.0%). Automated DR screening placed this fundus image in the Normal category; screening output alone requires dilated ophthalmic confirmation. Automated retinal screening cannot establish or exclude a clinical diagnosis without an in-person dilated ophthalmic examination.",
+          "cardio_link": "Retrospective research associations only (not calibrated 5- or 10-year prospective clinical risk estimates such as Framingham or ASCVD): retinal imaging branch: CVD 41.3%, CAD 32.6%, Stroke 42.3%. Demographic clinical baseline branch (age 66, male): CVD 51.1%, CAD 53.8%, Stroke 47.7%. Calibrated multimodal association branch (integrated retinal-demographic model): CVD 47.6%, CAD 36.4%, Stroke 16.7%. Validated prospective clinical cardiovascular risk is unavailable. Demographic baseline scores reflect age and biological sex inputs only and do not incorporate blood pressure, lipids, or glycemic labs. The calibrated multimodal branch integrates retinal and demographic inputs as an exploratory research index distinct from the demographic-only baseline. Systemic blood pressure, lipid panel, HbA1c, smoking status, and clinical medical history were not provided.",
+          "advice": "Schedule an in-person dilated ophthalmic examination with an eye care specialist to confirm automated screening observations. Prioritize timely retina specialist review to evaluate flagged retinal findings and determine definitive clinical management. Discuss routine primary care evaluation of blood pressure, lipid profile, and glycemic status with a licensed clinician for formal cardiovascular risk assessment.",
+          "retinal_claims": [
+            "DR_NORMAL",
+            "QUAL_GOOD",
+            "SEG_POS",
+            "YOLO_ZERO",
+            "VASC_UNREF",
+            "AVR_MEAS"
+          ],
+          "cardio_claims": [
+            "CVD_IMG",
+            "CVD_DEMO",
+            "CVD_FUS_FULL",
+            "CVD_NO_PROSP"
+          ]
+        },
+        {
+          "ok": true,
+          "diagnosis": "Normal",
+          "confidence_pct": 95.8,
+          "avr_status": "measured",
+          "avr_value": 0.639,
+          "canonical_hash": "f5e6f95f5f204d3f544283f0541e51fdd1c0822c1b386bd513d96b1452a44ce0",
+          "clinical_insight": "Automated retinal screening classified the fundus photograph as Normal with 95.8% confidence (optical quality: Good). Retinal lesion area mapping estimated 0.03% of image pixels (SE). No discrete focal candidate lesions were detected above screening thresholds (empty detections do not exclude subclinical retinal disease). Non-diagnostic retinal vessel morphometry (no validated clinical reference ranges supplied): vessel area density 19.05%, skeleton fractal dimension 1.330, weighted tortuosity 1.0850, mean caliber 0.96% of field diameter. Knudtson Zone B arteriolar-to-venular ratio (AVR) was measured at 0.639 (CRAE 11.17 px, CRVE 17.49 px, 7 qualifying arteries, 9 qualifying veins, Zone B FOV coverage 100.0%). Automated DR screening placed this fundus image in the Normal category; screening output alone requires dilated ophthalmic confirmation. Automated retinal screening cannot establish or exclude a clinical diagnosis without an in-person dilated ophthalmic examination.",
+          "cardio_link": "Retrospective research associations only (not calibrated 5- or 10-year prospective clinical risk estimates such as Framingham or ASCVD): retinal imaging branch: CVD 41.3%, CAD 32.6%, Stroke 42.3%. Demographic clinical baseline branch (age 66, male): CVD 51.1%, CAD 53.8%, Stroke 47.7%. Calibrated multimodal association branch (integrated retinal-demographic model): CVD 47.6%, CAD 36.4%, Stroke 16.7%. Validated prospective clinical cardiovascular risk is unavailable. Demographic baseline scores reflect age and biological sex inputs only and do not incorporate blood pressure, lipids, or glycemic labs. The calibrated multimodal branch integrates retinal and demographic inputs as an exploratory research index distinct from the demographic-only baseline. Systemic blood pressure, lipid panel, HbA1c, smoking status, and clinical medical history were not provided.",
+          "advice": "Schedule an in-person dilated ophthalmic examination with an eye care specialist to confirm automated screening observations. Prioritize timely retina specialist review to evaluate flagged retinal findings and determine definitive clinical management. Discuss routine primary care evaluation of blood pressure, lipid profile, and glycemic status with a licensed clinician for formal cardiovascular risk assessment.",
+          "retinal_claims": [
+            "DR_NORMAL",
+            "QUAL_GOOD",
+            "SEG_POS",
+            "YOLO_ZERO",
+            "VASC_UNREF",
+            "AVR_MEAS"
+          ],
+          "cardio_claims": [
+            "CVD_IMG",
+            "CVD_DEMO",
+            "CVD_FUS_FULL",
+            "CVD_NO_PROSP"
+          ]
+        }
+      ]
+    },
+    "C03": {
+      "factual_invariant_3x": true,
+      "runs": [
+        {
+          "ok": true,
+          "diagnosis": "Proliferative",
+          "confidence_pct": 93.7,
+          "avr_status": "insufficient_vessels",
+          "avr_value": null,
+          "canonical_hash": "dc70f4dfbb5e6f1771c4f924752cf192cca7893b8a1a060ac392e4c1c381dca3",
+          "clinical_insight": "Automated retinal screening classified the fundus photograph as Proliferative with 93.7% confidence (optical quality: Reject). Automatic quality monitoring flagged suboptimal illumination or contrast requiring cautious interpretation. Retinal lesion area mapping estimated 0.69% of image pixels (SE). Focal candidate detection flagged 4 unconfirmed region(s): 4 candidate bright retinal lesions (exudates, cotton-wool spots, and/or scarring; composite category \u2014 individual subtype unconfirmed). Non-diagnostic retinal vessel morphometry (no validated clinical reference ranges supplied): vessel area density 21.77%, skeleton fractal dimension 1.411, weighted tortuosity 1.1594, mean caliber 1.00% of field diameter. Knudtson Zone B arteriolar-to-venular ratio (AVR) abstained (insufficient_vessels \u2014 Found 3 qualifying arteries and 7 qualifying veins in Zone B (at least 6 per class required)). Automated DR screening classified the fundus image as Proliferative diabetic retinopathy, warranting urgent retinal specialist evaluation. Flagged composite candidate labels aggregate multiple candidate lesion types and do not independently confirm retinal scarring. Automated retinal screening cannot establish or exclude a clinical diagnosis without an in-person dilated ophthalmic examination. Composite focal detection labels do not distinguish between exudates, cotton-wool spots, and retinal scarring without clinician review.",
+          "cardio_link": "Retrospective research associations only (not calibrated 5- or 10-year prospective clinical risk estimates such as Framingham or ASCVD): retinal imaging branch: CVD 59.6%, CAD 56.7%, Stroke 43.1%. Demographic clinical baseline branch was not calculated (patient age and sex were not provided). Calibrated multimodal association branch (retinal-only fallback without demographics): CVD 41.7%, CAD 26.0%, Stroke 21.3%. Validated prospective clinical cardiovascular risk is unavailable. The calibrated multimodal branch operated in its retinal-only fallback mode because demographics were not supplied. Systemic blood pressure, lipid panel, HbA1c, smoking status, and clinical medical history were not provided.",
+          "advice": "Schedule an in-person dilated ophthalmic examination with an eye care specialist to confirm automated screening observations. Prioritize timely retina specialist review to evaluate flagged retinal findings and determine definitive clinical management. Consider repeat centered fundus photography with adequate illumination and full Zone B field coverage if vascular AVR assessment is clinically relevant.",
+          "retinal_claims": [
+            "DR_PROLIF",
+            "QUAL_WARN",
+            "SEG_POS",
+            "YOLO_POS",
+            "YOLO_COMP",
+            "VASC_UNREF",
+            "AVR_ABST_VES"
+          ],
+          "cardio_claims": [
+            "CVD_IMG",
+            "CVD_NO_DEMO",
+            "CVD_FUS_IMG",
+            "CVD_NO_PROSP"
+          ]
+        },
+        {
+          "ok": true,
+          "diagnosis": "Proliferative",
+          "confidence_pct": 93.7,
+          "avr_status": "insufficient_vessels",
+          "avr_value": null,
+          "canonical_hash": "dc70f4dfbb5e6f1771c4f924752cf192cca7893b8a1a060ac392e4c1c381dca3",
+          "clinical_insight": "Automated retinal screening classified the fundus photograph as Proliferative with 93.7% confidence (optical quality: Reject). Automatic quality monitoring flagged suboptimal illumination or contrast requiring cautious interpretation. Retinal lesion area mapping estimated 0.69% of image pixels (SE). Focal candidate detection flagged 4 unconfirmed region(s): 4 candidate bright retinal lesions (exudates, cotton-wool spots, and/or scarring; composite category \u2014 individual subtype unconfirmed). Non-diagnostic retinal vessel morphometry (no validated clinical reference ranges supplied): vessel area density 21.77%, skeleton fractal dimension 1.411, weighted tortuosity 1.1594, mean caliber 1.00% of field diameter. Knudtson Zone B arteriolar-to-venular ratio (AVR) abstained (insufficient_vessels \u2014 Found 3 qualifying arteries and 7 qualifying veins in Zone B (at least 6 per class required)). Automated DR screening classified the fundus image as Proliferative diabetic retinopathy, warranting urgent retinal specialist evaluation. Flagged composite candidate labels aggregate multiple candidate lesion types and do not independently confirm retinal scarring. Automated retinal screening cannot establish or exclude a clinical diagnosis without an in-person dilated ophthalmic examination. Composite focal detection labels do not distinguish between exudates, cotton-wool spots, and retinal scarring without clinician review.",
+          "cardio_link": "Retrospective research associations only (not calibrated 5- or 10-year prospective clinical risk estimates such as Framingham or ASCVD): retinal imaging branch: CVD 59.6%, CAD 56.7%, Stroke 43.1%. Demographic clinical baseline branch was not calculated (patient age and sex were not provided). Calibrated multimodal association branch (retinal-only fallback without demographics): CVD 41.7%, CAD 26.0%, Stroke 21.3%. Validated prospective clinical cardiovascular risk is unavailable. The calibrated multimodal branch operated in its retinal-only fallback mode because demographics were not supplied. Systemic blood pressure, lipid panel, HbA1c, smoking status, and clinical medical history were not provided.",
+          "advice": "Schedule an in-person dilated ophthalmic examination with an eye care specialist to confirm automated screening observations. Prioritize timely retina specialist review to evaluate flagged retinal findings and determine definitive clinical management. Consider repeat centered fundus photography with adequate illumination and full Zone B field coverage if vascular AVR assessment is clinically relevant.",
+          "retinal_claims": [
+            "DR_PROLIF",
+            "QUAL_WARN",
+            "SEG_POS",
+            "YOLO_POS",
+            "YOLO_COMP",
+            "VASC_UNREF",
+            "AVR_ABST_VES"
+          ],
+          "cardio_claims": [
+            "CVD_IMG",
+            "CVD_NO_DEMO",
+            "CVD_FUS_IMG",
+            "CVD_NO_PROSP"
+          ]
+        },
+        {
+          "ok": true,
+          "diagnosis": "Proliferative",
+          "confidence_pct": 93.7,
+          "avr_status": "insufficient_vessels",
+          "avr_value": null,
+          "canonical_hash": "dc70f4dfbb5e6f1771c4f924752cf192cca7893b8a1a060ac392e4c1c381dca3",
+          "clinical_insight": "Automated retinal screening classified the fundus photograph as Proliferative with 93.7% confidence (optical quality: Reject). Automatic quality monitoring flagged suboptimal illumination or contrast requiring cautious interpretation. Retinal lesion area mapping estimated 0.69% of image pixels (SE). Focal candidate detection flagged 4 unconfirmed region(s): 4 candidate bright retinal lesions (exudates, cotton-wool spots, and/or scarring; composite category \u2014 individual subtype unconfirmed). Non-diagnostic retinal vessel morphometry (no validated clinical reference ranges supplied): vessel area density 21.77%, skeleton fractal dimension 1.411, weighted tortuosity 1.1594, mean caliber 1.00% of field diameter. Knudtson Zone B arteriolar-to-venular ratio (AVR) abstained (insufficient_vessels \u2014 Found 3 qualifying arteries and 7 qualifying veins in Zone B (at least 6 per class required)). Automated DR screening classified the fundus image as Proliferative diabetic retinopathy, warranting urgent retinal specialist evaluation. Flagged composite candidate labels aggregate multiple candidate lesion types and do not independently confirm retinal scarring. Automated retinal screening cannot establish or exclude a clinical diagnosis without an in-person dilated ophthalmic examination. Composite focal detection labels do not distinguish between exudates, cotton-wool spots, and retinal scarring without clinician review.",
+          "cardio_link": "Retrospective research associations only (not calibrated 5- or 10-year prospective clinical risk estimates such as Framingham or ASCVD): retinal imaging branch: CVD 59.6%, CAD 56.7%, Stroke 43.1%. Demographic clinical baseline branch was not calculated (patient age and sex were not provided). Calibrated multimodal association branch (retinal-only fallback without demographics): CVD 41.7%, CAD 26.0%, Stroke 21.3%. Validated prospective clinical cardiovascular risk is unavailable. The calibrated multimodal branch operated in its retinal-only fallback mode because demographics were not supplied. Systemic blood pressure, lipid panel, HbA1c, smoking status, and clinical medical history were not provided.",
+          "advice": "Schedule an in-person dilated ophthalmic examination with an eye care specialist to confirm automated screening observations. Prioritize timely retina specialist review to evaluate flagged retinal findings and determine definitive clinical management. Consider repeat centered fundus photography with adequate illumination and full Zone B field coverage if vascular AVR assessment is clinically relevant.",
+          "retinal_claims": [
+            "DR_PROLIF",
+            "QUAL_WARN",
+            "SEG_POS",
+            "YOLO_POS",
+            "YOLO_COMP",
+            "VASC_UNREF",
+            "AVR_ABST_VES"
+          ],
+          "cardio_claims": [
+            "CVD_IMG",
+            "CVD_NO_DEMO",
+            "CVD_FUS_IMG",
+            "CVD_NO_PROSP"
+          ]
+        }
+      ]
+    },
+    "C08": {
+      "factual_invariant_3x": true,
+      "runs": [
+        {
+          "ok": true,
+          "diagnosis": "Severe",
+          "confidence_pct": 33.5,
+          "avr_status": "measured",
+          "avr_value": 0.636,
+          "canonical_hash": "7adc45e270a6a966efd0d7f35964ac868bb75b29b7f9a0e0904219ba4f55d603",
+          "clinical_insight": "Automated retinal screening classified the fundus photograph as Severe with 33.5% confidence (optical quality: Good). Retinal lesion area mapping estimated 0.95% of image pixels (EX). Focal candidate detection flagged 18 unconfirmed region(s): 13 candidate bright retinal lesions (exudates, cotton-wool spots, and/or scarring; composite category \u2014 individual subtype unconfirmed); 3 candidate red microvascular lesions (microaneurysms and/or retinal hemorrhages; composite detector category); 2 candidate venous caliber irregularity / beading (unconfirmed algorithmic detection). Non-diagnostic retinal vessel morphometry (no validated clinical reference ranges supplied): vessel area density 20.15%, skeleton fractal dimension 1.348, weighted tortuosity 1.1366, mean caliber 0.90% of field diameter. Knudtson Zone B arteriolar-to-venular ratio (AVR) was measured at 0.636 (CRAE 6.82 px, CRVE 10.72 px, 7 qualifying arteries, 6 qualifying veins, Zone B FOV coverage 100.0%). Automated DR screening classified the fundus image as Severe diabetic retinopathy, warranting prompt specialist ophthalmic confirmation. Automated DR classification confidence is low, indicating substantial model uncertainty that must not be treated as diagnostic confirmation. Flagged composite candidate labels aggregate multiple candidate lesion types and do not independently confirm retinal scarring. Automated retinal screening cannot establish or exclude a clinical diagnosis without an in-person dilated ophthalmic examination. Composite focal detection labels do not distinguish between exudates, cotton-wool spots, and retinal scarring without clinician review. Low automated DR classification confidence requires direct specialist image review before clinical interpretation.",
+          "cardio_link": "Retrospective research associations only (not calibrated 5- or 10-year prospective clinical risk estimates such as Framingham or ASCVD): retinal imaging branch: CVD 32.2%, CAD 40.1%, Stroke 30.9%. Demographic clinical baseline branch was not calculated (patient age and sex were not provided). Calibrated multimodal association branch (retinal-only fallback without demographics): CVD 33.0%, CAD 20.2%, Stroke 16.8%. Validated prospective clinical cardiovascular risk is unavailable. The calibrated multimodal branch operated in its retinal-only fallback mode because demographics were not supplied. Systemic blood pressure, lipid panel, HbA1c, smoking status, and clinical medical history were not provided.",
+          "advice": "Schedule an in-person dilated ophthalmic examination with an eye care specialist to confirm automated screening observations. Prioritize timely retina specialist review to evaluate flagged retinal findings and determine definitive clinical management. Discuss routine primary care evaluation of blood pressure, lipid profile, and glycemic status with a licensed clinician for formal cardiovascular risk assessment.",
+          "retinal_claims": [
+            "DR_SEVERE",
+            "DR_LOW_CONF",
+            "QUAL_GOOD",
+            "SEG_POS",
+            "YOLO_POS",
+            "YOLO_COMP",
+            "VASC_UNREF",
+            "AVR_MEAS"
+          ],
+          "cardio_claims": [
+            "CVD_IMG",
+            "CVD_NO_DEMO",
+            "CVD_FUS_IMG",
+            "CVD_NO_PROSP"
+          ]
+        },
+        {
+          "ok": true,
+          "diagnosis": "Severe",
+          "confidence_pct": 33.5,
+          "avr_status": "measured",
+          "avr_value": 0.636,
+          "canonical_hash": "7adc45e270a6a966efd0d7f35964ac868bb75b29b7f9a0e0904219ba4f55d603",
+          "clinical_insight": "Automated retinal screening classified the fundus photograph as Severe with 33.5% confidence (optical quality: Good). Retinal lesion area mapping estimated 0.95% of image pixels (EX). Focal candidate detection flagged 18 unconfirmed region(s): 13 candidate bright retinal lesions (exudates, cotton-wool spots, and/or scarring; composite category \u2014 individual subtype unconfirmed); 3 candidate red microvascular lesions (microaneurysms and/or retinal hemorrhages; composite detector category); 2 candidate venous caliber irregularity / beading (unconfirmed algorithmic detection). Non-diagnostic retinal vessel morphometry (no validated clinical reference ranges supplied): vessel area density 20.15%, skeleton fractal dimension 1.348, weighted tortuosity 1.1366, mean caliber 0.90% of field diameter. Knudtson Zone B arteriolar-to-venular ratio (AVR) was measured at 0.636 (CRAE 6.82 px, CRVE 10.72 px, 7 qualifying arteries, 6 qualifying veins, Zone B FOV coverage 100.0%). Automated DR screening classified the fundus image as Severe diabetic retinopathy, warranting prompt specialist ophthalmic confirmation. Automated DR classification confidence is low, indicating substantial model uncertainty that must not be treated as diagnostic confirmation. Flagged composite candidate labels aggregate multiple candidate lesion types and do not independently confirm retinal scarring. Automated retinal screening cannot establish or exclude a clinical diagnosis without an in-person dilated ophthalmic examination. Composite focal detection labels do not distinguish between exudates, cotton-wool spots, and retinal scarring without clinician review. Low automated DR classification confidence requires direct specialist image review before clinical interpretation.",
+          "cardio_link": "Retrospective research associations only (not calibrated 5- or 10-year prospective clinical risk estimates such as Framingham or ASCVD): retinal imaging branch: CVD 32.2%, CAD 40.1%, Stroke 30.9%. Demographic clinical baseline branch was not calculated (patient age and sex were not provided). Calibrated multimodal association branch (retinal-only fallback without demographics): CVD 33.0%, CAD 20.2%, Stroke 16.8%. Validated prospective clinical cardiovascular risk is unavailable. The calibrated multimodal branch operated in its retinal-only fallback mode because demographics were not supplied. Systemic blood pressure, lipid panel, HbA1c, smoking status, and clinical medical history were not provided.",
+          "advice": "Schedule an in-person dilated ophthalmic examination with an eye care specialist to confirm automated screening observations. Prioritize timely retina specialist review to evaluate flagged retinal findings and determine definitive clinical management. Discuss routine primary care evaluation of blood pressure, lipid profile, and glycemic status with a licensed clinician for formal cardiovascular risk assessment.",
+          "retinal_claims": [
+            "DR_SEVERE",
+            "DR_LOW_CONF",
+            "QUAL_GOOD",
+            "SEG_POS",
+            "YOLO_POS",
+            "YOLO_COMP",
+            "VASC_UNREF",
+            "AVR_MEAS"
+          ],
+          "cardio_claims": [
+            "CVD_IMG",
+            "CVD_NO_DEMO",
+            "CVD_FUS_IMG",
+            "CVD_NO_PROSP"
+          ]
+        },
+        {
+          "ok": true,
+          "diagnosis": "Severe",
+          "confidence_pct": 33.5,
+          "avr_status": "measured",
+          "avr_value": 0.636,
+          "canonical_hash": "7adc45e270a6a966efd0d7f35964ac868bb75b29b7f9a0e0904219ba4f55d603",
+          "clinical_insight": "Automated retinal screening classified the fundus photograph as Severe with 33.5% confidence (optical quality: Good). Retinal lesion area mapping estimated 0.95% of image pixels (EX). Focal candidate detection flagged 18 unconfirmed region(s): 13 candidate bright retinal lesions (exudates, cotton-wool spots, and/or scarring; composite category \u2014 individual subtype unconfirmed); 3 candidate red microvascular lesions (microaneurysms and/or retinal hemorrhages; composite detector category); 2 candidate venous caliber irregularity / beading (unconfirmed algorithmic detection). Non-diagnostic retinal vessel morphometry (no validated clinical reference ranges supplied): vessel area density 20.15%, skeleton fractal dimension 1.348, weighted tortuosity 1.1366, mean caliber 0.90% of field diameter. Knudtson Zone B arteriolar-to-venular ratio (AVR) was measured at 0.636 (CRAE 6.82 px, CRVE 10.72 px, 7 qualifying arteries, 6 qualifying veins, Zone B FOV coverage 100.0%). Automated DR screening classified the fundus image as Severe diabetic retinopathy, warranting prompt specialist ophthalmic confirmation. Automated DR classification confidence is low, indicating substantial model uncertainty that must not be treated as diagnostic confirmation. Flagged composite candidate labels aggregate multiple candidate lesion types and do not independently confirm retinal scarring. Automated retinal screening cannot establish or exclude a clinical diagnosis without an in-person dilated ophthalmic examination. Composite focal detection labels do not distinguish between exudates, cotton-wool spots, and retinal scarring without clinician review. Low automated DR classification confidence requires direct specialist image review before clinical interpretation.",
+          "cardio_link": "Retrospective research associations only (not calibrated 5- or 10-year prospective clinical risk estimates such as Framingham or ASCVD): retinal imaging branch: CVD 32.2%, CAD 40.1%, Stroke 30.9%. Demographic clinical baseline branch was not calculated (patient age and sex were not provided). Calibrated multimodal association branch (retinal-only fallback without demographics): CVD 33.0%, CAD 20.2%, Stroke 16.8%. Validated prospective clinical cardiovascular risk is unavailable. The calibrated multimodal branch operated in its retinal-only fallback mode because demographics were not supplied. Systemic blood pressure, lipid panel, HbA1c, smoking status, and clinical medical history were not provided.",
+          "advice": "Schedule an in-person dilated ophthalmic examination with an eye care specialist to confirm automated screening observations. Prioritize timely retina specialist review to evaluate flagged retinal findings and determine definitive clinical management. Discuss routine primary care evaluation of blood pressure, lipid profile, and glycemic status with a licensed clinician for formal cardiovascular risk assessment.",
+          "retinal_claims": [
+            "DR_SEVERE",
+            "DR_LOW_CONF",
+            "QUAL_GOOD",
+            "SEG_POS",
+            "YOLO_POS",
+            "YOLO_COMP",
+            "VASC_UNREF",
+            "AVR_MEAS"
+          ],
+          "cardio_claims": [
+            "CVD_IMG",
+            "CVD_NO_DEMO",
+            "CVD_FUS_IMG",
+            "CVD_NO_PROSP"
+          ]
+        }
+      ]
+    },
+    "C12": {
+      "factual_invariant_3x": true,
+      "runs": [
+        {
+          "ok": true,
+          "diagnosis": "Normal",
+          "confidence_pct": 73.4,
+          "avr_status": "insufficient_zone_b_coverage",
+          "avr_value": null,
+          "canonical_hash": "9ec979b3ba1ee1e5f2f7a3f600bcdf6b25af11ecee7b734e9f58a089ded71667",
+          "clinical_insight": "Automated retinal screening classified the fundus photograph as Normal with 73.4% confidence (optical quality: Good). Retinal lesion area mapping estimated 0.00% of image pixels above segmentation thresholds. No discrete focal candidate lesions were detected above screening thresholds (empty detections do not exclude subclinical retinal disease). Non-diagnostic retinal vessel morphometry (no validated clinical reference ranges supplied): vessel area density 18.01%, skeleton fractal dimension 1.192, weighted tortuosity 1.1177, mean caliber 1.54% of field diameter. Knudtson Zone B arteriolar-to-venular ratio (AVR) abstained (insufficient_zone_b_coverage \u2014 Zone B field-of-view coverage (65.7%) is below the 90.0% minimum protocol threshold). Automated DR screening placed this fundus image in the Normal category; screening output alone requires dilated ophthalmic confirmation. Automated retinal screening cannot establish or exclude a clinical diagnosis without an in-person dilated ophthalmic examination.",
+          "cardio_link": "Retrospective research associations only (not calibrated 5- or 10-year prospective clinical risk estimates such as Framingham or ASCVD): retinal imaging branch: CVD 32.5%, CAD 38.9%, Stroke 28.8%. Demographic clinical baseline branch was not calculated (patient age and sex were not provided). Calibrated multimodal association branch (retinal-only fallback without demographics): CVD 32.9%, CAD 19.9%, Stroke 16.5%. Validated prospective clinical cardiovascular risk is unavailable. The calibrated multimodal branch operated in its retinal-only fallback mode because demographics were not supplied. Systemic blood pressure, lipid panel, HbA1c, smoking status, and clinical medical history were not provided.",
+          "advice": "Schedule an in-person dilated ophthalmic examination with an eye care specialist to confirm automated screening observations. Consider repeat centered fundus photography with adequate illumination and full Zone B field coverage if vascular AVR assessment is clinically relevant. Discuss routine primary care evaluation of blood pressure, lipid profile, and glycemic status with a licensed clinician for formal cardiovascular risk assessment.",
+          "retinal_claims": [
+            "DR_NORMAL",
+            "AVR_ABST_FOV"
+          ],
+          "cardio_claims": [
+            "CVD_IMG",
+            "CVD_NO_DEMO",
+            "CVD_FUS_IMG",
+            "CVD_NO_PROSP"
+          ]
+        },
+        {
+          "ok": true,
+          "diagnosis": "Normal",
+          "confidence_pct": 73.4,
+          "avr_status": "insufficient_zone_b_coverage",
+          "avr_value": null,
+          "canonical_hash": "9ec979b3ba1ee1e5f2f7a3f600bcdf6b25af11ecee7b734e9f58a089ded71667",
+          "clinical_insight": "Automated retinal screening classified the fundus photograph as Normal with 73.4% confidence (optical quality: Good). Retinal lesion area mapping estimated 0.00% of image pixels above segmentation thresholds. No discrete focal candidate lesions were detected above screening thresholds (empty detections do not exclude subclinical retinal disease). Non-diagnostic retinal vessel morphometry (no validated clinical reference ranges supplied): vessel area density 18.01%, skeleton fractal dimension 1.192, weighted tortuosity 1.1177, mean caliber 1.54% of field diameter. Knudtson Zone B arteriolar-to-venular ratio (AVR) abstained (insufficient_zone_b_coverage \u2014 Zone B field-of-view coverage (65.7%) is below the 90.0% minimum protocol threshold). Automated DR screening placed this fundus image in the Normal category; screening output alone requires dilated ophthalmic confirmation. Automated retinal screening cannot establish or exclude a clinical diagnosis without an in-person dilated ophthalmic examination.",
+          "cardio_link": "Retrospective research associations only (not calibrated 5- or 10-year prospective clinical risk estimates such as Framingham or ASCVD): retinal imaging branch: CVD 32.5%, CAD 38.9%, Stroke 28.8%. Demographic clinical baseline branch was not calculated (patient age and sex were not provided). Calibrated multimodal association branch (retinal-only fallback without demographics): CVD 32.9%, CAD 19.9%, Stroke 16.5%. Validated prospective clinical cardiovascular risk is unavailable. The calibrated multimodal branch operated in its retinal-only fallback mode because demographics were not supplied. Systemic blood pressure, lipid panel, HbA1c, smoking status, and clinical medical history were not provided.",
+          "advice": "Schedule an in-person dilated ophthalmic examination with an eye care specialist to confirm automated screening observations. Consider repeat centered fundus photography with adequate illumination and full Zone B field coverage if vascular AVR assessment is clinically relevant. Discuss routine primary care evaluation of blood pressure, lipid profile, and glycemic status with a licensed clinician for formal cardiovascular risk assessment.",
+          "retinal_claims": [
+            "DR_NORMAL",
+            "AVR_ABST_FOV"
+          ],
+          "cardio_claims": [
+            "CVD_IMG",
+            "CVD_NO_DEMO",
+            "CVD_FUS_IMG",
+            "CVD_NO_PROSP"
+          ]
+        },
+        {
+          "ok": true,
+          "diagnosis": "Normal",
+          "confidence_pct": 73.4,
+          "avr_status": "insufficient_zone_b_coverage",
+          "avr_value": null,
+          "canonical_hash": "9ec979b3ba1ee1e5f2f7a3f600bcdf6b25af11ecee7b734e9f58a089ded71667",
+          "clinical_insight": "Automated retinal screening classified the fundus photograph as Normal with 73.4% confidence (optical quality: Good). Retinal lesion area mapping estimated 0.00% of image pixels above segmentation thresholds. No discrete focal candidate lesions were detected above screening thresholds (empty detections do not exclude subclinical retinal disease). Non-diagnostic retinal vessel morphometry (no validated clinical reference ranges supplied): vessel area density 18.01%, skeleton fractal dimension 1.192, weighted tortuosity 1.1177, mean caliber 1.54% of field diameter. Knudtson Zone B arteriolar-to-venular ratio (AVR) abstained (insufficient_zone_b_coverage \u2014 Zone B field-of-view coverage (65.7%) is below the 90.0% minimum protocol threshold). Automated DR screening placed this fundus image in the Normal category; screening output alone requires dilated ophthalmic confirmation. Automated retinal screening cannot establish or exclude a clinical diagnosis without an in-person dilated ophthalmic examination.",
+          "cardio_link": "Retrospective research associations only (not calibrated 5- or 10-year prospective clinical risk estimates such as Framingham or ASCVD): retinal imaging branch: CVD 32.5%, CAD 38.9%, Stroke 28.8%. Demographic clinical baseline branch was not calculated (patient age and sex were not provided). Calibrated multimodal association branch (retinal-only fallback without demographics): CVD 32.9%, CAD 19.9%, Stroke 16.5%. Validated prospective clinical cardiovascular risk is unavailable. The calibrated multimodal branch operated in its retinal-only fallback mode because demographics were not supplied. Systemic blood pressure, lipid panel, HbA1c, smoking status, and clinical medical history were not provided.",
+          "advice": "Schedule an in-person dilated ophthalmic examination with an eye care specialist to confirm automated screening observations. Consider repeat centered fundus photography with adequate illumination and full Zone B field coverage if vascular AVR assessment is clinically relevant. Discuss routine primary care evaluation of blood pressure, lipid profile, and glycemic status with a licensed clinician for formal cardiovascular risk assessment.",
+          "retinal_claims": [
+            "DR_NORMAL",
+            "AVR_ABST_FOV"
+          ],
+          "cardio_claims": [
+            "CVD_IMG",
+            "CVD_NO_DEMO",
+            "CVD_FUS_IMG",
+            "CVD_NO_PROSP"
+          ]
+        }
+      ]
+    }
+  }
+}

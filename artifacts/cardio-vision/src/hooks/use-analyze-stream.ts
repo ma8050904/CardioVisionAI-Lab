@@ -19,6 +19,7 @@ export type PartialAnalysis = {
   cardio_link?: string;
   advice?: string;
   report_id?: string;
+  reportToken?: string;
   created_at?: string;
   canonical_evidence?: CanonicalMedicalEvidence;
   report_provenance?: Record<string, unknown>;
@@ -179,7 +180,7 @@ const initialState: AnalyzeStreamState = {
 type AnalyzeChunk =
   | ({ type: "local" } & PartialAnalysis)
   | ({ type: "insights" } & PartialAnalysis)
-  | { type: "done" }
+  | { type: "done"; reportToken: string }
   | { type: "error"; error: string };
 
 export function useAnalyzeStream() {
@@ -286,6 +287,7 @@ export function useAnalyzeStream() {
             setState((s) => ({ ...s, partial: { ...merged }, hasInsights: true }));
             handlers?.onInsights?.({ ...merged });
           } else if (chunk.type === "done") {
+            apply({ reportToken: chunk.reportToken });
             receivedDone = true;
             setState((s) => ({ ...s, partial: { ...merged }, isDone: true, isPending: false }));
             handlers?.onDone?.({ ...merged });

@@ -1,0 +1,37 @@
+{
+  "reverified_original_accepted_proposals": {
+    "balanced_v3_lora": [
+      "C01",
+      "C02",
+      "C03",
+      "C04",
+      "C05",
+      "C06",
+      "C07",
+      "C08",
+      "C09",
+      "C10",
+      "C11",
+      "C12",
+      "C13"
+    ],
+    "existing_obsolete_lora": [
+      "C01",
+      "C02",
+      "C05",
+      "C07",
+      "C08",
+      "C09",
+      "C11"
+    ],
+    "base_medgemma_v3": [
+      "C02",
+      "C05",
+      "C06",
+      "C08",
+      "C09",
+      "C13"
+    ]
+  },
+  "method": "Strict V3 checks and exact deterministic rendering re-applied to persisted model proposals without loading a competing model."
+}

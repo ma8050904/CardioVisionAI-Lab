@@ -1,0 +1,5 @@
+{
+  "sandbox_profile": "(version 1) (allow default) (deny network-outbound) (allow network-outbound (remote ip \"localhost:*\"))",
+  "ipv4_loopback_connection_allowed": true,
+  "external_test_net_connection_denied_by_os": true
+}

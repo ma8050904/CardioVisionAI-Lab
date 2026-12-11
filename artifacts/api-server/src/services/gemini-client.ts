@@ -87,6 +87,7 @@ async function generateLocalMedGemmaContent(
       prompt: promptText,
       max_tokens: config?.maxOutputTokens ? Math.min(config.maxOutputTokens, 1536) : 512,
       temperature: typeof config?.temperature === "number" ? config.temperature : 0.15,
+      json_mode: config?.responseMimeType === "application/json",
     }),
   });
   if (!res.ok) {

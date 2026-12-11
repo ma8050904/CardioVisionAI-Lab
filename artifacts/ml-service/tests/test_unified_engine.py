@@ -47,6 +47,7 @@ def test_p0_fail_closed_missing_checkpoint(tmp_path):
     assert engine.eyepacs_model is None, "Untrained model was silently created! Must fail-closed!"
 
 
+@pytest.mark.legacy_pytorch_checkpoint
 def test_p1_eyeq_quality_gate():
     """Verify EyeQ detects and flags non-fundus / degraded images as Reject."""
     engine = get_engine()
@@ -65,6 +66,7 @@ def test_p1_eyeq_quality_gate():
     assert res["is_acceptable"] is False
 
 
+@pytest.mark.legacy_pytorch_checkpoint
 def test_p1_eyepacs_five_class_classification():
     """Verify EyePACS outputs genuine 5-class probability distribution."""
     engine = get_engine()
@@ -85,6 +87,7 @@ def test_p1_eyepacs_five_class_classification():
     assert np.isclose(sum(pipeline_res["all_probs"].values()), 1.0, atol=1e-3)
 
 
+@pytest.mark.legacy_pytorch_checkpoint
 def test_p1_clinical_cvd_experimental_scores():
     """Verify Clinical CVD calculates genuine experimental association scores."""
     engine = get_engine()
@@ -104,6 +107,7 @@ def test_p1_clinical_cvd_experimental_scores():
     assert "experimental research" in res["disclaimer"].lower()
 
 
+@pytest.mark.legacy_pytorch_checkpoint
 def test_p1_clinical_cvd_missing_covariates():
     """Verify that omitting Age/Sex does not invent a cardiovascular risk score."""
     engine = get_engine()
@@ -112,6 +116,7 @@ def test_p1_clinical_cvd_missing_covariates():
     assert res["is_experimental"] is True
 
 
+@pytest.mark.legacy_pytorch_checkpoint
 def test_p1_segformer_inference():
     """Verify SegFormer outputs segmentation overlay and finding list."""
     engine = get_engine()
@@ -122,6 +127,7 @@ def test_p1_segformer_inference():
         assert isinstance(findings, list)
 
 
+@pytest.mark.legacy_pytorch_checkpoint
 def test_p1_yolo_inference():
     """Verify YOLOv11x inference returns formatted boxes and image."""
     engine = get_engine()
@@ -132,6 +138,7 @@ def test_p1_yolo_inference():
         assert isinstance(boxes, list)
 
 
+@pytest.mark.legacy_pytorch_checkpoint
 def test_p1_retfound_image_inference():
     """Verify RETFound ViT-Large runs real image inference and produces multitask targets."""
     engine = get_engine()
@@ -149,6 +156,7 @@ def test_p1_retfound_image_inference():
     assert 0.0 <= res["targets"]["Stroke"]["score"] <= 1.0
 
 
+@pytest.mark.legacy_pytorch_checkpoint
 def test_p1_full_pipeline_contract():
     """Verify complete response schema alignment with frontend and API expectations."""
     engine = get_engine()
@@ -188,6 +196,7 @@ def test_p1_full_pipeline_contract():
     assert "multimodal fusion unavailable" in res_no_cov["model_provenance"]["cvd_association"]
 
 
+@pytest.mark.legacy_pytorch_checkpoint
 def test_p1_eyeq_shadow_mode_accepts_interpretable_retina():
     """Verify an interpretable retinal image proceeds automatically even when EyeQ predicts Reject."""
     engine = get_engine()
@@ -207,6 +216,7 @@ def test_p1_eyeq_shadow_mode_accepts_interpretable_retina():
     assert full_res["diagnosis"] in engine.DR_CLASSES
 
 
+@pytest.mark.legacy_pytorch_checkpoint
 def test_p1_uninterpretable_images_rejected_by_safeguard():
     """Verify genuinely uninterpretable images (blank, pure noise, non-retinal blue/gray) are rejected."""
     engine = get_engine()
@@ -227,6 +237,7 @@ def test_p1_uninterpretable_images_rejected_by_safeguard():
         engine.run_full_pipeline(non_retinal_img)
 
 
+@pytest.mark.legacy_pytorch_checkpoint
 def test_p1_rgba_png_segformer_and_pipeline():
     """Verify RGBA PNG images do not fail with 4-channel broadcast errors in SegFormer."""
     engine = get_engine()
@@ -237,6 +248,7 @@ def test_p1_rgba_png_segformer_and_pipeline():
     assert isinstance(findings, list)
 
 
+@pytest.mark.legacy_pytorch_checkpoint
 def test_p1_preprocessing_error_never_masquerades_as_reject(monkeypatch):
     """Verify EyeQ preprocessing exceptions return PREPROCESSING_ERROR and never fabricate a 100% Reject prediction."""
     import inference_engine

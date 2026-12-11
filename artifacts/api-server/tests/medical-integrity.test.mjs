@@ -7,6 +7,9 @@ import path from "node:path";
 import crypto from "node:crypto";
 import { spawn } from "node:child_process";
 import { fileURLToPath } from "node:url";
+import { buildCanonicalMedicalEvidence } from "../src/services/canonical-evidence.ts";
+import { validateClinicalTextAgainstEvidence } from "../src/services/evidence-validator.ts";
+import { verifyRoleClaimSelection, renderVerifiedRoleAssessment } from "../src/services/council-claims.ts";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const base = path.resolve(__dirname, "..");
@@ -200,21 +203,29 @@ test("Medical Integrity Recovery: compact AVR payload, retry-insights local rout
     assert.equal(capturedReportPayloads.length, 2, "/cardio/retry-insights must call local MedGemma /report-stream (DEF-009)");
 
     // 3. DEF-006 & DEF-007: Medical Council must send measured AVR 0.639 (NOT "AVR not assessed") AND reject 100x lesion + normal-range hallucinations!
-    const councilRes = await fetch(`${api}/cardio/medical-council/deliberate`, {
+    const callCouncil = (endpoint, body) => fetch(`${api}/cardio/medical-council/${endpoint}`, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({
+      body: JSON.stringify(body),
+    });
+    for (const endpoint of ["deliberate", "ask"]) {
+      const denied = await callCouncil(endpoint, {
         report_id: localChunk.report_id,
-        lang: "en",
-        evidence: {
-          report_id: localChunk.report_id,
-          canonical_evidence: localChunk.canonical_evidence,
-        },
-      }),
+        token: "0".repeat(32),
+        question: "What was measured?",
+      });
+      assert.equal(denied.status, 403);
+    }
+    assert.equal(capturedChatPayloads.length, 0);
+    const councilRes = await callCouncil("deliberate", {
+      report_id: localChunk.report_id,
+      token: doneChunk.reportToken,
+      evidence: { diagnosis: "Proliferative", confidence: 100 },
     });
     assert.equal(councilRes.status, 200);
     const council = await councilRes.json();
     assert.equal(council.report_id, localChunk.report_id);
+    assert.equal(council.canonical_evidence_hash, localChunk.canonical_evidence.canonical_hash);
     assert.equal(council.is_simulated_ai_council, true);
     assert.ok(capturedChatPayloads.length > 0);
     assert.ok(capturedChatPayloads[0].prompt.includes("0.639"), "Council evidence must include measured AVR 0.639 (DEF-006)");
@@ -226,9 +237,86 @@ test("Medical Integrity Recovery: compact AVR payload, retry-insights local rout
     assert.ok(!serializedCouncil.toLowerCase().includes("within normal limits"), "Unvalidated normal-range claim must never reach CMO verdict (DEF-007)");
     assert.ok(!serializedCouncil.toLowerCase().includes("three percent"), "Unvalidated 100x lesion error must never reach CMO verdict (DEF-007)");
     assert.ok(serializedCouncil.includes("0.639"), "CMO synthesis must preserve measured AVR 0.639");
+    const ask = await callCouncil("ask", {
+      report_id: localChunk.report_id,
+      token: doneChunk.reportToken,
+      question: "What eye vessel evidence is available?",
+      evidence: { diagnosis: "Proliferative", confidence: 100 },
+    });
+    assert.equal(ask.status, 200);
+    const answer = await ask.json();
+    assert.equal(answer.report_id, localChunk.report_id);
+    assert.match(answer.supervisor_verdict, /0\.639/);
+    assert.doesNotMatch(answer.supervisor_verdict, /Proliferative/);
   } finally {
     child.kill("SIGTERM");
     mockMlServer.close();
     await fs.rm(reportsDir, { recursive: true, force: true });
   }
+});
+
+test("Structural Claim-Level Grounding & C05 Disease-Exclusion Regression (DEF-004 & DEF-007)", () => {
+  const measuredEv = buildCanonicalMedicalEvidence({
+    diagnosis: "Normal",
+    confidence: 92.0,
+    quality: { quality_label: "Good", eyeq_shadow_rejected: false },
+    segformer_summary: { lesion_ratio: 0.0003, lesion_classes_present: ["SE"] },
+    vascular_biomarkers: {
+      trained_vessel_model: true,
+      vad: 0.1737,
+      fractal_dimension_skeleton: 1.307,
+      tortuosity_wmean: 1.1365,
+      mean_caliber_fov_pct: 0.93,
+      avr: { status: "measured", avr: 0.899, crae_px: 8.19, crve_px: 9.11, artery_candidates: 9, vein_candidates: 6, zone_b_fov_fraction: 1.0 },
+    },
+    cvd_experimental: {
+      image_retfound: { status: "CALCULATED", targets: { CVD: { score_pct: 40.9 }, CAD: { score_pct: 46.7 }, Stroke: { score_pct: 37.6 } } },
+      multimodal_fusion: { status: "CALCULATED", mode: "no_demographics", targets: { CVD: { score_pct: 35.8 }, CAD: { score_pct: 22.3 }, Stroke: { score_pct: 18.3 } } },
+    },
+  });
+
+  // Exact C05 regression + adversarial paraphrases must be rejected
+  for (const unsafe of [
+    "Automated screening observations indicate the absence of acute ocular pathology requiring dilated ophthalmic confirmation.",
+    "The fundus is free of ocular pathology.",
+    "Automated analysis rules out diabetic retinopathy.",
+    "Retinal vessels show unremarkable vasculature.",
+  ]) {
+    const chk = validateClinicalTextAgainstEvidence(measuredEv, unsafe);
+    assert.equal(chk.valid, false, `Must reject unsafe claim: ${unsafe}`);
+  }
+
+  // Council structural claim grounding rejects false preconditions
+  const badCardio = verifyRoleClaimSelection("cardiologist", measuredEv, {
+    claim_ids: ["CARD_RETFOUND_BRANCH", "CARD_DEMO_BRANCH", "CARD_NO_PROSPECTIVE_RISK"],
+    limitation_id: "LIM_RETROSPECTIVE_CVD",
+  });
+  assert.equal(badCardio.valid, false);
+  assert.ok(badCardio.violations.some((v) => v.includes("CARD_DEMO_BRANCH")));
+
+  const abstainedEv = buildCanonicalMedicalEvidence({
+    diagnosis: "Normal",
+    confidence: 73.4,
+    vascular_biomarkers: {
+      trained_vessel_model: true,
+      avr: { status: "insufficient_zone_b_coverage", avr: null, zone_b_fov_fraction: 0.657 },
+    },
+  });
+  const badAvr = verifyRoleClaimSelection("ophthalmologist", abstainedEv, {
+    claim_ids: ["RET_DR_NORMAL", "RET_AVR_MEASURED"],
+    limitation_id: "LIM_AVR_ABSTAINED",
+  });
+  assert.equal(badAvr.valid, false);
+  assert.ok(badAvr.violations.some((v) => v.includes("RET_AVR_MEASURED")));
+
+  // Valid structural selection renders exact verified figures with zero prose violations
+  const goodRet = verifyRoleClaimSelection("ophthalmologist", measuredEv, {
+    claim_ids: ["RET_DR_NORMAL", "RET_SEG_POS", "RET_AVR_MEASURED"],
+    limitation_id: "LIM_NO_VASC_REF",
+  });
+  assert.equal(goodRet.valid, true);
+  const rendered = renderVerifiedRoleAssessment("ophthalmologist", measuredEv, goodRet.claim_ids, goodRet.limitation_id);
+  assert.ok(rendered.interpretation.includes("0.899"));
+  assert.ok(rendered.interpretation.includes("0.03%"));
+  assert.equal(validateClinicalTextAgainstEvidence(measuredEv, `${rendered.interpretation} ${rendered.limitation}`).valid, true);
 });

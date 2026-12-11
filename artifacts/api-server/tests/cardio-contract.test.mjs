@@ -129,24 +129,25 @@ function createMockGeminiServer() {
       const idx = textPart.indexOf(marker);
       const inputArr = idx >= 0 ? JSON.parse(textPart.slice(idx + marker.length)) : [];
       replyText = JSON.stringify(inputArr.map(t => `[TR] ${t}`));
-    } else if (contentsStr.includes('VALIDATED SPECIALIST REVIEWS')) {
+    } else if (contentsStr.includes('Select CMO') && contentsStr.includes('consensus_ids')) {
       replyText = JSON.stringify({
-        consensus_agreements: ['Optical quality is usable for automated screening.', 'Exploratory retinal-vascular signals are retrospective only.'],
-        active_disagreements: ['Metabolic laboratory panels are missing to clarify etiology.'],
-        supported_findings: ['Automated retinal screening recorded Mild grade at 91.2% confidence.'],
-        evidence_gaps: ['Lipid panel and longitudinal blood pressure missing.'],
-        scientific_limitations: ['Retrospective associations are not prospective 10-year risk calculators.'],
-        recommended_clinical_actions: ['Arrange dilated fundus exam and primary care evaluation.'],
-        final_verdict: 'Council synthesis: confirm automated retinal screening findings clinically; cardiovascular associations remain retrospective only.',
+        consensus_ids: ['CON_DR_SCREEN', 'CON_AVR_STATUS', 'CON_CVD_RETROSPECTIVE', 'CON_DILATED_CONFIRM'],
+        disagreement_ids: ['DIS_RETRO_CVD_WEIGHT'],
+        gap_ids: ['GAP_SYSTEMIC_LABS', 'GAP_DIRECT_EXAM'],
+        action_ids: ['ACT_DILATED_EXAM', 'ACT_PCP_WORKUP'],
       });
-    } else if (contentsStr.includes('Return ONLY a single valid JSON object') && contentsStr.includes('three keys:')) {
+    } else if (contentsStr.includes('claim_ids') && contentsStr.includes('limitation_id')) {
+      const bracketMatch = contentsStr.match(/from \[([A-Z0-9_,\s]+)\]/);
+      const colonMatch = contentsStr.match(/Allowed evidence-supported claim_ids[^:]*:\s*([A-Z0-9_,\s]+)/);
+      const allowedRaw = bracketMatch ? bracketMatch[1] : (colonMatch ? colonMatch[1] : '');
+      const allowed = allowedRaw.split(',').map((s) => s.trim()).filter((s) => /^[A-Z0-9_]+$/.test(s));
+      const reqMatch = contentsStr.match(/include ([A-Z0-9_,\s]+)\)/);
+      const reqs = reqMatch ? reqMatch[1].split(',').map((s) => s.trim()).filter((s) => /^[A-Z0-9_]+$/.test(s)) : [];
+      const chosen = Array.from(new Set([...reqs, ...allowed])).slice(0, Math.max(2, reqs.length));
       replyText = JSON.stringify({
-        interpretation: 'Specialist evaluation grounded strictly in supplied canonical screening outputs and clinical limitations.',
-        observations: ['Automated retinal screening requires in-person dilated confirmation.', 'Retrospective signals are exploratory research outputs only.'],
-        limitation: 'Blood pressure, HbA1c, and lipid panels are absent.',
+        claim_ids: chosen,
+        limitation_id: 'LIM_NO_DIAGNOSIS',
       });
-    } else if (contentsStr.includes('Peer inquiry from') || contentsStr.includes('Clinician Question:')) {
-      replyText = 'Specialist response grounded strictly in canonical evidence: automated screening outputs require in-person clinical correlation and missing metabolic panels prevent prospective risk stratification.';
     } else if (contentsStr.includes('Cardio Vision AI')) {
       replyText = 'Hello from your Cardio Vision AI consultant. Validated cardiac risk is unavailable; consult your physician.';
     }
@@ -575,19 +576,12 @@ test('2. End-to-End Gateway, Migrated Non-ML Services, Email Removal & Decryptio
     assert.deepEqual((await fallbackTransRes.json()).translated_texts, ['Original text']);
     mockGemini.setMode('normal');
 
-    // 7. POST /api/cardio/medical-council/deliberate (4 rounds, 8 passes)
+    // 7. POST /api/cardio/medical-council/deliberate (4 rounds, 7 passes)
     mockGemini.clearRequests();
     const deliberateRes = await fetch(`${api}/cardio/medical-council/deliberate`, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({
-        evidence: {
-          diagnosis: 'Mild',
-          confidence: 91.2,
-          quality: { status: 'PASS', quality_label: 'Usable', confidence: 0.82 },
-          cvd_experimental: metadata.cvd_experimental,
-        }
-      })
+      body: JSON.stringify({ report_id: reportId, token })
     });
     assert.equal(deliberateRes.status, 200);
     const councilSession = await deliberateRes.json();
@@ -598,7 +592,12 @@ test('2. End-to-End Gateway, Migrated Non-ML Services, Email Removal & Decryptio
     );
     assert.equal(councilSession.round_2_challenges.length, 2);
     assert.equal(councilSession.round_3_reconciliations.length, 2);
-    assert.ok(councilSession.round_4_synthesis.final_verdict.includes('Council synthesis'));
+    assert.ok(councilSession.round_4_synthesis.final_verdict.includes('Mild (91.2% confidence)'));
+    assert.equal(
+      councilSession.fallback_used,
+      false,
+      `Structured claim-grounded Council must accept verified AI passes without fallback: ${JSON.stringify(councilSession.validation_audit)}`,
+    );
     assert.equal(councilSession.participating_agents.length, 5);
     assert.equal(councilSession.model_identifier, 'gemini-3.8-flash');
     assert.equal(councilSession.provider_called, 'google.genai');
@@ -613,8 +612,8 @@ test('2. End-to-End Gateway, Migrated Non-ML Services, Email Removal & Decryptio
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({
         question: 'How do the retina lesions relate to heart risk?',
-        session: councilSession,
-        evidence: { diagnosis: 'Mild', confidence: 91.2 }
+        report_id: reportId,
+        token,
       })
     });
     assert.equal(askRes.status, 200);
@@ -669,13 +668,13 @@ test('2. End-to-End Gateway, Migrated Non-ML Services, Email Removal & Decryptio
     const retryRes = await fetch(`${api}/cardio/retry-insights`, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ report_id: reportId, token: token, lang: 'ar' })
+      body: JSON.stringify({ report_id: reportId, token: token, lang: 'en' })
     });
     assert.equal(retryRes.status, 200);
     const retryData = await retryRes.json();
     assert.equal(retryData.success, true);
     assert.equal(retryData.insights.is_local_synthesis, false);
-    assert.ok(retryData.insights.clinical_insight.includes('تشير الملاحظات'));
+    assert.ok(retryData.insights.clinical_insight.length > 20 && !/[\u0600-\u06FF]/.test(retryData.insights.clinical_insight));
 
     // Prove zero non-ML routes hit mockMlServer
     assert.deepEqual(nonMlCallsToMockMl, [], 'api-server must NEVER proxy migrated non-ML routes to ML_SERVICE_URL');
@@ -761,20 +760,6 @@ test('3. Unconfigured Gemini Credentials Contract (503 & Local Synthesis Fallbac
     });
     assert.equal(peerRes.status, 503);
 
-    const delibRes = await fetch(`${api}/cardio/medical-council/deliberate`, {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ evidence: { diagnosis: 'Normal' } })
-    });
-    assert.equal(delibRes.status, 503);
-
-    const askRes = await fetch(`${api}/cardio/medical-council/ask`, {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ question: 'heart risk?', evidence: { diagnosis: 'Normal' } })
-    });
-    assert.equal(askRes.status, 503);
-
     // /analyze falls back to local synthesis and handles score -> score*100 conversion (14.2%)
     const analyzeRes = await fetch(`${api}/cardio/analyze`, {
       method: 'POST',
@@ -787,6 +772,17 @@ test('3. Unconfigured Gemini Credentials Contract (503 & Local Synthesis Fallbac
     assert.equal(insights.is_local_synthesis, true);
     assert.equal(insights.llm_error, 'Gemini client is not configured');
     assert.ok(insights.cardio_link.includes('14.2%'), 'Local synthesis must convert raw 0..1 score to percentage');
+
+    const reportId = chunks.find(c => c.type === 'local').report_id;
+    const token = chunks.find(c => c.type === 'done').reportToken;
+    for (const endpoint of ['deliberate', 'ask']) {
+      const response = await fetch(`${api}/cardio/medical-council/${endpoint}`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ report_id: reportId, token, question: 'What evidence is available?' }),
+      });
+      assert.equal(response.status, 503);
+    }
   } finally {
     child.kill();
     mockMlServer.close();

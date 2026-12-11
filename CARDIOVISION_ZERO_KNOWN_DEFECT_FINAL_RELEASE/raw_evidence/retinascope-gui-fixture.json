@@ -1,0 +1,14 @@
+{
+  "profile": "isolated native GUI",
+  "capture_id": "closure-gui-014b859f9f",
+  "transport": "loopback fixture, V2 protocol",
+  "receipt_status": 201,
+  "camera_original_sha256": "7ab2b3a1bd8765f7b50f5744aa228c9f6c5f2f5a602a7d15ab8782aadc515a27",
+  "preserved_original": true,
+  "observed_states": [
+    "preparing",
+    "analyzing",
+    "completed"
+  ],
+  "completed": true
+}

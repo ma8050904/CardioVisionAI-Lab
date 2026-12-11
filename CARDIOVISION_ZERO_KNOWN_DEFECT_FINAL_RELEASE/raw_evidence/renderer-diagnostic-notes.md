@@ -1,0 +1,7 @@
+# Tauri blank-window diagnosis
+
+The first acceptance run placed a signed Tauri copy under a separate Applications folder and started it with an outbound Seatbelt profile. That copy shared the Tauri identifier `com.cardiovisionai.desktop` and the `/private/tmp/com_cardiovisionai_desktop_si.sock` single-instance socket with the usual installation. Launching the normal installed binary during that run returned immediately and never initialized an isolated profile, reproducing the redirect to the candidate's blank window.
+
+The candidate's window initialized. Direct loopback probes saw a healthy API gateway and native service sharing a runtime ID. Its local proxy returned HTML, CSS and JavaScript with appropriate content types. macOS logs showed the WebKit network process receive POSIX error 1 on the same loopback frontend port and fail provisional main-frame loading. The application process and Python test client were able to use loopback under the same test policy. A separate unsandboxed WKWebView loaded the exact candidate URL, mounted two React root children, and displayed the English upload screen. Its startup probe recorded no uncaught JavaScript errors, unhandled promise rejections, or console errors.
+
+The packaged renderer was also observed requesting an external Inter stylesheet. The release build serves the same typeface from a bundled WOFF2 file with its license. Backend offline verification and native graphical acceptance are separate runs so the acceptance sandbox cannot take the production desktop singleton.

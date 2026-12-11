@@ -252,20 +252,7 @@ export function MedicalCouncilPanel({ result }: MedicalCouncilPanelProps) {
         signal: ctrl.signal,
         body: JSON.stringify({
           report_id: requestReportId,
-          lang: "en",
-          evidence: {
-            report_id: requestReportId,
-            canonical_evidence: result.canonical_evidence,
-            diagnosis: result.diagnosis,
-            confidence: result.confidence,
-            quality: result.quality,
-            cvd_experimental: result.cvd_experimental,
-            segformer_summary: result.segformer_summary,
-            yolo_boxes: result.yolo_boxes,
-            vascular_biomarkers: result.vascular_biomarkers ?? null,
-            model_provenance: result.model_provenance,
-            clinical_inputs: (result as any).clinical_inputs,
-          },
+          token: result.reportToken,
         }),
       });
 
@@ -300,20 +287,8 @@ export function MedicalCouncilPanel({ result }: MedicalCouncilPanelProps) {
         credentials: "omit",
         body: JSON.stringify({
           report_id: requestReportId,
-          lang: "en",
+          token: result.reportToken,
           question: queryText,
-          session,
-          evidence: {
-            report_id: requestReportId,
-            canonical_evidence: result.canonical_evidence,
-            diagnosis: result.diagnosis,
-            confidence: result.confidence,
-            quality: result.quality,
-            cvd_experimental: result.cvd_experimental,
-            segformer_summary: result.segformer_summary,
-            yolo_boxes: result.yolo_boxes,
-            vascular_biomarkers: result.vascular_biomarkers ?? null,
-          },
         }),
       });
 

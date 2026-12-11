@@ -32,6 +32,7 @@ import {
   deliberateCouncil,
 } from "../services/medical-council";
 import { synthesizeTts } from "../services/siri-tts";
+import { HttpError } from "../services/gemini-client";
 
 const ML_SERVICE_URL = process.env["ML_SERVICE_URL"] ?? "http://127.0.0.1:8001";
 const REPORTS_DIR = process.env.REPORTS_DIR ?? path.join(process.cwd(), "reports");
@@ -347,7 +348,7 @@ router.post("/cardio/analyze", async (req, res) => {
 
     const accessToken = crypto.randomBytes(16).toString('hex');
     
-    // Save the complete report JSON asynchronously to reports folder
+    // Persist the evidence before returning the report access token.
     const reportData = {
       id: reportId,
       _accessToken: accessToken,
@@ -386,13 +387,9 @@ router.post("/cardio/analyze", async (req, res) => {
       created_at: createdAt,
     };
 
-    try {
-      await fs.mkdir(REPORTS_DIR, { recursive: true });
-      const encryptedPayload = encryptReport(JSON.stringify(reportData));
-      await fs.writeFile(path.join(REPORTS_DIR, `${reportId}.json`), encryptedPayload, "utf8");
-    } catch (err) {
-      console.error("Failed to save report to disk:", err);
-    }
+    await fs.mkdir(REPORTS_DIR, { recursive: true });
+    const encryptedPayload = encryptReport(JSON.stringify(reportData));
+    await fs.writeFile(path.join(REPORTS_DIR, `${reportId}.json`), encryptedPayload, "utf8");
 
     writeChunk({ type: "done", reportToken: accessToken });
     res.end();
@@ -437,11 +434,26 @@ router.post("/cardio/peer-review", async (req, res) => {
   }
 });
 
+async function loadCouncilReport(reportId: unknown, token: unknown) {
+  if (typeof reportId !== "string" || !/^[a-z0-9]+$/.test(reportId) ||
+      typeof token !== "string" || token.length < 32) {
+    throw new HttpError(400, "A report ID and access token are required");
+  }
+  const content = await fs.readFile(path.join(REPORTS_DIR, `${reportId}.json`), "utf8").catch((error) => {
+    if (error.code === "ENOENT") throw new HttpError(404, "Report not found");
+    throw error;
+  });
+  const report = JSON.parse(decryptReport(content));
+  if (report.id !== reportId || !matchesReportToken(report._accessToken, token)) {
+    throw new HttpError(403, "Forbidden: invalid report access");
+  }
+  return { reportId, report };
+}
+
 router.post("/cardio/medical-council/deliberate", async (req, res) => {
   try {
-    const evidence = (req.body?.evidence ?? {}) as Record<string, unknown>;
-    const reportId = typeof req.body?.report_id === "string" ? req.body.report_id : null;
-    const result = await deliberateCouncil(evidence, false, { reportId, lang: "en" });
+    const { reportId, report } = await loadCouncilReport(req.body?.report_id, req.body?.token);
+    const result = await deliberateCouncil(report, false, { reportId, lang: "en" });
     res.json(result);
   } catch (err: unknown) {
     const e = err as { status?: number; message?: string };
@@ -451,8 +463,13 @@ router.post("/cardio/medical-council/deliberate", async (req, res) => {
 
 router.post("/cardio/medical-council/ask", async (req, res) => {
   try {
-    const body = req.body ?? {};
-    const result = await askMedicalCouncil({ ...body, lang: "en" });
+    const { reportId, report } = await loadCouncilReport(req.body?.report_id, req.body?.token);
+    const result = await askMedicalCouncil({
+      question: req.body?.question,
+      evidence: report,
+      report_id: reportId,
+      lang: "en",
+    });
     res.json(result);
   } catch (err: unknown) {
     const e = err as { status?: number; message?: string };

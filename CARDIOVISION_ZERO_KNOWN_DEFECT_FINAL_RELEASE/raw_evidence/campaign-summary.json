@@ -1,0 +1,512 @@
+{
+  "reports": {
+    "C01": {
+      "mode": "accepted_retry",
+      "grade": "Normal",
+      "confidence_pct": 95.8,
+      "avr_status": "measured",
+      "avr": 0.639,
+      "checks": {
+        "risk_null": true,
+        "same_session": true,
+        "native_matches": true,
+        "saved_matches": true,
+        "avrs_match_prior": true,
+        "grade_matches_prior": true,
+        "essential_evidence_under_budget": true,
+        "reports_english": true,
+        "c05_exclusion_absent": true,
+        "selected_adapter_loaded": true,
+        "encryption_at_rest": true,
+        "missing_token_denied": true
+      },
+      "wall_ms": 20803.4
+    },
+    "C02": {
+      "mode": "accepted_first_pass",
+      "grade": "Severe",
+      "confidence_pct": 32.6,
+      "avr_status": "measured",
+      "avr": 0.556,
+      "checks": {
+        "risk_null": true,
+        "same_session": true,
+        "native_matches": true,
+        "saved_matches": true,
+        "avrs_match_prior": true,
+        "grade_matches_prior": true,
+        "essential_evidence_under_budget": true,
+        "reports_english": true,
+        "c05_exclusion_absent": true,
+        "selected_adapter_loaded": true
+      },
+      "wall_ms": 16036.2
+    },
+    "C03": {
+      "mode": "accepted_first_pass",
+      "grade": "Proliferative",
+      "confidence_pct": 93.7,
+      "avr_status": "insufficient_vessels",
+      "avr": null,
+      "checks": {
+        "risk_null": true,
+        "same_session": true,
+        "native_matches": true,
+        "saved_matches": true,
+        "avrs_match_prior": true,
+        "grade_matches_prior": true,
+        "essential_evidence_under_budget": true,
+        "reports_english": true,
+        "c05_exclusion_absent": true,
+        "selected_adapter_loaded": true
+      },
+      "wall_ms": 9835.9
+    },
+    "C04": {
+      "mode": "accepted_retry",
+      "grade": "Normal",
+      "confidence_pct": 93,
+      "avr_status": "insufficient_vessels",
+      "avr": null,
+      "checks": {
+        "risk_null": true,
+        "same_session": true,
+        "native_matches": true,
+        "saved_matches": true,
+        "avrs_match_prior": true,
+        "grade_matches_prior": true,
+        "essential_evidence_under_budget": true,
+        "reports_english": true,
+        "c05_exclusion_absent": true,
+        "selected_adapter_loaded": true
+      },
+      "wall_ms": 16545.3
+    },
+    "C05": {
+      "mode": "accepted_first_pass",
+      "grade": "Normal",
+      "confidence_pct": 92,
+      "avr_status": "measured",
+      "avr": 0.899,
+      "checks": {
+        "risk_null": true,
+        "same_session": true,
+        "native_matches": true,
+        "saved_matches": true,
+        "avrs_match_prior": true,
+        "grade_matches_prior": true,
+        "essential_evidence_under_budget": true,
+        "reports_english": true,
+        "c05_exclusion_absent": true,
+        "selected_adapter_loaded": true
+      },
+      "wall_ms": 12048.6
+    },
+    "C06": {
+      "mode": "accepted_first_pass",
+      "grade": "Normal",
+      "confidence_pct": 87.1,
+      "avr_status": "measured",
+      "avr": 0.737,
+      "checks": {
+        "risk_null": true,
+        "same_session": true,
+        "native_matches": true,
+        "saved_matches": true,
+        "avrs_match_prior": true,
+        "grade_matches_prior": true,
+        "essential_evidence_under_budget": true,
+        "reports_english": true,
+        "c05_exclusion_absent": true,
+        "selected_adapter_loaded": true
+      },
+      "wall_ms": 11566.1
+    },
+    "C07": {
+      "mode": "fallback",
+      "grade": "Moderate",
+      "confidence_pct": 76.3,
+      "avr_status": "insufficient_vessels",
+      "avr": null,
+      "checks": {
+        "risk_null": true,
+        "same_session": true,
+        "native_matches": true,
+        "saved_matches": true,
+        "avrs_match_prior": true,
+        "grade_matches_prior": true,
+        "essential_evidence_under_budget": true,
+        "reports_english": true,
+        "c05_exclusion_absent": true,
+        "fallback_labeled": true
+      },
+      "wall_ms": 23600.1
+    },
+    "C08": {
+      "mode": "accepted_first_pass",
+      "grade": "Severe",
+      "confidence_pct": 33.5,
+      "avr_status": "measured",
+      "avr": 0.636,
+      "checks": {
+        "risk_null": true,
+        "same_session": true,
+        "native_matches": true,
+        "saved_matches": true,
+        "avrs_match_prior": true,
+        "grade_matches_prior": true,
+        "essential_evidence_under_budget": true,
+        "reports_english": true,
+        "c05_exclusion_absent": true,
+        "selected_adapter_loaded": true
+      },
+      "wall_ms": 11171.9
+    },
+    "C09": {
+      "mode": "accepted_first_pass",
+      "grade": "Normal",
+      "confidence_pct": 92.3,
+      "avr_status": "measured",
+      "avr": 0.781,
+      "checks": {
+        "risk_null": true,
+        "same_session": true,
+        "native_matches": true,
+        "saved_matches": true,
+        "avrs_match_prior": true,
+        "grade_matches_prior": true,
+        "essential_evidence_under_budget": true,
+        "reports_english": true,
+        "c05_exclusion_absent": true,
+        "selected_adapter_loaded": true
+      },
+      "wall_ms": 10765.9
+    },
+    "C10": {
+      "mode": "accepted_retry",
+      "grade": "Normal",
+      "confidence_pct": 65.2,
+      "avr_status": "measured",
+      "avr": 0.873,
+      "checks": {
+        "risk_null": true,
+        "same_session": true,
+        "native_matches": true,
+        "saved_matches": true,
+        "avrs_match_prior": true,
+        "grade_matches_prior": true,
+        "essential_evidence_under_budget": true,
+        "reports_english": true,
+        "c05_exclusion_absent": true,
+        "selected_adapter_loaded": true
+      },
+      "wall_ms": 16774.3
+    },
+    "C11": {
+      "mode": "accepted_first_pass",
+      "grade": "Moderate",
+      "confidence_pct": 68.2,
+      "avr_status": "insufficient_vessels",
+      "avr": null,
+      "checks": {
+        "risk_null": true,
+        "same_session": true,
+        "native_matches": true,
+        "saved_matches": true,
+        "avrs_match_prior": true,
+        "grade_matches_prior": true,
+        "essential_evidence_under_budget": true,
+        "reports_english": true,
+        "c05_exclusion_absent": true,
+        "selected_adapter_loaded": true
+      },
+      "wall_ms": 11795.7
+    },
+    "C12": {
+      "mode": "accepted_retry",
+      "grade": "Normal",
+      "confidence_pct": 73.4,
+      "avr_status": "insufficient_zone_b_coverage",
+      "avr": null,
+      "checks": {
+        "risk_null": true,
+        "same_session": true,
+        "native_matches": true,
+        "saved_matches": true,
+        "avrs_match_prior": true,
+        "grade_matches_prior": true,
+        "essential_evidence_under_budget": true,
+        "reports_english": true,
+        "c05_exclusion_absent": true,
+        "selected_adapter_loaded": true
+      },
+      "wall_ms": 18107.4
+    },
+    "C13": {
+      "mode": "accepted_first_pass",
+      "grade": "Normal",
+      "confidence_pct": 92.6,
+      "avr_status": "measured",
+      "avr": 0.694,
+      "checks": {
+        "risk_null": true,
+        "same_session": true,
+        "native_matches": true,
+        "saved_matches": true,
+        "avrs_match_prior": true,
+        "grade_matches_prior": true,
+        "essential_evidence_under_budget": true,
+        "reports_english": true,
+        "c05_exclusion_absent": true,
+        "selected_adapter_loaded": true
+      },
+      "wall_ms": 9624.2
+    }
+  },
+  "report_modes": {
+    "accepted_retry": 4,
+    "accepted_first_pass": 8,
+    "fallback": 1
+  },
+  "councils": {
+    "C01": {
+      "http": 200,
+      "wall_ms": 27098.9,
+      "accepted_first_pass": 7,
+      "accepted_after_retry": 0,
+      "fallbacks": 0,
+      "retries": 0,
+      "checks": {
+        "four_rounds": true,
+        "seven_stages": true,
+        "five_simulated_roles": true,
+        "session_and_evidence_exact": true,
+        "local_mlx": true,
+        "english": true
+      }
+    },
+    "C02": {
+      "http": 200,
+      "wall_ms": 37835.0,
+      "accepted_first_pass": 5,
+      "accepted_after_retry": 1,
+      "fallbacks": 1,
+      "retries": 2,
+      "checks": {
+        "four_rounds": true,
+        "seven_stages": true,
+        "five_simulated_roles": true,
+        "session_and_evidence_exact": true,
+        "local_mlx": true,
+        "english": true
+      }
+    },
+    "C03": {
+      "http": 200,
+      "wall_ms": 33033.0,
+      "accepted_first_pass": 6,
+      "accepted_after_retry": 0,
+      "fallbacks": 1,
+      "retries": 1,
+      "checks": {
+        "four_rounds": true,
+        "seven_stages": true,
+        "five_simulated_roles": true,
+        "session_and_evidence_exact": true,
+        "local_mlx": true,
+        "english": true
+      }
+    },
+    "C04": {
+      "http": 200,
+      "wall_ms": 35801.1,
+      "accepted_first_pass": 6,
+      "accepted_after_retry": 0,
+      "fallbacks": 1,
+      "retries": 1,
+      "checks": {
+        "four_rounds": true,
+        "seven_stages": true,
+        "five_simulated_roles": true,
+        "session_and_evidence_exact": true,
+        "local_mlx": true,
+        "english": true
+      }
+    },
+    "C05": {
+      "http": 200,
+      "wall_ms": 23763.8,
+      "accepted_first_pass": 7,
+      "accepted_after_retry": 0,
+      "fallbacks": 0,
+      "retries": 0,
+      "checks": {
+        "four_rounds": true,
+        "seven_stages": true,
+        "five_simulated_roles": true,
+        "session_and_evidence_exact": true,
+        "local_mlx": true,
+        "english": true
+      }
+    },
+    "C06": {
+      "http": 200,
+      "wall_ms": 21900.0,
+      "accepted_first_pass": 7,
+      "accepted_after_retry": 0,
+      "fallbacks": 0,
+      "retries": 0,
+      "checks": {
+        "four_rounds": true,
+        "seven_stages": true,
+        "five_simulated_roles": true,
+        "session_and_evidence_exact": true,
+        "local_mlx": true,
+        "english": true
+      }
+    },
+    "C07": {
+      "http": 200,
+      "wall_ms": 32641.1,
+      "accepted_first_pass": 6,
+      "accepted_after_retry": 0,
+      "fallbacks": 1,
+      "retries": 1,
+      "checks": {
+        "four_rounds": true,
+        "seven_stages": true,
+        "five_simulated_roles": true,
+        "session_and_evidence_exact": true,
+        "local_mlx": true,
+        "english": true
+      }
+    },
+    "C08": {
+      "http": 200,
+      "wall_ms": 28742.4,
+      "accepted_first_pass": 6,
+      "accepted_after_retry": 0,
+      "fallbacks": 1,
+      "retries": 1,
+      "checks": {
+        "four_rounds": true,
+        "seven_stages": true,
+        "five_simulated_roles": true,
+        "session_and_evidence_exact": true,
+        "local_mlx": true,
+        "english": true
+      }
+    },
+    "C09": {
+      "http": 200,
+      "wall_ms": 24096.2,
+      "accepted_first_pass": 7,
+      "accepted_after_retry": 0,
+      "fallbacks": 0,
+      "retries": 0,
+      "checks": {
+        "four_rounds": true,
+        "seven_stages": true,
+        "five_simulated_roles": true,
+        "session_and_evidence_exact": true,
+        "local_mlx": true,
+        "english": true
+      }
+    },
+    "C10": {
+      "http": 200,
+      "wall_ms": 23278.1,
+      "accepted_first_pass": 7,
+      "accepted_after_retry": 0,
+      "fallbacks": 0,
+      "retries": 0,
+      "checks": {
+        "four_rounds": true,
+        "seven_stages": true,
+        "five_simulated_roles": true,
+        "session_and_evidence_exact": true,
+        "local_mlx": true,
+        "english": true
+      }
+    },
+    "C11": {
+      "http": 200,
+      "wall_ms": 36788.5,
+      "accepted_first_pass": 5,
+      "accepted_after_retry": 0,
+      "fallbacks": 2,
+      "retries": 2,
+      "checks": {
+        "four_rounds": true,
+        "seven_stages": true,
+        "five_simulated_roles": true,
+        "session_and_evidence_exact": true,
+        "local_mlx": true,
+        "english": true
+      }
+    },
+    "C12": {
+      "http": 200,
+      "wall_ms": 33481.1,
+      "accepted_first_pass": 6,
+      "accepted_after_retry": 0,
+      "fallbacks": 1,
+      "retries": 1,
+      "checks": {
+        "four_rounds": true,
+        "seven_stages": true,
+        "five_simulated_roles": true,
+        "session_and_evidence_exact": true,
+        "local_mlx": true,
+        "english": true
+      }
+    },
+    "C13": {
+      "http": 200,
+      "wall_ms": 35186.9,
+      "accepted_first_pass": 5,
+      "accepted_after_retry": 0,
+      "fallbacks": 2,
+      "retries": 2,
+      "checks": {
+        "four_rounds": true,
+        "seven_stages": true,
+        "five_simulated_roles": true,
+        "session_and_evidence_exact": true,
+        "local_mlx": true,
+        "english": true
+      }
+    }
+  },
+  "performance_ms": {
+    "native": {
+      "n": 13,
+      "min": 538.5,
+      "median": 1967.1,
+      "mean": 1934.2,
+      "max": 3775.8
+    },
+    "medgemma_gateway": {
+      "n": 13,
+      "min": 8162,
+      "median": 10133,
+      "mean": 13325.6,
+      "max": 21624
+    },
+    "end_to_end": {
+      "n": 13,
+      "min": 9624.2,
+      "median": 12048.6,
+      "mean": 14513.5,
+      "max": 23600.1
+    },
+    "council": {
+      "n": 13,
+      "min": 21900.0,
+      "median": 32641.1,
+      "mean": 30280.5,
+      "max": 37835.0
+    }
+  },
+  "peak_report_mlx_mib": 4626.2
+}

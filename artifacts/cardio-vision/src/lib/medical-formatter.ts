@@ -159,7 +159,7 @@ export function parseStructuredMedicalReport(
       return "";
     })();
 
-    retinalFindings = `Automated retinal screening graded the fundus photograph as ${diagnosis} diabetic retinopathy with ${confStr}% confidence. Optical image quality was assessed as ${qLabel}, and retinal lesion mapping identified ${lesionText}.${avrNote}`;
+    retinalFindings = `Automated diabetic retinopathy screening classified the fundus photograph in the ${diagnosis} category with ${confStr}% confidence. Optical image quality was assessed as ${qLabel}, and retinal lesion mapping identified ${lesionText}.${avrNote}`;
   } else if (!retinalFindings && !diagnosis) {
     retinalFindings = "No abnormal retinal findings noted in automated fundus evaluation.";
   }

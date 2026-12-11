@@ -22,6 +22,7 @@ def test_health():
     assert response.status_code == 200
     assert response.json()["status"] == "ok"
 
+@pytest.mark.legacy_pytorch_checkpoint
 def test_gradcam_logic():
     engine = get_engine()
     model = engine.eyepacs_model

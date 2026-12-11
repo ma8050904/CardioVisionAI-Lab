@@ -198,7 +198,7 @@ export function ResultsPanel({
         </motion.div>
 
         {/* 5. MEDICAL ADVISORY COUNCIL INTERACTION */}
-        {!insightsLoading && (
+        {!insightsLoading && result.reportToken && (
           <motion.div variants={itemVariants} className="w-full">
             <MedicalCouncilPanel
               key={result.report_id ?? "active-council"}

@@ -89,6 +89,7 @@ def test_missing_optional_models_are_unavailable_without_scores(engine):
     assert engine.last_segformer_summary["status"] == "UNAVAILABLE"
 
 
+@pytest.mark.legacy_pytorch_checkpoint
 def test_clinical_gelu_matches_independent_checkpoint_reference(engine):
     engine._load_clinical_cvd()
     training_ckpt = engine.training_runs_dir / "cvd_fusion_v1/20261010_003448_383776/fold_0/clinical_head.pt"

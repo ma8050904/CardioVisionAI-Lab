@@ -57,32 +57,17 @@ func selectVoice() -> AVSpeechSynthesisVoice? {
         return v
     }
 
-    if isArabic {
-        // Prefer any Arabic Siri voice if installed, otherwise Majed / highest-quality Arabic voice
-        if let arSiri = allVoices.first(where: {
-            $0.language.lowercased().hasPrefix("ar") && $0.identifier.lowercased().contains("siri")
-        }) {
-            return arSiri
-        }
-        let arVoices = allVoices
-            .filter { $0.language.lowercased().hasPrefix("ar") }
-            .sorted { $0.quality.rawValue > $1.quality.rawValue }
-        if let bestAr = arVoices.first {
-            return bestAr
-        }
-        return AVSpeechSynthesisVoice(language: "ar-SA")
-    } else {
-        // Prefer Siri Voice 4 (com.apple.siri.natural.Nora)
-        if let siri4 = AVSpeechSynthesisVoice(identifier: "com.apple.siri.natural.Nora") {
-            return siri4
-        }
-        if let anySiriEn = allVoices.first(where: {
-            $0.language.lowercased().hasPrefix("en") && $0.identifier.lowercased().contains("siri")
-        }) {
-            return anySiriEn
-        }
-        return AVSpeechSynthesisVoice(language: "en-US")
+    // Final release is strictly English-only.
+    // Prefer Siri Voice 4 (com.apple.siri.natural.Nora), then any English Siri voice, then en-US.
+    if let siri4 = AVSpeechSynthesisVoice(identifier: "com.apple.siri.natural.Nora") {
+        return siri4
     }
+    if let anySiriEn = allVoices.first(where: {
+        $0.language.lowercased().hasPrefix("en") && $0.identifier.lowercased().contains("siri")
+    }) {
+        return anySiriEn
+    }
+    return AVSpeechSynthesisVoice(language: "en-US")
 }
 
 guard let chosenVoice = selectVoice() else {
@@ -90,15 +75,28 @@ guard let chosenVoice = selectVoice() else {
     exit(3)
 }
 
-let synth = AVSpeechSynthesizer()
-let utterance = AVSpeechUtterance(string: text)
-utterance.voice = chosenVoice
-utterance.rate = AVSpeechUtteranceDefaultSpeechRate
-
 var audioFile: AVAudioFile? = nil
 var totalFrames: UInt32 = 0
 var finished = false
 var writeError: Error? = nil
+var lastBufferAt: Date? = nil
+
+final class SynthDelegate: NSObject, AVSpeechSynthesizerDelegate {
+    func speechSynthesizer(_ synthesizer: AVSpeechSynthesizer, didFinish utterance: AVSpeechUtterance) {
+        finished = true
+    }
+    func speechSynthesizer(_ synthesizer: AVSpeechSynthesizer, didCancel utterance: AVSpeechUtterance) {
+        finished = true
+    }
+}
+
+let synth = AVSpeechSynthesizer()
+let delegate = SynthDelegate()
+synth.delegate = delegate
+
+let utterance = AVSpeechUtterance(string: text)
+utterance.voice = chosenVoice
+utterance.rate = AVSpeechUtteranceDefaultSpeechRate
 
 let outputURL = URL(fileURLWithPath: outputPath)
 try? FileManager.default.removeItem(at: outputURL)
@@ -115,7 +113,7 @@ synth.write(utterance) { buffer in
     do {
         if audioFile == nil {
             let srcFormat = pcmBuffer.format
-            // Write standard 16-bit signed integer PCM WAV for universal browser/Electron playback
+            // Write standard 16-bit signed integer PCM WAV for universal browser/WebView playback
             let wavSettings: [String: Any] = [
                 AVFormatIDKey: kAudioFormatLinearPCM,
                 AVSampleRateKey: srcFormat.sampleRate,
@@ -134,16 +132,23 @@ synth.write(utterance) { buffer in
         }
         try audioFile?.write(from: pcmBuffer)
         totalFrames += pcmBuffer.frameLength
+        lastBufferAt = Date()
     } catch {
         writeError = error
         finished = true
     }
 }
 
-// Allow generous synthesis time proportional to text length (min 15s, max 120s)
+// Allow generous synthesis time proportional to text length (min 15s, max 120s).
+// On macOS 15+, AVSpeechSynthesizer.write() may emit all PCM frames without a trailing
+// 0-frame sentinel buffer; detect completion cleanly via delegate or 0.6s post-audio drain.
 let timeoutSeconds = min(120.0, max(15.0, Double(text.count) * 0.08))
 let deadline = Date().addingTimeInterval(timeoutSeconds)
 while !finished && Date() < deadline {
+    if totalFrames > 0, let last = lastBufferAt, Date().timeIntervalSince(last) >= 0.6 {
+        finished = true
+        break
+    }
     RunLoop.current.run(mode: .default, before: Date().addingTimeInterval(0.02))
 }
 

@@ -103,10 +103,13 @@ const UNSUPPORTED_ABNORMAL_RANGE: RegExp[] = [
 const UNSUPPORTED_EXCLUSIONS: RegExp[] = [
   /\b(?:low|minimal|negligible|high|elevated)\s+(?:overall\s+)?(?:cardiovascular|cvd|cad|cardiac|stroke)\s+(?:risk|probability)\b/i,
   /\bhigh[-\s]+(?:risk|probability)\s+(?:profile|vascular\s+disease|of\s+(?:cardiovascular|coronary|heart|vascular)\s+disease)\b/i,
-  /\bno\s+(?:evidence\s+of\s+)?(?:active\s+)?(?:diabetic\s+retinopathy\s+or\s+)?(?:acute\s+ocular\s+pathology|significant\s+(?:ocular|retinal)\s+(?:disease|pathology|abnormalit(?:y|ies))|systemic\s+vascular\s+disease)\b/i,
-  /\b(?:lack|absence)\s+of\s+(?:overt\s+)?(?:structural\s+cardiovascular\s+disease|other\s+significant\s+retinal\s+abnormalit(?:y|ies))\b/i,
+  /\bno\s+(?:evidence\s+of\s+|signs?\s+of\s+)?(?:active\s+)?(?:diabetic\s+retinopathy\s+or\s+)?(?:acute\s+ocular\s+pathology|ocular\s+pathology|significant\s+(?:ocular|retinal)\s+(?:disease|pathology|abnormalit(?:y|ies))|systemic\s+vascular\s+disease)\b/i,
+  /\b(?:lack|absence|free|clear|devoid)\s+of\s+(?:any\s+)?(?:overt\s+|acute\s+|active\s+|significant\s+|other\s+significant\s+)?(?:ocular|retinal|fundus|structural\s+cardiovascular|cardiovascular|systemic\s+vascular)?\s*(?:pathology|disease|abnormalit(?:y|ies)|lesions?|retinopathy)\b/i,
+  /(?<!\b(?:not|cannot|never|or)\s+)\b(?:rules?\s+out|excludes?)\s+(?:any\s+)?(?:acute\s+|active\s+|significant\s+|underlying\s+|diabetic\s+)?(?:ocular|retinal|cardiovascular|vascular|systemic|diabetic)?\s*(?:disease|pathology|abnormalit(?:y|ies)|retinopathy)\b/i,
+  /\b(?:unremarkable|reassuring|benign)\s+(?:fundus|retina|retinal|ocular|vascular|vasculature|cardiovascular)\b/i,
+  /\bsystemic\s+metabolic\s+markers\s+are\s+absent\b/i,
   /\bno\s+active\s+(?:diabetic\s+)?retinopathy\b/i,
-  /\bno\s+immediate\s+(?:ocular|cardiovascular|systemic|medical)\s+(?:or\s+\w+\s+)?(?:intervention|follow-?up|treatment)\s+is\s+(?:indicated|needed|required)\b/i,
+  /\bno\s+immediate\s+(?:ocular|cardiovascular|systemic|medical)\s+(?:or\s+\w+\s+)?(?:intervention|follow-?up|treatment|therapy)\s+is\s+(?:indicated|needed|required)\b/i,
   /\b\d+(?:\.\d+)?\s*(?:mm|millimeters?|µm|um|microns?)\b/i,
 ];
 
@@ -173,7 +176,7 @@ function collectAllowedPercentages(ev: CanonicalMedicalEvidence): number[] {
     ev.cvd_experimental.multimodal_fusion,
   ];
   for (const br of branches) {
-    if (br.status === "CALCULATED") {
+    if (br.status === "CALCULATED" || br.status.toLowerCase() === "available") {
       for (const v of Object.values(br.targets_pct)) {
         if (typeof v === "number") allowed.push(v);
       }

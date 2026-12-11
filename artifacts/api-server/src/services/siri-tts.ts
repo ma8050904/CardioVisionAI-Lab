@@ -159,25 +159,55 @@ async function tryGeminiTtsFallback(text: string): Promise<Buffer | null> {
   return null;
 }
 
+function runNativeMacSayTts(
+  wavPath: string,
+  text: string,
+): Promise<void> {
+  return new Promise((resolve, reject) => {
+    const child = spawn(
+      "/usr/bin/say",
+      ["-v", "Samantha", "-o", wavPath, "--data-format=LEI16@22050"],
+      { stdio: ["pipe", "pipe", "pipe"] },
+    );
+
+    let stderr = "";
+    child.stderr.on("data", (chunk: Buffer) => {
+      stderr += chunk.toString("utf8");
+    });
+
+    const timer = setTimeout(() => {
+      child.kill("SIGKILL");
+      reject(new Error("macOS say TTS timed out after 60s"));
+    }, 60_000);
+
+    child.on("error", (err) => {
+      clearTimeout(timer);
+      reject(err);
+    });
+
+    child.on("close", (code) => {
+      clearTimeout(timer);
+      if (code !== 0) {
+        reject(new Error(`macOS say TTS failed (exit ${code}): ${stderr.trim()}`));
+        return;
+      }
+      resolve();
+    });
+
+    child.stdin.write(text, "utf8");
+    child.stdin.end();
+  });
+}
+
 async function synthesizeSiriVoiceWav(
   text: string,
-  lang: "ar" | "en",
+  lang: "en",
 ): Promise<Buffer> {
   const swiftAvailable =
     process.platform === "darwin" && fsSync.existsSync("/usr/bin/swift");
+  const sayAvailable =
+    process.platform === "darwin" && fsSync.existsSync("/usr/bin/say");
   const scriptPath = swiftAvailable ? resolveSiriTtsScript() : null;
-
-  if (!swiftAvailable || !scriptPath) {
-    const geminiWav = await tryGeminiTtsFallback(text);
-    if (geminiWav) return geminiWav;
-    if (!swiftAvailable) {
-      throw new HttpError(
-        501,
-        "Siri TTS requires macOS with /usr/bin/swift available",
-      );
-    }
-    throw new HttpError(500, "Siri TTS helper missing (siri_tts.swift)");
-  }
 
   const wavPath = path.join(
     os.tmpdir(),
@@ -185,12 +215,34 @@ async function synthesizeSiriVoiceWav(
   );
 
   try {
-    await runSwiftSiriTts(scriptPath, wavPath, lang, text);
-    const wavBytes = await fs.readFile(wavPath);
-    if (!wavBytes.length) {
-      throw new HttpError(500, "Siri TTS produced empty audio");
+    if (swiftAvailable && scriptPath) {
+      try {
+        await runSwiftSiriTts(scriptPath, wavPath, lang, text);
+        const wavBytes = await fs.readFile(wavPath);
+        if (wavBytes.length > 44) {
+          return wavBytes;
+        }
+      } catch {
+        // Fall through to native offline macOS /usr/bin/say
+        await fs.unlink(wavPath).catch(() => {});
+      }
     }
-    return wavBytes;
+
+    if (sayAvailable) {
+      await runNativeMacSayTts(wavPath, text);
+      const wavBytes = await fs.readFile(wavPath);
+      if (wavBytes.length > 44) {
+        return wavBytes;
+      }
+    }
+
+    const geminiWav = await tryGeminiTtsFallback(text);
+    if (geminiWav) return geminiWav;
+
+    throw new HttpError(
+      500,
+      "Native macOS offline speech synthesis unavailable",
+    );
   } finally {
     await fs.unlink(wavPath).catch(() => {});
   }
@@ -201,16 +253,10 @@ export async function synthesizeTts(req: TtsRequest): Promise<TtsResponse> {
   replyText = replyText.replace(/[*#_]/g, "");
   replyText = replyText.replace(/\b\d+\.\s*/g, " ");
 
-  const hasArabic = /[\u0600-\u06FF]/.test(replyText);
-  const rawLang = (req.lang ?? (hasArabic ? "ar" : "en")).trim().toLowerCase();
-  const effectiveLang: "ar" | "en" =
-    rawLang === "en" || rawLang === "ar"
-      ? rawLang
-      : hasArabic
-        ? "ar"
-        : "en";
+  // Final release is strictly English-only.
+  const effectiveLang: "en" = "en";
 
-  replyText = replyText.replaceAll(":", effectiveLang === "ar" ? "، " : ", ");
+  replyText = replyText.replaceAll(":", ", ");
   replyText = replyText.replace(/\s+/g, " ").trim();
 
   if (!replyText) {
