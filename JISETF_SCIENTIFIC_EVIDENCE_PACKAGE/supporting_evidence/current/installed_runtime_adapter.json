@@ -1,0 +1,2295 @@
+{
+  "started_local": "2026-12-10T22:50:43+0300",
+  "host": {
+    "architecture": "arm64",
+    "chip": "Apple M5",
+    "memory_bytes": 17179869184,
+    "os": "27.3",
+    "os_build": "26C60"
+  },
+  "app_executable": "cardio-vision-tauri",
+  "app_sha256": "aad29b5d6ede87deb1298b3da4adda8e60d192f2bd0d40b586ce7192eebb16bc",
+  "manifest_sha256": "d0a010d9be3acc227cea28fea8172433d757b9911d84217cc16ac1cb2e69d569",
+  "medgemma": {
+    "local_model": "medgemma2-e4b-text-q4",
+    "lora_adapter_enabled": true
+  },
+  "protocol": {
+    "accepted_case_rounds": 3,
+    "age": null,
+    "sex": null,
+    "is_from_phone": false,
+    "lan_enabled": false,
+    "readiness_then_native_warmup_per_case": true,
+    "full_timing": "Start immediately before HTTP POST through Tauri proxy; stop at NDJSON EOF.",
+    "native_timing": "Start immediately before HTTP POST to native service; stop when response body is read."
+  },
+  "inputs": {
+    "NEI_EDA06_normal.jpg": {
+      "bytes": 28992,
+      "sha256": "7658457f6bd60987aeb577c9bb491f027bba4b3150ef9b96d0236499d886243c",
+      "warmup_accepted": true
+    },
+    "NEI_EDA01_proliferative.jpg": {
+      "bytes": 30000,
+      "sha256": "992cc2513810812621c0315cd71c37e788f6e9233b26d319306993b1c1041d03",
+      "warmup_accepted": true
+    },
+    "prep_unmodified_640x640.jpg": {
+      "bytes": 144806,
+      "sha256": "5703101e593731de266656c27176034ef902a50d65b7be14e893192d128de44b",
+      "warmup_accepted": true
+    },
+    "reject_non_retinal_blue.png": {
+      "bytes": 848,
+      "sha256": "2c333e43856b447b56080aa1c0efe4878fc8732477328c44c713ea180e33ddd7"
+    }
+  },
+  "results": [
+    {
+      "input": "NEI_EDA06_normal.jpg",
+      "round": 1,
+      "native": {
+        "http": 200,
+        "inference_ms": 494.95,
+        "diagnosis": "Normal",
+        "confidence": 92.95393228530884,
+        "quality": {
+          "is_acceptable": true,
+          "status": "CHECKED",
+          "quality_label": "Good",
+          "reason": null,
+          "eyeq_shadow_rejected": false
+        },
+        "risk_field_present_and_null": true,
+        "avr": {
+          "arteries": [
+            {
+              "diameter_px": 6.1619255109971665,
+              "transects": 22,
+              "x": 78,
+              "y": 417
+            },
+            {
+              "diameter_px": 5.0,
+              "transects": 35,
+              "x": 192,
+              "y": 293
+            },
+            {
+              "diameter_px": 5.0,
+              "transects": 23,
+              "x": 136,
+              "y": 427
+            }
+          ],
+          "artery_candidates": 3,
+          "avr": null,
+          "crae_px": null,
+          "crve_px": null,
+          "disc": {
+            "diameter_px": 77.0924168331995,
+            "x": 101.70869327155233,
+            "y": 325.65278677815775
+          },
+          "disc_source": "automatic",
+          "fov_source": "automatic",
+          "method": "Knudtson Zone B",
+          "native_disc": {
+            "diameter_px": 90.30908509367674,
+            "x": 119.27581242760039,
+            "y": 246.76069827182044
+          },
+          "optic_disc_detection": {
+            "diameter_fraction_of_fundus": 0.08205515646086488,
+            "mean_component_probability": 0.9714037808133633,
+            "model": "Eyened VascX disc_may26 (Core ML FP32 / pinned ONNX)",
+            "native_disc": {
+              "diameter_px": 90.30908509367674,
+              "x": 119.27581242760039,
+              "y": 246.76069827182044
+            },
+            "reason": null,
+            "status": "detected"
+          },
+          "reason": "Found 3 qualifying arteries and 1 qualifying veins in Zone B (at least 6 per class required)",
+          "status": "insufficient_vessels",
+          "vein_candidates": 1,
+          "veins": [
+            {
+              "diameter_px": 6.0,
+              "transects": 15,
+              "x": 174,
+              "y": 255
+            }
+          ],
+          "zone_b_fov_fraction": 0.9579223787017949
+        },
+        "vascular_keys": [
+          "avr",
+          "excluded_lesion_px",
+          "fractal_dimension_skeleton",
+          "mean_caliber_fov_pct",
+          "r_squared",
+          "tortuosity_median",
+          "tortuosity_wmean",
+          "trained_vessel_model",
+          "vad",
+          "vld"
+        ],
+        "fusion_mode": "no_demographics",
+        "fusion_status": "CALCULATED",
+        "overlays": {
+          "gradcam_base64": true,
+          "vessel_base64": true,
+          "yolo_base64": true,
+          "segformer_base64": true
+        },
+        "yolo_boxes": 0
+      },
+      "complete": {
+        "http": 200,
+        "local_ms": 485.306,
+        "insights_ms": 18664.043,
+        "done_ms": 18668.594,
+        "complete_ms": 18668.699,
+        "diagnosis": "Normal",
+        "confidence": 92.95393228530884,
+        "quality": {
+          "is_acceptable": true,
+          "status": "CHECKED",
+          "quality_label": "Good",
+          "reason": null,
+          "eyeq_shadow_rejected": false
+        },
+        "risk_field_present_and_null": true,
+        "avr": {
+          "arteries": [
+            {
+              "diameter_px": 6.1619255109971665,
+              "transects": 22,
+              "x": 78,
+              "y": 417
+            },
+            {
+              "diameter_px": 5,
+              "transects": 35,
+              "x": 192,
+              "y": 293
+            },
+            {
+              "diameter_px": 5,
+              "transects": 23,
+              "x": 136,
+              "y": 427
+            }
+          ],
+          "artery_candidates": 3,
+          "avr": null,
+          "crae_px": null,
+          "crve_px": null,
+          "disc": {
+            "diameter_px": 77.0924168331995,
+            "x": 101.70869327155233,
+            "y": 325.65278677815775
+          },
+          "disc_source": "automatic",
+          "fov_source": "automatic",
+          "method": "Knudtson Zone B",
+          "native_disc": {
+            "diameter_px": 90.30908509367674,
+            "x": 119.27581242760039,
+            "y": 246.76069827182044
+          },
+          "optic_disc_detection": {
+            "diameter_fraction_of_fundus": 0.08205515646086488,
+            "mean_component_probability": 0.9714037808133633,
+            "model": "Eyened VascX disc_may26 (Core ML FP32 / pinned ONNX)",
+            "native_disc": {
+              "diameter_px": 90.30908509367674,
+              "x": 119.27581242760039,
+              "y": 246.76069827182044
+            },
+            "reason": null,
+            "status": "detected"
+          },
+          "reason": "Found 3 qualifying arteries and 1 qualifying veins in Zone B (at least 6 per class required)",
+          "status": "insufficient_vessels",
+          "vein_candidates": 1,
+          "veins": [
+            {
+              "diameter_px": 6,
+              "transects": 15,
+              "x": 174,
+              "y": 255
+            }
+          ],
+          "zone_b_fov_fraction": 0.9579223787017949
+        },
+        "vascular_keys": [
+          "avr",
+          "excluded_lesion_px",
+          "fractal_dimension_skeleton",
+          "mean_caliber_fov_pct",
+          "r_squared",
+          "tortuosity_median",
+          "tortuosity_wmean",
+          "trained_vessel_model",
+          "vad",
+          "vld"
+        ],
+        "fusion_mode": "no_demographics",
+        "fusion_status": "CALCULATED",
+        "overlays": {
+          "gradcam_base64": true,
+          "vessel_base64": true,
+          "yolo_base64": true,
+          "segformer_base64": true
+        },
+        "yolo_boxes": 0,
+        "report": {
+          "is_local_synthesis": false,
+          "llm_error": null,
+          "explanation": "The retinal fundus photograph was interpreted as Normal with 93% confidence. Retinal vessel morphometry, including vessel area density, fractal dimension, tortuosity, and mean caliber, were within expected physiological limits. The absence of focal diabetic retinopathy lesions or other significant retinal abnormalities was noted.",
+          "cardio_link": "Retinal image-derived retrospective association analysis yielded exploratory outputs of 39.2% for CAD, 33% for CVD, and 43.1% for Stroke. These values were calculated without demographic clinical baseline inputs or validated cardiovascular risk scores. The integrated retinal-demographic association branch was not available for this specific screening instance.",
+          "advice": "Routine dilated fundus examination is recommended to monitor ocular health and systemic vascular status.",
+          "sources": [
+            {
+              "id": "ICO_DR_2017",
+              "organization": "International Council of Ophthalmology",
+              "title": "Guidelines for Diabetic Eye Care",
+              "year": "2017",
+              "citation": "International Council of Ophthalmology. Guidelines for Diabetic Eye Care. 2017."
+            },
+            {
+              "id": "AAO_PPP_DR_2024",
+              "organization": "American Academy of Ophthalmology",
+              "title": "Diabetic Retinopathy Preferred Practice Pattern",
+              "year": "2024",
+              "citation": "American Academy of Ophthalmology. Diabetic Retinopathy Preferred Practice Pattern. 2024."
+            },
+            {
+              "id": "RETFOUND_NATURE_2023",
+              "organization": "Zhou et al., Nature",
+              "title": "A Foundation Model for Generalizable Disease Detection from Retinal Images",
+              "year": "2023",
+              "citation": "Zhou et al. A Foundation Model for Generalizable Disease Detection from Retinal Images. Nature. 2023."
+            }
+          ]
+        },
+        "persistence": {
+          "token_http": 200,
+          "missing_token_http": 401,
+          "wrong_token_http": 403,
+          "encrypted_payload_format": true,
+          "matches_stream": true,
+          "persisted_risk_is_null": true
+        }
+      }
+    },
+    {
+      "input": "NEI_EDA06_normal.jpg",
+      "round": 2,
+      "native": {
+        "http": 200,
+        "inference_ms": 986.977,
+        "diagnosis": "Normal",
+        "confidence": 92.95393228530884,
+        "quality": {
+          "is_acceptable": true,
+          "status": "CHECKED",
+          "quality_label": "Good",
+          "reason": null,
+          "eyeq_shadow_rejected": false
+        },
+        "risk_field_present_and_null": true,
+        "avr": {
+          "arteries": [
+            {
+              "diameter_px": 6.1619255109971665,
+              "transects": 22,
+              "x": 78,
+              "y": 417
+            },
+            {
+              "diameter_px": 5.0,
+              "transects": 35,
+              "x": 192,
+              "y": 293
+            },
+            {
+              "diameter_px": 5.0,
+              "transects": 23,
+              "x": 136,
+              "y": 427
+            }
+          ],
+          "artery_candidates": 3,
+          "avr": null,
+          "crae_px": null,
+          "crve_px": null,
+          "disc": {
+            "diameter_px": 77.0924168331995,
+            "x": 101.70869327155233,
+            "y": 325.65278677815775
+          },
+          "disc_source": "automatic",
+          "fov_source": "automatic",
+          "method": "Knudtson Zone B",
+          "native_disc": {
+            "diameter_px": 90.30908509367674,
+            "x": 119.27581242760039,
+            "y": 246.76069827182044
+          },
+          "optic_disc_detection": {
+            "diameter_fraction_of_fundus": 0.08205515646086488,
+            "mean_component_probability": 0.9714037808133633,
+            "model": "Eyened VascX disc_may26 (Core ML FP32 / pinned ONNX)",
+            "native_disc": {
+              "diameter_px": 90.30908509367674,
+              "x": 119.27581242760039,
+              "y": 246.76069827182044
+            },
+            "reason": null,
+            "status": "detected"
+          },
+          "reason": "Found 3 qualifying arteries and 1 qualifying veins in Zone B (at least 6 per class required)",
+          "status": "insufficient_vessels",
+          "vein_candidates": 1,
+          "veins": [
+            {
+              "diameter_px": 6.0,
+              "transects": 15,
+              "x": 174,
+              "y": 255
+            }
+          ],
+          "zone_b_fov_fraction": 0.9579223787017949
+        },
+        "vascular_keys": [
+          "avr",
+          "excluded_lesion_px",
+          "fractal_dimension_skeleton",
+          "mean_caliber_fov_pct",
+          "r_squared",
+          "tortuosity_median",
+          "tortuosity_wmean",
+          "trained_vessel_model",
+          "vad",
+          "vld"
+        ],
+        "fusion_mode": "no_demographics",
+        "fusion_status": "CALCULATED",
+        "overlays": {
+          "gradcam_base64": true,
+          "vessel_base64": true,
+          "yolo_base64": true,
+          "segformer_base64": true
+        },
+        "yolo_boxes": 0
+      },
+      "complete": {
+        "http": 200,
+        "local_ms": 505.033,
+        "insights_ms": 11430.221,
+        "done_ms": 11435.972,
+        "complete_ms": 11436.134,
+        "diagnosis": "Normal",
+        "confidence": 92.95393228530884,
+        "quality": {
+          "is_acceptable": true,
+          "status": "CHECKED",
+          "quality_label": "Good",
+          "reason": null,
+          "eyeq_shadow_rejected": false
+        },
+        "risk_field_present_and_null": true,
+        "avr": {
+          "arteries": [
+            {
+              "diameter_px": 6.1619255109971665,
+              "transects": 22,
+              "x": 78,
+              "y": 417
+            },
+            {
+              "diameter_px": 5,
+              "transects": 35,
+              "x": 192,
+              "y": 293
+            },
+            {
+              "diameter_px": 5,
+              "transects": 23,
+              "x": 136,
+              "y": 427
+            }
+          ],
+          "artery_candidates": 3,
+          "avr": null,
+          "crae_px": null,
+          "crve_px": null,
+          "disc": {
+            "diameter_px": 77.0924168331995,
+            "x": 101.70869327155233,
+            "y": 325.65278677815775
+          },
+          "disc_source": "automatic",
+          "fov_source": "automatic",
+          "method": "Knudtson Zone B",
+          "native_disc": {
+            "diameter_px": 90.30908509367674,
+            "x": 119.27581242760039,
+            "y": 246.76069827182044
+          },
+          "optic_disc_detection": {
+            "diameter_fraction_of_fundus": 0.08205515646086488,
+            "mean_component_probability": 0.9714037808133633,
+            "model": "Eyened VascX disc_may26 (Core ML FP32 / pinned ONNX)",
+            "native_disc": {
+              "diameter_px": 90.30908509367674,
+              "x": 119.27581242760039,
+              "y": 246.76069827182044
+            },
+            "reason": null,
+            "status": "detected"
+          },
+          "reason": "Found 3 qualifying arteries and 1 qualifying veins in Zone B (at least 6 per class required)",
+          "status": "insufficient_vessels",
+          "vein_candidates": 1,
+          "veins": [
+            {
+              "diameter_px": 6,
+              "transects": 15,
+              "x": 174,
+              "y": 255
+            }
+          ],
+          "zone_b_fov_fraction": 0.9579223787017949
+        },
+        "vascular_keys": [
+          "avr",
+          "excluded_lesion_px",
+          "fractal_dimension_skeleton",
+          "mean_caliber_fov_pct",
+          "r_squared",
+          "tortuosity_median",
+          "tortuosity_wmean",
+          "trained_vessel_model",
+          "vad",
+          "vld"
+        ],
+        "fusion_mode": "no_demographics",
+        "fusion_status": "CALCULATED",
+        "overlays": {
+          "gradcam_base64": true,
+          "vessel_base64": true,
+          "yolo_base64": true,
+          "segformer_base64": true
+        },
+        "yolo_boxes": 0,
+        "report": {
+          "is_local_synthesis": false,
+          "llm_error": null,
+          "explanation": "The retinal fundus photograph was interpreted as Normal with 93% confidence. Retinal vessel morphometry, including vessel area density, fractal dimension, tortuosity, and mean caliber, were within expected physiological limits. The absence of focal diabetic retinopathy lesions or other significant retinal abnormalities was noted.",
+          "cardio_link": "Retinal image-derived retrospective association analysis yielded exploratory outputs of 39.2% for CAD, 33% for CVD, and 43.1% for Stroke. These values were calculated without demographic clinical baseline inputs or validated cardiovascular risk scores. The integrated retinal-demographic association branch was not available for this specific screening instance.",
+          "advice": "Routine dilated fundus examination is recommended to monitor ocular health and systemic vascular status.",
+          "sources": [
+            {
+              "id": "ICO_DR_2017",
+              "organization": "International Council of Ophthalmology",
+              "title": "Guidelines for Diabetic Eye Care",
+              "year": "2017",
+              "citation": "International Council of Ophthalmology. Guidelines for Diabetic Eye Care. 2017."
+            },
+            {
+              "id": "AAO_PPP_DR_2024",
+              "organization": "American Academy of Ophthalmology",
+              "title": "Diabetic Retinopathy Preferred Practice Pattern",
+              "year": "2024",
+              "citation": "American Academy of Ophthalmology. Diabetic Retinopathy Preferred Practice Pattern. 2024."
+            },
+            {
+              "id": "RETFOUND_NATURE_2023",
+              "organization": "Zhou et al., Nature",
+              "title": "A Foundation Model for Generalizable Disease Detection from Retinal Images",
+              "year": "2023",
+              "citation": "Zhou et al. A Foundation Model for Generalizable Disease Detection from Retinal Images. Nature. 2023."
+            }
+          ]
+        },
+        "persistence": {
+          "token_http": 200,
+          "missing_token_http": 401,
+          "wrong_token_http": 403,
+          "encrypted_payload_format": true,
+          "matches_stream": true,
+          "persisted_risk_is_null": true
+        }
+      }
+    },
+    {
+      "input": "NEI_EDA06_normal.jpg",
+      "round": 3,
+      "native": {
+        "http": 200,
+        "inference_ms": 642.26,
+        "diagnosis": "Normal",
+        "confidence": 92.95393228530884,
+        "quality": {
+          "is_acceptable": true,
+          "status": "CHECKED",
+          "quality_label": "Good",
+          "reason": null,
+          "eyeq_shadow_rejected": false
+        },
+        "risk_field_present_and_null": true,
+        "avr": {
+          "arteries": [
+            {
+              "diameter_px": 6.1619255109971665,
+              "transects": 22,
+              "x": 78,
+              "y": 417
+            },
+            {
+              "diameter_px": 5.0,
+              "transects": 35,
+              "x": 192,
+              "y": 293
+            },
+            {
+              "diameter_px": 5.0,
+              "transects": 23,
+              "x": 136,
+              "y": 427
+            }
+          ],
+          "artery_candidates": 3,
+          "avr": null,
+          "crae_px": null,
+          "crve_px": null,
+          "disc": {
+            "diameter_px": 77.0924168331995,
+            "x": 101.70869327155233,
+            "y": 325.65278677815775
+          },
+          "disc_source": "automatic",
+          "fov_source": "automatic",
+          "method": "Knudtson Zone B",
+          "native_disc": {
+            "diameter_px": 90.30908509367674,
+            "x": 119.27581242760039,
+            "y": 246.76069827182044
+          },
+          "optic_disc_detection": {
+            "diameter_fraction_of_fundus": 0.08205515646086488,
+            "mean_component_probability": 0.9714037808133633,
+            "model": "Eyened VascX disc_may26 (Core ML FP32 / pinned ONNX)",
+            "native_disc": {
+              "diameter_px": 90.30908509367674,
+              "x": 119.27581242760039,
+              "y": 246.76069827182044
+            },
+            "reason": null,
+            "status": "detected"
+          },
+          "reason": "Found 3 qualifying arteries and 1 qualifying veins in Zone B (at least 6 per class required)",
+          "status": "insufficient_vessels",
+          "vein_candidates": 1,
+          "veins": [
+            {
+              "diameter_px": 6.0,
+              "transects": 15,
+              "x": 174,
+              "y": 255
+            }
+          ],
+          "zone_b_fov_fraction": 0.9579223787017949
+        },
+        "vascular_keys": [
+          "avr",
+          "excluded_lesion_px",
+          "fractal_dimension_skeleton",
+          "mean_caliber_fov_pct",
+          "r_squared",
+          "tortuosity_median",
+          "tortuosity_wmean",
+          "trained_vessel_model",
+          "vad",
+          "vld"
+        ],
+        "fusion_mode": "no_demographics",
+        "fusion_status": "CALCULATED",
+        "overlays": {
+          "gradcam_base64": true,
+          "vessel_base64": true,
+          "yolo_base64": true,
+          "segformer_base64": true
+        },
+        "yolo_boxes": 0
+      },
+      "complete": {
+        "http": 200,
+        "local_ms": 425.827,
+        "insights_ms": 10958.508,
+        "done_ms": 10960.442,
+        "complete_ms": 10960.521,
+        "diagnosis": "Normal",
+        "confidence": 92.95393228530884,
+        "quality": {
+          "is_acceptable": true,
+          "status": "CHECKED",
+          "quality_label": "Good",
+          "reason": null,
+          "eyeq_shadow_rejected": false
+        },
+        "risk_field_present_and_null": true,
+        "avr": {
+          "arteries": [
+            {
+              "diameter_px": 6.1619255109971665,
+              "transects": 22,
+              "x": 78,
+              "y": 417
+            },
+            {
+              "diameter_px": 5,
+              "transects": 35,
+              "x": 192,
+              "y": 293
+            },
+            {
+              "diameter_px": 5,
+              "transects": 23,
+              "x": 136,
+              "y": 427
+            }
+          ],
+          "artery_candidates": 3,
+          "avr": null,
+          "crae_px": null,
+          "crve_px": null,
+          "disc": {
+            "diameter_px": 77.0924168331995,
+            "x": 101.70869327155233,
+            "y": 325.65278677815775
+          },
+          "disc_source": "automatic",
+          "fov_source": "automatic",
+          "method": "Knudtson Zone B",
+          "native_disc": {
+            "diameter_px": 90.30908509367674,
+            "x": 119.27581242760039,
+            "y": 246.76069827182044
+          },
+          "optic_disc_detection": {
+            "diameter_fraction_of_fundus": 0.08205515646086488,
+            "mean_component_probability": 0.9714037808133633,
+            "model": "Eyened VascX disc_may26 (Core ML FP32 / pinned ONNX)",
+            "native_disc": {
+              "diameter_px": 90.30908509367674,
+              "x": 119.27581242760039,
+              "y": 246.76069827182044
+            },
+            "reason": null,
+            "status": "detected"
+          },
+          "reason": "Found 3 qualifying arteries and 1 qualifying veins in Zone B (at least 6 per class required)",
+          "status": "insufficient_vessels",
+          "vein_candidates": 1,
+          "veins": [
+            {
+              "diameter_px": 6,
+              "transects": 15,
+              "x": 174,
+              "y": 255
+            }
+          ],
+          "zone_b_fov_fraction": 0.9579223787017949
+        },
+        "vascular_keys": [
+          "avr",
+          "excluded_lesion_px",
+          "fractal_dimension_skeleton",
+          "mean_caliber_fov_pct",
+          "r_squared",
+          "tortuosity_median",
+          "tortuosity_wmean",
+          "trained_vessel_model",
+          "vad",
+          "vld"
+        ],
+        "fusion_mode": "no_demographics",
+        "fusion_status": "CALCULATED",
+        "overlays": {
+          "gradcam_base64": true,
+          "vessel_base64": true,
+          "yolo_base64": true,
+          "segformer_base64": true
+        },
+        "yolo_boxes": 0,
+        "report": {
+          "is_local_synthesis": false,
+          "llm_error": null,
+          "explanation": "The retinal fundus photograph was interpreted as Normal with 93% confidence. Retinal vessel morphometry, including vessel area density, fractal dimension, tortuosity, and mean caliber, were within expected physiological limits. The absence of focal diabetic retinopathy lesions or other significant retinal abnormalities was noted.",
+          "cardio_link": "Retinal image-derived retrospective association analysis yielded exploratory outputs of 39.2% for CAD, 33% for CVD, and 43.1% for Stroke. These values were calculated without demographic clinical baseline inputs or validated cardiovascular risk scores. The integrated retinal-demographic association branch was not available for this specific screening instance.",
+          "advice": "Routine dilated fundus examination is recommended to monitor ocular health and systemic vascular status.",
+          "sources": [
+            {
+              "id": "ICO_DR_2017",
+              "organization": "International Council of Ophthalmology",
+              "title": "Guidelines for Diabetic Eye Care",
+              "year": "2017",
+              "citation": "International Council of Ophthalmology. Guidelines for Diabetic Eye Care. 2017."
+            },
+            {
+              "id": "AAO_PPP_DR_2024",
+              "organization": "American Academy of Ophthalmology",
+              "title": "Diabetic Retinopathy Preferred Practice Pattern",
+              "year": "2024",
+              "citation": "American Academy of Ophthalmology. Diabetic Retinopathy Preferred Practice Pattern. 2024."
+            },
+            {
+              "id": "RETFOUND_NATURE_2023",
+              "organization": "Zhou et al., Nature",
+              "title": "A Foundation Model for Generalizable Disease Detection from Retinal Images",
+              "year": "2023",
+              "citation": "Zhou et al. A Foundation Model for Generalizable Disease Detection from Retinal Images. Nature. 2023."
+            }
+          ]
+        },
+        "persistence": {
+          "token_http": 200,
+          "missing_token_http": 401,
+          "wrong_token_http": 403,
+          "encrypted_payload_format": true,
+          "matches_stream": true,
+          "persisted_risk_is_null": true
+        }
+      }
+    },
+    {
+      "input": "NEI_EDA01_proliferative.jpg",
+      "round": 1,
+      "native": {
+        "http": 200,
+        "inference_ms": 420.699,
+        "diagnosis": "Proliferative",
+        "confidence": 93.73019933700562,
+        "quality": {
+          "is_acceptable": true,
+          "status": "CHECKED",
+          "quality_label": "Reject",
+          "reason": null,
+          "eyeq_shadow_rejected": true
+        },
+        "risk_field_present_and_null": true,
+        "avr": {
+          "arteries": [
+            {
+              "diameter_px": 4.610269679906056,
+              "transects": 4,
+              "x": 382,
+              "y": 515
+            },
+            {
+              "diameter_px": 4.185984045402687,
+              "transects": 18,
+              "x": 397,
+              "y": 262
+            },
+            {
+              "diameter_px": 3.0,
+              "transects": 9,
+              "x": 428,
+              "y": 489
+            }
+          ],
+          "artery_candidates": 3,
+          "avr": null,
+          "crae_px": null,
+          "crve_px": null,
+          "disc": {
+            "diameter_px": 101.04240609760868,
+            "x": 381.8469858380079,
+            "y": 384.83766399766796
+          },
+          "disc_source": "automatic",
+          "fov_source": "automatic",
+          "method": "Knudtson Zone B",
+          "native_disc": {
+            "diameter_px": 131.57086407348825,
+            "x": 497.34763780990613,
+            "y": 329.3929819452734
+          },
+          "optic_disc_detection": {
+            "diameter_fraction_of_fundus": 0.10987877839181527,
+            "mean_component_probability": 0.9684869811758602,
+            "model": "Eyened VascX disc_may26 (Core ML FP32 / pinned ONNX)",
+            "native_disc": {
+              "diameter_px": 131.57086407348825,
+              "x": 497.34763780990613,
+              "y": 329.3929819452734
+            },
+            "reason": null,
+            "status": "detected"
+          },
+          "reason": "Found 3 qualifying arteries and 7 qualifying veins in Zone B (at least 6 per class required)",
+          "status": "insufficient_vessels",
+          "vein_candidates": 7,
+          "veins": [
+            {
+              "diameter_px": 8.0,
+              "transects": 13,
+              "x": 331,
+              "y": 500
+            },
+            {
+              "diameter_px": 7.0,
+              "transects": 19,
+              "x": 489,
+              "y": 441
+            },
+            {
+              "diameter_px": 5.134937925830973,
+              "transects": 7,
+              "x": 456,
+              "y": 280
+            },
+            {
+              "diameter_px": 5.0,
+              "transects": 31,
+              "x": 418,
+              "y": 266
+            },
+            {
+              "diameter_px": 3.637726186964406,
+              "transects": 6,
+              "x": 416,
+              "y": 504
+            },
+            {
+              "diameter_px": 2.316654691365902,
+              "transects": 14,
+              "x": 269,
+              "y": 329
+            }
+          ],
+          "zone_b_fov_fraction": 1.0
+        },
+        "vascular_keys": [
+          "avr",
+          "excluded_lesion_px",
+          "fractal_dimension_skeleton",
+          "mean_caliber_fov_pct",
+          "r_squared",
+          "tortuosity_median",
+          "tortuosity_wmean",
+          "trained_vessel_model",
+          "vad",
+          "vld"
+        ],
+        "fusion_mode": "no_demographics",
+        "fusion_status": "CALCULATED",
+        "overlays": {
+          "gradcam_base64": true,
+          "vessel_base64": true,
+          "yolo_base64": true,
+          "segformer_base64": true
+        },
+        "yolo_boxes": 4
+      },
+      "complete": {
+        "http": 200,
+        "local_ms": 433.658,
+        "insights_ms": 10439.79,
+        "done_ms": 10443.259,
+        "complete_ms": 10443.331,
+        "diagnosis": "Proliferative",
+        "confidence": 93.73019933700562,
+        "quality": {
+          "is_acceptable": true,
+          "status": "CHECKED",
+          "quality_label": "Reject",
+          "reason": null,
+          "eyeq_shadow_rejected": true
+        },
+        "risk_field_present_and_null": true,
+        "avr": {
+          "arteries": [
+            {
+              "diameter_px": 4.610269679906056,
+              "transects": 4,
+              "x": 382,
+              "y": 515
+            },
+            {
+              "diameter_px": 4.185984045402687,
+              "transects": 18,
+              "x": 397,
+              "y": 262
+            },
+            {
+              "diameter_px": 3,
+              "transects": 9,
+              "x": 428,
+              "y": 489
+            }
+          ],
+          "artery_candidates": 3,
+          "avr": null,
+          "crae_px": null,
+          "crve_px": null,
+          "disc": {
+            "diameter_px": 101.04240609760868,
+            "x": 381.8469858380079,
+            "y": 384.83766399766796
+          },
+          "disc_source": "automatic",
+          "fov_source": "automatic",
+          "method": "Knudtson Zone B",
+          "native_disc": {
+            "diameter_px": 131.57086407348825,
+            "x": 497.34763780990613,
+            "y": 329.3929819452734
+          },
+          "optic_disc_detection": {
+            "diameter_fraction_of_fundus": 0.10987877839181527,
+            "mean_component_probability": 0.9684869811758602,
+            "model": "Eyened VascX disc_may26 (Core ML FP32 / pinned ONNX)",
+            "native_disc": {
+              "diameter_px": 131.57086407348825,
+              "x": 497.34763780990613,
+              "y": 329.3929819452734
+            },
+            "reason": null,
+            "status": "detected"
+          },
+          "reason": "Found 3 qualifying arteries and 7 qualifying veins in Zone B (at least 6 per class required)",
+          "status": "insufficient_vessels",
+          "vein_candidates": 7,
+          "veins": [
+            {
+              "diameter_px": 8,
+              "transects": 13,
+              "x": 331,
+              "y": 500
+            },
+            {
+              "diameter_px": 7,
+              "transects": 19,
+              "x": 489,
+              "y": 441
+            },
+            {
+              "diameter_px": 5.134937925830973,
+              "transects": 7,
+              "x": 456,
+              "y": 280
+            },
+            {
+              "diameter_px": 5,
+              "transects": 31,
+              "x": 418,
+              "y": 266
+            },
+            {
+              "diameter_px": 3.637726186964406,
+              "transects": 6,
+              "x": 416,
+              "y": 504
+            },
+            {
+              "diameter_px": 2.316654691365902,
+              "transects": 14,
+              "x": 269,
+              "y": 329
+            }
+          ],
+          "zone_b_fov_fraction": 1
+        },
+        "vascular_keys": [
+          "avr",
+          "excluded_lesion_px",
+          "fractal_dimension_skeleton",
+          "mean_caliber_fov_pct",
+          "r_squared",
+          "tortuosity_median",
+          "tortuosity_wmean",
+          "trained_vessel_model",
+          "vad",
+          "vld"
+        ],
+        "fusion_mode": "no_demographics",
+        "fusion_status": "CALCULATED",
+        "overlays": {
+          "gradcam_base64": true,
+          "vessel_base64": true,
+          "yolo_base64": true,
+          "segformer_base64": true
+        },
+        "yolo_boxes": 4,
+        "report": {
+          "is_local_synthesis": false,
+          "llm_error": null,
+          "explanation": "The retinal fundus photograph exhibits a high-confidence (93.7%) diagnosis of proliferative diabetic retinopathy. Image quality was suboptimal, with automatic shadow monitoring flagging potential illumination or contrast variations that warrant cautious interpretation.",
+          "cardio_link": "Retinal image analysis yielded exploratory retrospective associations of 56.7% for CAD, 59.6% for CVD, and 43.1% for Stroke. Demographic clinical baseline data (age, sex) were unavailable for integrated cardiovascular risk modeling; therefore, the calculated cardiovascular risk percentage remains uncalibrated and unstated.",
+          "advice": "Clinical correlation with systemic diabetic management is advised, alongside cautious interpretation of the retinal image quality limitations.",
+          "sources": [
+            {
+              "id": "ICO_DR_2017",
+              "organization": "International Council of Ophthalmology",
+              "title": "Guidelines for Diabetic Eye Care",
+              "year": "2017",
+              "citation": "International Council of Ophthalmology. Guidelines for Diabetic Eye Care. 2017."
+            },
+            {
+              "id": "AAO_PPP_DR_2024",
+              "organization": "American Academy of Ophthalmology",
+              "title": "Diabetic Retinopathy Preferred Practice Pattern",
+              "year": "2024",
+              "citation": "American Academy of Ophthalmology. Diabetic Retinopathy Preferred Practice Pattern. 2024."
+            },
+            {
+              "id": "RETFOUND_NATURE_2023",
+              "organization": "Zhou et al., Nature",
+              "title": "A Foundation Model for Generalizable Disease Detection from Retinal Images",
+              "year": "2023",
+              "citation": "Zhou et al. A Foundation Model for Generalizable Disease Detection from Retinal Images. Nature. 2023."
+            }
+          ]
+        },
+        "persistence": {
+          "token_http": 200,
+          "missing_token_http": 401,
+          "wrong_token_http": 403,
+          "encrypted_payload_format": true,
+          "matches_stream": true,
+          "persisted_risk_is_null": true
+        }
+      }
+    },
+    {
+      "input": "NEI_EDA01_proliferative.jpg",
+      "round": 2,
+      "native": {
+        "http": 200,
+        "inference_ms": 612.549,
+        "diagnosis": "Proliferative",
+        "confidence": 93.73019933700562,
+        "quality": {
+          "is_acceptable": true,
+          "status": "CHECKED",
+          "quality_label": "Reject",
+          "reason": null,
+          "eyeq_shadow_rejected": true
+        },
+        "risk_field_present_and_null": true,
+        "avr": {
+          "arteries": [
+            {
+              "diameter_px": 4.610269679906056,
+              "transects": 4,
+              "x": 382,
+              "y": 515
+            },
+            {
+              "diameter_px": 4.185984045402687,
+              "transects": 18,
+              "x": 397,
+              "y": 262
+            },
+            {
+              "diameter_px": 3.0,
+              "transects": 9,
+              "x": 428,
+              "y": 489
+            }
+          ],
+          "artery_candidates": 3,
+          "avr": null,
+          "crae_px": null,
+          "crve_px": null,
+          "disc": {
+            "diameter_px": 101.04240609760868,
+            "x": 381.8469858380079,
+            "y": 384.83766399766796
+          },
+          "disc_source": "automatic",
+          "fov_source": "automatic",
+          "method": "Knudtson Zone B",
+          "native_disc": {
+            "diameter_px": 131.57086407348825,
+            "x": 497.34763780990613,
+            "y": 329.3929819452734
+          },
+          "optic_disc_detection": {
+            "diameter_fraction_of_fundus": 0.10987877839181527,
+            "mean_component_probability": 0.9684869811758602,
+            "model": "Eyened VascX disc_may26 (Core ML FP32 / pinned ONNX)",
+            "native_disc": {
+              "diameter_px": 131.57086407348825,
+              "x": 497.34763780990613,
+              "y": 329.3929819452734
+            },
+            "reason": null,
+            "status": "detected"
+          },
+          "reason": "Found 3 qualifying arteries and 7 qualifying veins in Zone B (at least 6 per class required)",
+          "status": "insufficient_vessels",
+          "vein_candidates": 7,
+          "veins": [
+            {
+              "diameter_px": 8.0,
+              "transects": 13,
+              "x": 331,
+              "y": 500
+            },
+            {
+              "diameter_px": 7.0,
+              "transects": 19,
+              "x": 489,
+              "y": 441
+            },
+            {
+              "diameter_px": 5.134937925830973,
+              "transects": 7,
+              "x": 456,
+              "y": 280
+            },
+            {
+              "diameter_px": 5.0,
+              "transects": 31,
+              "x": 418,
+              "y": 266
+            },
+            {
+              "diameter_px": 3.637726186964406,
+              "transects": 6,
+              "x": 416,
+              "y": 504
+            },
+            {
+              "diameter_px": 2.316654691365902,
+              "transects": 14,
+              "x": 269,
+              "y": 329
+            }
+          ],
+          "zone_b_fov_fraction": 1.0
+        },
+        "vascular_keys": [
+          "avr",
+          "excluded_lesion_px",
+          "fractal_dimension_skeleton",
+          "mean_caliber_fov_pct",
+          "r_squared",
+          "tortuosity_median",
+          "tortuosity_wmean",
+          "trained_vessel_model",
+          "vad",
+          "vld"
+        ],
+        "fusion_mode": "no_demographics",
+        "fusion_status": "CALCULATED",
+        "overlays": {
+          "gradcam_base64": true,
+          "vessel_base64": true,
+          "yolo_base64": true,
+          "segformer_base64": true
+        },
+        "yolo_boxes": 4
+      },
+      "complete": {
+        "http": 200,
+        "local_ms": 423.887,
+        "insights_ms": 10439.746,
+        "done_ms": 10442.742,
+        "complete_ms": 10442.829,
+        "diagnosis": "Proliferative",
+        "confidence": 93.73019933700562,
+        "quality": {
+          "is_acceptable": true,
+          "status": "CHECKED",
+          "quality_label": "Reject",
+          "reason": null,
+          "eyeq_shadow_rejected": true
+        },
+        "risk_field_present_and_null": true,
+        "avr": {
+          "arteries": [
+            {
+              "diameter_px": 4.610269679906056,
+              "transects": 4,
+              "x": 382,
+              "y": 515
+            },
+            {
+              "diameter_px": 4.185984045402687,
+              "transects": 18,
+              "x": 397,
+              "y": 262
+            },
+            {
+              "diameter_px": 3,
+              "transects": 9,
+              "x": 428,
+              "y": 489
+            }
+          ],
+          "artery_candidates": 3,
+          "avr": null,
+          "crae_px": null,
+          "crve_px": null,
+          "disc": {
+            "diameter_px": 101.04240609760868,
+            "x": 381.8469858380079,
+            "y": 384.83766399766796
+          },
+          "disc_source": "automatic",
+          "fov_source": "automatic",
+          "method": "Knudtson Zone B",
+          "native_disc": {
+            "diameter_px": 131.57086407348825,
+            "x": 497.34763780990613,
+            "y": 329.3929819452734
+          },
+          "optic_disc_detection": {
+            "diameter_fraction_of_fundus": 0.10987877839181527,
+            "mean_component_probability": 0.9684869811758602,
+            "model": "Eyened VascX disc_may26 (Core ML FP32 / pinned ONNX)",
+            "native_disc": {
+              "diameter_px": 131.57086407348825,
+              "x": 497.34763780990613,
+              "y": 329.3929819452734
+            },
+            "reason": null,
+            "status": "detected"
+          },
+          "reason": "Found 3 qualifying arteries and 7 qualifying veins in Zone B (at least 6 per class required)",
+          "status": "insufficient_vessels",
+          "vein_candidates": 7,
+          "veins": [
+            {
+              "diameter_px": 8,
+              "transects": 13,
+              "x": 331,
+              "y": 500
+            },
+            {
+              "diameter_px": 7,
+              "transects": 19,
+              "x": 489,
+              "y": 441
+            },
+            {
+              "diameter_px": 5.134937925830973,
+              "transects": 7,
+              "x": 456,
+              "y": 280
+            },
+            {
+              "diameter_px": 5,
+              "transects": 31,
+              "x": 418,
+              "y": 266
+            },
+            {
+              "diameter_px": 3.637726186964406,
+              "transects": 6,
+              "x": 416,
+              "y": 504
+            },
+            {
+              "diameter_px": 2.316654691365902,
+              "transects": 14,
+              "x": 269,
+              "y": 329
+            }
+          ],
+          "zone_b_fov_fraction": 1
+        },
+        "vascular_keys": [
+          "avr",
+          "excluded_lesion_px",
+          "fractal_dimension_skeleton",
+          "mean_caliber_fov_pct",
+          "r_squared",
+          "tortuosity_median",
+          "tortuosity_wmean",
+          "trained_vessel_model",
+          "vad",
+          "vld"
+        ],
+        "fusion_mode": "no_demographics",
+        "fusion_status": "CALCULATED",
+        "overlays": {
+          "gradcam_base64": true,
+          "vessel_base64": true,
+          "yolo_base64": true,
+          "segformer_base64": true
+        },
+        "yolo_boxes": 4,
+        "report": {
+          "is_local_synthesis": false,
+          "llm_error": null,
+          "explanation": "The retinal fundus photograph exhibits a high-confidence (93.7%) diagnosis of proliferative diabetic retinopathy. Image quality was suboptimal, with automatic shadow monitoring flagging potential illumination or contrast variations that warrant cautious interpretation.",
+          "cardio_link": "Retinal image analysis yielded exploratory retrospective associations of 56.7% for CAD, 59.6% for CVD, and 43.1% for Stroke. Demographic clinical baseline data (age, sex) were unavailable for integrated cardiovascular risk modeling; therefore, the calculated cardiovascular risk percentage remains uncalibrated and unstated.",
+          "advice": "Clinical correlation with systemic diabetic management is advised, alongside cautious interpretation of the retinal image quality limitations.",
+          "sources": [
+            {
+              "id": "ICO_DR_2017",
+              "organization": "International Council of Ophthalmology",
+              "title": "Guidelines for Diabetic Eye Care",
+              "year": "2017",
+              "citation": "International Council of Ophthalmology. Guidelines for Diabetic Eye Care. 2017."
+            },
+            {
+              "id": "AAO_PPP_DR_2024",
+              "organization": "American Academy of Ophthalmology",
+              "title": "Diabetic Retinopathy Preferred Practice Pattern",
+              "year": "2024",
+              "citation": "American Academy of Ophthalmology. Diabetic Retinopathy Preferred Practice Pattern. 2024."
+            },
+            {
+              "id": "RETFOUND_NATURE_2023",
+              "organization": "Zhou et al., Nature",
+              "title": "A Foundation Model for Generalizable Disease Detection from Retinal Images",
+              "year": "2023",
+              "citation": "Zhou et al. A Foundation Model for Generalizable Disease Detection from Retinal Images. Nature. 2023."
+            }
+          ]
+        },
+        "persistence": {
+          "token_http": 200,
+          "missing_token_http": 401,
+          "wrong_token_http": 403,
+          "encrypted_payload_format": true,
+          "matches_stream": true,
+          "persisted_risk_is_null": true
+        }
+      }
+    },
+    {
+      "input": "NEI_EDA01_proliferative.jpg",
+      "round": 3,
+      "native": {
+        "http": 200,
+        "inference_ms": 671.976,
+        "diagnosis": "Proliferative",
+        "confidence": 93.73019933700562,
+        "quality": {
+          "is_acceptable": true,
+          "status": "CHECKED",
+          "quality_label": "Reject",
+          "reason": null,
+          "eyeq_shadow_rejected": true
+        },
+        "risk_field_present_and_null": true,
+        "avr": {
+          "arteries": [
+            {
+              "diameter_px": 4.610269679906056,
+              "transects": 4,
+              "x": 382,
+              "y": 515
+            },
+            {
+              "diameter_px": 4.185984045402687,
+              "transects": 18,
+              "x": 397,
+              "y": 262
+            },
+            {
+              "diameter_px": 3.0,
+              "transects": 9,
+              "x": 428,
+              "y": 489
+            }
+          ],
+          "artery_candidates": 3,
+          "avr": null,
+          "crae_px": null,
+          "crve_px": null,
+          "disc": {
+            "diameter_px": 101.04240609760868,
+            "x": 381.8469858380079,
+            "y": 384.83766399766796
+          },
+          "disc_source": "automatic",
+          "fov_source": "automatic",
+          "method": "Knudtson Zone B",
+          "native_disc": {
+            "diameter_px": 131.57086407348825,
+            "x": 497.34763780990613,
+            "y": 329.3929819452734
+          },
+          "optic_disc_detection": {
+            "diameter_fraction_of_fundus": 0.10987877839181527,
+            "mean_component_probability": 0.9684869811758602,
+            "model": "Eyened VascX disc_may26 (Core ML FP32 / pinned ONNX)",
+            "native_disc": {
+              "diameter_px": 131.57086407348825,
+              "x": 497.34763780990613,
+              "y": 329.3929819452734
+            },
+            "reason": null,
+            "status": "detected"
+          },
+          "reason": "Found 3 qualifying arteries and 7 qualifying veins in Zone B (at least 6 per class required)",
+          "status": "insufficient_vessels",
+          "vein_candidates": 7,
+          "veins": [
+            {
+              "diameter_px": 8.0,
+              "transects": 13,
+              "x": 331,
+              "y": 500
+            },
+            {
+              "diameter_px": 7.0,
+              "transects": 19,
+              "x": 489,
+              "y": 441
+            },
+            {
+              "diameter_px": 5.134937925830973,
+              "transects": 7,
+              "x": 456,
+              "y": 280
+            },
+            {
+              "diameter_px": 5.0,
+              "transects": 31,
+              "x": 418,
+              "y": 266
+            },
+            {
+              "diameter_px": 3.637726186964406,
+              "transects": 6,
+              "x": 416,
+              "y": 504
+            },
+            {
+              "diameter_px": 2.316654691365902,
+              "transects": 14,
+              "x": 269,
+              "y": 329
+            }
+          ],
+          "zone_b_fov_fraction": 1.0
+        },
+        "vascular_keys": [
+          "avr",
+          "excluded_lesion_px",
+          "fractal_dimension_skeleton",
+          "mean_caliber_fov_pct",
+          "r_squared",
+          "tortuosity_median",
+          "tortuosity_wmean",
+          "trained_vessel_model",
+          "vad",
+          "vld"
+        ],
+        "fusion_mode": "no_demographics",
+        "fusion_status": "CALCULATED",
+        "overlays": {
+          "gradcam_base64": true,
+          "vessel_base64": true,
+          "yolo_base64": true,
+          "segformer_base64": true
+        },
+        "yolo_boxes": 4
+      },
+      "complete": {
+        "http": 200,
+        "local_ms": 424.913,
+        "insights_ms": 10563.457,
+        "done_ms": 10566.166,
+        "complete_ms": 10566.212,
+        "diagnosis": "Proliferative",
+        "confidence": 93.73019933700562,
+        "quality": {
+          "is_acceptable": true,
+          "status": "CHECKED",
+          "quality_label": "Reject",
+          "reason": null,
+          "eyeq_shadow_rejected": true
+        },
+        "risk_field_present_and_null": true,
+        "avr": {
+          "arteries": [
+            {
+              "diameter_px": 4.610269679906056,
+              "transects": 4,
+              "x": 382,
+              "y": 515
+            },
+            {
+              "diameter_px": 4.185984045402687,
+              "transects": 18,
+              "x": 397,
+              "y": 262
+            },
+            {
+              "diameter_px": 3,
+              "transects": 9,
+              "x": 428,
+              "y": 489
+            }
+          ],
+          "artery_candidates": 3,
+          "avr": null,
+          "crae_px": null,
+          "crve_px": null,
+          "disc": {
+            "diameter_px": 101.04240609760868,
+            "x": 381.8469858380079,
+            "y": 384.83766399766796
+          },
+          "disc_source": "automatic",
+          "fov_source": "automatic",
+          "method": "Knudtson Zone B",
+          "native_disc": {
+            "diameter_px": 131.57086407348825,
+            "x": 497.34763780990613,
+            "y": 329.3929819452734
+          },
+          "optic_disc_detection": {
+            "diameter_fraction_of_fundus": 0.10987877839181527,
+            "mean_component_probability": 0.9684869811758602,
+            "model": "Eyened VascX disc_may26 (Core ML FP32 / pinned ONNX)",
+            "native_disc": {
+              "diameter_px": 131.57086407348825,
+              "x": 497.34763780990613,
+              "y": 329.3929819452734
+            },
+            "reason": null,
+            "status": "detected"
+          },
+          "reason": "Found 3 qualifying arteries and 7 qualifying veins in Zone B (at least 6 per class required)",
+          "status": "insufficient_vessels",
+          "vein_candidates": 7,
+          "veins": [
+            {
+              "diameter_px": 8,
+              "transects": 13,
+              "x": 331,
+              "y": 500
+            },
+            {
+              "diameter_px": 7,
+              "transects": 19,
+              "x": 489,
+              "y": 441
+            },
+            {
+              "diameter_px": 5.134937925830973,
+              "transects": 7,
+              "x": 456,
+              "y": 280
+            },
+            {
+              "diameter_px": 5,
+              "transects": 31,
+              "x": 418,
+              "y": 266
+            },
+            {
+              "diameter_px": 3.637726186964406,
+              "transects": 6,
+              "x": 416,
+              "y": 504
+            },
+            {
+              "diameter_px": 2.316654691365902,
+              "transects": 14,
+              "x": 269,
+              "y": 329
+            }
+          ],
+          "zone_b_fov_fraction": 1
+        },
+        "vascular_keys": [
+          "avr",
+          "excluded_lesion_px",
+          "fractal_dimension_skeleton",
+          "mean_caliber_fov_pct",
+          "r_squared",
+          "tortuosity_median",
+          "tortuosity_wmean",
+          "trained_vessel_model",
+          "vad",
+          "vld"
+        ],
+        "fusion_mode": "no_demographics",
+        "fusion_status": "CALCULATED",
+        "overlays": {
+          "gradcam_base64": true,
+          "vessel_base64": true,
+          "yolo_base64": true,
+          "segformer_base64": true
+        },
+        "yolo_boxes": 4,
+        "report": {
+          "is_local_synthesis": false,
+          "llm_error": null,
+          "explanation": "The retinal fundus photograph exhibits a high-confidence (93.7%) diagnosis of proliferative diabetic retinopathy. Image quality was suboptimal, with automatic shadow monitoring flagging potential illumination or contrast variations that warrant cautious interpretation.",
+          "cardio_link": "Retinal image analysis yielded exploratory retrospective associations of 56.7% for CAD, 59.6% for CVD, and 43.1% for Stroke. Demographic clinical baseline data (age, sex) were unavailable for integrated cardiovascular risk modeling; therefore, the calculated cardiovascular risk percentage remains uncalibrated and unstated.",
+          "advice": "Clinical correlation with systemic diabetic management is advised, alongside cautious interpretation of the retinal image quality limitations.",
+          "sources": [
+            {
+              "id": "ICO_DR_2017",
+              "organization": "International Council of Ophthalmology",
+              "title": "Guidelines for Diabetic Eye Care",
+              "year": "2017",
+              "citation": "International Council of Ophthalmology. Guidelines for Diabetic Eye Care. 2017."
+            },
+            {
+              "id": "AAO_PPP_DR_2024",
+              "organization": "American Academy of Ophthalmology",
+              "title": "Diabetic Retinopathy Preferred Practice Pattern",
+              "year": "2024",
+              "citation": "American Academy of Ophthalmology. Diabetic Retinopathy Preferred Practice Pattern. 2024."
+            },
+            {
+              "id": "RETFOUND_NATURE_2023",
+              "organization": "Zhou et al., Nature",
+              "title": "A Foundation Model for Generalizable Disease Detection from Retinal Images",
+              "year": "2023",
+              "citation": "Zhou et al. A Foundation Model for Generalizable Disease Detection from Retinal Images. Nature. 2023."
+            }
+          ]
+        },
+        "persistence": {
+          "token_http": 200,
+          "missing_token_http": 401,
+          "wrong_token_http": 403,
+          "encrypted_payload_format": true,
+          "matches_stream": true,
+          "persisted_risk_is_null": true
+        }
+      }
+    },
+    {
+      "input": "prep_unmodified_640x640.jpg",
+      "round": 1,
+      "native": {
+        "http": 200,
+        "inference_ms": 407.482,
+        "diagnosis": "Normal",
+        "confidence": 83.199542760849,
+        "quality": {
+          "is_acceptable": true,
+          "status": "CHECKED",
+          "quality_label": "Reject",
+          "reason": null,
+          "eyeq_shadow_rejected": true
+        },
+        "risk_field_present_and_null": true,
+        "avr": {
+          "arteries": [],
+          "artery_candidates": 0,
+          "avr": null,
+          "crae_px": null,
+          "crve_px": null,
+          "disc": null,
+          "disc_source": "automatic",
+          "fov_source": "automatic",
+          "method": "Knudtson Zone B",
+          "native_disc": null,
+          "optic_disc_detection": null,
+          "reason": "Insufficient color, contrast, resolution, or usable retinal field",
+          "status": "invalid_fundus",
+          "vein_candidates": 0,
+          "veins": [],
+          "zone_b_fov_fraction": null
+        },
+        "vascular_keys": [
+          "avr",
+          "excluded_lesion_px",
+          "fractal_dimension_skeleton",
+          "mean_caliber_fov_pct",
+          "r_squared",
+          "tortuosity_median",
+          "tortuosity_wmean",
+          "trained_vessel_model",
+          "vad",
+          "vld"
+        ],
+        "fusion_mode": "no_demographics",
+        "fusion_status": "CALCULATED",
+        "overlays": {
+          "gradcam_base64": true,
+          "vessel_base64": true,
+          "yolo_base64": true,
+          "segformer_base64": true
+        },
+        "yolo_boxes": 0
+      },
+      "complete": {
+        "http": 200,
+        "local_ms": 415.234,
+        "insights_ms": 10948.899,
+        "done_ms": 10952.385,
+        "complete_ms": 10952.477,
+        "diagnosis": "Normal",
+        "confidence": 83.199542760849,
+        "quality": {
+          "is_acceptable": true,
+          "status": "CHECKED",
+          "quality_label": "Reject",
+          "reason": null,
+          "eyeq_shadow_rejected": true
+        },
+        "risk_field_present_and_null": true,
+        "avr": {
+          "arteries": [],
+          "artery_candidates": 0,
+          "avr": null,
+          "crae_px": null,
+          "crve_px": null,
+          "disc": null,
+          "disc_source": "automatic",
+          "fov_source": "automatic",
+          "method": "Knudtson Zone B",
+          "native_disc": null,
+          "optic_disc_detection": null,
+          "reason": "Insufficient color, contrast, resolution, or usable retinal field",
+          "status": "invalid_fundus",
+          "vein_candidates": 0,
+          "veins": [],
+          "zone_b_fov_fraction": null
+        },
+        "vascular_keys": [
+          "avr",
+          "excluded_lesion_px",
+          "fractal_dimension_skeleton",
+          "mean_caliber_fov_pct",
+          "r_squared",
+          "tortuosity_median",
+          "tortuosity_wmean",
+          "trained_vessel_model",
+          "vad",
+          "vld"
+        ],
+        "fusion_mode": "no_demographics",
+        "fusion_status": "CALCULATED",
+        "overlays": {
+          "gradcam_base64": true,
+          "vessel_base64": true,
+          "yolo_base64": true,
+          "segformer_base64": true
+        },
+        "yolo_boxes": 0,
+        "report": {
+          "is_local_synthesis": false,
+          "llm_error": null,
+          "explanation": "Retinal fundus photograph analysis yielded a diagnosis of Normal with 83.2% confidence. Retinal vessel morphometry showed non-diagnostic values for AVR, while fractal dimension and tortuosity were within expected ranges. Image quality was rated as Reject due to suboptimal illumination or contrast.",
+          "cardio_link": "Retinal image feature extraction yielded retrospective association scores of 67.8% for CAD, 81.9% for CVD, and 68.9% for Stroke. These values were calculated without demographic baseline data or validated cardiovascular risk modeling. The integrated retinal-demographic association branch was not available for this specific screening.",
+          "advice": "Clinical correlation with systemic medical history is recommended to contextualize these retrospective associations.",
+          "sources": [
+            {
+              "id": "ICO_DR_2017",
+              "organization": "International Council of Ophthalmology",
+              "title": "Guidelines for Diabetic Eye Care",
+              "year": "2017",
+              "citation": "International Council of Ophthalmology. Guidelines for Diabetic Eye Care. 2017."
+            },
+            {
+              "id": "AAO_PPP_DR_2024",
+              "organization": "American Academy of Ophthalmology",
+              "title": "Diabetic Retinopathy Preferred Practice Pattern",
+              "year": "2024",
+              "citation": "American Academy of Ophthalmology. Diabetic Retinopathy Preferred Practice Pattern. 2024."
+            },
+            {
+              "id": "RETFOUND_NATURE_2023",
+              "organization": "Zhou et al., Nature",
+              "title": "A Foundation Model for Generalizable Disease Detection from Retinal Images",
+              "year": "2023",
+              "citation": "Zhou et al. A Foundation Model for Generalizable Disease Detection from Retinal Images. Nature. 2023."
+            }
+          ]
+        },
+        "persistence": {
+          "token_http": 200,
+          "missing_token_http": 401,
+          "wrong_token_http": 403,
+          "encrypted_payload_format": true,
+          "matches_stream": true,
+          "persisted_risk_is_null": true
+        }
+      }
+    },
+    {
+      "input": "prep_unmodified_640x640.jpg",
+      "round": 2,
+      "native": {
+        "http": 200,
+        "inference_ms": 505.039,
+        "diagnosis": "Normal",
+        "confidence": 83.199542760849,
+        "quality": {
+          "is_acceptable": true,
+          "status": "CHECKED",
+          "quality_label": "Reject",
+          "reason": null,
+          "eyeq_shadow_rejected": true
+        },
+        "risk_field_present_and_null": true,
+        "avr": {
+          "arteries": [],
+          "artery_candidates": 0,
+          "avr": null,
+          "crae_px": null,
+          "crve_px": null,
+          "disc": null,
+          "disc_source": "automatic",
+          "fov_source": "automatic",
+          "method": "Knudtson Zone B",
+          "native_disc": null,
+          "optic_disc_detection": null,
+          "reason": "Insufficient color, contrast, resolution, or usable retinal field",
+          "status": "invalid_fundus",
+          "vein_candidates": 0,
+          "veins": [],
+          "zone_b_fov_fraction": null
+        },
+        "vascular_keys": [
+          "avr",
+          "excluded_lesion_px",
+          "fractal_dimension_skeleton",
+          "mean_caliber_fov_pct",
+          "r_squared",
+          "tortuosity_median",
+          "tortuosity_wmean",
+          "trained_vessel_model",
+          "vad",
+          "vld"
+        ],
+        "fusion_mode": "no_demographics",
+        "fusion_status": "CALCULATED",
+        "overlays": {
+          "gradcam_base64": true,
+          "vessel_base64": true,
+          "yolo_base64": true,
+          "segformer_base64": true
+        },
+        "yolo_boxes": 0
+      },
+      "complete": {
+        "http": 200,
+        "local_ms": 416.036,
+        "insights_ms": 11042.557,
+        "done_ms": 11046.087,
+        "complete_ms": 11046.708,
+        "diagnosis": "Normal",
+        "confidence": 83.199542760849,
+        "quality": {
+          "is_acceptable": true,
+          "status": "CHECKED",
+          "quality_label": "Reject",
+          "reason": null,
+          "eyeq_shadow_rejected": true
+        },
+        "risk_field_present_and_null": true,
+        "avr": {
+          "arteries": [],
+          "artery_candidates": 0,
+          "avr": null,
+          "crae_px": null,
+          "crve_px": null,
+          "disc": null,
+          "disc_source": "automatic",
+          "fov_source": "automatic",
+          "method": "Knudtson Zone B",
+          "native_disc": null,
+          "optic_disc_detection": null,
+          "reason": "Insufficient color, contrast, resolution, or usable retinal field",
+          "status": "invalid_fundus",
+          "vein_candidates": 0,
+          "veins": [],
+          "zone_b_fov_fraction": null
+        },
+        "vascular_keys": [
+          "avr",
+          "excluded_lesion_px",
+          "fractal_dimension_skeleton",
+          "mean_caliber_fov_pct",
+          "r_squared",
+          "tortuosity_median",
+          "tortuosity_wmean",
+          "trained_vessel_model",
+          "vad",
+          "vld"
+        ],
+        "fusion_mode": "no_demographics",
+        "fusion_status": "CALCULATED",
+        "overlays": {
+          "gradcam_base64": true,
+          "vessel_base64": true,
+          "yolo_base64": true,
+          "segformer_base64": true
+        },
+        "yolo_boxes": 0,
+        "report": {
+          "is_local_synthesis": false,
+          "llm_error": null,
+          "explanation": "Retinal fundus photograph analysis yielded a diagnosis of Normal with 83.2% confidence. Retinal vessel morphometry showed non-diagnostic values for AVR, while fractal dimension and tortuosity were within expected ranges. Image quality was rated as Reject due to suboptimal illumination or contrast.",
+          "cardio_link": "Retinal image feature extraction yielded retrospective association scores of 67.8% for CAD, 81.9% for CVD, and 68.9% for Stroke. These values were calculated without demographic baseline data or validated cardiovascular risk modeling. The integrated retinal-demographic association branch was not available for this specific screening.",
+          "advice": "Clinical correlation with systemic medical history is recommended to contextualize these retrospective associations.",
+          "sources": [
+            {
+              "id": "ICO_DR_2017",
+              "organization": "International Council of Ophthalmology",
+              "title": "Guidelines for Diabetic Eye Care",
+              "year": "2017",
+              "citation": "International Council of Ophthalmology. Guidelines for Diabetic Eye Care. 2017."
+            },
+            {
+              "id": "AAO_PPP_DR_2024",
+              "organization": "American Academy of Ophthalmology",
+              "title": "Diabetic Retinopathy Preferred Practice Pattern",
+              "year": "2024",
+              "citation": "American Academy of Ophthalmology. Diabetic Retinopathy Preferred Practice Pattern. 2024."
+            },
+            {
+              "id": "RETFOUND_NATURE_2023",
+              "organization": "Zhou et al., Nature",
+              "title": "A Foundation Model for Generalizable Disease Detection from Retinal Images",
+              "year": "2023",
+              "citation": "Zhou et al. A Foundation Model for Generalizable Disease Detection from Retinal Images. Nature. 2023."
+            }
+          ]
+        },
+        "persistence": {
+          "token_http": 200,
+          "missing_token_http": 401,
+          "wrong_token_http": 403,
+          "encrypted_payload_format": true,
+          "matches_stream": true,
+          "persisted_risk_is_null": true
+        }
+      }
+    },
+    {
+      "input": "prep_unmodified_640x640.jpg",
+      "round": 3,
+      "native": {
+        "http": 200,
+        "inference_ms": 542.238,
+        "diagnosis": "Normal",
+        "confidence": 83.199542760849,
+        "quality": {
+          "is_acceptable": true,
+          "status": "CHECKED",
+          "quality_label": "Reject",
+          "reason": null,
+          "eyeq_shadow_rejected": true
+        },
+        "risk_field_present_and_null": true,
+        "avr": {
+          "arteries": [],
+          "artery_candidates": 0,
+          "avr": null,
+          "crae_px": null,
+          "crve_px": null,
+          "disc": null,
+          "disc_source": "automatic",
+          "fov_source": "automatic",
+          "method": "Knudtson Zone B",
+          "native_disc": null,
+          "optic_disc_detection": null,
+          "reason": "Insufficient color, contrast, resolution, or usable retinal field",
+          "status": "invalid_fundus",
+          "vein_candidates": 0,
+          "veins": [],
+          "zone_b_fov_fraction": null
+        },
+        "vascular_keys": [
+          "avr",
+          "excluded_lesion_px",
+          "fractal_dimension_skeleton",
+          "mean_caliber_fov_pct",
+          "r_squared",
+          "tortuosity_median",
+          "tortuosity_wmean",
+          "trained_vessel_model",
+          "vad",
+          "vld"
+        ],
+        "fusion_mode": "no_demographics",
+        "fusion_status": "CALCULATED",
+        "overlays": {
+          "gradcam_base64": true,
+          "vessel_base64": true,
+          "yolo_base64": true,
+          "segformer_base64": true
+        },
+        "yolo_boxes": 0
+      },
+      "complete": {
+        "http": 200,
+        "local_ms": 416.895,
+        "insights_ms": 11239.445,
+        "done_ms": 11243.694,
+        "complete_ms": 11243.839,
+        "diagnosis": "Normal",
+        "confidence": 83.199542760849,
+        "quality": {
+          "is_acceptable": true,
+          "status": "CHECKED",
+          "quality_label": "Reject",
+          "reason": null,
+          "eyeq_shadow_rejected": true
+        },
+        "risk_field_present_and_null": true,
+        "avr": {
+          "arteries": [],
+          "artery_candidates": 0,
+          "avr": null,
+          "crae_px": null,
+          "crve_px": null,
+          "disc": null,
+          "disc_source": "automatic",
+          "fov_source": "automatic",
+          "method": "Knudtson Zone B",
+          "native_disc": null,
+          "optic_disc_detection": null,
+          "reason": "Insufficient color, contrast, resolution, or usable retinal field",
+          "status": "invalid_fundus",
+          "vein_candidates": 0,
+          "veins": [],
+          "zone_b_fov_fraction": null
+        },
+        "vascular_keys": [
+          "avr",
+          "excluded_lesion_px",
+          "fractal_dimension_skeleton",
+          "mean_caliber_fov_pct",
+          "r_squared",
+          "tortuosity_median",
+          "tortuosity_wmean",
+          "trained_vessel_model",
+          "vad",
+          "vld"
+        ],
+        "fusion_mode": "no_demographics",
+        "fusion_status": "CALCULATED",
+        "overlays": {
+          "gradcam_base64": true,
+          "vessel_base64": true,
+          "yolo_base64": true,
+          "segformer_base64": true
+        },
+        "yolo_boxes": 0,
+        "report": {
+          "is_local_synthesis": false,
+          "llm_error": null,
+          "explanation": "Retinal fundus photograph analysis yielded a diagnosis of Normal with 83.2% confidence. Retinal vessel morphometry showed non-diagnostic values for AVR, while fractal dimension and tortuosity were within expected ranges. Image quality was rated as Reject due to suboptimal illumination or contrast.",
+          "cardio_link": "Retinal image feature extraction yielded retrospective association scores of 67.8% for CAD, 81.9% for CVD, and 68.9% for Stroke. These values were calculated without demographic baseline data or validated cardiovascular risk modeling. The integrated retinal-demographic association branch was not available for this specific screening.",
+          "advice": "Clinical correlation with systemic medical history is recommended to contextualize these retrospective associations.",
+          "sources": [
+            {
+              "id": "ICO_DR_2017",
+              "organization": "International Council of Ophthalmology",
+              "title": "Guidelines for Diabetic Eye Care",
+              "year": "2017",
+              "citation": "International Council of Ophthalmology. Guidelines for Diabetic Eye Care. 2017."
+            },
+            {
+              "id": "AAO_PPP_DR_2024",
+              "organization": "American Academy of Ophthalmology",
+              "title": "Diabetic Retinopathy Preferred Practice Pattern",
+              "year": "2024",
+              "citation": "American Academy of Ophthalmology. Diabetic Retinopathy Preferred Practice Pattern. 2024."
+            },
+            {
+              "id": "RETFOUND_NATURE_2023",
+              "organization": "Zhou et al., Nature",
+              "title": "A Foundation Model for Generalizable Disease Detection from Retinal Images",
+              "year": "2023",
+              "citation": "Zhou et al. A Foundation Model for Generalizable Disease Detection from Retinal Images. Nature. 2023."
+            }
+          ]
+        },
+        "persistence": {
+          "token_http": 200,
+          "missing_token_http": 401,
+          "wrong_token_http": 403,
+          "encrypted_payload_format": true,
+          "matches_stream": true,
+          "persisted_risk_is_null": true
+        }
+      }
+    },
+    {
+      "input": "reject_non_retinal_blue.png",
+      "round": 1,
+      "native": {
+        "http": 422,
+        "inference_ms": 2.467,
+        "detail": "{\"detail\":\"Image rejected: uninterpretable or non-retinal image (non_retinal_chromatic_or_aperture_distribution)\"}"
+      },
+      "complete": {
+        "http": 422,
+        "complete_ms": 3.104,
+        "detail": "{\"error\":\"Image rejected: uninterpretable or non-retinal image (non_retinal_chromatic_or_aperture_distribution)\"}"
+      }
+    }
+  ],
+  "readiness": {
+    "gateway_and_renderer_served": true,
+    "runtime_ids_match": true,
+    "model_loaded": true,
+    "model_loading": false,
+    "runtime": null,
+    "backend": null,
+    "model_manifest": {
+      "av_vessel": {
+        "class_mapping": [
+          "Artery",
+          "Vein"
+        ],
+        "device": "coreml",
+        "input_size": 768,
+        "model": "MobileNetV2 U-Net (Retinal A/V 768px)",
+        "path": "isef-av-vessel-staging/checkpoints/768/best_av_model.pt",
+        "preprocessing": "FOV bounding-box crop; aspect-ratio preserved bilinear resize to 768x768 with black padding; ImageNet RGB normalization; no CLAHE",
+        "sha256": "923e118e1560e8517cb63eaa4fab94d77e4ebf8108bdfb1b2c0ca64f27d79974",
+        "status": "READY",
+        "threshold": 0.5,
+        "weight_loading": "strict"
+      },
+      "cvd_clinical": {
+        "class_mapping": [
+          "CVD",
+          "CAD",
+          "Stroke"
+        ],
+        "device": "mps",
+        "model": "Clinical-only MLP (GELU, fold 0)",
+        "path": "~/Downloads/CardioVisionAI-Copy/artifacts/ml-service/checkpoints/cvd_fusion/clinical_head.pt",
+        "preprocessing": {
+          "age_mean": 56.32312925170068,
+          "age_median": 57.5,
+          "age_std": 13.273671285347442,
+          "gender_categories_train_only": [
+            "female",
+            "male"
+          ]
+        },
+        "preprocessing_sha256": "bb0290f2c45425a62eee56706666c362810daa21f6ffe83998f664ff8c60316b",
+        "sha256": "2876afd3021312ccfe22282e401e6cd532c15b3435c3bf2a5602d53459693690",
+        "status": "READY",
+        "weight_loading": "strict"
+      },
+      "eyepacs": {
+        "class_mapping": [
+          "Normal",
+          "Mild",
+          "Moderate",
+          "Severe",
+          "Proliferative"
+        ],
+        "device": "mps",
+        "input_size": 448,
+        "model": "ConvNeXt-Tiny (EyePACS Arm_4 448px)",
+        "path": "~/Downloads/CardioVisionAI-Copy/artifacts/ml-service/checkpoints/eyepacs/best_primary.pt",
+        "preprocessing": "EyePACS fov512 retinal_crop, black square pad; PIL bilinear 448; ImageNet normalization",
+        "sha256": "c7c0a18e3e68a36ebe9b7f3d0bf9aaf499e92c8d471d969b58104bb1553895fe",
+        "status": "READY",
+        "weight_loading": "strict"
+      },
+      "eyeq": {
+        "class_mapping": [
+          "Good",
+          "Usable",
+          "Reject"
+        ],
+        "device": "mps",
+        "model": "ConvNeXt-Tiny (EyeQ)",
+        "path": "~/Downloads/CardioVisionAI-Copy/artifacts/ml-service/checkpoints/eyeq/best_safe_auprc.pt",
+        "preprocessing": "EyeQ official process_without_gb; INTER_AREA 800; PIL bilinear 256; ImageNet normalization",
+        "sha256": "6f53a87c47c5130ba2bda57f2bd1a8d3877968c55c31e1ce3a839d882e8ce767",
+        "status": "READY",
+        "weight_loading": "strict"
+      },
+      "optic_disc": {
+        "class_mapping": [
+          "Background",
+          "Optic Disc"
+        ],
+        "device": "coreml",
+        "input_size": 512,
+        "license": "CC BY-NC 4.0",
+        "model": "Eyened VascX disc_may26 (Optic Disc 512px)",
+        "path": "isef-av-vessel-staging/data/raw/weights/disc_may26.onnx",
+        "preprocessing": "Circular retinal FOV crop 1024x1024; bilinear resize 512x512; ImageNet RGB normalization",
+        "sha256": "8e3927912004c06a29ae35a8e75158e58e1a3b053e7e8a5d2c37dcfdeb14f2be",
+        "status": "READY",
+        "upstream_commit": "9a402c068ec1e9296798485e404741dc4f3feb67",
+        "weight_loading": "strict"
+      },
+      "retfound": {
+        "class_mapping": [
+          "CVD",
+          "CAD",
+          "Stroke"
+        ],
+        "device": "mps",
+        "foundation_path": "~/Downloads/CardioVisionAI-Copy/artifacts/ml-service/checkpoints/retfound/RETFound_mae_natureCFP.pth",
+        "foundation_sha256": "e1e4f66a1b792eeb6e2efaf158f33be35c8255f36b3d17ed67cd5129da246485",
+        "model": "RETFound ViT-Large (Nature CFP + LoRA fold 0)",
+        "path": "~/Downloads/CardioVisionAI-Copy/artifacts/ml-service/checkpoints/cvd_retfound/final_adapter.pt",
+        "preprocessing": "RGB ImageOps.pad 224 BICUBIC black; ImageNet normalization; sigmoid",
+        "sha256": "873f7faea4f418832cb7c5281c0adace14c93e3d95ace923f0aa09914a11088e",
+        "status": "READY",
+        "weight_loading": "292 required encoder tensors + 12 exact adapter tensors"
+      },
+      "segformer": {
+        "calibration_path": "~/Downloads/CardioVisionAI-Copy/artifacts/ml-service/checkpoints/fgadr/validation_threshold_audit.json",
+        "calibration_sha256": "758d62b497667f31266c90f5aa7110bc189c058e17e9aa315686a4b21656cbc3",
+        "calibration_split": "validation_only",
+        "class_mapping": [
+          "EX",
+          "SE",
+          "MA",
+          "HE"
+        ],
+        "device": "mps",
+        "model": "SegFormer-B0 (FGADR)",
+        "path": "~/Downloads/CardioVisionAI-Copy/artifacts/ml-service/checkpoints/fgadr/best_primary.pt",
+        "preprocessing": "RGB LANCZOS 640; ImageNet normalization; sigmoid; bilinear logits to source image",
+        "sha256": "0344829f46f60fcf6c1ab75e959c0ceca13f0d3e45e0163a819a01b14b940f7c",
+        "status": "READY",
+        "thresholds": {
+          "EX": 0.811,
+          "HE": 0.85,
+          "MA": 0.636,
+          "SE": 0.808
+        },
+        "weight_loading": "strict"
+      },
+      "yolo": {
+        "architecture": "yolo11x.yaml",
+        "class_mapping": {
+          "0": "External Bleeding",
+          "1": "Exudates CottonWoolSpots RetinalScarring",
+          "2": "Microaneurysms Hemorrhages",
+          "3": "Venous Beading"
+        },
+        "device": "mps",
+        "model": "yolo11x (Retinal Findings)",
+        "path": "~/Downloads/CardioVisionAI-Copy/attached_assets/best.pt",
+        "preprocessing": "Ultralytics native letterbox; xyxy projected to source pixels",
+        "scale": "x",
+        "sha256": "2c7e5f62e0cb66824772000fe52e46429158f85383fcc9d2926b153748fc477a",
+        "status": "READY",
+        "weight_loading": "Ultralytics checkpoint"
+      }
+    }
+  }
+}

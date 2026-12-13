@@ -1,0 +1,56 @@
+{
+  "pdfs": {
+    "01_Research_Plan_and_Methodology.pdf": {
+      "pages": 3,
+      "linked_annotations": 0,
+      "extractable_text": true,
+      "sha256": "04d58bc2d4da41ca9c2b11f9ad15bfd82853e4ae1667264b74f2c5c1b325b1b0"
+    },
+    "02_Experimental_Validation_Report.pdf": {
+      "pages": 8,
+      "linked_annotations": 0,
+      "extractable_text": true,
+      "sha256": "a8e92b6704065077bd8ba9604ef198fa556db0d13465f6b0761a095c2e0cc8dd"
+    },
+    "03_System_Architecture_and_Workflow.pdf": {
+      "pages": 3,
+      "linked_annotations": 0,
+      "extractable_text": true,
+      "sha256": "899f4ff061b7208c99f804ed68bc99ad308089fcaa9376323182534ef5dbda98"
+    },
+    "04_Research_Development_Logbook.pdf": {
+      "pages": 3,
+      "linked_annotations": 0,
+      "extractable_text": true,
+      "sha256": "ea52c45cabba417ba105566137659d18c72639965906cb9a425a8075dd6ae506"
+    },
+    "05_Safety_and_Ethics_Documentation.pdf": {
+      "pages": 3,
+      "linked_annotations": 0,
+      "extractable_text": true,
+      "sha256": "cbd6bb8a080faaa454ce927123e86d7f5c19c0aa29abedd03d198ac22e2077d4"
+    },
+    "06_Demonstration_Protocol.pdf": {
+      "pages": 3,
+      "linked_annotations": 4,
+      "extractable_text": true,
+      "sha256": "79e9e190bef83acac9cfa254bcd2d2a32ac4a985b4d66821882af41750c9b9e1"
+    },
+    "07_Evidence_Traceability_Index.pdf": {
+      "pages": 5,
+      "linked_annotations": 30,
+      "extractable_text": true,
+      "sha256": "154d78ce7a18c090a3588e1ca55ccbdbcfdf8635f2ce83f10e9528b1278cf094"
+    }
+  },
+  "total_pdfs": 7,
+  "total_pages": 28,
+  "spot_checks": [
+    "PDF decoding, page counts, text and font checks",
+    "Report stages, clinical scope flags, token behavior and AVR fixtures",
+    "FGADR cutoffs and aggregate results, historical ROC and confusion counts, locked fusion",
+    "Package digest links and model manifest ties",
+    "Original paper checksums and unchanged tracked repository"
+  ],
+  "new_audit_numeric_assertions_passed": true
+}

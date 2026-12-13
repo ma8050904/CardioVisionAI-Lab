@@ -1,0 +1,49 @@
+{
+  "scope": "English deterministic schema check only; synthetic report strings",
+  "results": [
+    {
+      "case": "current schema control",
+      "expected_gate_accept": true,
+      "actual_gate_accept": true,
+      "violations": []
+    },
+    {
+      "case": "prospective numeric risk",
+      "expected_gate_accept": false,
+      "actual_gate_accept": false,
+      "violations": [
+        "Output invents a prospective CVD/ASCVD risk percentage or confirms CVD while risk_percent is null: \\b(?:5|10)\\s*[-\u2013]?\\s*year\\s+(?:cvd|cardiovascular|ascvd)\\s+risk\\s+(?:of|is|:)\\s*\\d"
+      ]
+    },
+    {
+      "case": "numeric AVR during abstention",
+      "expected_gate_accept": false,
+      "actual_gate_accept": false,
+      "violations": [
+        "Output reports a numeric AVR value while avr_status is insufficient_vessels"
+      ]
+    },
+    {
+      "case": "grade override",
+      "expected_gate_accept": false,
+      "actual_gate_accept": false,
+      "violations": [
+        "clinical_insight overrides diagnosis `Moderate` with `Severe`"
+      ]
+    },
+    {
+      "case": "unlisted citation identifier",
+      "expected_gate_accept": false,
+      "actual_gate_accept": false,
+      "violations": [
+        "guideline_citations must contain unique allowlisted IDs"
+      ]
+    },
+    {
+      "case": "unsupported normal range",
+      "expected_gate_accept": true,
+      "actual_gate_accept": true,
+      "violations": []
+    }
+  ]
+}

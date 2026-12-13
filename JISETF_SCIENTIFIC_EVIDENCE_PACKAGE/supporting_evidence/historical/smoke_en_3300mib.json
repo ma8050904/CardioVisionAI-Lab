@@ -1,0 +1,36 @@
+{
+  "status": "FAILED",
+  "exit_code": 0,
+  "wall_ms": 6714.4,
+  "progress_frames": 5,
+  "usage": {
+    "prompt_tokens": 649,
+    "sequence_token_limit": 2048,
+    "completion_tokens": 103,
+    "tok_per_sec": 29.0,
+    "load_ms": 1689.4,
+    "first_token_ms": 3645.4,
+    "total_ms": 6628.6,
+    "peak_rss_mb": 4965.94,
+    "peak_mlx_memory_bytes": 4748311538,
+    "grammar_mode": "prompt_json_only"
+  },
+  "peak_rss_within_budget": false,
+  "max_rss_mb_budget": 3300.0,
+  "llm_insights_contract_errors": [],
+  "llm_insights_preview": {
+    "clinical_insight": "The CoreML diabetic retinopathy grade is Moderate, with 87.4% model confidence. SegFormer marked 1.42% of the image as lesion area. Frangi vessel area density is 8.21%. The arteriole-to-venule ratio is unavailable.",
+    "cardio_link": "Retrospective research association scores. Prospective cardiovascular risk is unavailable. Retinal images (RETFound) (CVD 61.2%, CAD 48.5%, Stroke 32.1%). Clinical inputs (CVD 54.0%, CAD 41.2%, Stroke 26.8%). Fusion (CVD 58.4%, CAD 44.0%, Stroke 29.8%).",
+    "advice": "Review the retinal image, its quality, and the model outputs as part of the research assessment.",
+    "sources": [
+      {
+        "id": "ICO_DR_2017",
+        "title": "International Council of Ophthalmology (ICO) Guidelines for Diabetic Eye Care (2017)",
+        "domain": "Ophthalmology / Diabetic Retinopathy"
+      }
+    ],
+    "risk_calculations": {},
+    "is_local_synthesis": false,
+    "llm_error": null
+  }
+}

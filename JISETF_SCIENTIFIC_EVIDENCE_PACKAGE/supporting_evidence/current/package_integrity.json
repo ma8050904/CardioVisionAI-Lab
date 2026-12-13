@@ -1,0 +1,444 @@
+{
+  "codesign_exit": 0,
+  "codesign_message": "",
+  "installed": {
+    "manifest_sha256": "d0a010d9be3acc227cea28fea8172433d757b9911d84217cc16ac1cb2e69d569",
+    "files_count": 26,
+    "total_bytes": 1639972228,
+    "files": [
+      {
+        "relative_path": "av_vessel.mlpackage/Data/com.apple.CoreML/model.mlmodel",
+        "bytes": 66245,
+        "sha256": "a40b146efde40e7b962420d6c6e5acd13e2db528b20d21c3dfbae1537c856e90",
+        "expected_bytes": 66245,
+        "expected_sha256": "a40b146efde40e7b962420d6c6e5acd13e2db528b20d21c3dfbae1537c856e90",
+        "matches": true
+      },
+      {
+        "relative_path": "av_vessel.mlpackage/Data/com.apple.CoreML/weights/weight.bin",
+        "bytes": 2489632,
+        "sha256": "ce24cc0dd2e3a794d36d4610675ffb8fcc8113bb1059acdcdf5bbfdfb1eab5b5",
+        "expected_bytes": 2489632,
+        "expected_sha256": "ce24cc0dd2e3a794d36d4610675ffb8fcc8113bb1059acdcdf5bbfdfb1eab5b5",
+        "matches": true
+      },
+      {
+        "relative_path": "av_vessel.mlpackage/Manifest.json",
+        "bytes": 617,
+        "sha256": "76471b430834e8cd64c862409b771f2e70b83b268c36f929c20739b99f5f2733",
+        "expected_bytes": 617,
+        "expected_sha256": "76471b430834e8cd64c862409b771f2e70b83b268c36f929c20739b99f5f2733",
+        "matches": true
+      },
+      {
+        "relative_path": "clinical_head.json",
+        "bytes": 7789,
+        "sha256": "32fbbf4aa643fd1e61ff6a46091ae69d47ee0cee4de1a36879aecb00d4ec6d22",
+        "expected_bytes": 7789,
+        "expected_sha256": "32fbbf4aa643fd1e61ff6a46091ae69d47ee0cee4de1a36879aecb00d4ec6d22",
+        "matches": true
+      },
+      {
+        "relative_path": "eyepacs.mlpackage/Data/com.apple.CoreML/model.mlmodel",
+        "bytes": 100543,
+        "sha256": "b4cdc545db9ceec86b9bb74b1d2d729e40dbb4663406ec9141cd72302b6e4235",
+        "expected_bytes": 100543,
+        "expected_sha256": "b4cdc545db9ceec86b9bb74b1d2d729e40dbb4663406ec9141cd72302b6e4235",
+        "matches": true
+      },
+      {
+        "relative_path": "eyepacs.mlpackage/Data/com.apple.CoreML/weights/weight.bin",
+        "bytes": 55659584,
+        "sha256": "47f963ebac80c25c081d3195e06eefb286e75d9f2c49c723171267404b8d8bd7",
+        "expected_bytes": 55659584,
+        "expected_sha256": "47f963ebac80c25c081d3195e06eefb286e75d9f2c49c723171267404b8d8bd7",
+        "matches": true
+      },
+      {
+        "relative_path": "eyepacs.mlpackage/Manifest.json",
+        "bytes": 617,
+        "sha256": "570ce82b32763304f0cc6ed2e9b34c083d68e9e55df9f87df61fa8840cbb0fb1",
+        "expected_bytes": 617,
+        "expected_sha256": "570ce82b32763304f0cc6ed2e9b34c083d68e9e55df9f87df61fa8840cbb0fb1",
+        "matches": true
+      },
+      {
+        "relative_path": "eyepacs_cam_head.json",
+        "bytes": 146475,
+        "sha256": "54a7a33a85f1103db85fc467464dfa11ebbe1006519a0cf785514b82019ed8a9",
+        "expected_bytes": 146475,
+        "expected_sha256": "54a7a33a85f1103db85fc467464dfa11ebbe1006519a0cf785514b82019ed8a9",
+        "matches": true
+      },
+      {
+        "relative_path": "eyeq.mlpackage/Data/com.apple.CoreML/model.mlmodel",
+        "bytes": 96978,
+        "sha256": "ae37a71da0eb02980d648645bfdf8bfc5bd57eeba145557226fe1d90bfadd7cf",
+        "expected_bytes": 96978,
+        "expected_sha256": "ae37a71da0eb02980d648645bfdf8bfc5bd57eeba145557226fe1d90bfadd7cf",
+        "matches": true
+      },
+      {
+        "relative_path": "eyeq.mlpackage/Data/com.apple.CoreML/weights/weight.bin",
+        "bytes": 55656512,
+        "sha256": "a9dc39d4e8fb102038959022122bb142a6511af0e922bd986d1cb2bdcc2bb12e",
+        "expected_bytes": 55656512,
+        "expected_sha256": "a9dc39d4e8fb102038959022122bb142a6511af0e922bd986d1cb2bdcc2bb12e",
+        "matches": true
+      },
+      {
+        "relative_path": "eyeq.mlpackage/Manifest.json",
+        "bytes": 617,
+        "sha256": "fec96f2f603d863ff16bb7da2406e22a41053e98c8c15bd0f6d7e785b1aeea34",
+        "expected_bytes": 617,
+        "expected_sha256": "fec96f2f603d863ff16bb7da2406e22a41053e98c8c15bd0f6d7e785b1aeea34",
+        "matches": true
+      },
+      {
+        "relative_path": "fusion_calibrator.json",
+        "bytes": 2366,
+        "sha256": "e4e61b5de97ded3c4b72655efff87bfdf5b2592da18fcba3c88438c34519d28b",
+        "expected_bytes": 2366,
+        "expected_sha256": "e4e61b5de97ded3c4b72655efff87bfdf5b2592da18fcba3c88438c34519d28b",
+        "matches": true
+      },
+      {
+        "relative_path": "optic_disc.mlpackage/Data/com.apple.CoreML/model.mlmodel",
+        "bytes": 213026,
+        "sha256": "7ff28ba82ed5a3d8dde1db74b4a9010b4d07b40155cdbec5bb96b79d7fdd1cce",
+        "expected_bytes": 213026,
+        "expected_sha256": "7ff28ba82ed5a3d8dde1db74b4a9010b4d07b40155cdbec5bb96b79d7fdd1cce",
+        "matches": true
+      },
+      {
+        "relative_path": "optic_disc.mlpackage/Data/com.apple.CoreML/weights/weight.bin",
+        "bytes": 69478272,
+        "sha256": "5d04d09ae106aad3bf0a11c9492a9621aad236190fee944668ffc51eef7ae387",
+        "expected_bytes": 69478272,
+        "expected_sha256": "5d04d09ae106aad3bf0a11c9492a9621aad236190fee944668ffc51eef7ae387",
+        "matches": true
+      },
+      {
+        "relative_path": "optic_disc.mlpackage/Manifest.json",
+        "bytes": 617,
+        "sha256": "979619852834416aeb42dae815c602f39836ef0a29dab27911136ee167204a53",
+        "expected_bytes": 617,
+        "expected_sha256": "979619852834416aeb42dae815c602f39836ef0a29dab27911136ee167204a53",
+        "matches": true
+      },
+      {
+        "relative_path": "preprocessing.json",
+        "bytes": 156,
+        "sha256": "bb0290f2c45425a62eee56706666c362810daa21f6ffe83998f664ff8c60316b",
+        "expected_bytes": 156,
+        "expected_sha256": "bb0290f2c45425a62eee56706666c362810daa21f6ffe83998f664ff8c60316b",
+        "matches": true
+      },
+      {
+        "relative_path": "retfound.mlpackage/Data/com.apple.CoreML/model.mlmodel",
+        "bytes": 155831,
+        "sha256": "dbd3eb82baf7916111f70bc3812f39cc8cd287554bc11805ddc6ae113a8a8596",
+        "expected_bytes": 155831,
+        "expected_sha256": "dbd3eb82baf7916111f70bc3812f39cc8cd287554bc11805ddc6ae113a8a8596",
+        "matches": true
+      },
+      {
+        "relative_path": "retfound.mlpackage/Data/com.apple.CoreML/weights/weight.bin",
+        "bytes": 1213237760,
+        "sha256": "2d94991584a0990b5ab58fc67940ddad4a7b94e5b6322565666ae9281673847d",
+        "expected_bytes": 1213237760,
+        "expected_sha256": "2d94991584a0990b5ab58fc67940ddad4a7b94e5b6322565666ae9281673847d",
+        "matches": true
+      },
+      {
+        "relative_path": "retfound.mlpackage/Manifest.json",
+        "bytes": 617,
+        "sha256": "9429aeacd25b93db33c69b14ae05cb32fc48815eafefa56eca67cab7a98213dd",
+        "expected_bytes": 617,
+        "expected_sha256": "9429aeacd25b93db33c69b14ae05cb32fc48815eafefa56eca67cab7a98213dd",
+        "matches": true
+      },
+      {
+        "relative_path": "segformer.mlpackage/Data/com.apple.CoreML/model.mlmodel",
+        "bytes": 150927,
+        "sha256": "9f0479465418c416cb4f45ac29dbf01374aa87e411f91cbd72a7d403cb16b82b",
+        "expected_bytes": 150927,
+        "expected_sha256": "9f0479465418c416cb4f45ac29dbf01374aa87e411f91cbd72a7d403cb16b82b",
+        "matches": true
+      },
+      {
+        "relative_path": "segformer.mlpackage/Data/com.apple.CoreML/weights/weight.bin",
+        "bytes": 14872704,
+        "sha256": "b49e2030545ebf6d7bf63d0c574ce01576caf426c575096860eab8519299db55",
+        "expected_bytes": 14872704,
+        "expected_sha256": "b49e2030545ebf6d7bf63d0c574ce01576caf426c575096860eab8519299db55",
+        "matches": true
+      },
+      {
+        "relative_path": "segformer.mlpackage/Manifest.json",
+        "bytes": 617,
+        "sha256": "93cd92967b0154e955c0397535ba0267c62d3eae068edb64cdda60463fba04dd",
+        "expected_bytes": 617,
+        "expected_sha256": "93cd92967b0154e955c0397535ba0267c62d3eae068edb64cdda60463fba04dd",
+        "matches": true
+      },
+      {
+        "relative_path": "validation_threshold_audit.json",
+        "bytes": 2928,
+        "sha256": "758d62b497667f31266c90f5aa7110bc189c058e17e9aa315686a4b21656cbc3",
+        "expected_bytes": 2928,
+        "expected_sha256": "758d62b497667f31266c90f5aa7110bc189c058e17e9aa315686a4b21656cbc3",
+        "matches": true
+      },
+      {
+        "relative_path": "yolo.mlpackage/Data/com.apple.CoreML/model.mlmodel",
+        "bytes": 281701,
+        "sha256": "317964b1eea656b9d4e9dd5ed119b711b389d39691c7aa85198b2f1f643a1f6c",
+        "expected_bytes": 281701,
+        "expected_sha256": "317964b1eea656b9d4e9dd5ed119b711b389d39691c7aa85198b2f1f643a1f6c",
+        "matches": true
+      },
+      {
+        "relative_path": "yolo.mlpackage/Data/com.apple.CoreML/weights/weight.bin",
+        "bytes": 227348480,
+        "sha256": "ace9df400eb9cc39a0babe59446dc60b022ade8b27d0f57facd2d63dcb700991",
+        "expected_bytes": 227348480,
+        "expected_sha256": "ace9df400eb9cc39a0babe59446dc60b022ade8b27d0f57facd2d63dcb700991",
+        "matches": true
+      },
+      {
+        "relative_path": "yolo.mlpackage/Manifest.json",
+        "bytes": 617,
+        "sha256": "235b072226f3be0d7545ca06b3ab0b28b020cba81630a42073ab3ac3e2eb9d5c",
+        "expected_bytes": 617,
+        "expected_sha256": "235b072226f3be0d7545ca06b3ab0b28b020cba81630a42073ab3ac3e2eb9d5c",
+        "matches": true
+      }
+    ]
+  },
+  "workspace": {
+    "manifest_sha256": "d0a010d9be3acc227cea28fea8172433d757b9911d84217cc16ac1cb2e69d569",
+    "files_count": 26,
+    "total_bytes": 1639972228,
+    "files": [
+      {
+        "relative_path": "av_vessel.mlpackage/Data/com.apple.CoreML/model.mlmodel",
+        "bytes": 66245,
+        "sha256": "a40b146efde40e7b962420d6c6e5acd13e2db528b20d21c3dfbae1537c856e90",
+        "expected_bytes": 66245,
+        "expected_sha256": "a40b146efde40e7b962420d6c6e5acd13e2db528b20d21c3dfbae1537c856e90",
+        "matches": true
+      },
+      {
+        "relative_path": "av_vessel.mlpackage/Data/com.apple.CoreML/weights/weight.bin",
+        "bytes": 2489632,
+        "sha256": "ce24cc0dd2e3a794d36d4610675ffb8fcc8113bb1059acdcdf5bbfdfb1eab5b5",
+        "expected_bytes": 2489632,
+        "expected_sha256": "ce24cc0dd2e3a794d36d4610675ffb8fcc8113bb1059acdcdf5bbfdfb1eab5b5",
+        "matches": true
+      },
+      {
+        "relative_path": "av_vessel.mlpackage/Manifest.json",
+        "bytes": 617,
+        "sha256": "76471b430834e8cd64c862409b771f2e70b83b268c36f929c20739b99f5f2733",
+        "expected_bytes": 617,
+        "expected_sha256": "76471b430834e8cd64c862409b771f2e70b83b268c36f929c20739b99f5f2733",
+        "matches": true
+      },
+      {
+        "relative_path": "clinical_head.json",
+        "bytes": 7789,
+        "sha256": "32fbbf4aa643fd1e61ff6a46091ae69d47ee0cee4de1a36879aecb00d4ec6d22",
+        "expected_bytes": 7789,
+        "expected_sha256": "32fbbf4aa643fd1e61ff6a46091ae69d47ee0cee4de1a36879aecb00d4ec6d22",
+        "matches": true
+      },
+      {
+        "relative_path": "eyepacs.mlpackage/Data/com.apple.CoreML/model.mlmodel",
+        "bytes": 100543,
+        "sha256": "b4cdc545db9ceec86b9bb74b1d2d729e40dbb4663406ec9141cd72302b6e4235",
+        "expected_bytes": 100543,
+        "expected_sha256": "b4cdc545db9ceec86b9bb74b1d2d729e40dbb4663406ec9141cd72302b6e4235",
+        "matches": true
+      },
+      {
+        "relative_path": "eyepacs.mlpackage/Data/com.apple.CoreML/weights/weight.bin",
+        "bytes": 55659584,
+        "sha256": "47f963ebac80c25c081d3195e06eefb286e75d9f2c49c723171267404b8d8bd7",
+        "expected_bytes": 55659584,
+        "expected_sha256": "47f963ebac80c25c081d3195e06eefb286e75d9f2c49c723171267404b8d8bd7",
+        "matches": true
+      },
+      {
+        "relative_path": "eyepacs.mlpackage/Manifest.json",
+        "bytes": 617,
+        "sha256": "570ce82b32763304f0cc6ed2e9b34c083d68e9e55df9f87df61fa8840cbb0fb1",
+        "expected_bytes": 617,
+        "expected_sha256": "570ce82b32763304f0cc6ed2e9b34c083d68e9e55df9f87df61fa8840cbb0fb1",
+        "matches": true
+      },
+      {
+        "relative_path": "eyepacs_cam_head.json",
+        "bytes": 146475,
+        "sha256": "54a7a33a85f1103db85fc467464dfa11ebbe1006519a0cf785514b82019ed8a9",
+        "expected_bytes": 146475,
+        "expected_sha256": "54a7a33a85f1103db85fc467464dfa11ebbe1006519a0cf785514b82019ed8a9",
+        "matches": true
+      },
+      {
+        "relative_path": "eyeq.mlpackage/Data/com.apple.CoreML/model.mlmodel",
+        "bytes": 96978,
+        "sha256": "ae37a71da0eb02980d648645bfdf8bfc5bd57eeba145557226fe1d90bfadd7cf",
+        "expected_bytes": 96978,
+        "expected_sha256": "ae37a71da0eb02980d648645bfdf8bfc5bd57eeba145557226fe1d90bfadd7cf",
+        "matches": true
+      },
+      {
+        "relative_path": "eyeq.mlpackage/Data/com.apple.CoreML/weights/weight.bin",
+        "bytes": 55656512,
+        "sha256": "a9dc39d4e8fb102038959022122bb142a6511af0e922bd986d1cb2bdcc2bb12e",
+        "expected_bytes": 55656512,
+        "expected_sha256": "a9dc39d4e8fb102038959022122bb142a6511af0e922bd986d1cb2bdcc2bb12e",
+        "matches": true
+      },
+      {
+        "relative_path": "eyeq.mlpackage/Manifest.json",
+        "bytes": 617,
+        "sha256": "fec96f2f603d863ff16bb7da2406e22a41053e98c8c15bd0f6d7e785b1aeea34",
+        "expected_bytes": 617,
+        "expected_sha256": "fec96f2f603d863ff16bb7da2406e22a41053e98c8c15bd0f6d7e785b1aeea34",
+        "matches": true
+      },
+      {
+        "relative_path": "fusion_calibrator.json",
+        "bytes": 2366,
+        "sha256": "e4e61b5de97ded3c4b72655efff87bfdf5b2592da18fcba3c88438c34519d28b",
+        "expected_bytes": 2366,
+        "expected_sha256": "e4e61b5de97ded3c4b72655efff87bfdf5b2592da18fcba3c88438c34519d28b",
+        "matches": true
+      },
+      {
+        "relative_path": "optic_disc.mlpackage/Data/com.apple.CoreML/model.mlmodel",
+        "bytes": 213026,
+        "sha256": "7ff28ba82ed5a3d8dde1db74b4a9010b4d07b40155cdbec5bb96b79d7fdd1cce",
+        "expected_bytes": 213026,
+        "expected_sha256": "7ff28ba82ed5a3d8dde1db74b4a9010b4d07b40155cdbec5bb96b79d7fdd1cce",
+        "matches": true
+      },
+      {
+        "relative_path": "optic_disc.mlpackage/Data/com.apple.CoreML/weights/weight.bin",
+        "bytes": 69478272,
+        "sha256": "5d04d09ae106aad3bf0a11c9492a9621aad236190fee944668ffc51eef7ae387",
+        "expected_bytes": 69478272,
+        "expected_sha256": "5d04d09ae106aad3bf0a11c9492a9621aad236190fee944668ffc51eef7ae387",
+        "matches": true
+      },
+      {
+        "relative_path": "optic_disc.mlpackage/Manifest.json",
+        "bytes": 617,
+        "sha256": "979619852834416aeb42dae815c602f39836ef0a29dab27911136ee167204a53",
+        "expected_bytes": 617,
+        "expected_sha256": "979619852834416aeb42dae815c602f39836ef0a29dab27911136ee167204a53",
+        "matches": true
+      },
+      {
+        "relative_path": "preprocessing.json",
+        "bytes": 156,
+        "sha256": "bb0290f2c45425a62eee56706666c362810daa21f6ffe83998f664ff8c60316b",
+        "expected_bytes": 156,
+        "expected_sha256": "bb0290f2c45425a62eee56706666c362810daa21f6ffe83998f664ff8c60316b",
+        "matches": true
+      },
+      {
+        "relative_path": "retfound.mlpackage/Data/com.apple.CoreML/model.mlmodel",
+        "bytes": 155831,
+        "sha256": "dbd3eb82baf7916111f70bc3812f39cc8cd287554bc11805ddc6ae113a8a8596",
+        "expected_bytes": 155831,
+        "expected_sha256": "dbd3eb82baf7916111f70bc3812f39cc8cd287554bc11805ddc6ae113a8a8596",
+        "matches": true
+      },
+      {
+        "relative_path": "retfound.mlpackage/Data/com.apple.CoreML/weights/weight.bin",
+        "bytes": 1213237760,
+        "sha256": "2d94991584a0990b5ab58fc67940ddad4a7b94e5b6322565666ae9281673847d",
+        "expected_bytes": 1213237760,
+        "expected_sha256": "2d94991584a0990b5ab58fc67940ddad4a7b94e5b6322565666ae9281673847d",
+        "matches": true
+      },
+      {
+        "relative_path": "retfound.mlpackage/Manifest.json",
+        "bytes": 617,
+        "sha256": "9429aeacd25b93db33c69b14ae05cb32fc48815eafefa56eca67cab7a98213dd",
+        "expected_bytes": 617,
+        "expected_sha256": "9429aeacd25b93db33c69b14ae05cb32fc48815eafefa56eca67cab7a98213dd",
+        "matches": true
+      },
+      {
+        "relative_path": "segformer.mlpackage/Data/com.apple.CoreML/model.mlmodel",
+        "bytes": 150927,
+        "sha256": "9f0479465418c416cb4f45ac29dbf01374aa87e411f91cbd72a7d403cb16b82b",
+        "expected_bytes": 150927,
+        "expected_sha256": "9f0479465418c416cb4f45ac29dbf01374aa87e411f91cbd72a7d403cb16b82b",
+        "matches": true
+      },
+      {
+        "relative_path": "segformer.mlpackage/Data/com.apple.CoreML/weights/weight.bin",
+        "bytes": 14872704,
+        "sha256": "b49e2030545ebf6d7bf63d0c574ce01576caf426c575096860eab8519299db55",
+        "expected_bytes": 14872704,
+        "expected_sha256": "b49e2030545ebf6d7bf63d0c574ce01576caf426c575096860eab8519299db55",
+        "matches": true
+      },
+      {
+        "relative_path": "segformer.mlpackage/Manifest.json",
+        "bytes": 617,
+        "sha256": "93cd92967b0154e955c0397535ba0267c62d3eae068edb64cdda60463fba04dd",
+        "expected_bytes": 617,
+        "expected_sha256": "93cd92967b0154e955c0397535ba0267c62d3eae068edb64cdda60463fba04dd",
+        "matches": true
+      },
+      {
+        "relative_path": "validation_threshold_audit.json",
+        "bytes": 2928,
+        "sha256": "758d62b497667f31266c90f5aa7110bc189c058e17e9aa315686a4b21656cbc3",
+        "expected_bytes": 2928,
+        "expected_sha256": "758d62b497667f31266c90f5aa7110bc189c058e17e9aa315686a4b21656cbc3",
+        "matches": true
+      },
+      {
+        "relative_path": "yolo.mlpackage/Data/com.apple.CoreML/model.mlmodel",
+        "bytes": 281701,
+        "sha256": "317964b1eea656b9d4e9dd5ed119b711b389d39691c7aa85198b2f1f643a1f6c",
+        "expected_bytes": 281701,
+        "expected_sha256": "317964b1eea656b9d4e9dd5ed119b711b389d39691c7aa85198b2f1f643a1f6c",
+        "matches": true
+      },
+      {
+        "relative_path": "yolo.mlpackage/Data/com.apple.CoreML/weights/weight.bin",
+        "bytes": 227348480,
+        "sha256": "ace9df400eb9cc39a0babe59446dc60b022ade8b27d0f57facd2d63dcb700991",
+        "expected_bytes": 227348480,
+        "expected_sha256": "ace9df400eb9cc39a0babe59446dc60b022ade8b27d0f57facd2d63dcb700991",
+        "matches": true
+      },
+      {
+        "relative_path": "yolo.mlpackage/Manifest.json",
+        "bytes": 617,
+        "sha256": "235b072226f3be0d7545ca06b3ab0b28b020cba81630a42073ab3ac3e2eb9d5c",
+        "expected_bytes": 617,
+        "expected_sha256": "235b072226f3be0d7545ca06b3ab0b28b020cba81630a42073ab3ac3e2eb9d5c",
+        "matches": true
+      }
+    ]
+  },
+  "app_components": {
+    "Contents/MacOS/cardio-vision-tauri": "aad29b5d6ede87deb1298b3da4adda8e60d192f2bd0d40b586ce7192eebb16bc",
+    "Contents/MacOS/cardiovision-server": "f9dd0dbdca2272b51261c6c9a39671364a84adbb0a66ff107dd9c38cda8f6d60",
+    "Contents/MacOS/cardio-node": "2dd38397a0a70218f582d46fde8a844971b91c53fbd339a142fc57a50257916d",
+    "Contents/Resources/artifacts/api-server/dist/index.mjs": "ae1c0fbed9f0dd808a461fa6e339bfa9dbb5398cb5d056ee61685c45832a8560"
+  },
+  "papers_unchanged_baseline": {
+    "output/paper_v2/CardioVisionAI_Research_Paper.pdf": "51bd2f03fec0306b4c9257528111c653db8bab5189e8641a3d41242251a07e3d",
+    "output/paper_v2/CardioVision_AI_ISEF2027.pdf": "4054a355968a9d6a5eb332a25316e5ecdd345fdac1f70114c42143890eaf57ce"
+  }
+}

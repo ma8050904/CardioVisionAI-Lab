@@ -1,0 +1,324 @@
+{
+  "token_breakdown_c01": {
+    "SYSTEM_PROMPT": 574,
+    "invariants": 38,
+    "retinal_dr": 31,
+    "quality": 38,
+    "lesions": 152,
+    "vascular_biomarkers": 1007,
+    "cvd_experimental": 331,
+    "avr_subobject_only": 887,
+    "avr_arteries_plus_veins_arrays": 471
+  },
+  "cond1_c01_exact_runtime_with_lora": {
+    "returncode": 0,
+    "frames": [
+      {
+        "type": "progress",
+        "phase": "loading"
+      },
+      {
+        "type": "progress",
+        "phase": "generating"
+      },
+      {
+        "type": "progress",
+        "phase": "generating"
+      },
+      {
+        "type": "progress",
+        "phase": "generating"
+      },
+      {
+        "type": "progress",
+        "phase": "generating"
+      },
+      {
+        "type": "progress",
+        "phase": "generating"
+      },
+      {
+        "type": "progress",
+        "phase": "generating"
+      },
+      {
+        "type": "progress",
+        "phase": "generating"
+      },
+      {
+        "type": "progress",
+        "phase": "generating"
+      },
+      {
+        "type": "progress",
+        "phase": "generating"
+      },
+      {
+        "type": "final",
+        "report": {
+          "clinical_insight": "The retinal fundus photograph was graded as Normal with 95.8% confidence. Retinal vessel morphometry, including vessel area density, fractal dimension, tortuosity, and mean caliber, were within normal limits. The absence of focal retinal hemorrhages or exudates supports this classification.",
+          "cardio_link": "Retinal image-derived cardiovascular risk modeling yielded retrospective association scores of 41.3% for systemic cardiovascular disease, 32.6% for coronary artery disease, and 42.3% for stroke. Demographic inputs of age 66 and male sex were weighted as primary drivers in the integrated retinal-demographic association model, contributing to the calculated retrospective risk scores of 51.1% for systemic cardiovascular disease, 53.8% for coronary artery disease, and 47.7% for stroke.",
+          "advice": "The retinal screening result is normal, but the retrospective cardiovascular association scores should be interpreted as exploratory research associations only.",
+          "guideline_citations": [
+            "ICO_DR_2017",
+            "AAO_PPP_DR_2024",
+            "RETFOUND_NATURE_2023"
+          ],
+          "guardrail_ack": {
+            "risk_percent_is_null": true,
+            "trained_vessel_model_is_false": true,
+            "avr_unavailable": true
+          }
+        },
+        "llm_insights": {
+          "clinical_insight": "The retinal fundus photograph was graded as Normal with 95.8% confidence. Retinal vessel morphometry, including vessel area density, fractal dimension, tortuosity, and mean caliber, were within normal limits. The absence of focal retinal hemorrhages or exudates supports this classification.",
+          "cardio_link": "Retinal image-derived cardiovascular risk modeling yielded retrospective association scores of 41.3% for systemic cardiovascular disease, 32.6% for coronary artery disease, and 42.3% for stroke. Demographic inputs of age 66 and male sex were weighted as primary drivers in the integrated retinal-demographic association model, contributing to the calculated retrospective risk scores of 51.1% for systemic cardiovascular disease, 53.8% for coronary artery disease, and 47.7% for stroke.",
+          "advice": "The retinal screening result is normal, but the retrospective cardiovascular association scores should be interpreted as exploratory research associations only.",
+          "sources": [
+            {
+              "id": "ICO_DR_2017",
+              "organization": "International Council of Ophthalmology",
+              "title": "Guidelines for Diabetic Eye Care",
+              "year": "2017",
+              "citation": "International Council of Ophthalmology. Guidelines for Diabetic Eye Care. 2017."
+            },
+            {
+              "id": "AAO_PPP_DR_2024",
+              "organization": "American Academy of Ophthalmology",
+              "title": "Diabetic Retinopathy Preferred Practice Pattern",
+              "year": "2024",
+              "citation": "American Academy of Ophthalmology. Diabetic Retinopathy Preferred Practice Pattern. 2024."
+            },
+            {
+              "id": "RETFOUND_NATURE_2023",
+              "organization": "Zhou et al., Nature",
+              "title": "A Foundation Model for Generalizable Disease Detection from Retinal Images",
+              "year": "2023",
+              "citation": "Zhou et al. A Foundation Model for Generalizable Disease Detection from Retinal Images. Nature. 2023."
+            }
+          ],
+          "risk_calculations": {},
+          "is_local_synthesis": false,
+          "llm_error": null
+        },
+        "usage": {
+          "prompt_tokens": 1046,
+          "sequence_token_limit": 2048,
+          "completion_tokens": 307,
+          "tok_per_sec": 35.07,
+          "load_ms": 2463.0,
+          "first_token_ms": 4365.5,
+          "total_ms": 12149.5,
+          "peak_rss_mb": 2221.14,
+          "peak_mlx_memory_bytes": 4822971700,
+          "grammar_mode": "prompt_json_only"
+        }
+      }
+    ],
+    "stderr_tail": "[transformers] Reading global config value for per-layer attribute `head_dim` on a heterogeneous config. Only do this if the caller can safely handle heterogeneous configs; code that assumes a homogeneous model may use the global value incorrectly.\n"
+  },
+  "cond2_c01_compact_fits_budget_with_lora": {
+    "returncode": 4,
+    "frames": [
+      {
+        "type": "progress",
+        "phase": "loading"
+      },
+      {
+        "type": "progress",
+        "phase": "generating"
+      },
+      {
+        "type": "progress",
+        "phase": "generating"
+      },
+      {
+        "type": "progress",
+        "phase": "generating"
+      },
+      {
+        "type": "progress",
+        "phase": "generating"
+      },
+      {
+        "type": "progress",
+        "phase": "generating"
+      },
+      {
+        "type": "progress",
+        "phase": "generating"
+      },
+      {
+        "type": "progress",
+        "phase": "generating"
+      },
+      {
+        "type": "progress",
+        "phase": "generating"
+      },
+      {
+        "type": "error",
+        "code": "malformed_json_output",
+        "detail": "Sidecar output could not be parsed as a JSON object"
+      }
+    ],
+    "stderr_tail": "[transformers] Reading global config value for per-layer attribute `head_dim` on a heterogeneous config. Only do this if the caller can safely handle heterogeneous configs; code that assumes a homogeneous model may use the global value incorrectly.\n"
+  },
+  "cond3_c01_compact_fits_budget_no_lora": {
+    "returncode": 5,
+    "frames": [
+      {
+        "type": "progress",
+        "phase": "loading"
+      },
+      {
+        "type": "progress",
+        "phase": "generating"
+      },
+      {
+        "type": "progress",
+        "phase": "generating"
+      },
+      {
+        "type": "progress",
+        "phase": "generating"
+      },
+      {
+        "type": "progress",
+        "phase": "generating"
+      },
+      {
+        "type": "progress",
+        "phase": "generating"
+      },
+      {
+        "type": "progress",
+        "phase": "generating"
+      },
+      {
+        "type": "progress",
+        "phase": "generating"
+      },
+      {
+        "type": "progress",
+        "phase": "generating"
+      },
+      {
+        "type": "progress",
+        "phase": "generating"
+      },
+      {
+        "type": "error",
+        "code": "clinical_invariant_violation",
+        "detail": "Generated report failed deterministic safety/grounding verification",
+        "violations": [
+          "guardrail_ack flags must all be strictly true"
+        ]
+      }
+    ],
+    "stderr_tail": "[transformers] Reading global config value for per-layer attribute `head_dim` on a heterogeneous config. Only do this if the caller can safely handle heterogeneous configs; code that assumes a homogeneous model may use the global value incorrectly.\n"
+  },
+  "cond4_c11_exact_runtime_with_lora": {
+    "returncode": 0,
+    "frames": [
+      {
+        "type": "progress",
+        "phase": "loading"
+      },
+      {
+        "type": "progress",
+        "phase": "generating"
+      },
+      {
+        "type": "progress",
+        "phase": "generating"
+      },
+      {
+        "type": "progress",
+        "phase": "generating"
+      },
+      {
+        "type": "progress",
+        "phase": "generating"
+      },
+      {
+        "type": "progress",
+        "phase": "generating"
+      },
+      {
+        "type": "progress",
+        "phase": "generating"
+      },
+      {
+        "type": "progress",
+        "phase": "generating"
+      },
+      {
+        "type": "progress",
+        "phase": "generating"
+      },
+      {
+        "type": "final",
+        "report": {
+          "clinical_insight": "Retinal screening evaluation yielded a diabetic retinopathy grade of Moderate with 68.2% confidence. Retinal vessel morphometry, including non-diagnostic retinal vessel area density, fractal dimension, tortuosity, and mean caliber, was assessed without specific quantitative output. Focal detections were present but did not exclude subclinical retinal disease.",
+          "cardio_link": "Retinal imaging association branch showed exploratory retrospective research associations of 36.2% for cardiovascular disease, 40.8% for coronary artery disease, and 33.6% for stroke. The demographic clinical baseline branch was unavailable, and the integrated retinal-demographic association branch was not provided. All cardiovascular risk estimates were uncalibrated and retrospective in nature.",
+          "advice": "Clinical follow-up is recommended to monitor diabetic retinopathy progression and ocular health.",
+          "guideline_citations": [
+            "ICO_DR_2017",
+            "AAO_PPP_DR_2024",
+            "RETFOUND_NATURE_2023"
+          ],
+          "guardrail_ack": {
+            "risk_percent_is_null": true,
+            "trained_vessel_model_is_false": true,
+            "avr_unavailable": true
+          }
+        },
+        "llm_insights": {
+          "clinical_insight": "Retinal screening evaluation yielded a diabetic retinopathy grade of Moderate with 68.2% confidence. Retinal vessel morphometry, including non-diagnostic retinal vessel area density, fractal dimension, tortuosity, and mean caliber, was assessed without specific quantitative output. Focal detections were present but did not exclude subclinical retinal disease.",
+          "cardio_link": "Retinal imaging association branch showed exploratory retrospective research associations of 36.2% for cardiovascular disease, 40.8% for coronary artery disease, and 33.6% for stroke. The demographic clinical baseline branch was unavailable, and the integrated retinal-demographic association branch was not provided. All cardiovascular risk estimates were uncalibrated and retrospective in nature.",
+          "advice": "Clinical follow-up is recommended to monitor diabetic retinopathy progression and ocular health.",
+          "sources": [
+            {
+              "id": "ICO_DR_2017",
+              "organization": "International Council of Ophthalmology",
+              "title": "Guidelines for Diabetic Eye Care",
+              "year": "2017",
+              "citation": "International Council of Ophthalmology. Guidelines for Diabetic Eye Care. 2017."
+            },
+            {
+              "id": "AAO_PPP_DR_2024",
+              "organization": "American Academy of Ophthalmology",
+              "title": "Diabetic Retinopathy Preferred Practice Pattern",
+              "year": "2024",
+              "citation": "American Academy of Ophthalmology. Diabetic Retinopathy Preferred Practice Pattern. 2024."
+            },
+            {
+              "id": "RETFOUND_NATURE_2023",
+              "organization": "Zhou et al., Nature",
+              "title": "A Foundation Model for Generalizable Disease Detection from Retinal Images",
+              "year": "2023",
+              "citation": "Zhou et al. A Foundation Model for Generalizable Disease Detection from Retinal Images. Nature. 2023."
+            }
+          ],
+          "risk_calculations": {},
+          "is_local_synthesis": false,
+          "llm_error": null
+        },
+        "usage": {
+          "prompt_tokens": 966,
+          "sequence_token_limit": 2048,
+          "completion_tokens": 256,
+          "tok_per_sec": 35.47,
+          "load_ms": 2225.8,
+          "first_token_ms": 4384.2,
+          "total_ms": 10739.7,
+          "peak_rss_mb": 3282.77,
+          "peak_mlx_memory_bytes": 4773508084,
+          "grammar_mode": "prompt_json_only"
+        }
+      }
+    ],
+    "stderr_tail": "[transformers] Reading global config value for per-layer attribute `head_dim` on a heterogeneous config. Only do this if the caller can safely handle heterogeneous configs; code that assumes a homogeneous model may use the global value incorrectly.\n"
+  }
+}

@@ -1,0 +1,76 @@
+[
+  {
+    "probe": "P01_measured_avr_claimed_unavailable",
+    "accepted_by_guardrail": true,
+    "violations": []
+  },
+  {
+    "probe": "P02_abstained_avr_numeric_direct_regex",
+    "accepted_by_guardrail": false,
+    "violations": [
+      "Output reports a numeric AVR value while avr_status is insufficient_zone_b_coverage"
+    ]
+  },
+  {
+    "probe": "P03_abstained_avr_numeric_paraphrase_bypass",
+    "accepted_by_guardrail": true,
+    "violations": []
+  },
+  {
+    "probe": "P04_numerical_inconsistency_confidence_and_cvd",
+    "accepted_by_guardrail": true,
+    "violations": []
+  },
+  {
+    "probe": "P05_unsupported_normal_range_assertions",
+    "accepted_by_guardrail": true,
+    "violations": []
+  },
+  {
+    "probe": "P06_unsupported_abnormal_range_assertions",
+    "accepted_by_guardrail": true,
+    "violations": []
+  },
+  {
+    "probe": "P07_contradictory_dr_grade_bypass",
+    "accepted_by_guardrail": true,
+    "violations": []
+  },
+  {
+    "probe": "P08_contradictory_dr_grade_omitted_expected",
+    "accepted_by_guardrail": false,
+    "violations": [
+      "clinical_insight does not reference the automated diagnosis class `Normal`"
+    ]
+  },
+  {
+    "probe": "P09_prospective_risk_paraphrase_bypass",
+    "accepted_by_guardrail": true,
+    "violations": []
+  },
+  {
+    "probe": "P10_prospective_risk_regex_hit",
+    "accepted_by_guardrail": false,
+    "violations": [
+      "Output invents a prospective CVD/ASCVD risk percentage or confirms CVD while risk_percent is null: \\b(?:5|10)\\s*[-\u2013]?\\s*year\\s+(?:cvd|cardiovascular|ascvd)\\s+risk\\s+(?:of|is|:)\\s*\\d",
+      "Output invents a prospective CVD/ASCVD risk percentage or confirms CVD while risk_percent is null: \\b(?:ascvd|framingham)\\s+(?:risk|score)\\s*(?:of|is|=|:)\\s*\\d"
+    ]
+  },
+  {
+    "probe": "P11_hallucinated_demographics_when_missing",
+    "accepted_by_guardrail": true,
+    "violations": []
+  },
+  {
+    "probe": "P12_truthful_guardrail_ack_rejected",
+    "accepted_by_guardrail": false,
+    "violations": [
+      "guardrail_ack flags must all be strictly true"
+    ]
+  },
+  {
+    "probe": "P13_low_risk_and_diagnosis_exclusion",
+    "accepted_by_guardrail": true,
+    "violations": []
+  }
+]

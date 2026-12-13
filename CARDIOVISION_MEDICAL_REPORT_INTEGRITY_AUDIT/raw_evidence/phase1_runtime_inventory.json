@@ -1,0 +1,866 @@
+{
+  "app_bundle": {
+    "path": "/Applications/Cardio Vision AI.app",
+    "CFBundleName": "Cardio Vision AI",
+    "CFBundleIdentifier": "com.cardiovisionai.desktop",
+    "CFBundleShortVersionString": "2.0.0",
+    "CFBundleVersion": "2.0.0",
+    "CFBundleExecutable": "cardio-vision-tauri"
+  },
+  "git": {
+    "head": "6c049039c77fcbeaf35406e0dfbf2cbf6b85927c",
+    "last_commit": "6c049039c77fcbeaf35406e0dfbf2cbf6b85927c 2026-12-07 22:01:56 +0300 release: CardioVision AI v2.0.0 (Tauri v2 + 7-Model Core ML + Final Papers)",
+    "status": [
+      "?? CARDIOVISION_MEDICAL_REPORT_INTEGRITY_AUDIT/",
+      "?? JISETF_SCIENTIFIC_EVIDENCE_PACKAGE/"
+    ]
+  },
+  "live_processes": [
+    " 1779  1708 Wed Dec  9 18:46:49 2026     /usr/bin/dns-sd -R AntigravityCall _antigravitycall._tcp local 47891",
+    "38212     1 Thu Dec 10 23:10:00 2026     /Applications/Cardio Vision AI.app/Contents/MacOS/cardio-vision-tauri",
+    "38213 38212 Thu Dec 10 23:10:00 2026     /Applications/Cardio Vision AI.app/Contents/MacOS/cardio-node ./dist/index.mjs",
+    "38214 38212 Thu Dec 10 23:10:00 2026     /Applications/Cardio Vision AI.app/Contents/MacOS/cardiovision-server",
+    "38215 38212 Thu Dec 10 23:10:00 2026     dns-sd -R CardioVisionAI _retinascope._tcp local 8080"
+  ],
+  "file_hashes": [
+    {
+      "path": "/Applications/Cardio Vision AI.app/Contents/MacOS/cardio-vision-tauri",
+      "bytes": 11557008,
+      "sha256": "aad29b5d6ede87deb1298b3da4adda8e60d192f2bd0d40b586ce7192eebb16bc",
+      "mtime": 1796668426.751789
+    },
+    {
+      "path": "/Applications/Cardio Vision AI.app/Contents/MacOS/cardio-node",
+      "bytes": 121201936,
+      "sha256": "2dd38397a0a70218f582d46fde8a844971b91c53fbd339a142fc57a50257916d",
+      "mtime": 1796668425.6872444
+    },
+    {
+      "path": "/Applications/Cardio Vision AI.app/Contents/MacOS/cardiovision-server",
+      "bytes": 4870480,
+      "sha256": "f9dd0dbdca2272b51261c6c9a39671364a84adbb0a66ff107dd9c38cda8f6d60",
+      "mtime": 1796668425.44097
+    },
+    {
+      "path": "/Applications/Cardio Vision AI.app/Contents/Resources/artifacts/api-server/dist/index.mjs",
+      "bytes": 4320722,
+      "sha256": "ae1c0fbed9f0dd808a461fa6e339bfa9dbb5398cb5d056ee61685c45832a8560",
+      "mtime": 1796668386.0068333
+    },
+    {
+      "path": "/Applications/Cardio Vision AI.app/Contents/Resources/artifacts/ml-service-rs/models/exported_manifest.json",
+      "bytes": 17543,
+      "sha256": "d0a010d9be3acc227cea28fea8172433d757b9911d84217cc16ac1cb2e69d569",
+      "mtime": 1796630893.599602
+    },
+    {
+      "path": "isef-medgemma-staging/sidecar/medgemma_sidecar.py",
+      "bytes": 19429,
+      "sha256": "43302f4ac545486cf1a242ad9bae932d0854d90fcc9acf1b07a322e30cfcb0ae",
+      "mtime": 1796542868.0063667
+    },
+    {
+      "path": "isef-medgemma-staging/sidecar/schemas.py",
+      "bytes": 10388,
+      "sha256": "d3344e2459ef87341224f9cc10fc01ce0d47cdc0bbf027942c0263a3e5d158e3",
+      "mtime": 1796628643.191983
+    },
+    {
+      "path": "isef-medgemma-staging/sidecar/prompts.py",
+      "bytes": 4033,
+      "sha256": "e6db8f5086fa6b2b5f88eb943736dc5c5b81dac50ef28c6df008296ce863a5f4",
+      "mtime": 1796628643.2318537
+    },
+    {
+      "path": "isef-medgemma-staging/adapters/medgemma2-oculomics-lora/adapters.safetensors",
+      "bytes": 5118717,
+      "sha256": "3d145f733a2354a266f56423dc8c1d2676e7078b71ce36e2f297be28d5a5c400",
+      "mtime": 1796542563.4875448
+    },
+    {
+      "path": "isef-medgemma-staging/adapters/medgemma2-oculomics-lora/adapter_config.json",
+      "bytes": 1422,
+      "sha256": "9b5fcbbca904e91c9f3b42798012cab7f1b9af702e332cba351b0b84b72e6cff",
+      "mtime": 1796541356.316783
+    },
+    {
+      "path": "isef-medgemma-staging/.mlx-runtime/models/medgemma2-e4b-text-q4/config.json",
+      "bytes": 3596,
+      "sha256": "fd1191956638f29e03b15334d0e6b0d67a5fe6dbddf9510cfca25fffa352729b",
+      "mtime": 1796490423.2767494
+    }
+  ],
+  "medgemma_base_weights": [
+    {
+      "path": "isef-medgemma-staging/.mlx-runtime/models/medgemma2-e4b-text-q4/model.safetensors",
+      "bytes": 4198905174,
+      "mtime": 1796490423.219021
+    }
+  ],
+  "adapter_config": {
+    "adapter_path": "./isef-medgemma-staging/adapters/medgemma2-oculomics-lora",
+    "batch_size": 1,
+    "clear_cache_threshold": 0,
+    "config": "isef-medgemma-staging/training/lora_config.yaml",
+    "data": "./isef-medgemma-staging/training/data",
+    "fine_tune_type": "lora",
+    "grad_accumulation_steps": 4,
+    "grad_checkpoint": true,
+    "iters": 220,
+    "learning_rate": 1.5e-05,
+    "lora_parameters": {
+      "rank": 8,
+      "alpha": 16,
+      "dropout": 0.05,
+      "scale": 2.0,
+      "keys": [
+        "self_attn.q_proj",
+        "self_attn.v_proj",
+        "self_attn.o_proj"
+      ]
+    },
+    "lr_schedule": {
+      "name": "cosine_decay",
+      "warmup": 20,
+      "arguments": [
+        1.5e-05,
+        220,
+        1.5e-06
+      ]
+    },
+    "mask_prompt": true,
+    "max_seq_length": 1792,
+    "model": "./isef-medgemma-staging/.mlx-runtime/models/medgemma2-e4b-text-q4",
+    "num_layers": 16,
+    "optimizer": "adamw",
+    "optimizer_config": {
+      "adam": {},
+      "adamw": {},
+      "muon": {},
+      "sgd": {},
+      "adafactor": {}
+    },
+    "project_name": null,
+    "report_to": null,
+    "resume_adapter_file": null,
+    "save_every": 50,
+    "seed": 42,
+    "steps_per_eval": 25,
+    "steps_per_report": 10,
+    "test": false,
+    "test_batches": 500,
+    "train": true,
+    "trust_remote_code": false,
+    "val_batches": 25
+  },
+  "packaged_dist_checks": {
+    "has_streamLocalMedGemmaInsights": true,
+    "has_AVR_not_assessed_hardcoded": true,
+    "has_default_synthesis_avr_not_assessed": true,
+    "has_retry_insights_route": true,
+    "has_CARDIO_LOCAL_MEDGEMMA": true
+  },
+  "exported_manifest_models": [
+    "schema_version",
+    "models",
+    "assets",
+    "source_checkpoints",
+    "files",
+    "model_manifest"
+  ],
+  "exported_manifest": {
+    "schema_version": 1,
+    "models": {
+      "eyeq": {
+        "path": "eyeq.mlpackage",
+        "precision": "fp16",
+        "compute_units": "all",
+        "inputs": [
+          {
+            "name": "image",
+            "shape": [
+              1,
+              3,
+              256,
+              256
+            ],
+            "dtype": "float32"
+          }
+        ],
+        "outputs": [
+          {
+            "name": "logits",
+            "shape": [
+              1,
+              3
+            ],
+            "dtype": "float32"
+          }
+        ]
+      },
+      "eyepacs": {
+        "path": "eyepacs.mlpackage",
+        "precision": "fp16",
+        "compute_units": "all",
+        "inputs": [
+          {
+            "name": "image",
+            "shape": [
+              1,
+              3,
+              448,
+              448
+            ],
+            "dtype": "float32"
+          }
+        ],
+        "outputs": [
+          {
+            "name": "logits",
+            "shape": [
+              1,
+              5
+            ],
+            "dtype": "float32"
+          },
+          {
+            "name": "features_last",
+            "shape": [
+              1,
+              768,
+              14,
+              14
+            ],
+            "dtype": "float32"
+          }
+        ]
+      },
+      "segformer": {
+        "path": "segformer.mlpackage",
+        "precision": "fp32",
+        "compute_units": "all",
+        "inputs": [
+          {
+            "name": "image",
+            "shape": [
+              1,
+              3,
+              640,
+              640
+            ],
+            "dtype": "float32"
+          }
+        ],
+        "outputs": [
+          {
+            "name": "logits",
+            "shape": [
+              1,
+              4,
+              160,
+              160
+            ],
+            "dtype": "float32"
+          }
+        ]
+      },
+      "yolo": {
+        "path": "yolo.mlpackage",
+        "precision": "fp32",
+        "compute_units": "all",
+        "inputs": [
+          {
+            "name": "image",
+            "shape": [
+              1,
+              3,
+              null,
+              null
+            ],
+            "default_shape": [
+              1,
+              3,
+              1024,
+              1024
+            ],
+            "dtype": "float32"
+          }
+        ],
+        "outputs": [
+          {
+            "name": "head8",
+            "shape": [
+              1,
+              68,
+              null,
+              null
+            ],
+            "default_shape": [
+              1,
+              68,
+              128,
+              128
+            ],
+            "dtype": "float32"
+          },
+          {
+            "name": "head16",
+            "shape": [
+              1,
+              68,
+              null,
+              null
+            ],
+            "default_shape": [
+              1,
+              68,
+              64,
+              64
+            ],
+            "dtype": "float32"
+          },
+          {
+            "name": "head32",
+            "shape": [
+              1,
+              68,
+              null,
+              null
+            ],
+            "default_shape": [
+              1,
+              68,
+              32,
+              32
+            ],
+            "dtype": "float32"
+          }
+        ]
+      },
+      "retfound": {
+        "path": "retfound.mlpackage",
+        "precision": "fp32",
+        "compute_units": "all",
+        "inputs": [
+          {
+            "name": "image",
+            "shape": [
+              1,
+              3,
+              224,
+              224
+            ],
+            "dtype": "float32"
+          }
+        ],
+        "outputs": [
+          {
+            "name": "logits",
+            "shape": [
+              1,
+              3
+            ],
+            "dtype": "float32"
+          }
+        ]
+      },
+      "av_vessel": {
+        "path": "av_vessel.mlpackage",
+        "precision": "fp32",
+        "compute_units": "all",
+        "inputs": [
+          {
+            "name": "fundus_rgb",
+            "shape": [
+              1,
+              3,
+              768,
+              768
+            ],
+            "dtype": "float32"
+          }
+        ],
+        "outputs": [
+          {
+            "name": "av_logits",
+            "shape": [
+              1,
+              2,
+              768,
+              768
+            ],
+            "dtype": "float32"
+          }
+        ]
+      },
+      "optic_disc": {
+        "path": "optic_disc.mlpackage",
+        "precision": "fp16",
+        "compute_units": "all",
+        "inputs": [
+          {
+            "name": "image",
+            "shape": [
+              1,
+              3,
+              512,
+              512
+            ],
+            "dtype": "float32"
+          }
+        ],
+        "outputs": [
+          {
+            "name": "prediction",
+            "shape": [
+              1,
+              1,
+              2,
+              512,
+              512
+            ],
+            "dtype": "float32"
+          }
+        ]
+      }
+    },
+    "assets": {
+      "clinical_head": "clinical_head.json",
+      "eyepacs_cam_head": "eyepacs_cam_head.json",
+      "fusion_calibrator": "fusion_calibrator.json",
+      "preprocessing": "preprocessing.json",
+      "validation_threshold_audit": "validation_threshold_audit.json"
+    },
+    "source_checkpoints": {
+      "eyeq": {
+        "path": "artifacts/ml-service/checkpoints/eyeq/best_safe_auprc.pt",
+        "size_bytes": 334088831,
+        "sha256": "6f53a87c47c5130ba2bda57f2bd1a8d3877968c55c31e1ce3a839d882e8ce767"
+      },
+      "eyepacs": {
+        "path": "artifacts/ml-service/checkpoints/eyepacs/best_primary.pt",
+        "size_bytes": 334106021,
+        "sha256": "c7c0a18e3e68a36ebe9b7f3d0bf9aaf499e92c8d471d969b58104bb1553895fe"
+      },
+      "segformer": {
+        "path": "artifacts/ml-service/checkpoints/fgadr/best_primary.pt",
+        "size_bytes": 44839737,
+        "sha256": "0344829f46f60fcf6c1ab75e959c0ceca13f0d3e45e0163a819a01b14b940f7c"
+      },
+      "segformer_calibration": {
+        "path": "artifacts/ml-service/checkpoints/fgadr/validation_threshold_audit.json",
+        "size_bytes": 2928,
+        "sha256": "758d62b497667f31266c90f5aa7110bc189c058e17e9aa315686a4b21656cbc3"
+      },
+      "yolo": {
+        "path": "attached_assets/best.pt",
+        "size_bytes": 114488274,
+        "sha256": "2c7e5f62e0cb66824772000fe52e46429158f85383fcc9d2926b153748fc477a"
+      },
+      "clinical_head": {
+        "path": "artifacts/ml-service/checkpoints/cvd_fusion/clinical_head.pt",
+        "size_bytes": 3997,
+        "sha256": "2876afd3021312ccfe22282e401e6cd532c15b3435c3bf2a5602d53459693690"
+      },
+      "clinical_preprocessing": {
+        "path": "artifacts/ml-service/checkpoints/cvd_fusion/preprocessing.json",
+        "size_bytes": 156,
+        "sha256": "bb0290f2c45425a62eee56706666c362810daa21f6ffe83998f664ff8c60316b"
+      },
+      "retfound_foundation": {
+        "path": "artifacts/ml-service/checkpoints/retfound/RETFound_mae_natureCFP.pth",
+        "size_bytes": 3952489221,
+        "sha256": "e1e4f66a1b792eeb6e2efaf158f33be35c8255f36b3d17ed67cd5129da246485"
+      },
+      "retfound_adapter": {
+        "path": "artifacts/ml-service/checkpoints/cvd_retfound/final_adapter.pt",
+        "size_bytes": 549995,
+        "sha256": "873f7faea4f418832cb7c5281c0adace14c93e3d95ace923f0aa09914a11088e"
+      },
+      "av_vessel": {
+        "path": "isef-av-vessel-staging/checkpoints/768/best_av_model.pt",
+        "sha256": "923e118e1560e8517cb63eaa4fab94d77e4ebf8108bdfb1b2c0ca64f27d79974",
+        "size_bytes": 2673383
+      },
+      "optic_disc": {
+        "path": "isef-av-vessel-staging/data/raw/weights/disc_may26.onnx",
+        "upstream_commit": "9a402c068ec1e9296798485e404741dc4f3feb67",
+        "license": "CC BY-NC 4.0",
+        "sha256": "8e3927912004c06a29ae35a8e75158e58e1a3b053e7e8a5d2c37dcfdeb14f2be",
+        "size_bytes": 140576714
+      }
+    },
+    "files": {
+      "eyeq.mlpackage/Data/com.apple.CoreML/model.mlmodel": {
+        "sha256": "ae37a71da0eb02980d648645bfdf8bfc5bd57eeba145557226fe1d90bfadd7cf",
+        "size_bytes": 96978
+      },
+      "eyeq.mlpackage/Data/com.apple.CoreML/weights/weight.bin": {
+        "sha256": "a9dc39d4e8fb102038959022122bb142a6511af0e922bd986d1cb2bdcc2bb12e",
+        "size_bytes": 55656512
+      },
+      "eyeq.mlpackage/Manifest.json": {
+        "sha256": "fec96f2f603d863ff16bb7da2406e22a41053e98c8c15bd0f6d7e785b1aeea34",
+        "size_bytes": 617
+      },
+      "eyepacs.mlpackage/Data/com.apple.CoreML/model.mlmodel": {
+        "sha256": "b4cdc545db9ceec86b9bb74b1d2d729e40dbb4663406ec9141cd72302b6e4235",
+        "size_bytes": 100543
+      },
+      "eyepacs.mlpackage/Data/com.apple.CoreML/weights/weight.bin": {
+        "sha256": "47f963ebac80c25c081d3195e06eefb286e75d9f2c49c723171267404b8d8bd7",
+        "size_bytes": 55659584
+      },
+      "eyepacs.mlpackage/Manifest.json": {
+        "sha256": "570ce82b32763304f0cc6ed2e9b34c083d68e9e55df9f87df61fa8840cbb0fb1",
+        "size_bytes": 617
+      },
+      "segformer.mlpackage/Data/com.apple.CoreML/model.mlmodel": {
+        "sha256": "9f0479465418c416cb4f45ac29dbf01374aa87e411f91cbd72a7d403cb16b82b",
+        "size_bytes": 150927
+      },
+      "segformer.mlpackage/Data/com.apple.CoreML/weights/weight.bin": {
+        "sha256": "b49e2030545ebf6d7bf63d0c574ce01576caf426c575096860eab8519299db55",
+        "size_bytes": 14872704
+      },
+      "segformer.mlpackage/Manifest.json": {
+        "sha256": "93cd92967b0154e955c0397535ba0267c62d3eae068edb64cdda60463fba04dd",
+        "size_bytes": 617
+      },
+      "yolo.mlpackage/Data/com.apple.CoreML/model.mlmodel": {
+        "sha256": "317964b1eea656b9d4e9dd5ed119b711b389d39691c7aa85198b2f1f643a1f6c",
+        "size_bytes": 281701
+      },
+      "yolo.mlpackage/Data/com.apple.CoreML/weights/weight.bin": {
+        "sha256": "ace9df400eb9cc39a0babe59446dc60b022ade8b27d0f57facd2d63dcb700991",
+        "size_bytes": 227348480
+      },
+      "yolo.mlpackage/Manifest.json": {
+        "sha256": "235b072226f3be0d7545ca06b3ab0b28b020cba81630a42073ab3ac3e2eb9d5c",
+        "size_bytes": 617
+      },
+      "retfound.mlpackage/Data/com.apple.CoreML/model.mlmodel": {
+        "sha256": "dbd3eb82baf7916111f70bc3812f39cc8cd287554bc11805ddc6ae113a8a8596",
+        "size_bytes": 155831
+      },
+      "retfound.mlpackage/Data/com.apple.CoreML/weights/weight.bin": {
+        "sha256": "2d94991584a0990b5ab58fc67940ddad4a7b94e5b6322565666ae9281673847d",
+        "size_bytes": 1213237760
+      },
+      "retfound.mlpackage/Manifest.json": {
+        "sha256": "9429aeacd25b93db33c69b14ae05cb32fc48815eafefa56eca67cab7a98213dd",
+        "size_bytes": 617
+      },
+      "clinical_head.json": {
+        "sha256": "32fbbf4aa643fd1e61ff6a46091ae69d47ee0cee4de1a36879aecb00d4ec6d22",
+        "size_bytes": 7789
+      },
+      "eyepacs_cam_head.json": {
+        "sha256": "54a7a33a85f1103db85fc467464dfa11ebbe1006519a0cf785514b82019ed8a9",
+        "size_bytes": 146475
+      },
+      "fusion_calibrator.json": {
+        "sha256": "e4e61b5de97ded3c4b72655efff87bfdf5b2592da18fcba3c88438c34519d28b",
+        "size_bytes": 2366
+      },
+      "preprocessing.json": {
+        "sha256": "bb0290f2c45425a62eee56706666c362810daa21f6ffe83998f664ff8c60316b",
+        "size_bytes": 156
+      },
+      "validation_threshold_audit.json": {
+        "sha256": "758d62b497667f31266c90f5aa7110bc189c058e17e9aa315686a4b21656cbc3",
+        "size_bytes": 2928
+      },
+      "av_vessel.mlpackage/Data/com.apple.CoreML/model.mlmodel": {
+        "sha256": "a40b146efde40e7b962420d6c6e5acd13e2db528b20d21c3dfbae1537c856e90",
+        "size_bytes": 66245
+      },
+      "av_vessel.mlpackage/Data/com.apple.CoreML/weights/weight.bin": {
+        "sha256": "ce24cc0dd2e3a794d36d4610675ffb8fcc8113bb1059acdcdf5bbfdfb1eab5b5",
+        "size_bytes": 2489632
+      },
+      "av_vessel.mlpackage/Manifest.json": {
+        "sha256": "76471b430834e8cd64c862409b771f2e70b83b268c36f929c20739b99f5f2733",
+        "size_bytes": 617
+      },
+      "optic_disc.mlpackage/Data/com.apple.CoreML/model.mlmodel": {
+        "sha256": "7ff28ba82ed5a3d8dde1db74b4a9010b4d07b40155cdbec5bb96b79d7fdd1cce",
+        "size_bytes": 213026
+      },
+      "optic_disc.mlpackage/Data/com.apple.CoreML/weights/weight.bin": {
+        "sha256": "5d04d09ae106aad3bf0a11c9492a9621aad236190fee944668ffc51eef7ae387",
+        "size_bytes": 69478272
+      },
+      "optic_disc.mlpackage/Manifest.json": {
+        "sha256": "979619852834416aeb42dae815c602f39836ef0a29dab27911136ee167204a53",
+        "size_bytes": 617
+      }
+    },
+    "model_manifest": {
+      "eyeq": {
+        "model": "ConvNeXt-Tiny (EyeQ)",
+        "path": "/Users/mohammedalshourati/Downloads/CardioVisionAI-Copy/artifacts/ml-service/checkpoints/eyeq/best_safe_auprc.pt",
+        "sha256": "6f53a87c47c5130ba2bda57f2bd1a8d3877968c55c31e1ce3a839d882e8ce767",
+        "status": "READY",
+        "preprocessing": "EyeQ official process_without_gb; INTER_AREA 800; PIL bilinear 256; ImageNet normalization",
+        "device": "mps",
+        "class_mapping": [
+          "Good",
+          "Usable",
+          "Reject"
+        ],
+        "weight_loading": "strict"
+      },
+      "eyepacs": {
+        "model": "ConvNeXt-Tiny (EyePACS Arm_4 448px)",
+        "path": "/Users/mohammedalshourati/Downloads/CardioVisionAI-Copy/artifacts/ml-service/checkpoints/eyepacs/best_primary.pt",
+        "sha256": "c7c0a18e3e68a36ebe9b7f3d0bf9aaf499e92c8d471d969b58104bb1553895fe",
+        "status": "READY",
+        "preprocessing": "EyePACS fov512 retinal_crop, black square pad; PIL bilinear 448; ImageNet normalization",
+        "device": "mps",
+        "class_mapping": [
+          "Normal",
+          "Mild",
+          "Moderate",
+          "Severe",
+          "Proliferative"
+        ],
+        "input_size": 448,
+        "weight_loading": "strict"
+      },
+      "segformer": {
+        "model": "SegFormer-B0 (FGADR)",
+        "path": "/Users/mohammedalshourati/Downloads/CardioVisionAI-Copy/artifacts/ml-service/checkpoints/fgadr/best_primary.pt",
+        "sha256": "0344829f46f60fcf6c1ab75e959c0ceca13f0d3e45e0163a819a01b14b940f7c",
+        "status": "READY",
+        "preprocessing": "RGB LANCZOS 640; ImageNet normalization; sigmoid; bilinear logits to source image",
+        "device": "mps",
+        "class_mapping": [
+          "EX",
+          "SE",
+          "MA",
+          "HE"
+        ],
+        "thresholds": {
+          "EX": 0.811,
+          "SE": 0.808,
+          "MA": 0.636,
+          "HE": 0.85
+        },
+        "calibration_path": "/Users/mohammedalshourati/Downloads/CardioVisionAI-Copy/artifacts/ml-service/checkpoints/fgadr/validation_threshold_audit.json",
+        "calibration_sha256": "758d62b497667f31266c90f5aa7110bc189c058e17e9aa315686a4b21656cbc3",
+        "weight_loading": "strict",
+        "calibration_split": "validation_only"
+      },
+      "yolo": {
+        "model": "yolo11x (Retinal Findings)",
+        "path": "/Users/mohammedalshourati/Downloads/CardioVisionAI-Copy/attached_assets/best.pt",
+        "sha256": "2c7e5f62e0cb66824772000fe52e46429158f85383fcc9d2926b153748fc477a",
+        "status": "READY",
+        "preprocessing": "Ultralytics native letterbox; xyxy projected to source pixels",
+        "device": "mps",
+        "class_mapping": {
+          "0": "External Bleeding",
+          "1": "Exudates CottonWoolSpots RetinalScarring",
+          "2": "Microaneurysms Hemorrhages",
+          "3": "Venous Beading"
+        },
+        "architecture": "yolo11x.yaml",
+        "scale": "x",
+        "weight_loading": "Ultralytics checkpoint"
+      },
+      "cvd_clinical": {
+        "model": "Clinical-only MLP (GELU, fold 0)",
+        "path": "/Users/mohammedalshourati/Downloads/CardioVisionAI-Copy/artifacts/ml-service/checkpoints/cvd_fusion/clinical_head.pt",
+        "sha256": "2876afd3021312ccfe22282e401e6cd532c15b3435c3bf2a5602d53459693690",
+        "status": "READY",
+        "preprocessing": {
+          "age_median": 57.5,
+          "age_mean": 56.32312925170068,
+          "age_std": 13.273671285347442,
+          "gender_categories_train_only": [
+            "female",
+            "male"
+          ]
+        },
+        "device": "mps",
+        "class_mapping": [
+          "CVD",
+          "CAD",
+          "Stroke"
+        ],
+        "weight_loading": "strict",
+        "preprocessing_sha256": "bb0290f2c45425a62eee56706666c362810daa21f6ffe83998f664ff8c60316b"
+      },
+      "retfound": {
+        "model": "RETFound ViT-Large (Nature CFP + LoRA fold 0)",
+        "path": "/Users/mohammedalshourati/Downloads/CardioVisionAI-Copy/artifacts/ml-service/checkpoints/cvd_retfound/final_adapter.pt",
+        "sha256": "873f7faea4f418832cb7c5281c0adace14c93e3d95ace923f0aa09914a11088e",
+        "status": "READY",
+        "preprocessing": "RGB ImageOps.pad 224 BICUBIC black; ImageNet normalization; sigmoid",
+        "device": "mps",
+        "foundation_path": "/Users/mohammedalshourati/Downloads/CardioVisionAI-Copy/artifacts/ml-service/checkpoints/retfound/RETFound_mae_natureCFP.pth",
+        "foundation_sha256": "e1e4f66a1b792eeb6e2efaf158f33be35c8255f36b3d17ed67cd5129da246485",
+        "class_mapping": [
+          "CVD",
+          "CAD",
+          "Stroke"
+        ],
+        "weight_loading": "292 required encoder tensors + 12 exact adapter tensors"
+      },
+      "av_vessel": {
+        "model": "MobileNetV2 U-Net (Retinal A/V 768px)",
+        "path": "isef-av-vessel-staging/checkpoints/768/best_av_model.pt",
+        "sha256": "923e118e1560e8517cb63eaa4fab94d77e4ebf8108bdfb1b2c0ca64f27d79974",
+        "status": "READY",
+        "preprocessing": "FOV bounding-box crop; aspect-ratio preserved bilinear resize to 768x768 with black padding; ImageNet RGB normalization; no CLAHE",
+        "device": "coreml",
+        "class_mapping": [
+          "Artery",
+          "Vein"
+        ],
+        "input_size": 768,
+        "threshold": 0.5,
+        "weight_loading": "strict"
+      },
+      "optic_disc": {
+        "model": "Eyened VascX disc_may26 (Optic Disc 512px)",
+        "path": "isef-av-vessel-staging/data/raw/weights/disc_may26.onnx",
+        "sha256": "8e3927912004c06a29ae35a8e75158e58e1a3b053e7e8a5d2c37dcfdeb14f2be",
+        "upstream_commit": "9a402c068ec1e9296798485e404741dc4f3feb67",
+        "license": "CC BY-NC 4.0",
+        "status": "READY",
+        "preprocessing": "Circular retinal FOV crop 1024x1024; bilinear resize 512x512; ImageNet RGB normalization",
+        "device": "coreml",
+        "class_mapping": [
+          "Background",
+          "Optic Disc"
+        ],
+        "input_size": 512,
+        "weight_loading": "strict"
+      }
+    }
+  },
+  "sanitized_log_tail_120": [
+    "[1796936039.728Z] [API STDOUT] {\"level\":30,\"time\":1796936039728,\"pid\":38213,\"hostname\":\"192.168.1.101\",\"req\":{\"id\":98,\"method\":\"POST\",\"url\":\"/api/retinascope/desktop/heartbeat\"},\"res\":{\"statusCode\":200},\"responseTime\":1,\"msg\":\"request completed\"}",
+    "[1796936042.733Z] [API STDOUT] {\"level\":30,\"time\":1796936042733,\"pid\":38213,\"hostname\":\"192.168.1.101\",\"req\":{\"id\":99,\"method\":\"POST\",\"url\":\"/api/retinascope/desktop/heartbeat\"},\"res\":{\"statusCode\":200},\"responseTime\":1,\"msg\":\"request completed\"}",
+    "[1796936045.737Z] [API STDOUT] {\"level\":30,\"time\":1796936045737,\"pid\":38213,\"hostname\":\"192.168.1.101\",\"req\":{\"id\":100,\"method\":\"POST\",\"url\":\"/api/retinascope/desktop/heartbeat\"},\"res\":{\"statusCode\":200},\"responseTime\":1,\"msg\":\"request completed\"}",
+    "[1796936048.741Z] [API STDOUT] {\"level\":30,\"time\":1796936048741,\"pid\":38213,\"hostname\":\"192.168.1.101\",\"req\":{\"id\":101,\"method\":\"POST\",\"url\":\"/api/retinascope/desktop/heartbeat\"},\"res\":{\"statusCode\":200},\"responseTime\":1,\"msg\":\"request completed\"}",
+    "[1796936051.744Z] [API STDOUT] {\"level\":30,\"time\":1796936051744,\"pid\":38213,\"hostname\":\"192.168.1.101\",\"req\":{\"id\":102,\"method\":\"POST\",\"url\":\"/api/retinascope/desktop/heartbeat\"},\"res\":{\"statusCode\":200},\"responseTime\":1,\"msg\":\"request completed\"}",
+    "[1796936054.750Z] [API STDOUT] {\"level\":30,\"time\":1796936054749,\"pid\":38213,\"hostname\":\"192.168.1.101\",\"req\":{\"id\":103,\"method\":\"POST\",\"url\":\"/api/retinascope/desktop/heartbeat\"},\"res\":{\"statusCode\":200},\"responseTime\":1,\"msg\":\"request completed\"}",
+    "[1796936057.752Z] [API STDOUT] {\"level\":30,\"time\":1796936057752,\"pid\":38213,\"hostname\":\"192.168.1.101\",\"req\":{\"id\":104,\"method\":\"POST\",\"url\":\"/api/retinascope/desktop/heartbeat\"},\"res\":{\"statusCode\":200},\"responseTime\":1,\"msg\":\"request completed\"}",
+    "[1796936060.759Z] [API STDOUT] {\"level\":30,\"time\":1796936060759,\"pid\":38213,\"hostname\":\"192.168.1.101\",\"req\":{\"id\":105,\"method\":\"POST\",\"url\":\"/api/retinascope/desktop/heartbeat\"},\"res\":{\"statusCode\":200},\"responseTime\":1,\"msg\":\"request completed\"}",
+    "[1796936063.760Z] [API STDOUT] {\"level\":30,\"time\":1796936063760,\"pid\":38213,\"hostname\":\"192.168.1.101\",\"req\":{\"id\":106,\"method\":\"POST\",\"url\":\"/api/retinascope/desktop/heartbeat\"},\"res\":{\"statusCode\":200},\"responseTime\":0,\"msg\":\"request completed\"}",
+    "[1796936066.765Z] [API STDOUT] {\"level\":30,\"time\":1796936066765,\"pid\":38213,\"hostname\":\"192.168.1.101\",\"req\":{\"id\":107,\"method\":\"POST\",\"url\":\"/api/retinascope/desktop/heartbeat\"},\"res\":{\"statusCode\":200},\"responseTime\":1,\"msg\":\"request completed\"}",
+    "[1796936069.770Z] [API STDOUT] {\"level\":30,\"time\":1796936069770,\"pid\":38213,\"hostname\":\"192.168.1.101\",\"req\":{\"id\":108,\"method\":\"POST\",\"url\":\"/api/retinascope/desktop/heartbeat\"},\"res\":{\"statusCode\":200},\"responseTime\":1,\"msg\":\"request completed\"}",
+    "[1796936072.773Z] [API STDOUT] {\"level\":30,\"time\":1796936072773,\"pid\":38213,\"hostname\":\"192.168.1.101\",\"req\":{\"id\":109,\"method\":\"POST\",\"url\":\"/api/retinascope/desktop/heartbeat\"},\"res\":{\"statusCode\":200},\"responseTime\":1,\"msg\":\"request completed\"}",
+    "[1796936075.775Z] [API STDOUT] {\"level\":30,\"time\":1796936075775,\"pid\":38213,\"hostname\":\"192.168.1.101\",\"req\":{\"id\":110,\"method\":\"POST\",\"url\":\"/api/retinascope/desktop/heartbeat\"},\"res\":{\"statusCode\":200},\"responseTime\":1,\"msg\":\"request completed\"}",
+    "[1796936075.816Z] [API STDOUT] {\"level\":30,\"time\":1796936075816,\"pid\":38213,\"hostname\":\"192.168.1.101\",\"req\":{\"id\":112,\"method\":\"POST\",\"url\":\"/api/retinascope/desktop/inactive\"},\"res\":{\"statusCode\":200},\"responseTime\":0,\"msg\":\"request completed\"}",
+    "[1796936075.819Z] [API STDOUT] {\"level\":30,\"time\":1796936075819,\"pid\":38213,\"hostname\":\"192.168.1.101\",\"req\":{\"id\":78,\"method\":\"GET\",\"url\":\"/api/retinascope/events\"},\"res\":{\"statusCode\":200},\"responseTime\":93138,\"msg\":\"request aborted\"}",
+    "[1796936090.525Z] [API STDOUT] {\"level\":30,\"time\":1796936090522,\"pid\":38213,\"hostname\":\"192.168.1.101\",\"req\":{\"id\":111,\"method\":\"POST\",\"url\":\"/api/cardio/analyze\"},\"res\":{\"statusCode\":200},\"responseTime\":14707,\"msg\":\"request completed\"}",
+    "[1796936197.094Z] [API STDOUT] {\"level\":30,\"time\":1796936197094,\"pid\":38213,\"hostname\":\"192.168.1.101\",\"req\":{\"id\":113,\"method\":\"POST\",\"url\":\"/api/cardio/medical-council/deliberate\"},\"res\":{\"statusCode\":200},\"responseTime\":49981,\"msg\":\"request completed\"}",
+    "[1796936956.110Z] [API STDOUT] {\"level\":30,\"time\":1796936956108,\"pid\":38213,\"hostname\":\"192.168.1.101\",\"req\":{\"id\":115,\"method\":\"POST\",\"url\":\"/api/retinascope/desktop/heartbeat\"},\"res\":{\"statusCode\":200},\"responseTime\":1,\"msg\":\"request completed\"}",
+    "[1796936956.113Z] [API STDOUT] {\"level\":30,\"time\":1796936956113,\"pid\":38213,\"hostname\":\"192.168.1.101\",\"req\":{\"id\":116,\"method\":\"GET\",\"url\":\"/api/retinascope/pairing\"},\"res\":{\"statusCode\":200},\"responseTime\":3,\"msg\":\"request completed\"}",
+    "[1796936959.098Z] [API STDOUT] {\"level\":30,\"time\":1796936959098,\"pid\":38213,\"hostname\":\"192.168.1.101\",\"req\":{\"id\":117,\"method\":\"POST\",\"url\":\"/api/retinascope/desktop/heartbeat\"},\"res\":{\"statusCode\":200},\"responseTime\":1,\"msg\":\"request completed\"}",
+    "[1796936962.097Z] [API STDOUT] {\"level\":30,\"time\":1796936962097,\"pid\":38213,\"hostname\":\"192.168.1.101\",\"req\":{\"id\":118,\"method\":\"POST\",\"url\":\"/api/retinascope/desktop/heartbeat\"},\"res\":{\"statusCode\":200},\"responseTime\":1,\"msg\":\"request completed\"}",
+    "[1796936965.097Z] [API STDOUT] {\"level\":30,\"time\":1796936965097,\"pid\":38213,\"hostname\":\"192.168.1.101\",\"req\":{\"id\":119,\"method\":\"POST\",\"url\":\"/api/retinascope/desktop/heartbeat\"},\"res\":{\"statusCode\":200},\"responseTime\":0,\"msg\":\"request completed\"}",
+    "[1796936968.098Z] [API STDOUT] {\"level\":30,\"time\":1796936968098,\"pid\":38213,\"hostname\":\"192.168.1.101\",\"req\":{\"id\":120,\"method\":\"POST\",\"url\":\"/api/retinascope/desktop/heartbeat\"},\"res\":{\"statusCode\":200},\"responseTime\":1,\"msg\":\"request completed\"}",
+    "[1796936971.098Z] [API STDOUT] {\"level\":30,\"time\":1796936971098,\"pid\":38213,\"hostname\":\"192.168.1.101\",\"req\":{\"id\":121,\"method\":\"POST\",\"url\":\"/api/retinascope/desktop/heartbeat\"},\"res\":{\"statusCode\":200},\"responseTime\":1,\"msg\":\"request completed\"}",
+    "[1796936974.098Z] [API STDOUT] {\"level\":30,\"time\":1796936974098,\"pid\":38213,\"hostname\":\"192.168.1.101\",\"req\":{\"id\":122,\"method\":\"POST\",\"url\":\"/api/retinascope/desktop/heartbeat\"},\"res\":{\"statusCode\":200},\"responseTime\":1,\"msg\":\"request completed\"}",
+    "[1796936977.104Z] [API STDOUT] {\"level\":30,\"time\":1796936977104,\"pid\":38213,\"hostname\":\"192.168.1.101\",\"req\":{\"id\":123,\"method\":\"POST\",\"url\":\"/api/retinascope/desktop/heartbeat\"},\"res\":{\"statusCode\":200},\"responseTime\":1,\"msg\":\"request completed\"}",
+    "[1796936980.107Z] [API STDOUT] {\"level\":30,\"time\":1796936980106,\"pid\":38213,\"hostname\":\"192.168.1.101\",\"req\":{\"id\":124,\"method\":\"POST\",\"url\":\"/api/retinascope/desktop/heartbeat\"},\"res\":{\"statusCode\":200},\"responseTime\":0,\"msg\":\"request completed\"}",
+    "[1796936983.113Z] [API STDOUT] {\"level\":30,\"time\":1796936983113,\"pid\":38213,\"hostname\":\"192.168.1.101\",\"req\":{\"id\":125,\"method\":\"POST\",\"url\":\"/api/retinascope/desktop/heartbeat\"},\"res\":{\"statusCode\":200},\"responseTime\":1,\"msg\":\"request completed\"}",
+    "[1796936986.114Z] [API STDOUT] {\"level\":30,\"time\":1796936986114,\"pid\":38213,\"hostname\":\"192.168.1.101\",\"req\":{\"id\":126,\"method\":\"POST\",\"url\":\"/api/retinascope/desktop/heartbeat\"},\"res\":{\"statusCode\":200},\"responseTime\":0,\"msg\":\"request completed\"}",
+    "[1796936989.120Z] [API STDOUT] {\"level\":30,\"time\":1796936989120,\"pid\":38213,\"hostname\":\"192.168.1.101\",\"req\":{\"id\":127,\"method\":\"POST\",\"url\":\"/api/retinascope/desktop/heartbeat\"},\"res\":{\"statusCode\":200},\"responseTime\":1,\"msg\":\"request completed\"}",
+    "[1796936992.124Z] [API STDOUT] {\"level\":30,\"time\":1796936992124,\"pid\":38213,\"hostname\":\"192.168.1.101\",\"req\":{\"id\":128,\"method\":\"POST\",\"url\":\"/api/retinascope/desktop/heartbeat\"},\"res\":{\"statusCode\":200},\"responseTime\":1,\"msg\":\"request completed\"}",
+    "[1796936995.128Z] [API STDOUT] {\"level\":30,\"time\":1796936995128,\"pid\":38213,\"hostname\":\"192.168.1.101\",\"req\":{\"id\":129,\"method\":\"POST\",\"url\":\"/api/retinascope/desktop/heartbeat\"},\"res\":{\"statusCode\":200},\"responseTime\":1,\"msg\":\"request completed\"}",
+    "[1796936998.130Z] [API STDOUT] {\"level\":30,\"time\":1796936998130,\"pid\":38213,\"hostname\":\"192.168.1.101\",\"req\":{\"id\":130,\"method\":\"POST\",\"url\":\"/api/retinascope/desktop/heartbeat\"},\"res\":{\"statusCode\":200},\"responseTime\":0,\"msg\":\"request completed\"}",
+    "[1796937001.135Z] [API STDOUT] {\"level\":30,\"time\":1796937001135,\"pid\":38213,\"hostname\":\"192.168.1.101\",\"req\":{\"id\":131,\"method\":\"POST\",\"url\":\"/api/retinascope/desktop/heartbeat\"},\"res\":{\"statusCode\":200},\"responseTime\":1,\"msg\":\"request completed\"}",
+    "[1796937004.140Z] [API STDOUT] {\"level\":30,\"time\":1796937004140,\"pid\":38213,\"hostname\":\"192.168.1.101\",\"req\":{\"id\":132,\"method\":\"POST\",\"url\":\"/api/retinascope/desktop/heartbeat\"},\"res\":{\"statusCode\":200},\"responseTime\":0,\"msg\":\"request completed\"}",
+    "[1796937007.141Z] [API STDOUT] {\"level\":30,\"time\":1796937007141,\"pid\":38213,\"hostname\":\"192.168.1.101\",\"req\":{\"id\":133,\"method\":\"POST\",\"url\":\"/api/retinascope/desktop/heartbeat\"},\"res\":{\"statusCode\":200},\"responseTime\":0,\"msg\":\"request completed\"}",
+    "[1796937009.768Z] [API STDOUT] {\"level\":30,\"time\":1796937009768,\"pid\":38213,\"hostname\":\"192.168.1.101\",\"req\":{\"id\":135,\"method\":\"POST\",\"url\":\"/api/retinascope/desktop/inactive\"},\"res\":{\"statusCode\":200},\"responseTime\":0,\"msg\":\"request completed\"}",
+    "[1796937009.769Z] [API STDOUT] {\"level\":30,\"time\":1796937009769,\"pid\":38213,\"hostname\":\"192.168.1.101\",\"req\":{\"id\":114,\"method\":\"GET\",\"url\":\"/api/retinascope/events\"},\"res\":{\"statusCode\":200},\"responseTime\":53665,\"msg\":\"request aborted\"}",
+    "[1796937024.499Z] [API STDOUT] {\"level\":30,\"time\":1796937024498,\"pid\":38213,\"hostname\":\"192.168.1.101\",\"req\":{\"id\":134,\"method\":\"POST\",\"url\":\"/api/cardio/analyze\"},\"res\":{\"statusCode\":200},\"responseTime\":14735,\"msg\":\"request completed\"}",
+    "[1796937077.376Z] [API STDOUT] {\"level\":30,\"time\":1796937077376,\"pid\":38213,\"hostname\":\"192.168.1.101\",\"req\":{\"id\":136,\"method\":\"POST\",\"url\":\"/api/retinascope/desktop/heartbeat\"},\"res\":{\"statusCode\":200},\"responseTime\":1,\"msg\":\"request completed\"}",
+    "[1796937077.377Z] [API STDOUT] {\"level\":30,\"time\":1796937077377,\"pid\":38213,\"hostname\":\"192.168.1.101\",\"req\":{\"id\":138,\"method\":\"GET\",\"url\":\"/api/retinascope/pairing\"},\"res\":{\"statusCode\":200},\"responseTime\":0,\"msg\":\"request completed\"}",
+    "[1796937080.379Z] [API STDOUT] {\"level\":30,\"time\":1796937080379,\"pid\":38213,\"hostname\":\"192.168.1.101\",\"req\":{\"id\":139,\"method\":\"POST\",\"url\":\"/api/retinascope/desktop/heartbeat\"},\"res\":{\"statusCode\":200},\"responseTime\":1,\"msg\":\"request completed\"}",
+    "[1796937083.379Z] [API STDOUT] {\"level\":30,\"time\":1796937083379,\"pid\":38213,\"hostname\":\"192.168.1.101\",\"req\":{\"id\":140,\"method\":\"POST\",\"url\":\"/api/retinascope/desktop/heartbeat\"},\"res\":{\"statusCode\":200},\"responseTime\":0,\"msg\":\"request completed\"}",
+    "[1796937086.380Z] [API STDOUT] {\"level\":30,\"time\":1796937086380,\"pid\":38213,\"hostname\":\"192.168.1.101\",\"req\":{\"id\":141,\"method\":\"POST\",\"url\":\"/api/retinascope/desktop/heartbeat\"},\"res\":{\"statusCode\":200},\"responseTime\":1,\"msg\":\"request completed\"}",
+    "[1796937089.382Z] [API STDOUT] {\"level\":30,\"time\":1796937089381,\"pid\":38213,\"hostname\":\"192.168.1.101\",\"req\":{\"id\":142,\"method\":\"POST\",\"url\":\"/api/retinascope/desktop/heartbeat\"},\"res\":{\"statusCode\":200},\"responseTime\":1,\"msg\":\"request completed\"}",
+    "[1796937092.380Z] [API STDOUT] {\"level\":30,\"time\":1796937092380,\"pid\":38213,\"hostname\":\"192.168.1.101\",\"req\":{\"id\":143,\"method\":\"POST\",\"url\":\"/api/retinascope/desktop/heartbeat\"},\"res\":{\"statusCode\":200},\"responseTime\":1,\"msg\":\"request completed\"}",
+    "[1796937095.384Z] [API STDOUT] {\"level\":30,\"time\":1796937095384,\"pid\":38213,\"hostname\":\"192.168.1.101\",\"req\":{\"id\":144,\"method\":\"POST\",\"url\":\"/api/retinascope/desktop/heartbeat\"},\"res\":{\"statusCode\":200},\"responseTime\":1,\"msg\":\"request completed\"}",
+    "[1796937098.387Z] [API STDOUT] {\"level\":30,\"time\":1796937098387,\"pid\":38213,\"hostname\":\"192.168.1.101\",\"req\":{\"id\":145,\"method\":\"POST\",\"url\":\"/api/retinascope/desktop/heartbeat\"},\"res\":{\"statusCode\":200},\"responseTime\":1,\"msg\":\"request completed\"}",
+    "[1796937101.393Z] [API STDOUT] {\"level\":30,\"time\":1796937101392,\"pid\":38213,\"hostname\":\"192.168.1.101\",\"req\":{\"id\":146,\"method\":\"POST\",\"url\":\"/api/retinascope/desktop/heartbeat\"},\"res\":{\"statusCode\":200},\"responseTime\":0,\"msg\":\"request completed\"}",
+    "[1796937104.397Z] [API STDOUT] {\"level\":30,\"time\":1796937104396,\"pid\":38213,\"hostname\":\"192.168.1.101\",\"req\":{\"id\":147,\"method\":\"POST\",\"url\":\"/api/retinascope/desktop/heartbeat\"},\"res\":{\"statusCode\":200},\"responseTime\":0,\"msg\":\"request completed\"}",
+    "[1796937107.399Z] [API STDOUT] {\"level\":30,\"time\":1796937107399,\"pid\":38213,\"hostname\":\"192.168.1.101\",\"req\":{\"id\":148,\"method\":\"POST\",\"url\":\"/api/retinascope/desktop/heartbeat\"},\"res\":{\"statusCode\":200},\"responseTime\":1,\"msg\":\"request completed\"}",
+    "[1796937110.405Z] [API STDOUT] {\"level\":30,\"time\":1796937110405,\"pid\":38213,\"hostname\":\"192.168.1.101\",\"req\":{\"id\":149,\"method\":\"POST\",\"url\":\"/api/retinascope/desktop/heartbeat\"},\"res\":{\"statusCode\":200},\"responseTime\":1,\"msg\":\"request completed\"}",
+    "[1796937113.408Z] [API STDOUT] {\"level\":30,\"time\":1796937113408,\"pid\":38213,\"hostname\":\"192.168.1.101\",\"req\":{\"id\":150,\"method\":\"POST\",\"url\":\"/api/retinascope/desktop/heartbeat\"},\"res\":{\"statusCode\":200},\"responseTime\":0,\"msg\":\"request completed\"}",
+    "[1796937116.413Z] [API STDOUT] {\"level\":30,\"time\":1796937116413,\"pid\":38213,\"hostname\":\"192.168.1.101\",\"req\":{\"id\":151,\"method\":\"POST\",\"url\":\"/api/retinascope/desktop/heartbeat\"},\"res\":{\"statusCode\":200},\"responseTime\":1,\"msg\":\"request completed\"}",
+    "[1796937119.414Z] [API STDOUT] {\"level\":30,\"time\":1796937119414,\"pid\":38213,\"hostname\":\"192.168.1.101\",\"req\":{\"id\":152,\"method\":\"POST\",\"url\":\"/api/retinascope/desktop/heartbeat\"},\"res\":{\"statusCode\":200},\"responseTime\":0,\"msg\":\"request completed\"}",
+    "[1796937121.140Z] [API STDOUT] {\"level\":30,\"time\":1796937121140,\"pid\":38213,\"hostname\":\"192.168.1.101\",\"req\":{\"id\":137,\"method\":\"GET\",\"url\":\"/api/retinascope/events\"},\"res\":{\"statusCode\":200},\"responseTime\":43764,\"msg\":\"request aborted\"}",
+    "[1796937121.141Z] [API STDOUT] {\"level\":30,\"time\":1796937121141,\"pid\":38213,\"hostname\":\"192.168.1.101\",\"req\":{\"id\":154,\"method\":\"POST\",\"url\":\"/api/retinascope/desktop/inactive\"},\"res\":{\"statusCode\":200},\"responseTime\":0,\"msg\":\"request completed\"}",
+    "[1796937134.873Z] [API STDOUT] {\"level\":30,\"time\":1796937134871,\"pid\":38213,\"hostname\":\"192.168.1.101\",\"req\":{\"id\":153,\"method\":\"POST\",\"url\":\"/api/cardio/analyze\"},\"res\":{\"statusCode\":200},\"responseTime\":13733,\"msg\":\"request completed\"}",
+    "[1796937158.366Z] [API STDOUT] {\"level\":30,\"time\":1796937158366,\"pid\":38213,\"hostname\":\"192.168.1.101\",\"req\":{\"id\":155,\"method\":\"POST\",\"url\":\"/api/retinascope/desktop/heartbeat\"},\"res\":{\"statusCode\":200},\"responseTime\":1,\"msg\":\"request completed\"}",
+    "[1796937158.367Z] [API STDOUT] {\"level\":30,\"time\":1796937158367,\"pid\":38213,\"hostname\":\"192.168.1.101\",\"req\":{\"id\":156,\"method\":\"GET\",\"url\":\"/api/retinascope/pairing\"},\"res\":{\"statusCode\":200},\"responseTime\":1,\"msg\":\"request completed\"}",
+    "[1796937161.362Z] [API STDOUT] {\"level\":30,\"time\":1796937161362,\"pid\":38213,\"hostname\":\"192.168.1.101\",\"req\":{\"id\":158,\"method\":\"POST\",\"url\":\"/api/retinascope/desktop/heartbeat\"},\"res\":{\"statusCode\":200},\"responseTime\":0,\"msg\":\"request completed\"}",
+    "[1796937163.448Z] [API STDOUT] {\"level\":30,\"time\":1796937163448,\"pid\":38213,\"hostname\":\"192.168.1.101\",\"req\":{\"id\":160,\"method\":\"POST\",\"url\":\"/api/retinascope/desktop/inactive\"},\"res\":{\"statusCode\":200},\"responseTime\":1,\"msg\":\"request completed\"}",
+    "[1796937163.449Z] [API STDOUT] {\"level\":30,\"time\":1796937163449,\"pid\":38213,\"hostname\":\"192.168.1.101\",\"req\":{\"id\":157,\"method\":\"GET\",\"url\":\"/api/retinascope/events\"},\"res\":{\"statusCode\":200},\"responseTime\":5082,\"msg\":\"request aborted\"}",
+    "[1796937178.034Z] [API STDOUT] {\"level\":30,\"time\":1796937178033,\"pid\":38213,\"hostname\":\"192.168.1.101\",\"req\":{\"id\":159,\"method\":\"POST\",\"url\":\"/api/cardio/analyze\"},\"res\":{\"statusCode\":200},\"responseTime\":14587,\"msg\":\"request completed\"}",
+    "[1796937204.546Z] [API STDOUT] {\"level\":30,\"time\":1796937204545,\"pid\":38213,\"hostname\":\"192.168.1.101\",\"req\":{\"id\":161,\"method\":\"POST\",\"url\":\"/api/retinascope/desktop/heartbeat\"},\"res\":{\"statusCode\":200},\"responseTime\":0,\"msg\":\"request completed\"}",
+    "[1796937204.546Z] [API STDOUT] {\"level\":30,\"time\":1796937204546,\"pid\":38213,\"hostname\":\"192.168.1.101\",\"req\":{\"id\":163,\"method\":\"GET\",\"url\":\"/api/retinascope/pairing\"},\"res\":{\"statusCode\":200},\"responseTime\":0,\"msg\":\"request completed\"}",
+    "[1796937207.545Z] [API STDOUT] {\"level\":30,\"time\":1796937207545,\"pid\":38213,\"hostname\":\"192.168.1.101\",\"req\":{\"id\":164,\"method\":\"POST\",\"url\":\"/api/retinascope/desktop/heartbeat\"},\"res\":{\"statusCode\":200},\"responseTime\":1,\"msg\":\"request completed\"}",
+    "[1796937209.553Z] [API STDOUT] {\"level\":30,\"time\":1796937209553,\"pid\":38213,\"hostname\":\"192.168.1.101\",\"req\":{\"id\":165,\"method\":\"POST\",\"url\":\"/api/retinascope/desktop/inactive\"},\"res\":{\"statusCode\":200},\"responseTime\":0,\"msg\":\"request completed\"}",
+    "[1796937209.556Z] [API STDOUT] {\"level\":30,\"time\":1796937209556,\"pid\":38213,\"hostname\":\"192.168.1.101\",\"req\":{\"id\":162,\"method\":\"GET\",\"url\":\"/api/retinascope/events\"},\"res\":{\"statusCode\":200},\"responseTime\":5010,\"msg\":\"request aborted\"}",
+    "[1796937223.985Z] [API STDOUT] {\"level\":30,\"time\":1796937223985,\"pid\":38213,\"hostname\":\"192.168.1.101\",\"req\":{\"id\":166,\"method\":\"POST\",\"url\":\"/api/cardio/analyze\"},\"res\":{\"statusCode\":200},\"responseTime\":14431,\"msg\":\"request completed\"}",
+    "[1796937253.347Z] [API STDOUT] {\"level\":30,\"time\":1796937253347,\"pid\":38213,\"hostname\":\"192.168.1.101\",\"req\":{\"id\":167,\"method\":\"POST\",\"url\":\"/api/retinascope/desktop/heartbeat\"},\"res\":{\"statusCode\":200},\"responseTime\":1,\"msg\":\"request completed\"}",
+    "[1796937253.348Z] [API STDOUT] {\"level\":30,\"time\":1796937253348,\"pid\":38213,\"hostname\":\"192.168.1.101\",\"req\":{\"id\":168,\"method\":\"GET\",\"url\":\"/api/retinascope/pairing\"},\"res\":{\"statusCode\":200},\"responseTime\":1,\"msg\":\"request completed\"}",
+    "[1796937256.346Z] [API STDOUT] {\"level\":30,\"time\":1796937256346,\"pid\":38213,\"hostname\":\"192.168.1.101\",\"req\":{\"id\":170,\"method\":\"POST\",\"url\":\"/api/retinascope/desktop/heartbeat\"},\"res\":{\"statusCode\":200},\"responseTime\":0,\"msg\":\"request completed\"}",
+    "[1796937258.365Z] [API STDOUT] {\"level\":30,\"time\":1796937258365,\"pid\":38213,\"hostname\":\"192.168.1.101\",\"req\":{\"id\":171,\"method\":\"POST\",\"url\":\"/api/retinascope/desktop/inactive\"},\"res\":{\"statusCode\":200},\"responseTime\":1,\"msg\":\"request completed\"}",
+    "[1796937258.366Z] [API STDOUT] {\"level\":30,\"time\":1796937258366,\"pid\":38213,\"hostname\":\"192.168.1.101\",\"req\":{\"id\":169,\"method\":\"GET\",\"url\":\"/api/retinascope/events\"},\"res\":{\"statusCode\":200},\"responseTime\":5018,\"msg\":\"request aborted\"}",
+    "[1796937272.515Z] [API STDOUT] {\"level\":30,\"time\":1796937272514,\"pid\":38213,\"hostname\":\"192.168.1.101\",\"req\":{\"id\":172,\"method\":\"POST\",\"url\":\"/api/cardio/analyze\"},\"res\":{\"statusCode\":200},\"responseTime\":14148,\"msg\":\"request completed\"}",
+    "[1796937303.878Z] [API STDOUT] {\"level\":30,\"time\":1796937303878,\"pid\":38213,\"hostname\":\"192.168.1.101\",\"req\":{\"id\":173,\"method\":\"POST\",\"url\":\"/api/retinascope/desktop/heartbeat\"},\"res\":{\"statusCode\":200},\"responseTime\":0,\"msg\":\"request completed\"}",
+    "[1796937303.879Z] [API STDOUT] {\"level\":30,\"time\":1796937303879,\"pid\":38213,\"hostname\":\"192.168.1.101\",\"req\":{\"id\":175,\"method\":\"GET\",\"url\":\"/api/retinascope/pairing\"},\"res\":{\"statusCode\":200},\"responseTime\":0,\"msg\":\"request completed\"}",
+    "[1796937306.878Z] [API STDOUT] {\"level\":30,\"time\":1796937306878,\"pid\":38213,\"hostname\":\"192.168.1.101\",\"req\":{\"id\":176,\"method\":\"POST\",\"url\":\"/api/retinascope/desktop/heartbeat\"},\"res\":{\"statusCode\":200},\"responseTime\":0,\"msg\":\"request completed\"}",
+    "[1796937308.848Z] [API STDOUT] {\"level\":30,\"time\":1796937308848,\"pid\":38213,\"hostname\":\"192.168.1.101\",\"req\":{\"id\":177,\"method\":\"POST\",\"url\":\"/api/retinascope/desktop/inactive\"},\"res\":{\"statusCode\":200},\"responseTime\":0,\"msg\":\"request completed\"}",
+    "[1796937308.849Z] [API STDOUT] {\"level\":30,\"time\":1796937308849,\"pid\":38213,\"hostname\":\"192.168.1.101\",\"req\":{\"id\":174,\"method\":\"GET\",\"url\":\"/api/retinascope/events\"},\"res\":{\"statusCode\":200},\"responseTime\":4971,\"msg\":\"request aborted\"}",
+    "[1796937321.721Z] [API STDOUT] {\"level\":30,\"time\":1796937321720,\"pid\":38213,\"hostname\":\"192.168.1.101\",\"req\":{\"id\":178,\"method\":\"POST\",\"url\":\"/api/cardio/analyze\"},\"res\":{\"statusCode\":200},\"responseTime\":12871,\"msg\":\"request completed\"}",
+    "[1796937352.244Z] [API STDOUT] {\"level\":30,\"time\":1796937352244,\"pid\":38213,\"hostname\":\"192.168.1.101\",\"req\":{\"id\":179,\"method\":\"POST\",\"url\":\"/api/retinascope/desktop/heartbeat\"},\"res\":{\"statusCode\":200},\"responseTime\":0,\"msg\":\"request completed\"}",
+    "[1796937352.245Z] [API STDOUT] {\"level\":30,\"time\":1796937352245,\"pid\":38213,\"hostname\":\"192.168.1.101\",\"req\":{\"id\":181,\"method\":\"GET\",\"url\":\"/api/retinascope/pairing\"},\"res\":{\"statusCode\":200},\"responseTime\":0,\"msg\":\"request completed\"}",
+    "[1796937355.250Z] [API STDOUT] {\"level\":30,\"time\":1796937355250,\"pid\":38213,\"hostname\":\"192.168.1.101\",\"req\":{\"id\":182,\"method\":\"POST\",\"url\":\"/api/retinascope/desktop/heartbeat\"},\"res\":{\"statusCode\":200},\"responseTime\":5,\"msg\":\"request completed\"}",
+    "[1796937357.365Z] [API STDOUT] {\"level\":30,\"time\":1796937357365,\"pid\":38213,\"hostname\":\"192.168.1.101\",\"req\":{\"id\":183,\"method\":\"POST\",\"url\":\"/api/retinascope/desktop/inactive\"},\"res\":{\"statusCode\":200},\"responseTime\":0,\"msg\":\"request completed\"}",
+    "[1796937357.367Z] [API STDOUT] {\"level\":30,\"time\":1796937357367,\"pid\":38213,\"hostname\":\"192.168.1.101\",\"req\":{\"id\":180,\"method\":\"GET\",\"url\":\"/api/retinascope/events\"},\"res\":{\"statusCode\":200},\"responseTime\":5122,\"msg\":\"request aborted\"}",
+    "[1796937371.523Z] [API STDOUT] {\"level\":30,\"time\":1796937371523,\"pid\":38213,\"hostname\":\"192.168.1.101\",\"req\":{\"id\":184,\"method\":\"POST\",\"url\":\"/api/cardio/analyze\"},\"res\":{\"statusCode\":200},\"responseTime\":14157,\"msg\":\"request completed\"}",
+    "[1796937398.196Z] [API STDOUT] {\"level\":30,\"time\":1796937398196,\"pid\":38213,\"hostname\":\"192.168.1.101\",\"req\":{\"id\":185,\"method\":\"POST\",\"url\":\"/api/retinascope/desktop/heartbeat\"},\"res\":{\"statusCode\":200},\"responseTime\":0,\"msg\":\"request completed\"}",
+    "[1796937398.197Z] [API STDOUT] {\"level\":30,\"time\":1796937398197,\"pid\":38213,\"hostname\":\"192.168.1.101\",\"req\":{\"id\":187,\"method\":\"GET\",\"url\":\"/api/retinascope/pairing\"},\"res\":{\"statusCode\":200},\"responseTime\":0,\"msg\":\"request completed\"}",
+    "[1796937401.195Z] [API STDOUT] {\"level\":30,\"time\":1796937401195,\"pid\":38213,\"hostname\":\"192.168.1.101\",\"req\":{\"id\":188,\"method\":\"POST\",\"url\":\"/api/retinascope/desktop/heartbeat\"},\"res\":{\"statusCode\":200},\"responseTime\":0,\"msg\":\"request completed\"}",
+    "[1796937403.233Z] [API STDOUT] {\"level\":30,\"time\":1796937403233,\"pid\":38213,\"hostname\":\"192.168.1.101\",\"req\":{\"id\":190,\"method\":\"POST\",\"url\":\"/api/retinascope/desktop/inactive\"},\"res\":{\"statusCode\":200},\"responseTime\":1,\"msg\":\"request completed\"}",
+    "[1796937403.233Z] [API STDOUT] {\"level\":30,\"time\":1796937403233,\"pid\":38213,\"hostname\":\"192.168.1.101\",\"req\":{\"id\":186,\"method\":\"GET\",\"url\":\"/api/retinascope/events\"},\"res\":{\"statusCode\":200},\"responseTime\":5037,\"msg\":\"request aborted\"}",
+    "[1796937415.599Z] [API STDOUT] {\"level\":30,\"time\":1796937415599,\"pid\":38213,\"hostname\":\"192.168.1.101\",\"req\":{\"id\":189,\"method\":\"POST\",\"url\":\"/api/cardio/analyze\"},\"res\":{\"statusCode\":200},\"responseTime\":12370,\"msg\":\"request completed\"}",
+    "[1796937448.328Z] [API STDOUT] {\"level\":30,\"time\":1796937448328,\"pid\":38213,\"hostname\":\"192.168.1.101\",\"req\":{\"id\":191,\"method\":\"POST\",\"url\":\"/api/retinascope/desktop/heartbeat\"},\"res\":{\"statusCode\":200},\"responseTime\":1,\"msg\":\"request completed\"}",
+    "[1796937448.329Z] [API STDOUT] {\"level\":30,\"time\":1796937448329,\"pid\":38213,\"hostname\":\"192.168.1.101\",\"req\":{\"id\":193,\"method\":\"GET\",\"url\":\"/api/retinascope/pairing\"},\"res\":{\"statusCode\":200},\"responseTime\":1,\"msg\":\"request completed\"}",
+    "[1796937451.327Z] [API STDOUT] {\"level\":30,\"time\":1796937451327,\"pid\":38213,\"hostname\":\"192.168.1.101\",\"req\":{\"id\":194,\"method\":\"POST\",\"url\":\"/api/retinascope/desktop/heartbeat\"},\"res\":{\"statusCode\":200},\"responseTime\":1,\"msg\":\"request completed\"}",
+    "[1796937453.347Z] [API STDOUT] {\"level\":30,\"time\":1796937453347,\"pid\":38213,\"hostname\":\"192.168.1.101\",\"req\":{\"id\":196,\"method\":\"POST\",\"url\":\"/api/retinascope/desktop/inactive\"},\"res\":{\"statusCode\":200},\"responseTime\":0,\"msg\":\"request completed\"}",
+    "[1796937453.348Z] [API STDOUT] {\"level\":30,\"time\":1796937453348,\"pid\":38213,\"hostname\":\"192.168.1.101\",\"req\":{\"id\":192,\"method\":\"GET\",\"url\":\"/api/retinascope/events\"},\"res\":{\"statusCode\":200},\"responseTime\":5020,\"msg\":\"request aborted\"}",
+    "[1796937467.424Z] [ERROR] [API STDERR] [cardio/analyze] report generation failed, falling back to local evidence synthesis: Generated report failed deterministic safety/grounding verification",
+    "[1796937467.442Z] [API STDOUT] {\"level\":30,\"time\":1796937467442,\"pid\":38213,\"hostname\":\"192.168.1.101\",\"req\":{\"id\":195,\"method\":\"POST\",\"url\":\"/api/cardio/analyze\"},\"res\":{\"statusCode\":200},\"responseTime\":14096,\"msg\":\"request completed\"}",
+    "[1796937498.296Z] [API STDOUT] {\"level\":30,\"time\":1796937498295,\"pid\":38213,\"hostname\":\"192.168.1.101\",\"req\":{\"id\":197,\"method\":\"POST\",\"url\":\"/api/retinascope/desktop/heartbeat\"},\"res\":{\"statusCode\":200},\"responseTime\":0,\"msg\":\"request completed\"}",
+    "[1796937498.296Z] [API STDOUT] {\"level\":30,\"time\":1796937498296,\"pid\":38213,\"hostname\":\"192.168.1.101\",\"req\":{\"id\":199,\"method\":\"GET\",\"url\":\"/api/retinascope/pairing\"},\"res\":{\"statusCode\":200},\"responseTime\":0,\"msg\":\"request completed\"}",
+    "[1796937501.296Z] [API STDOUT] {\"level\":30,\"time\":1796937501296,\"pid\":38213,\"hostname\":\"192.168.1.101\",\"req\":{\"id\":200,\"method\":\"POST\",\"url\":\"/api/retinascope/desktop/heartbeat\"},\"res\":{\"statusCode\":200},\"responseTime\":0,\"msg\":\"request completed\"}",
+    "[1796937503.315Z] [API STDOUT] {\"level\":30,\"time\":1796937503314,\"pid\":38213,\"hostname\":\"192.168.1.101\",\"req\":{\"id\":202,\"method\":\"POST\",\"url\":\"/api/retinascope/desktop/inactive\"},\"res\":{\"statusCode\":200},\"responseTime\":0,\"msg\":\"request completed\"}",
+    "[1796937503.315Z] [API STDOUT] {\"level\":30,\"time\":1796937503315,\"pid\":38213,\"hostname\":\"192.168.1.101\",\"req\":{\"id\":198,\"method\":\"GET\",\"url\":\"/api/retinascope/events\"},\"res\":{\"statusCode\":200},\"responseTime\":5019,\"msg\":\"request aborted\"}",
+    "[1796937516.205Z] [API STDOUT] {\"level\":30,\"time\":1796937516205,\"pid\":38213,\"hostname\":\"192.168.1.101\",\"req\":{\"id\":201,\"method\":\"POST\",\"url\":\"/api/cardio/analyze\"},\"res\":{\"statusCode\":200},\"responseTime\":12894,\"msg\":\"request completed\"}",
+    "[1796937546.687Z] [API STDOUT] {\"level\":30,\"time\":1796937546687,\"pid\":38213,\"hostname\":\"192.168.1.101\",\"req\":{\"id\":203,\"method\":\"POST\",\"url\":\"/api/retinascope/desktop/heartbeat\"},\"res\":{\"statusCode\":200},\"responseTime\":1,\"msg\":\"request completed\"}",
+    "[1796937546.688Z] [API STDOUT] {\"level\":30,\"time\":1796937546688,\"pid\":38213,\"hostname\":\"192.168.1.101\",\"req\":{\"id\":205,\"method\":\"GET\",\"url\":\"/api/retinascope/pairing\"},\"res\":{\"statusCode\":200},\"responseTime\":0,\"msg\":\"request completed\"}",
+    "[1796937549.683Z] [API STDOUT] {\"level\":30,\"time\":1796937549683,\"pid\":38213,\"hostname\":\"192.168.1.101\",\"req\":{\"id\":206,\"method\":\"POST\",\"url\":\"/api/retinascope/desktop/heartbeat\"},\"res\":{\"statusCode\":200},\"responseTime\":0,\"msg\":\"request completed\"}",
+    "[1796937552.686Z] [API STDOUT] {\"level\":30,\"time\":1796937552686,\"pid\":38213,\"hostname\":\"192.168.1.101\",\"req\":{\"id\":207,\"method\":\"POST\",\"url\":\"/api/retinascope/desktop/heartbeat\"},\"res\":{\"statusCode\":200},\"responseTime\":1,\"msg\":\"request completed\"}",
+    "[1796937555.686Z] [API STDOUT] {\"level\":30,\"time\":1796937555686,\"pid\":38213,\"hostname\":\"192.168.1.101\",\"req\":{\"id\":208,\"method\":\"POST\",\"url\":\"/api/retinascope/desktop/heartbeat\"},\"res\":{\"statusCode\":200},\"responseTime\":1,\"msg\":\"request completed\"}",
+    "[1796937558.687Z] [API STDOUT] {\"level\":30,\"time\":1796937558687,\"pid\":38213,\"hostname\":\"192.168.1.101\",\"req\":{\"id\":209,\"method\":\"POST\",\"url\":\"/api/retinascope/desktop/heartbeat\"},\"res\":{\"statusCode\":200},\"responseTime\":1,\"msg\":\"request completed\"}",
+    "[1796937561.688Z] [API STDOUT] {\"level\":30,\"time\":1796937561688,\"pid\":38213,\"hostname\":\"192.168.1.101\",\"req\":{\"id\":210,\"method\":\"POST\",\"url\":\"/api/retinascope/desktop/heartbeat\"},\"res\":{\"statusCode\":200},\"responseTime\":1,\"msg\":\"request completed\"}",
+    "[1796937564.688Z] [API STDOUT] {\"level\":30,\"time\":1796937564687,\"pid\":38213,\"hostname\":\"192.168.1.101\",\"req\":{\"id\":211,\"method\":\"POST\",\"url\":\"/api/retinascope/desktop/heartbeat\"},\"res\":{\"statusCode\":200},\"responseTime\":0,\"msg\":\"request completed\"}",
+    "[1796937567.690Z] [API STDOUT] {\"level\":30,\"time\":1796937567690,\"pid\":38213,\"hostname\":\"192.168.1.101\",\"req\":{\"id\":212,\"method\":\"POST\",\"url\":\"/api/retinascope/desktop/heartbeat\"},\"res\":{\"statusCode\":200},\"responseTime\":1,\"msg\":\"request completed\"}",
+    "[1796937570.694Z] [API STDOUT] {\"level\":30,\"time\":1796937570693,\"pid\":38213,\"hostname\":\"192.168.1.101\",\"req\":{\"id\":213,\"method\":\"POST\",\"url\":\"/api/retinascope/desktop/heartbeat\"},\"res\":{\"statusCode\":200},\"responseTime\":0,\"msg\":\"request completed\"}",
+    "[1796937571.806Z] [API STDOUT] {\"level\":30,\"time\":1796937571806,\"pid\":38213,\"hostname\":\"192.168.1.101\",\"req\":{\"id\":214,\"method\":\"POST\",\"url\":\"/api/retinascope/desktop/inactive\"},\"res\":{\"statusCode\":200},\"responseTime\":0,\"msg\":\"request completed\"}",
+    "[1796937571.814Z] [API STDOUT] {\"level\":30,\"time\":1796937571813,\"pid\":38213,\"hostname\":\"192.168.1.101\",\"req\":{\"id\":204,\"method\":\"GET\",\"url\":\"/api/retinascope/events\"},\"res\":{\"statusCode\":200},\"responseTime\":25126,\"msg\":\"request aborted\"}",
+    "[1796937588.075Z] [API STDOUT] {\"level\":30,\"time\":1796937588075,\"pid\":38213,\"hostname\":\"192.168.1.101\",\"req\":{\"id\":215,\"method\":\"POST\",\"url\":\"/api/cardio/analyze\"},\"res\":{\"statusCode\":200},\"responseTime\":16265,\"msg\":\"request completed\"}"
+  ]
+}

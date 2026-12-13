@@ -1,0 +1,89 @@
+{
+  "dataset": "FGADR",
+  "split": "validation_only",
+  "validation_rows": 260,
+  "test_images_opened": 0,
+  "manifest_sha256": "a3c4d586537ebcc44261f7eeeeff1b4479657d215220ce55fa5462b43311c0bf",
+  "checkpoint_sha256": "0344829f46f60fcf6c1ab75e959c0ceca13f0d3e45e0163a819a01b14b940f7c",
+  "checkpoint_epoch": 20,
+  "mean_dice_threshold_0_5": 0.37965290919015304,
+  "mean_dice_class_specific_validation_thresholds": 0.4439909088154955,
+  "classes": {
+    "EX": {
+      "threshold_0_5": {
+        "dice": 0.4688745709492723,
+        "iou": 0.30622871389443695,
+        "precision": 0.339398443699589,
+        "recall": 0.7580675669062102
+      },
+      "best_validation_threshold": 0.811,
+      "best": {
+        "dice": 0.536760197714248,
+        "iou": 0.36682995970705945,
+        "precision": 0.5069355938580196,
+        "recall": 0.5703135230370585
+      },
+      "pixel_auprc_histogram_approx": 0.5043861858110843,
+      "ground_truth_pixels": 756021,
+      "predicted_pixels_at_best_threshold": 850540,
+      "pred_to_gt_area_ratio": 1.1250216594512585
+    },
+    "SE": {
+      "threshold_0_5": {
+        "dice": 0.30455506839731145,
+        "iou": 0.17963135382369413,
+        "precision": 0.20482506519156138,
+        "recall": 0.593562728449807
+      },
+      "best_validation_threshold": 0.808,
+      "best": {
+        "dice": 0.38987413443955593,
+        "iou": 0.24213891769501547,
+        "precision": 0.3932011397472278,
+        "recall": 0.38660295853242127
+      },
+      "pixel_auprc_histogram_approx": 0.3073358226883482,
+      "ground_truth_pixels": 174546,
+      "predicted_pixels_at_best_threshold": 171617,
+      "pred_to_gt_area_ratio": 0.9832193232729481
+    },
+    "MA": {
+      "threshold_0_5": {
+        "dice": 0.30708668873231554,
+        "iou": 0.1813954008680831,
+        "precision": 0.2257712554886253,
+        "recall": 0.47994844500890643
+      },
+      "best_validation_threshold": 0.636,
+      "best": {
+        "dice": 0.3279070626136563,
+        "iou": 0.19610576378978634,
+        "precision": 0.28704702569261786,
+        "recall": 0.3823303071235221
+      },
+      "pixel_auprc_histogram_approx": 0.21320923603085337,
+      "ground_truth_pixels": 371642,
+      "predicted_pixels_at_best_threshold": 495006,
+      "pred_to_gt_area_ratio": 1.3319431065380123
+    },
+    "HE": {
+      "threshold_0_5": {
+        "dice": 0.43809530868171287,
+        "iou": 0.28048786274657345,
+        "precision": 0.30655379529493526,
+        "recall": 0.7673734558113053
+      },
+      "best_validation_threshold": 0.85,
+      "best": {
+        "dice": 0.5214222404945218,
+        "iou": 0.352651213060932,
+        "precision": 0.4861871540974193,
+        "recall": 0.5621635054961155
+      },
+      "pixel_auprc_histogram_approx": 0.47751732626899324,
+      "ground_truth_pixels": 1078398,
+      "predicted_pixels_at_best_threshold": 1246919,
+      "pred_to_gt_area_ratio": 1.1562697631115784
+    }
+  }
+}

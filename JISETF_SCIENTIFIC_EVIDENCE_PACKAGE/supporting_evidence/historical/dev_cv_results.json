@@ -1,0 +1,988 @@
+{
+  "targets": {
+    "CVD": {
+      "clinical_only": {
+        "n": 184,
+        "positives": 57,
+        "auroc": 0.7699,
+        "auroc_95ci": [
+          0.6915,
+          0.8391
+        ],
+        "auprc": 0.6151,
+        "auprc_95ci": [
+          0.4815,
+          0.7396
+        ],
+        "brier": 0.1699,
+        "brier_95ci": [
+          0.1437,
+          0.2006
+        ],
+        "ece": 0.049,
+        "ece_95ci": [
+          0.0455,
+          0.1245
+        ],
+        "log_loss": 0.515
+      },
+      "retfound_oof_raw": {
+        "n": 184,
+        "positives": 57,
+        "auroc": 0.6484,
+        "auroc_95ci": [
+          0.5614,
+          0.7295
+        ],
+        "auprc": 0.4458,
+        "auprc_95ci": [
+          0.3413,
+          0.5921
+        ],
+        "brier": 0.2296,
+        "brier_95ci": [
+          0.1973,
+          0.2651
+        ],
+        "ece": 0.1449,
+        "ece_95ci": [
+          0.1088,
+          0.2235
+        ],
+        "log_loss": 0.6543
+      },
+      "retfound_oof_calibrated": {
+        "n": 184,
+        "positives": 57,
+        "auroc": 0.6486,
+        "auroc_95ci": [
+          0.561,
+          0.7291
+        ],
+        "auprc": 0.4411,
+        "auprc_95ci": [
+          0.3365,
+          0.5856
+        ],
+        "brier": 0.2016,
+        "brier_95ci": [
+          0.1764,
+          0.2293
+        ],
+        "ece": 0.0495,
+        "ece_95ci": [
+          0.0318,
+          0.1256
+        ],
+        "log_loss": 0.5882
+      },
+      "ocular_vascular_only": {
+        "n": 184,
+        "positives": 57,
+        "auroc": 0.4199,
+        "auroc_95ci": [
+          0.3377,
+          0.5081
+        ],
+        "auprc": 0.2761,
+        "auprc_95ci": [
+          0.2098,
+          0.3773
+        ],
+        "brier": 0.2146,
+        "brier_95ci": [
+          0.19,
+          0.2391
+        ],
+        "ece": 0.0132,
+        "ece_95ci": [
+          0.0047,
+          0.0824
+        ],
+        "log_loss": 0.6208
+      },
+      "full_10_en_temp": {
+        "n": 184,
+        "positives": 57,
+        "auroc": 0.7465,
+        "auroc_95ci": [
+          0.6663,
+          0.819
+        ],
+        "auprc": 0.5871,
+        "auprc_95ci": [
+          0.4564,
+          0.7135
+        ],
+        "brier": 0.1773,
+        "brier_95ci": [
+          0.1514,
+          0.2074
+        ],
+        "ece": 0.0805,
+        "ece_95ci": [
+          0.06,
+          0.1495
+        ],
+        "log_loss": 0.5326
+      },
+      "core_5_l2_temp": {
+        "n": 184,
+        "positives": 57,
+        "auroc": 0.7694,
+        "auroc_95ci": [
+          0.695,
+          0.8361
+        ],
+        "auprc": 0.5859,
+        "auprc_95ci": [
+          0.4576,
+          0.7219
+        ],
+        "brier": 0.171,
+        "brier_95ci": [
+          0.1449,
+          0.2005
+        ],
+        "ece": 0.0475,
+        "ece_95ci": [
+          0.045,
+          0.1222
+        ],
+        "log_loss": 0.5164
+      },
+      "core_5_l2_platt": {
+        "n": 184,
+        "positives": 57,
+        "auroc": 0.7681,
+        "auroc_95ci": [
+          0.6933,
+          0.8351
+        ],
+        "auprc": 0.5884,
+        "auprc_95ci": [
+          0.4588,
+          0.7263
+        ],
+        "brier": 0.1713,
+        "brier_95ci": [
+          0.1452,
+          0.2009
+        ],
+        "ece": 0.0421,
+        "ece_95ci": [
+          0.0418,
+          0.1214
+        ],
+        "log_loss": 0.5171
+      },
+      "no_demo_3_l2_temp": {
+        "n": 184,
+        "positives": 57,
+        "auroc": 0.6566,
+        "auroc_95ci": [
+          0.5706,
+          0.7339
+        ],
+        "auprc": 0.4393,
+        "auprc_95ci": [
+          0.338,
+          0.5766
+        ],
+        "brier": 0.2014,
+        "brier_95ci": [
+          0.1756,
+          0.2275
+        ],
+        "ece": 0.0311,
+        "ece_95ci": [
+          0.0287,
+          0.1133
+        ],
+        "log_loss": 0.5869
+      },
+      "fold_selections_core5": [
+        {
+          "fold": 0,
+          "selected": {
+            "C": 3.0,
+            "l1_ratio": 0.0
+          },
+          "inner_nll": 0.5101,
+          "cal_a": 0.9476,
+          "cal_b": 0.0
+        },
+        {
+          "fold": 1,
+          "selected": {
+            "C": 0.3,
+            "l1_ratio": 0.0
+          },
+          "inner_nll": 0.5279,
+          "cal_a": 1.0006,
+          "cal_b": 0.0
+        },
+        {
+          "fold": 2,
+          "selected": {
+            "C": 0.3,
+            "l1_ratio": 0.0
+          },
+          "inner_nll": 0.5474,
+          "cal_a": 0.9148,
+          "cal_b": 0.0
+        },
+        {
+          "fold": 3,
+          "selected": {
+            "C": 0.3,
+            "l1_ratio": 0.0
+          },
+          "inner_nll": 0.5205,
+          "cal_a": 1.0153,
+          "cal_b": 0.0
+        },
+        {
+          "fold": 4,
+          "selected": {
+            "C": 0.3,
+            "l1_ratio": 0.0
+          },
+          "inner_nll": 0.54,
+          "cal_a": 0.9919,
+          "cal_b": 0.0
+        }
+      ]
+    },
+    "CAD": {
+      "clinical_only": {
+        "n": 184,
+        "positives": 39,
+        "auroc": 0.8094,
+        "auroc_95ci": [
+          0.7271,
+          0.8781
+        ],
+        "auprc": 0.5566,
+        "auprc_95ci": [
+          0.3983,
+          0.7223
+        ],
+        "brier": 0.1286,
+        "brier_95ci": [
+          0.0997,
+          0.1599
+        ],
+        "ece": 0.056,
+        "ece_95ci": [
+          0.0457,
+          0.1169
+        ],
+        "log_loss": 0.4037
+      },
+      "retfound_oof_raw": {
+        "n": 184,
+        "positives": 39,
+        "auroc": 0.646,
+        "auroc_95ci": [
+          0.5562,
+          0.7374
+        ],
+        "auprc": 0.3202,
+        "auprc_95ci": [
+          0.2235,
+          0.4744
+        ],
+        "brier": 0.2051,
+        "brier_95ci": [
+          0.1785,
+          0.2328
+        ],
+        "ece": 0.1658,
+        "ece_95ci": [
+          0.1264,
+          0.2343
+        ],
+        "log_loss": 0.5931
+      },
+      "retfound_oof_calibrated": {
+        "n": 184,
+        "positives": 39,
+        "auroc": 0.6433,
+        "auroc_95ci": [
+          0.5539,
+          0.7344
+        ],
+        "auprc": 0.2937,
+        "auprc_95ci": [
+          0.2049,
+          0.4331
+        ],
+        "brier": 0.1622,
+        "brier_95ci": [
+          0.1287,
+          0.1953
+        ],
+        "ece": 0.0388,
+        "ece_95ci": [
+          0.0231,
+          0.1047
+        ],
+        "log_loss": 0.4981
+      },
+      "ocular_vascular_only": {
+        "n": 184,
+        "positives": 39,
+        "auroc": 0.4092,
+        "auroc_95ci": [
+          0.3118,
+          0.5059
+        ],
+        "auprc": 0.1825,
+        "auprc_95ci": [
+          0.1294,
+          0.2669
+        ],
+        "brier": 0.1682,
+        "brier_95ci": [
+          0.1336,
+          0.2023
+        ],
+        "ece": 0.0193,
+        "ece_95ci": [
+          0.0054,
+          0.0789
+        ],
+        "log_loss": 0.5201
+      },
+      "full_10_en_temp": {
+        "n": 184,
+        "positives": 39,
+        "auroc": 0.7791,
+        "auroc_95ci": [
+          0.6887,
+          0.8514
+        ],
+        "auprc": 0.5161,
+        "auprc_95ci": [
+          0.3649,
+          0.6735
+        ],
+        "brier": 0.1376,
+        "brier_95ci": [
+          0.1074,
+          0.1698
+        ],
+        "ece": 0.0366,
+        "ece_95ci": [
+          0.0334,
+          0.1058
+        ],
+        "log_loss": 0.4313
+      },
+      "core_5_l2_temp": {
+        "n": 184,
+        "positives": 39,
+        "auroc": 0.8046,
+        "auroc_95ci": [
+          0.7224,
+          0.8746
+        ],
+        "auprc": 0.535,
+        "auprc_95ci": [
+          0.3805,
+          0.7016
+        ],
+        "brier": 0.1301,
+        "brier_95ci": [
+          0.1008,
+          0.1599
+        ],
+        "ece": 0.0599,
+        "ece_95ci": [
+          0.0469,
+          0.123
+        ],
+        "log_loss": 0.4077
+      },
+      "core_5_l2_platt": {
+        "n": 184,
+        "positives": 39,
+        "auroc": 0.8053,
+        "auroc_95ci": [
+          0.7227,
+          0.8737
+        ],
+        "auprc": 0.5217,
+        "auprc_95ci": [
+          0.3731,
+          0.7042
+        ],
+        "brier": 0.1312,
+        "brier_95ci": [
+          0.1021,
+          0.1618
+        ],
+        "ece": 0.0605,
+        "ece_95ci": [
+          0.0469,
+          0.1239
+        ],
+        "log_loss": 0.4103
+      },
+      "no_demo_3_l2_temp": {
+        "n": 184,
+        "positives": 39,
+        "auroc": 0.6375,
+        "auroc_95ci": [
+          0.545,
+          0.7329
+        ],
+        "auprc": 0.2967,
+        "auprc_95ci": [
+          0.2059,
+          0.4369
+        ],
+        "brier": 0.1623,
+        "brier_95ci": [
+          0.1289,
+          0.1954
+        ],
+        "ece": 0.023,
+        "ece_95ci": [
+          0.0216,
+          0.0943
+        ],
+        "log_loss": 0.4996
+      },
+      "fold_selections_core5": [
+        {
+          "fold": 0,
+          "selected": {
+            "C": 0.3,
+            "l1_ratio": 0.0
+          },
+          "inner_nll": 0.4078,
+          "cal_a": 1.0579,
+          "cal_b": 0.0
+        },
+        {
+          "fold": 1,
+          "selected": {
+            "C": 0.3,
+            "l1_ratio": 0.0
+          },
+          "inner_nll": 0.4353,
+          "cal_a": 0.9905,
+          "cal_b": 0.0
+        },
+        {
+          "fold": 2,
+          "selected": {
+            "C": 0.3,
+            "l1_ratio": 0.0
+          },
+          "inner_nll": 0.4017,
+          "cal_a": 1.0869,
+          "cal_b": 0.0
+        },
+        {
+          "fold": 3,
+          "selected": {
+            "C": 0.3,
+            "l1_ratio": 0.0
+          },
+          "inner_nll": 0.4162,
+          "cal_a": 1.0323,
+          "cal_b": 0.0
+        },
+        {
+          "fold": 4,
+          "selected": {
+            "C": 0.3,
+            "l1_ratio": 0.0
+          },
+          "inner_nll": 0.4502,
+          "cal_a": 0.9537,
+          "cal_b": 0.0
+        }
+      ]
+    },
+    "Stroke": {
+      "clinical_only": {
+        "n": 184,
+        "positives": 26,
+        "auroc": 0.6092,
+        "auroc_95ci": [
+          0.4935,
+          0.7229
+        ],
+        "auprc": 0.1878,
+        "auprc_95ci": [
+          0.1217,
+          0.3038
+        ],
+        "brier": 0.1203,
+        "brier_95ci": [
+          0.0891,
+          0.1549
+        ],
+        "ece": 0.0176,
+        "ece_95ci": [
+          0.0115,
+          0.0723
+        ],
+        "log_loss": 0.4021
+      },
+      "retfound_oof_raw": {
+        "n": 184,
+        "positives": 26,
+        "auroc": 0.6429,
+        "auroc_95ci": [
+          0.5345,
+          0.7401
+        ],
+        "auprc": 0.2568,
+        "auprc_95ci": [
+          0.1547,
+          0.4167
+        ],
+        "brier": 0.1877,
+        "brier_95ci": [
+          0.1649,
+          0.2116
+        ],
+        "ece": 0.2346,
+        "ece_95ci": [
+          0.1899,
+          0.2868
+        ],
+        "log_loss": 0.5538
+      },
+      "retfound_oof_calibrated": {
+        "n": 184,
+        "positives": 26,
+        "auroc": 0.5859,
+        "auroc_95ci": [
+          0.4759,
+          0.6915
+        ],
+        "auprc": 0.1859,
+        "auprc_95ci": [
+          0.1213,
+          0.321
+        ],
+        "brier": 0.1201,
+        "brier_95ci": [
+          0.0878,
+          0.1555
+        ],
+        "ece": 0.0075,
+        "ece_95ci": [
+          0.009,
+          0.0663
+        ],
+        "log_loss": 0.4013
+      },
+      "ocular_vascular_only": {
+        "n": 184,
+        "positives": 26,
+        "auroc": 0.4725,
+        "auroc_95ci": [
+          0.3584,
+          0.5922
+        ],
+        "auprc": 0.134,
+        "auprc_95ci": [
+          0.0913,
+          0.2111
+        ],
+        "brier": 0.1223,
+        "brier_95ci": [
+          0.0905,
+          0.1578
+        ],
+        "ece": 0.0088,
+        "ece_95ci": [
+          0.0024,
+          0.0611
+        ],
+        "log_loss": 0.4114
+      },
+      "full_10_en_temp": {
+        "n": 184,
+        "positives": 26,
+        "auroc": 0.5759,
+        "auroc_95ci": [
+          0.4526,
+          0.6957
+        ],
+        "auprc": 0.182,
+        "auprc_95ci": [
+          0.1189,
+          0.3064
+        ],
+        "brier": 0.1231,
+        "brier_95ci": [
+          0.0914,
+          0.1579
+        ],
+        "ece": 0.0155,
+        "ece_95ci": [
+          0.0147,
+          0.0759
+        ],
+        "log_loss": 0.4165
+      },
+      "core_5_l2_temp": {
+        "n": 184,
+        "positives": 26,
+        "auroc": 0.6665,
+        "auroc_95ci": [
+          0.5584,
+          0.7615
+        ],
+        "auprc": 0.2283,
+        "auprc_95ci": [
+          0.1503,
+          0.3768
+        ],
+        "brier": 0.1177,
+        "brier_95ci": [
+          0.0875,
+          0.1521
+        ],
+        "ece": 0.0227,
+        "ece_95ci": [
+          0.0136,
+          0.0775
+        ],
+        "log_loss": 0.3896
+      },
+      "core_5_l2_platt": {
+        "n": 184,
+        "positives": 26,
+        "auroc": 0.6672,
+        "auroc_95ci": [
+          0.5595,
+          0.7593
+        ],
+        "auprc": 0.2322,
+        "auprc_95ci": [
+          0.153,
+          0.3827
+        ],
+        "brier": 0.1176,
+        "brier_95ci": [
+          0.0872,
+          0.1519
+        ],
+        "ece": 0.0261,
+        "ece_95ci": [
+          0.0151,
+          0.0795
+        ],
+        "log_loss": 0.3893
+      },
+      "no_demo_3_l2_temp": {
+        "n": 184,
+        "positives": 26,
+        "auroc": 0.6329,
+        "auroc_95ci": [
+          0.5194,
+          0.7397
+        ],
+        "auprc": 0.222,
+        "auprc_95ci": [
+          0.139,
+          0.3747
+        ],
+        "brier": 0.1185,
+        "brier_95ci": [
+          0.087,
+          0.1525
+        ],
+        "ece": 0.0063,
+        "ece_95ci": [
+          0.0126,
+          0.0706
+        ],
+        "log_loss": 0.3935
+      },
+      "fold_selections_core5": [
+        {
+          "fold": 0,
+          "selected": {
+            "C": 0.1,
+            "l1_ratio": 0.0
+          },
+          "inner_nll": 0.3875,
+          "cal_a": 1.0018,
+          "cal_b": 0.0
+        },
+        {
+          "fold": 1,
+          "selected": {
+            "C": 0.03,
+            "l1_ratio": 0.0
+          },
+          "inner_nll": 0.4023,
+          "cal_a": 1.0064,
+          "cal_b": 0.0
+        },
+        {
+          "fold": 2,
+          "selected": {
+            "C": 0.03,
+            "l1_ratio": 0.0
+          },
+          "inner_nll": 0.3997,
+          "cal_a": 1.0011,
+          "cal_b": 0.0
+        },
+        {
+          "fold": 3,
+          "selected": {
+            "C": 0.1,
+            "l1_ratio": 0.0
+          },
+          "inner_nll": 0.3834,
+          "cal_a": 0.9992,
+          "cal_b": 0.0
+        },
+        {
+          "fold": 4,
+          "selected": {
+            "C": 0.03,
+            "l1_ratio": 0.0
+          },
+          "inner_nll": 0.3995,
+          "cal_a": 1.0113,
+          "cal_b": 0.0
+        }
+      ]
+    }
+  },
+  "baselines_reference": {
+    "Historical Clinical MLP": {
+      "CVD": {
+        "n": 184,
+        "positives": 57,
+        "auroc": 0.7516,
+        "auroc_95ci": [
+          0.6763,
+          0.8189
+        ],
+        "auprc": 0.57,
+        "auprc_95ci": [
+          0.4487,
+          0.7009
+        ],
+        "brier": 0.2337,
+        "brier_95ci": [
+          0.2272,
+          0.2403
+        ],
+        "ece": 0.2111,
+        "ece_95ci": [
+          0.1532,
+          0.2731
+        ],
+        "log_loss": 0.6604
+      },
+      "CAD": {
+        "n": 184,
+        "positives": 39,
+        "auroc": 0.7326,
+        "auroc_95ci": [
+          0.6299,
+          0.8292
+        ],
+        "auprc": 0.5532,
+        "auprc_95ci": [
+          0.4062,
+          0.6899
+        ],
+        "brier": 0.2391,
+        "brier_95ci": [
+          0.2328,
+          0.2447
+        ],
+        "ece": 0.3097,
+        "ece_95ci": [
+          0.2464,
+          0.3658
+        ],
+        "log_loss": 0.6712
+      },
+      "Stroke": {
+        "n": 184,
+        "positives": 26,
+        "auroc": 0.5235,
+        "auroc_95ci": [
+          0.3918,
+          0.6458
+        ],
+        "auprc": 0.1907,
+        "auprc_95ci": [
+          0.1093,
+          0.3417
+        ],
+        "brier": 0.2394,
+        "brier_95ci": [
+          0.2347,
+          0.2441
+        ],
+        "ece": 0.3435,
+        "ece_95ci": [
+          0.2938,
+          0.3922
+        ],
+        "log_loss": 0.6718
+      }
+    },
+    "Historical Neural Fusion": {
+      "CVD": {
+        "n": 184,
+        "positives": 57,
+        "auroc": 0.6397,
+        "auroc_95ci": [
+          0.5553,
+          0.7177
+        ],
+        "auprc": 0.4007,
+        "auprc_95ci": [
+          0.3102,
+          0.5355
+        ],
+        "brier": 0.2602,
+        "brier_95ci": [
+          0.2172,
+          0.3089
+        ],
+        "ece": 0.2321,
+        "ece_95ci": [
+          0.1796,
+          0.3051
+        ],
+        "log_loss": 0.7638
+      },
+      "CAD": {
+        "n": 184,
+        "positives": 39,
+        "auroc": 0.603,
+        "auroc_95ci": [
+          0.5119,
+          0.6972
+        ],
+        "auprc": 0.2608,
+        "auprc_95ci": [
+          0.1897,
+          0.3852
+        ],
+        "brier": 0.2248,
+        "brier_95ci": [
+          0.192,
+          0.2602
+        ],
+        "ece": 0.1826,
+        "ece_95ci": [
+          0.1434,
+          0.2587
+        ],
+        "log_loss": 0.6385
+      },
+      "Stroke": {
+        "n": 184,
+        "positives": 26,
+        "auroc": 0.676,
+        "auroc_95ci": [
+          0.5699,
+          0.7747
+        ],
+        "auprc": 0.2356,
+        "auprc_95ci": [
+          0.1489,
+          0.4046
+        ],
+        "brier": 0.1853,
+        "brier_95ci": [
+          0.1571,
+          0.2138
+        ],
+        "ece": 0.2015,
+        "ece_95ci": [
+          0.1589,
+          0.2603
+        ],
+        "log_loss": 0.5327
+      }
+    }
+  },
+  "go_no_go": {
+    "verdict": "GO",
+    "selected_model": "Compact 5-Feature L2 Stacker + Temperature Calibration (full) / 3-Feature RETFound L2 + Temp (no_demographics)",
+    "rationale": "Eliminates historical neural fusion collapse (+0.130 CVD AUROC, +0.202 CAD AUROC), beats Clinical-only baseline on mean AUROC (0.7468 vs 0.7295; Stroke +0.0573) while matching Clinical-only on CVD (0.7694 vs 0.7699) and CAD (0.8046 vs 0.8094), and reduces Brier/ECE dramatically vs historical MLP (Brier 0.2374->0.1396, ECE 0.2881->0.0434) and raw RETFound (Brier 0.2075->0.1396, ECE 0.1818->0.0434). Ocular+vascular 7f arm showed near-chance univariate signal on n=184 dev (AUROC 0.40-0.46) and degraded stacker generalization, so nested CV cleanly pruned to the 5-feature core."
+  },
+  "export": {
+    "artifact_path": "artifacts/ml-service-rs/models/fusion_calibrator.json",
+    "artifact_bytes": 2366,
+    "artifact_sha256": "e4e61b5de97ded3c4b72655efff87bfdf5b2592da18fcba3c88438c34519d28b",
+    "export_meta": {
+      "CVD": {
+        "full": {
+          "selected_hyperparams": {
+            "C": 0.3,
+            "l1_ratio": 0.0
+          },
+          "dev_5fold_oof_nll": 0.5154,
+          "cal_mode": "temperature"
+        },
+        "no_demographics": {
+          "selected_hyperparams": {
+            "C": 1.0,
+            "l1_ratio": 0.0
+          },
+          "dev_5fold_oof_nll": 0.5861,
+          "cal_mode": "temperature"
+        }
+      },
+      "CAD": {
+        "full": {
+          "selected_hyperparams": {
+            "C": 0.3,
+            "l1_ratio": 0.0
+          },
+          "dev_5fold_oof_nll": 0.4054,
+          "cal_mode": "temperature"
+        },
+        "no_demographics": {
+          "selected_hyperparams": {
+            "C": 0.1,
+            "l1_ratio": 0.0
+          },
+          "dev_5fold_oof_nll": 0.4974,
+          "cal_mode": "temperature"
+        }
+      },
+      "Stroke": {
+        "full": {
+          "selected_hyperparams": {
+            "C": 0.1,
+            "l1_ratio": 0.0
+          },
+          "dev_5fold_oof_nll": 0.3891,
+          "cal_mode": "temperature"
+        },
+        "no_demographics": {
+          "selected_hyperparams": {
+            "C": 3.0,
+            "l1_ratio": 0.0
+          },
+          "dev_5fold_oof_nll": 0.3889,
+          "cal_mode": "temperature"
+        }
+      }
+    }
+  }
+}

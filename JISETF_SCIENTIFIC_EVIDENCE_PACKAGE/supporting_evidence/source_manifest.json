@@ -1,0 +1,570 @@
+{
+  "repository_head": "6c049039c77fcbeaf35406e0dfbf2cbf6b85927c",
+  "original_sources": {
+    "E01": [
+      {
+        "path": "PROJECT_REPORT.md",
+        "bytes": 4141,
+        "sha256": "6b58d91b5a74ce12223bb20f1714abac27c1add924d4617d47bc5a0a5624110d"
+      },
+      {
+        "path": "ARCHITECTURE_MAP.md",
+        "bytes": 1935,
+        "sha256": "b089faa19b2d7f579b0cadaec263d28f4dac26f6e2df8e53c9cda62bf240c0de"
+      },
+      {
+        "path": "MODEL_REGISTRY.json",
+        "bytes": 6185,
+        "sha256": "6c51dbabd64933ab5baaf97490152ad3bffb8cd71d7062e95b7b511507779854"
+      },
+      {
+        "path": "artifacts/ml-service-rs/models/exported_manifest.json",
+        "bytes": 17543,
+        "sha256": "d0a010d9be3acc227cea28fea8172433d757b9911d84217cc16ac1cb2e69d569"
+      }
+    ],
+    "E02": [
+      {
+        "path": "SCIENTIFIC_VALIDATION_REPORT.md",
+        "bytes": 21301,
+        "sha256": "13bf44fafbb683efd27ae747e0c398523a247f6840fce9dac24e12e813d8bf57"
+      }
+    ],
+    "E03": [
+      {
+        "path": "artifacts/ml-service/checkpoints/fgadr/validation_threshold_audit.json",
+        "bytes": 2928,
+        "sha256": "758d62b497667f31266c90f5aa7110bc189c058e17e9aa315686a4b21656cbc3"
+      },
+      {
+        "path": "scripts/validate_eyepacs_calibration.py",
+        "bytes": 11376,
+        "sha256": "9123ef9adb81b081c76e2308aa0644161be0c6cc54b809a00d0cd8f18a772740"
+      }
+    ],
+    "E04": [
+      {
+        "path": "experiments/cardio_fusion/raw_refs/retfound_20261009_report.json",
+        "bytes": 3611,
+        "sha256": "434dc3db2744b141922d0c7d79dfad7717d9fdf77723ee80a4a759c18d5024bc"
+      },
+      {
+        "path": "experiments/cardio_fusion/raw_refs/retfound_20261031_report.json",
+        "bytes": 3641,
+        "sha256": "ce09fbecfa44e7a23b6a3d07727cad60ad4f7af3f9e1f50cae98f4ea8f55e540"
+      },
+      {
+        "path": "experiments/cardio_fusion/raw_refs/retfound_v3_20261009_oof.csv",
+        "bytes": 12675,
+        "sha256": "5eab35ac5c1b85ad6a84de8656d992975f1cdf7ada0ceac47b5b89a848a24260"
+      },
+      {
+        "path": "experiments/cardio_fusion/raw_refs/retfound_v3_20261031_oof.csv",
+        "bytes": 12897,
+        "sha256": "8b20133821734a52b2aba84871139c0319727df809312a1b3282ea4e66c1beb3"
+      },
+      {
+        "path": "experiments/cardio_fusion/raw_refs/fusion_v1_oof.csv",
+        "bytes": 33595,
+        "sha256": "f422a7ec0584fd851d7eeee24a35c1f5d4d99270473427cc9d87025328baee27"
+      }
+    ],
+    "E05": [
+      {
+        "path": "experiments/cardio_fusion/PHASE2_FUSION_REPORT.md",
+        "bytes": 10882,
+        "sha256": "df0999ea2e3122de3cefff02239d2a826a077b9025e540d78f103b0ce61fd489"
+      },
+      {
+        "path": "experiments/cardio_fusion/dev_cv_results.json",
+        "bytes": 20209,
+        "sha256": "62cb1e0598065671e3ae713ca117a7f742c20ab82dc248f9e3d8e78d936d6dae"
+      },
+      {
+        "path": "experiments/cardio_fusion/locked_test_results.json",
+        "bytes": 16557,
+        "sha256": "07321612a00959d4ef8bc8957363265221ad1471789ba2154812579a00b83896"
+      },
+      {
+        "path": "experiments/cardio_fusion/parity_fixture.json",
+        "bytes": 6406,
+        "sha256": "6f6b51f15ec81da5cea72f5790965a2358daeff046b8b09714e5fe4fa017afdb"
+      },
+      {
+        "path": "experiments/cardio_fusion/train_and_ablate.py",
+        "bytes": 21472,
+        "sha256": "ea1fd70fa1566c74d51195fde67096a1076d3822195bfce8d573fd418a926fa7"
+      },
+      {
+        "path": "experiments/cardio_fusion/evaluate_locked_test.py",
+        "bytes": 12061,
+        "sha256": "fe7d9076f27f3e7c5fac2170bad3dbec2a1269b73fdbf20136cceadbbac4f154"
+      },
+      {
+        "path": "experiments/cardio_fusion/extract_dev_features.py",
+        "bytes": 11921,
+        "sha256": "ff64f78035550ee4b281ee2bc4c88723508c87941fa4e268cef0c16599e328ae"
+      },
+      {
+        "path": "artifacts/ml-service-rs/models/fusion_calibrator.json",
+        "bytes": 2366,
+        "sha256": "e4e61b5de97ded3c4b72655efff87bfdf5b2592da18fcba3c88438c34519d28b"
+      }
+    ],
+    "E06": [
+      {
+        "path": "artifacts/ml-service-rs/benchmarks/gate1.json",
+        "bytes": 146177,
+        "sha256": "605b0a8255bc0735bfb9bd1c1caafd6aadcf5996a80c9c098118d9c36e5f319b"
+      },
+      {
+        "path": "artifacts/ml-service-rs/benchmarks/gate3.json",
+        "bytes": 728,
+        "sha256": "fa81cf439869883ba77763e62298bbb875747e3656b01649a6a8173e93d594c7"
+      },
+      {
+        "path": "artifacts/ml-service-rs/benchmarks/gate4.json",
+        "bytes": 2112,
+        "sha256": "cb6fbb28c93af1636deb1c22bfd8cdc665fddf1f1084f5367fe60f14bc21efcb"
+      },
+      {
+        "path": "artifacts/ml-service-rs/benchmarks/http-latency.json",
+        "bytes": 1468,
+        "sha256": "71925de81fae739669ab2e4b8a30644b40ed1163ae7c4d60c684d72adbd06881"
+      },
+      {
+        "path": "PERFORMANCE_REPORT.md",
+        "bytes": 2484,
+        "sha256": "7f75be652e22c7304aa53c7c43c57e1e70b2c7432f40a7cb03aff51d019f6ab3"
+      },
+      {
+        "path": "artifacts/ml-service/golden_baseline.json",
+        "bytes": 2974801,
+        "sha256": "d3dfe48f882c33788c7d0abb3e1256fe8b8d12d4766813a3722c2a45de1f095b"
+      }
+    ],
+    "E07": [
+      {
+        "path": "TEST_RESULTS.md",
+        "bytes": 1243,
+        "sha256": "c8f7fbdcfac0ab3e8b7307388235ab4e41653163cabf1ebd8619ba07660d7fef"
+      },
+      {
+        "path": "artifacts/ml-service-rs/PROGRESS.md",
+        "bytes": 11385,
+        "sha256": "32f901125563db328e629c8d1ba3a117505a8fe833b2c5e08a74251c9e2fcea8"
+      }
+    ],
+    "E08": [
+      {
+        "path": "artifacts/ml-service-rs/src/engine.rs",
+        "bytes": 29589,
+        "sha256": "72e7e89aeb5a3ca016883a00526df926ed894b2976b05f72c66b31d785e5e2e5"
+      },
+      {
+        "path": "artifacts/ml-service-rs/src/heads.rs",
+        "bytes": 19703,
+        "sha256": "10a57691fb4c4a58bad156567a7e64a8affa449fcf66501b2abf1911d4a1ba2d"
+      },
+      {
+        "path": "artifacts/ml-service-rs/src/server.rs",
+        "bytes": 18416,
+        "sha256": "ccab34ce187c1f0ef005b694f14ab36628d3cc38167078528df7df2485b33011"
+      },
+      {
+        "path": "artifacts/ml-service-rs/src/manifest.rs",
+        "bytes": 8375,
+        "sha256": "f24cb8b5cba8db5f394197d024e7e5194b4e3dac3708ded0b337442c8e5e351e"
+      },
+      {
+        "path": "artifacts/ml-service-rs/objc/coreml_bridge.m",
+        "bytes": 13073,
+        "sha256": "678d1d519783df7455e76517c435848ed1aa6b48161a97c5f2c5645b20344ee2"
+      }
+    ],
+    "E09": [
+      {
+        "path": "output/paper_v2/raw_materials/experimental_log.md",
+        "bytes": 9697,
+        "sha256": "3d64bf4705000993345578acb25ac523ba3a3d3427fcb9ed65247b53b1357c97"
+      },
+      {
+        "path": "output/paper_v2/figures/fig3_av_avr_validation.pdf",
+        "bytes": 41295,
+        "sha256": "c33d64265ab90eea2c652c638cf2309dabd4001fb92ee240b52d8854c712f59d"
+      }
+    ],
+    "E10": [
+      {
+        "path": "artifacts/ml-service-rs/src/engine.rs",
+        "bytes": 29589,
+        "sha256": "72e7e89aeb5a3ca016883a00526df926ed894b2976b05f72c66b31d785e5e2e5"
+      },
+      {
+        "path": "artifacts/ml-service-rs/src/cv/usability.rs",
+        "bytes": 10867,
+        "sha256": "1b133d65d539d4b04a33fc6c870dc2d860bb6e62874a4d757237dba336c1e1e9"
+      },
+      {
+        "path": "artifacts/cardio-vision/src/components/cardio/retinal-visualization-suite.tsx",
+        "bytes": 33515,
+        "sha256": "61a357a58642703791a096cdc050da0aca4c810a95a9a9fc122a8f9863e7f19b"
+      },
+      {
+        "path": "artifacts/cardio-vision/src/components/cardio/cardio-assessment-card.tsx",
+        "bytes": 11648,
+        "sha256": "8228baa715580b8d445340814714b2bc5742fdaf9e4d74e42a223a8ebcbd9182"
+      }
+    ],
+    "E11": [
+      {
+        "path": "artifacts/ml-service-rs/src/cv/avr.rs",
+        "bytes": 46314,
+        "sha256": "5bee5b31837e3e973eb6efad3881877c3aaee37e9aac6274f5f7ea96f0596496"
+      },
+      {
+        "path": "artifacts/ml-service-rs/src/cv/vascular.rs",
+        "bytes": 54926,
+        "sha256": "80332948effb207c8c59ade9f04424dbff468c53e35499ba85b03a36c34f17ed"
+      },
+      {
+        "path": "artifacts/ml-service-rs/src/remediation_tests.rs",
+        "bytes": 18312,
+        "sha256": "f0e75c65f0cd5b0674c852f0a0e5bf91730d7b7d3248db1d950079e403738240"
+      }
+    ],
+    "E12": [
+      {
+        "path": "artifacts/api-server/src/routes/cardio.ts",
+        "bytes": 24314,
+        "sha256": "ecde4d3f9e832d59fe376f79c4531b7b13e9379c0dadd27ba57f1620c13e6fa1"
+      },
+      {
+        "path": "artifacts/ml-service-rs/src/server.rs",
+        "bytes": 18416,
+        "sha256": "ccab34ce187c1f0ef005b694f14ab36628d3cc38167078528df7df2485b33011"
+      },
+      {
+        "path": "isef-medgemma-staging/HANDOFF.md",
+        "bytes": 7618,
+        "sha256": "38296b7d2553c26b914a4f321333b7e945dd607ab57f477bbba73cb8bc331116"
+      },
+      {
+        "path": "isef-medgemma-staging/sidecar/medgemma_sidecar.py",
+        "bytes": 19429,
+        "sha256": "43302f4ac545486cf1a242ad9bae932d0854d90fcc9acf1b07a322e30cfcb0ae"
+      },
+      {
+        "path": "isef-medgemma-staging/sidecar/schemas.py",
+        "bytes": 10388,
+        "sha256": "d3344e2459ef87341224f9cc10fc01ce0d47cdc0bbf027942c0263a3e5d158e3"
+      },
+      {
+        "path": "isef-medgemma-staging/sidecar/prompts.py",
+        "bytes": 4033,
+        "sha256": "e6db8f5086fa6b2b5f88eb943736dc5c5b81dac50ef28c6df008296ce863a5f4"
+      }
+    ],
+    "E13": [
+      {
+        "path": "artifacts/api-server/src/routes/cardio.ts",
+        "bytes": 24314,
+        "sha256": "ecde4d3f9e832d59fe376f79c4531b7b13e9379c0dadd27ba57f1620c13e6fa1"
+      },
+      {
+        "path": "artifacts/api-server/src/app.ts",
+        "bytes": 3436,
+        "sha256": "bd3516abb03e03a7cbc939fca2769d96e473383caac5c57f00595ddbd30fe6bb"
+      },
+      {
+        "path": "artifacts/cardio-vision/electron.cjs",
+        "bytes": 26175,
+        "sha256": "8498fe82c477bef2f678d167bfae75352f90e9f4f2ac8bc1598439cad8961359"
+      },
+      {
+        "path": "artifacts/cardio-vision/src/pages/report.tsx",
+        "bytes": 2659,
+        "sha256": "23d883ada5f0e62285256d62c5dfd099c0749e392a7103fa7c7a4fc37145e880"
+      },
+      {
+        "path": "artifacts/cardio-vision/src-tauri/src/lib.rs",
+        "bytes": 11378,
+        "sha256": "43132481876d1f3f6494be9fd95ec0e6fccad4fdab2cdd60592c442a8e35c683"
+      },
+      {
+        "path": "artifacts/cardio-vision/src-tauri/src/env.rs",
+        "bytes": 10934,
+        "sha256": "e760b68b0d63dc5e73fa5f6a48538e2ca6521b29db4fe4589c4e4dd1b337690a"
+      },
+      {
+        "path": "artifacts/cardio-vision/src-tauri/src/process_manager.rs",
+        "bytes": 24925,
+        "sha256": "6b4f13b01604c014debc9d67f9a7106e7e56569aadbe3ded6a824e6d1b1a10ca"
+      },
+      {
+        "path": "artifacts/cardio-vision/src-tauri/src/proxy.rs",
+        "bytes": 14330,
+        "sha256": "13c0d9a0fe18b728644ae379e1a2d068b4d7148d798d225d8cb0a8f6e74cb904"
+      }
+    ],
+    "E14": [
+      {
+        "path": "docs/hardware/RETINASCOPE_HARDWARE_SPECIFICATION.md",
+        "bytes": 7710,
+        "sha256": "35b23cd082e79d84755fde58b48eb91a47be30c5a37238ed91db9664da169727"
+      },
+      {
+        "path": "artifacts/api-server/src/routes/retinascope-v2.ts",
+        "bytes": 19298,
+        "sha256": "7bf36ebc4fbc5167a283b8fab681ed8fdb22b6f3b5ceba96d8e0b916154cce86"
+      }
+    ],
+    "E15": [
+      {
+        "path": "isef-medgemma-staging/training/lora_config.yaml",
+        "bytes": 1243,
+        "sha256": "e9e8d155b854a3b8a6bf574997129d3940b3152ad64e5ca09c1b2d1a9bc68341"
+      },
+      {
+        "path": "isef-medgemma-staging/adapters/medgemma2-oculomics-lora/adapter_config.json",
+        "bytes": 1422,
+        "sha256": "9b5fcbbca904e91c9f3b42798012cab7f1b9af702e332cba351b0b84b72e6cff"
+      },
+      {
+        "path": "isef-medgemma-staging/.mlx-runtime/smoke-en.json",
+        "bytes": 1490,
+        "sha256": "627d5ccbb169b4e42969d3faf1ab9d2899335c0cb872eaeb638b269a1e018477"
+      },
+      {
+        "path": "isef-medgemma-staging/.mlx-runtime/smoke-en-6gib.json",
+        "bytes": 1490,
+        "sha256": "43661ac5ebd6e55e13122aa929161a86a39d6bc3ca4a311626d4f6e65c0710e7"
+      }
+    ],
+    "E19": [
+      {
+        "path": "FINAL_OVERNIGHT_REPORT.md",
+        "bytes": 11100,
+        "sha256": "45308c0eb50c69d6bf2154323a778a3dc9e9c9443ab94e63b25b4ae9d234cd0c"
+      },
+      {
+        "path": "PRETRAINING_EXECUTION_AUDIT.md",
+        "bytes": 14940,
+        "sha256": "03f272ad4fae73e528530698bf6a67457d65eb2811677ce61c9cdcf5d30024b4"
+      },
+      {
+        "path": "FINAL_SMOKE_TEST_REPORT.md",
+        "bytes": 6574,
+        "sha256": "113fd7dc66badc1f67335ac350a0420a340db72e6a12db8a503fb664c604aba0"
+      },
+      {
+        "path": "FINAL_DELIVERY_ACCEPTANCE_REPORT.md",
+        "bytes": 13553,
+        "sha256": "23b34e14268cf9143fe147f640e811656c597e441ba1b198489413158a15527d"
+      },
+      {
+        "path": "docs/FINAL_AUDIT_EVIDENCE_MANIFEST.json",
+        "bytes": 3018,
+        "sha256": "dd76b96153d9651f1aced043e00a5b1dc86f5a376811b3c01028aeeeda2e7906"
+      }
+    ],
+    "E22": [
+      {
+        "path": "DATA_SPLIT_EXECUTION_TRACE.md",
+        "bytes": 6664,
+        "sha256": "be1c61f0aa149b5344520a81b5107dafc19b109242ad0a07150d3dc48c62cf0b"
+      },
+      {
+        "path": "experiments/cardio_fusion/raw_refs/frozen_patient_splits.csv",
+        "bytes": 3780,
+        "sha256": "b5203243f8e5442c0d9f34b8790d6a0dd8f658d5403288cbe56ecf9cbfec463f"
+      }
+    ],
+    "E23": [
+      {
+        "path": "output/paper_v2/CardioVisionAI_Research_Paper.pdf",
+        "bytes": 2664126,
+        "sha256": "51bd2f03fec0306b4c9257528111c653db8bab5189e8641a3d41242251a07e3d"
+      },
+      {
+        "path": "output/paper_v2/CardioVision_AI_ISEF2027.pdf",
+        "bytes": 2664649,
+        "sha256": "4054a355968a9d6a5eb332a25316e5ecdd345fdac1f70114c42143890eaf57ce"
+      },
+      {
+        "path": "output/paper_v2/CardioVisionAI_Research_Paper.tex",
+        "bytes": 47764,
+        "sha256": "f60812e6f6189d17159fbe51c348b2e8f6450849e191cb4bf1cd7dff55e5af2d"
+      },
+      {
+        "path": "output/paper_v2/CardioVision_AI_ISEF2027.tex",
+        "bytes": 47844,
+        "sha256": "09825d762c0788a79ec8ef979fefba2c666e63812fbf3d34731fefd716e615ad"
+      },
+      {
+        "path": "output/paper_v2/evidence_bundle.json",
+        "bytes": 24536,
+        "sha256": "7a2b761c6cfa2f10c53df5ab3d9a6b5e3dc7539d69cd63f966237864996d897f"
+      }
+    ]
+  },
+  "historical_copies": [
+    {
+      "evidence_file": {
+        "path": "JISETF_SCIENTIFIC_EVIDENCE_PACKAGE/supporting_evidence/historical/validation_threshold_audit.json",
+        "bytes": 2928,
+        "sha256": "758d62b497667f31266c90f5aa7110bc189c058e17e9aa315686a4b21656cbc3"
+      },
+      "origin": {
+        "path": "artifacts/ml-service/checkpoints/fgadr/validation_threshold_audit.json",
+        "bytes": 2928,
+        "sha256": "758d62b497667f31266c90f5aa7110bc189c058e17e9aa315686a4b21656cbc3"
+      },
+      "scope": "Byte-identical archival copy"
+    },
+    {
+      "evidence_file": {
+        "path": "JISETF_SCIENTIFIC_EVIDENCE_PACKAGE/supporting_evidence/historical/retfound_20261009_report.json",
+        "bytes": 3611,
+        "sha256": "434dc3db2744b141922d0c7d79dfad7717d9fdf77723ee80a4a759c18d5024bc"
+      },
+      "origin": {
+        "path": "experiments/cardio_fusion/raw_refs/retfound_20261009_report.json",
+        "bytes": 3611,
+        "sha256": "434dc3db2744b141922d0c7d79dfad7717d9fdf77723ee80a4a759c18d5024bc"
+      },
+      "scope": "Byte-identical archival copy"
+    },
+    {
+      "evidence_file": {
+        "path": "JISETF_SCIENTIFIC_EVIDENCE_PACKAGE/supporting_evidence/historical/retfound_20261031_report.json",
+        "bytes": 3641,
+        "sha256": "ce09fbecfa44e7a23b6a3d07727cad60ad4f7af3f9e1f50cae98f4ea8f55e540"
+      },
+      "origin": {
+        "path": "experiments/cardio_fusion/raw_refs/retfound_20261031_report.json",
+        "bytes": 3641,
+        "sha256": "ce09fbecfa44e7a23b6a3d07727cad60ad4f7af3f9e1f50cae98f4ea8f55e540"
+      },
+      "scope": "Byte-identical archival copy"
+    },
+    {
+      "evidence_file": {
+        "path": "JISETF_SCIENTIFIC_EVIDENCE_PACKAGE/supporting_evidence/historical/dev_cv_results.json",
+        "bytes": 20209,
+        "sha256": "62cb1e0598065671e3ae713ca117a7f742c20ab82dc248f9e3d8e78d936d6dae"
+      },
+      "origin": {
+        "path": "experiments/cardio_fusion/dev_cv_results.json",
+        "bytes": 20209,
+        "sha256": "62cb1e0598065671e3ae713ca117a7f742c20ab82dc248f9e3d8e78d936d6dae"
+      },
+      "scope": "Byte-identical archival copy"
+    },
+    {
+      "evidence_file": {
+        "path": "JISETF_SCIENTIFIC_EVIDENCE_PACKAGE/supporting_evidence/historical/locked_test_aggregate.json",
+        "bytes": 16466,
+        "sha256": "cf6bf4ae4c593486c9d3a4c3c0042bd2e46090be1d455f0218a2391506428101"
+      },
+      "origin": {
+        "path": "experiments/cardio_fusion/locked_test_results.json",
+        "bytes": 16557,
+        "sha256": "07321612a00959d4ef8bc8957363265221ad1471789ba2154812579a00b83896"
+      },
+      "scope": "Aggregate copy omits excluded record identifiers"
+    },
+    {
+      "evidence_file": {
+        "path": "JISETF_SCIENTIFIC_EVIDENCE_PACKAGE/supporting_evidence/historical/gate1.json",
+        "bytes": 146177,
+        "sha256": "605b0a8255bc0735bfb9bd1c1caafd6aadcf5996a80c9c098118d9c36e5f319b"
+      },
+      "origin": {
+        "path": "artifacts/ml-service-rs/benchmarks/gate1.json",
+        "bytes": 146177,
+        "sha256": "605b0a8255bc0735bfb9bd1c1caafd6aadcf5996a80c9c098118d9c36e5f319b"
+      },
+      "scope": "Byte-identical archival copy"
+    },
+    {
+      "evidence_file": {
+        "path": "JISETF_SCIENTIFIC_EVIDENCE_PACKAGE/supporting_evidence/historical/gate3.json",
+        "bytes": 728,
+        "sha256": "fa81cf439869883ba77763e62298bbb875747e3656b01649a6a8173e93d594c7"
+      },
+      "origin": {
+        "path": "artifacts/ml-service-rs/benchmarks/gate3.json",
+        "bytes": 728,
+        "sha256": "fa81cf439869883ba77763e62298bbb875747e3656b01649a6a8173e93d594c7"
+      },
+      "scope": "Byte-identical archival copy"
+    },
+    {
+      "evidence_file": {
+        "path": "JISETF_SCIENTIFIC_EVIDENCE_PACKAGE/supporting_evidence/historical/gate4.json",
+        "bytes": 2112,
+        "sha256": "cb6fbb28c93af1636deb1c22bfd8cdc665fddf1f1084f5367fe60f14bc21efcb"
+      },
+      "origin": {
+        "path": "artifacts/ml-service-rs/benchmarks/gate4.json",
+        "bytes": 2112,
+        "sha256": "cb6fbb28c93af1636deb1c22bfd8cdc665fddf1f1084f5367fe60f14bc21efcb"
+      },
+      "scope": "Byte-identical archival copy"
+    },
+    {
+      "evidence_file": {
+        "path": "JISETF_SCIENTIFIC_EVIDENCE_PACKAGE/supporting_evidence/historical/http-latency.json",
+        "bytes": 1468,
+        "sha256": "71925de81fae739669ab2e4b8a30644b40ed1163ae7c4d60c684d72adbd06881"
+      },
+      "origin": {
+        "path": "artifacts/ml-service-rs/benchmarks/http-latency.json",
+        "bytes": 1468,
+        "sha256": "71925de81fae739669ab2e4b8a30644b40ed1163ae7c4d60c684d72adbd06881"
+      },
+      "scope": "Byte-identical archival copy"
+    },
+    {
+      "evidence_file": {
+        "path": "JISETF_SCIENTIFIC_EVIDENCE_PACKAGE/supporting_evidence/historical/av_avr_validation_plot.pdf",
+        "bytes": 41295,
+        "sha256": "c33d64265ab90eea2c652c638cf2309dabd4001fb92ee240b52d8854c712f59d"
+      },
+      "origin": {
+        "path": "output/paper_v2/figures/fig3_av_avr_validation.pdf",
+        "bytes": 41295,
+        "sha256": "c33d64265ab90eea2c652c638cf2309dabd4001fb92ee240b52d8854c712f59d"
+      },
+      "scope": "Byte-identical archival copy"
+    },
+    {
+      "evidence_file": {
+        "path": "JISETF_SCIENTIFIC_EVIDENCE_PACKAGE/supporting_evidence/historical/smoke_en_3300mib.json",
+        "bytes": 1490,
+        "sha256": "627d5ccbb169b4e42969d3faf1ab9d2899335c0cb872eaeb638b269a1e018477"
+      },
+      "origin": {
+        "path": "isef-medgemma-staging/.mlx-runtime/smoke-en.json",
+        "bytes": 1490,
+        "sha256": "627d5ccbb169b4e42969d3faf1ab9d2899335c0cb872eaeb638b269a1e018477"
+      },
+      "scope": "Byte-identical archival copy"
+    },
+    {
+      "evidence_file": {
+        "path": "JISETF_SCIENTIFIC_EVIDENCE_PACKAGE/supporting_evidence/historical/smoke_en_6144mib.json",
+        "bytes": 1490,
+        "sha256": "43661ac5ebd6e55e13122aa929161a86a39d6bc3ca4a311626d4f6e65c0710e7"
+      },
+      "origin": {
+        "path": "isef-medgemma-staging/.mlx-runtime/smoke-en-6gib.json",
+        "bytes": 1490,
+        "sha256": "43661ac5ebd6e55e13122aa929161a86a39d6bc3ca4a311626d4f6e65c0710e7"
+      },
+      "scope": "Byte-identical archival copy"
+    }
+  ],
+  "package_scope": "New audit files are in current/. External links are in PDF 07 and demo_inputs/PROVENANCE.md."
+}

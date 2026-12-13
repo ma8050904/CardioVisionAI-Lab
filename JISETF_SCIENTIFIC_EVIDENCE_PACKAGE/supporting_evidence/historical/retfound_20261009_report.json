@@ -1,0 +1,153 @@
+{
+  "status": "FIVE_FOLD_CV_COMPLETE",
+  "model": "RETFound ViT-L MAE, LoRA qkv last 4 blocks",
+  "records_development": 184,
+  "heldout_test_accessed": false,
+  "holdout_was_previously_viewed_in_prior_experiments": true,
+  "fold_reports": [
+    {
+      "fold": 0,
+      "best_inner_epoch": 11,
+      "outer_results": {
+        "CVD": {
+          "n": 37,
+          "positives": 12,
+          "auroc": 0.6066666666666667,
+          "auprc": 0.43875186621569456
+        },
+        "CAD": {
+          "n": 37,
+          "positives": 9,
+          "auroc": 0.5158730158730158,
+          "auprc": 0.34815627366860524
+        },
+        "Stroke": {
+          "n": 37,
+          "positives": 5,
+          "auroc": 0.42500000000000004,
+          "auprc": 0.30309628237259817
+        }
+      }
+    },
+    {
+      "fold": 1,
+      "best_inner_epoch": 23,
+      "outer_results": {
+        "CVD": {
+          "n": 37,
+          "positives": 11,
+          "auroc": 0.6573426573426574,
+          "auprc": 0.42117155837251535
+        },
+        "CAD": {
+          "n": 37,
+          "positives": 7,
+          "auroc": 0.6285714285714286,
+          "auprc": 0.2613620448179272
+        },
+        "Stroke": {
+          "n": 37,
+          "positives": 5,
+          "auroc": 0.7375,
+          "auprc": 0.2921052631578947
+        }
+      }
+    },
+    {
+      "fold": 2,
+      "best_inner_epoch": 15,
+      "outer_results": {
+        "CVD": {
+          "n": 37,
+          "positives": 11,
+          "auroc": 0.5804195804195804,
+          "auprc": 0.4651769798828622
+        },
+        "CAD": {
+          "n": 37,
+          "positives": 7,
+          "auroc": 0.6047619047619047,
+          "auprc": 0.4943292590416846
+        },
+        "Stroke": {
+          "n": 37,
+          "positives": 5,
+          "auroc": 0.51875,
+          "auprc": 0.15893048128342246
+        }
+      }
+    },
+    {
+      "fold": 3,
+      "best_inner_epoch": 20,
+      "outer_results": {
+        "CVD": {
+          "n": 37,
+          "positives": 12,
+          "auroc": 0.72,
+          "auprc": 0.4694529215910795
+        },
+        "CAD": {
+          "n": 37,
+          "positives": 8,
+          "auroc": 0.7025862068965517,
+          "auprc": 0.3613749250262408
+        },
+        "Stroke": {
+          "n": 37,
+          "positives": 6,
+          "auroc": 0.6774193548387097,
+          "auprc": 0.281053391053391
+        }
+      }
+    },
+    {
+      "fold": 4,
+      "best_inner_epoch": 25,
+      "outer_results": {
+        "CVD": {
+          "n": 36,
+          "positives": 11,
+          "auroc": 0.629090909090909,
+          "auprc": 0.5301668933832966
+        },
+        "CAD": {
+          "n": 36,
+          "positives": 8,
+          "auroc": 0.5982142857142857,
+          "auprc": 0.4366566716641679
+        },
+        "Stroke": {
+          "n": 36,
+          "positives": 5,
+          "auroc": 0.696774193548387,
+          "auprc": 0.4326168929110106
+        }
+      }
+    }
+  ],
+  "pooled_oof": {
+    "CVD": {
+      "positives": 57,
+      "auroc": 0.6359994474374914,
+      "auprc": 0.4292329940084781
+    },
+    "CAD": {
+      "positives": 39,
+      "auroc": 0.6335985853227232,
+      "auprc": 0.3046609746063116
+    },
+    "Stroke": {
+      "positives": 26,
+      "auroc": 0.6200097370983447,
+      "auprc": 0.24229752113589414
+    }
+  },
+  "limitations": [
+    "Retrospective CAD/stroke status, not future event risk",
+    "Small cohort; no external clinical validation",
+    "No clinical probability calibration",
+    "Patient identity and near-duplicate auditing remain necessary",
+    "MPS allocation cap does not cap all system memory"
+  ]
+}

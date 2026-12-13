@@ -1,0 +1,25 @@
+{
+  "pass": true,
+  "samples": 11,
+  "checked_fields": 3532,
+  "failed_fields": 0,
+  "max_errors": {
+    "retfound": 8.940696716308594e-08,
+    "clinical_head": 0.0,
+    "segformer_relative_area": 0.0,
+    "segformer": 0.0,
+    "yolo_base64_decoded_mae": 0.027834297130310454,
+    "eyeq": 0.0012916326522827148,
+    "eyepacs": 0.0014985203742980957,
+    "gradcam_base64_decoded_mae": 0.00633797733617201,
+    "vessel_base64_decoded_mae": 0.05200698120060238,
+    "crop_box_pixels": 0.0,
+    "segformer_base64_decoded_mae": 0.005498645245899646,
+    "yolo_confidence": 7.450580596923828e-07
+  },
+  "yolo_matched_boxes": 28,
+  "yolo_min_box_iou": 1.0,
+  "jpeg_payloads_checked": 32,
+  "jpeg_byte_identical": 0,
+  "failures": []
+}
