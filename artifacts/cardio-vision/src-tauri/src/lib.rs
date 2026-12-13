@@ -86,11 +86,22 @@ fn open_main_window(
     let parsed_url = tauri::Url::parse(&url_str)
         .map_err(|e| format!("Invalid frontend URL {url_str}: {e}"))?;
 
-    let window = WebviewWindowBuilder::new(app_handle, "main", WebviewUrl::External(parsed_url))
-        .title("Cardio Vision AI")
-        .inner_size(1280.0, 850.0)
-        .background_color(tauri::window::Color(10, 10, 22, 255))
-        .disable_drag_drop_handler()
+    #[allow(unused_mut)]
+    let mut builder =
+        WebviewWindowBuilder::new(app_handle, "main", WebviewUrl::External(parsed_url))
+            .title("Cardio Vision AI")
+            .inner_size(1280.0, 850.0)
+            .background_color(tauri::window::Color(19, 111, 154, 255))
+            .disable_drag_drop_handler();
+
+    #[cfg(target_os = "macos")]
+    {
+        builder = builder
+            .title_bar_style(tauri::TitleBarStyle::Overlay)
+            .hidden_title(true);
+    }
+
+    let window = builder
         .build()
         .map_err(|e| format!("Failed creating WKWebView window: {e}"))?;
 

@@ -196,6 +196,10 @@ function App() {
     <QueryClientProvider client={queryClient}>
       <LanguageProvider>
         <TooltipProvider>
+          <div
+            data-tauri-drag-region
+            className="fixed top-0 left-0 right-0 h-9 z-40 no-print print:hidden"
+          />
           <WouterRouter base={import.meta.env.BASE_URL.replace(/\/$/, "")}>
             <Router />
           </WouterRouter>

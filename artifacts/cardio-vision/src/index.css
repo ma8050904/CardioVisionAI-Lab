@@ -47,6 +47,10 @@
 }
 
 @layer base {
+  html {
+    background-color: var(--color-background);
+  }
+
   body {
     @apply bg-background text-foreground antialiased selection:bg-primary/40 font-sans tracking-normal cursor-default select-none;
     font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Inter", system-ui, sans-serif;

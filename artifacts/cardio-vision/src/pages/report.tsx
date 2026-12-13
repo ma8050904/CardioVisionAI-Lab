@@ -38,7 +38,7 @@ export default function ReportPage() {
   }, [reportId]);
   if (loading) return <div className="min-h-screen flex flex-col items-center justify-center gap-4"><Loader2 className="animate-spin" /><p>Loading research report…</p></div>;
   if (error || !report) return <div className="min-h-screen flex flex-col items-center justify-center gap-4"><AlertTriangle /><p>{error || "Report unavailable"}</p><Link href="/">Return to Home</Link></div>;
-  return <main className="min-h-screen bg-background py-8 px-4">
+  return <main className="min-h-screen bg-background pt-12 pb-8 px-4">
     <ReportHeader />
     <PrintableReport result={report} originalImage={report.original_image} recordId={report.id} createdAt={report.created_at} />
   </main>;
